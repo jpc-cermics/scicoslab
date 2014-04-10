@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -166,6 +166,24 @@ proc createmenues {} {
                [ca switchcase]"
     eval "$pad.filemenu.edit add command [me "Capitalize words"] \
                [ca capitalize]"
+    $pad.filemenu.edit add separator
+    menu $pad.filemenu.edit.sort -tearoff 0
+    eval "$pad.filemenu.edit add cascade [me "Sort"]\
+                  -menu $pad.filemenu.edit.sort "
+        menu $pad.filemenu.edit.sort.strings -tearoff 0
+        eval "$pad.filemenu.edit.sort add cascade [me "As strings"] \
+                 -menu $pad.filemenu.edit.sort.strings "
+            eval "$pad.filemenu.edit.sort.strings add command [me "Ascending"] \
+                     -command \"sortselection -dictionary -increasing\" "
+            eval "$pad.filemenu.edit.sort.strings add command [me "Descending"] \
+                     -command \"sortselection -dictionary -decreasing\" "
+        menu $pad.filemenu.edit.sort.reals -tearoff 0
+        eval "$pad.filemenu.edit.sort add cascade [me "As real numbers"] \
+                 -menu $pad.filemenu.edit.sort.reals "
+            eval "$pad.filemenu.edit.sort.reals add command [me "Ascending"] \
+                     -command \"sortselection -real -increasing\" "
+            eval "$pad.filemenu.edit.sort.reals add command [me "Descending"] \
+                     -command \"sortselection -real -decreasing\" "
 
     #search menu
     menu $pad.filemenu.search -tearoff 1

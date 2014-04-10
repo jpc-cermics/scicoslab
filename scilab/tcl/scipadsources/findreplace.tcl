@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -36,6 +36,7 @@ proc findtextdialog {typ} {
     global findreplaceboxalreadyopen
     global findtextcombolistvar replacetextcombolistvar
     global glopatterncombolistvar indirectorycombolistvar
+    global specialreplchars
 
     if {[IsBufferEditable] eq "No" && $typ eq "replace"} {return}
 
@@ -75,10 +76,19 @@ proc findtextdialog {typ} {
     set selindices [gettaselind [gettextareacur] any]
     if {$selindices != ""} {
         # there is a selection
-        eval "[gettextareacur] tag add fakeselection $selindices"
-        [gettextareacur] tag raise anyfoundtext fakeselection
-        [gettextareacur] tag raise curfoundtext fakeselection
-        [gettextareacur] tag raise replacedtext fakeselection
+        set tacur [gettextareacur]
+        eval "$tacur tag add fakeselection $selindices"
+        $tacur tag raise anyfoundtext fakeselection
+        $tacur tag raise curfoundtext fakeselection
+        $tacur tag raise replacedtext fakeselection
+        set i 0
+        foreach {selsta selsto} $selindices {
+            $tacur mark set     fakeselectionstart$i $selsta
+            $tacur mark gravity fakeselectionstart$i left
+            $tacur mark set     fakeselectionstop$i  $selsto
+            $tacur mark gravity fakeselectionstop$i  right
+            incr i
+        }
         set seltexts [gettatextstring [gettextareacur] $selindices]
     } else {
         set seltexts ""
@@ -107,8 +117,18 @@ proc findtextdialog {typ} {
             -font $menuFont
         combobox $find.u.combo2 -textvariable ReplaceString -font $textFont \
             -editable true -listvar replacetextcombolistvar -command sortcombolistboxMRUfirst
+        menubutton $find.u.mb2 -indicatoron 0 -text ">" \
+            -font $menuFont
+        menu $find.u.mb2.om1 -tearoff 0 -font $menuFont
+        $find.u.mb2 configure -menu $find.u.mb2.om1
+        foreach {pattern label} [regexpsforreplace] {
+            $find.u.mb2.om1 add command -font $menuFont \
+                -label "$label      $pattern" \
+                -command [list insertregexpforreplace $pattern]
+        }
         grid $find.u.label2 -row 1 -column 0 -sticky we
-        grid $find.u.combo2 -row 1 -column 1 -sticky we -columnspan 2
+        grid $find.u.combo2 -row 1 -column 1 -sticky we
+        grid $find.u.mb2    -row 1 -column 2
     } else {
         # no additional widgets to create, but add tooltip bubble only if $typ ne "replace"
         # because no search/replace directly in files is implemented
@@ -134,13 +154,13 @@ proc findtextdialog {typ} {
         eval "button $find.f2.button4 [bl "Replace &All"] \
             -command \"multiplefilesreplaceall $find\" \
             -font \[list $menuFont\] "
-        grid $find.f2.button1 -row 0 -column 0 -sticky we
-        grid $find.f2.button3 -row 1 -column 0 -sticky we
-        grid $find.f2.button4 -row 2 -column 0 -sticky we
-        grid $find.f2.button2 -row 3 -column 0 -sticky we
+        grid $find.f2.button1 -row 0 -column 0 -sticky we -pady 5
+        grid $find.f2.button3 -row 1 -column 0 -sticky we -pady 5
+        grid $find.f2.button4 -row 2 -column 0 -sticky we -pady 5
+        grid $find.f2.button2 -row 3 -column 0 -sticky we -pady 5
     } else {
-        grid $find.f2.button1 -row 0 -column 0 -sticky we
-        grid $find.f2.button2 -row 3 -column 0 -sticky we
+        grid $find.f2.button1 -row 0 -column 0 -sticky we -pady 5
+        grid $find.f2.button2 -row 3 -column 0 -sticky we -pady 5
     }
 
     pack $find.u -expand 1 -fill x
@@ -261,7 +281,7 @@ proc findtextdialog {typ} {
 
     if {$typ eq "find"} {
         # settings for search in files
-        labelframe $find.b  -borderwidth 2 -relief groove \
+        labelframe $find.b -borderwidth 2 -relief groove \
             -text [mc "Find in files search options"] -font $menuFont
 
         frame $find.b.f0
@@ -319,11 +339,23 @@ proc findtextdialog {typ} {
             -onvalue true -offvalue false \
             -font \[list $menuFont\] "
         pack $find.b.cbox9 -side left -anchor w -expand 1 -fill none
+    } else {
+        labelframe $find.b -borderwidth 2 -relief groove \
+            -text [mc "Replace options"] -font $menuFont
+        eval "checkbutton $find.b.cbox1 [bl "Sp&ecial characters"] \
+            -variable specialreplchars \
+            -command \"setspecialcharsstatesettings\" \
+            -font \[list $menuFont\] "
+        pack $find.b.cbox1 -anchor w -expand 1 -fill y
     }
 
     pack $find.l.f4.f5 $find.l.f4.f1 -side left -padx 5 -anchor n -expand 1 -fill y
     pack $find.l.f4 -pady 5 -anchor w
     pack $find.l $find.f2 -side left -padx 1
+    if {$typ eq "replace"} {
+        pack $find.b -before $find.l.f4 -side bottom -padx 5 -pady 4 -anchor w \
+            -expand 1 -fill x
+    }
 
     bind $find <Return> "multiplefilesfindreplace $find findit"
     bind $find <Alt-[fb $find.f2.button1]> "multiplefilesfindreplace $find findit"
@@ -342,6 +374,8 @@ proc findtextdialog {typ} {
         bind $find <Alt-[fb $find.b.f0.cbox6]> { $find.b.f0.cbox6 invoke }
         bind $find <Alt-[fb $find.b.f0.cbox8]> { $find.b.f0.cbox8 invoke }
         bind $find <Alt-[fb $find.b.cbox9]> { $find.b.cbox9 invoke }
+    } else {
+        bind $find <Alt-[fb $find.b.cbox1]> { $find.b.cbox1 invoke }
     }
     bind $find <Alt-[fb $find.l.f4.f1.f1.up]>   { $find.l.f4.f1.f1.up    invoke }
     bind $find <Alt-[fb $find.l.f4.f1.f1.down]> { $find.l.f4.f1.f1.down  invoke }
@@ -458,6 +492,11 @@ proc findtextdialog {typ} {
     # initial settings for regexp generator state
     setregexpstatesettings
 
+    # initial settings for special replace characters generator state
+    if {$typ eq "replace"} {
+        setspecialcharsstatesettings
+    }
+
     # initial settings for search in typed (tagged) text
     setsearchintagsettings
 
@@ -498,9 +537,18 @@ proc tryrestoreseltag {textarea} {
 proc setregexpstatesettings {} {
     global find regexpcase
     if {$regexpcase == "regexp"} {
-        $find.u.mb configure -state normal
+        $find.u.mb configure -state normal -relief ridge
     } else {
-        $find.u.mb configure -state disabled
+        $find.u.mb configure -state disabled -relief flat
+    }
+}
+
+proc setspecialcharsstatesettings {} {
+    global find specialreplchars
+    if {$specialreplchars} {
+        $find.u.mb2 configure -state normal -relief ridge
+    } else {
+        $find.u.mb2 configure -state disabled -relief flat
     }
 }
 
@@ -1127,6 +1175,18 @@ proc regexpsforfind {} {
     ]
 }
 
+proc regexpsforreplace {} {
+# return the following flat list:
+#   {regexppattern1 name1 regexppattern2 name2 ... }
+# with localized names
+# this list is used in the find/replace box to insert ready cooked special
+# characters in the replace combo entry place
+    return [list \
+        {\n} [mc "Newline"] \
+        {\t} [mc "Tab"] \
+    ]
+}
+
 proc insertregexpforfind {pat} {
 # insert input argument $pat (a regexp pattern) in the "Search for"
 # combo entry place of the find/replace dialog
@@ -1142,6 +1202,23 @@ proc insertregexpforfind {pat} {
     # attached to the menubutton) - therefore generate the adequate event
     # by hand
     event generate $find.u.mb <ButtonRelease-1>
+}
+
+proc insertregexpforreplace {pat} {
+# insert input argument $pat (a special character pattern) in the "Replace with"
+# combo entry place of the find/replace dialog
+    global find
+    if {[$find.u.combo2 selection present]} {
+        $find.u.combo2 delete sel.first sel.last
+    }
+    $find.u.combo2 insert insert $pat
+    # on windows at least, when clicking on the menubutton and maintaining
+    # mouse button down while selecting the menu option, then the button
+    # does not return to the flat state automatically (the buttonrelease
+    # event must be directed to the wrong widget, which is the menu
+    # attached to the menubutton) - therefore generate the adequate event
+    # by hand
+    event generate $find.u.mb2 <ButtonRelease-1>
 }
 
 proc tagsandtagnamesforfind {} {

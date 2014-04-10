@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -64,8 +64,7 @@ wm protocol $pad WM_DELETE_WINDOW {exitapp_yesnocancel}
 
 wm minsize $pad 1 1 
 
-# this makes also the initial buffer too reactive to dnd. 
-wm geometry $pad $WMGEOMETRY
+restorescipadgeometry
 
 # only restore zoomed (maximized) state of the Scipad window
 if {$WMSTATE == "zoomed"} {

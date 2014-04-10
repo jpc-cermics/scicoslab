@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -113,6 +113,7 @@ proc isposinsel {w x y} {
 proc startblockselection {w x y} {
 # initiate a block selection
     global wordWrap pad MenuEntryId blockseltoggledwordwrap blockselanchor
+    global Tk85
 
     # save the original (before un-wordwrap) pointed position
     set selstartpos [$w index @$x,$y]
@@ -132,7 +133,16 @@ proc startblockselection {w x y} {
     foreach {px py} [winfo pointerxy $w] {} ; # in screen coordinate system
     set pxw [expr {$px - [winfo rootx $w]}] ; # in $w coordinate system
     set pyw [expr {$py - [winfo rooty $w]}]
-    set nypix [$w count -update -ypixels $selstartpos @$pxw,$pyw]
+    if {$Tk85} {
+        # the count command for text widgets is not available in Tk 8.4,
+        # only in Tk 8.5 and later
+        set nypix [$w count -update -ypixels $selstartpos @$pxw,$pyw]
+    } else {
+        # for Tk 8.4, fall back to something that will not work (the starting
+        # point of the block selection will not be the expected one) when
+        # there are wrapped lines, however at least it does not crash
+        set nypix 0
+    }
     set blockselanchor [list $x [expr {$y - $nypix}]]
 
     $w tag remove sel 1.0 end
@@ -1071,7 +1081,7 @@ proc switchcaseorcapitalize {toupperonly} {
 #         does not take into account the tcl_wordchars and tcl_nonwordchars
 #         regular expressions - could be done, but let's first give it a try
 #         by just saying a "word" is obtained simply by splitting a string
-#         based on " " (space) characters only - <TODO>
+#         based on " " (space) and \n (newline) characters only - <TODO>
 # if there is no selection:
 #   capitalize (if $toupperonly is true), or switch case (otherwise)
 #   of the character to the right of the insert cursor, and move
@@ -1121,15 +1131,23 @@ proc switchcaseorcapitalize {toupperonly} {
             set thewords [split [$ta get $sta $sto] $splitchars]
             set convertedsel [list ]
             foreach aword $thewords {
-                if {!$toupperonly} {
-                    if {[string is upper [string index $aword 0]]} {
-                        lappend convertedsel [string tolower $aword 0 0]
+                # $aword may be composed of the last word of a line plus \n
+                # plus the first word of next line (and more if more lines)
+                set thewordsinaword [split $aword \n]
+                set convertedselaword [list ]
+                foreach anotherword $thewordsinaword {
+                    if {!$toupperonly} {
+                        if {[string is upper [string index $anotherword 0]]} {
+                            lappend convertedselaword [string tolower $anotherword 0 0]
+                        } else {
+                            lappend convertedselaword [string toupper $anotherword 0 0]
+                        }
                     } else {
-                        lappend convertedsel [string toupper $aword 0 0]
+                        lappend convertedselaword [string toupper $anotherword 0 0]
                     }
-                } else {
-                    lappend convertedsel [string toupper $aword 0 0]
                 }
+                set convertedaword [join $convertedselaword \n]
+                lappend convertedsel $convertedaword
             }
             set converted [join $convertedsel $splitchars]
             $ta mark set insert $sta
@@ -1146,4 +1164,109 @@ proc switchcaseorcapitalize {toupperonly} {
 
         keyposn $ta
     }
+}
+
+proc sortselection {typeofelts order} {
+# sort the text lines contained in the selection
+# sorting order is ascending if $ascending is true, or descending otherwise
+# note: block selection is supported
+
+    global pad
+
+    set ta [gettextareacur]
+
+    set selindices [gettaselind $ta any]
+
+    $ta tag remove sel 1.0 end
+
+    if {$selindices == {}} {
+        # no current selection: sort all lines of the textarea
+        selectall
+        set selindices [gettaselind $ta any]
+    }
+
+    if {[llength $selindices] > 2} {
+
+        # block selection: each couple ($sta,$sto) is a single line,
+        # and all such lines have the same number of characters
+
+        set linestosort [list ]
+        foreach {sta sto} $selindices {
+            set candidateline [$ta get $sta $sto]
+            if {$candidateline eq "\n"} {
+                set tit [mc "Sort"]
+                set mes [concat [mc "Can't sort block selection containing empty lines!"] ]
+                tk_messageBox -message $mes -icon error -title $tit -type ok -parent $pad
+                return
+            }
+            lappend linestosort $candidateline
+        }
+
+        if {[catch {set sortedlines [lsort $typeofelts $order $linestosort]}]} {
+            set tit [mc "Sort"]
+            set mes [concat [mc "Sorting failed: elements do not match the selected type!"] ]
+            tk_messageBox -message $mes -icon error -title $tit -type ok -parent $pad
+            return
+        }
+
+        set sepflag [startatomicedit $ta]
+
+        set i 0
+        foreach {sta sto} $selindices {
+            $ta mark set insert $sta
+            $ta delete $sta $sto
+            puttext $ta [lindex $sortedlines $i] "forceinsert"
+            incr i
+        }       
+
+        endatomicedit $ta $sepflag
+
+        foreach {sta sto} $selindices {
+            $ta tag add sel $sta $sto
+        }
+
+    } else {
+
+        # single selection: the couple ($sta,$sto) denotes a single continuous
+        # selection possibly containing several lines
+
+        foreach {sta sto} $selindices {}
+        set sta [$ta index "$sta linestart"]
+        if {[$ta compare $sto > "$sto linestart"]} {
+            # end of selection is not at beginning of a line, make sure it is*
+            # by selecting the rest of the line where $sto is, including the \n
+            set sto [$ta index "$sto lineend + 1c"]
+        }
+
+        set linestosort [split [$ta get $sta $sto] "\n"]
+
+        # remove the last empty item resulting from the final \n in the selection
+        set linestosort [lrange $linestosort 0 end-1]
+
+        if {[catch {set sortedlines [lsort $typeofelts $order $linestosort]}]} {
+            set tit [mc "Sort"]
+            set mes [concat [mc "Sorting failed: elements do not match the selected type!"] ]
+            tk_messageBox -message $mes -icon error -title $tit -type ok -parent $pad
+            return
+        }
+
+        set sepflag [startatomicedit $ta]
+
+        $ta mark set insert $sta
+        $ta delete $sta $sto
+        set i 0
+        foreach item $sortedlines {
+            puttext $ta [lindex $sortedlines $i]\n "forceinsert"
+            incr i
+        }
+
+        endatomicedit $ta $sepflag
+
+        $ta tag add sel $sta $sto
+
+    }
+        
+    # update menues contextually
+    keyposn $ta
+
 }

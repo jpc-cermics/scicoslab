@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -51,7 +51,7 @@ proc findinfiles {tosearchfor cas reg whword initdir globpat recursesearchindir 
 
     # create a toplevel window where the matches will be displayed
     displaymatchresultswin $searchID
-    setstateofsearchresultsbuttons_searchinprogress $searchID
+    setstateofsearchresultsbuttons_init $searchID
     set pausesearchflag($searchID) 0
     set cancelsearchflag($searchID) 0
     set nbsearchedfiles($searchID) 0
@@ -79,6 +79,7 @@ proc findinfiles {tosearchfor cas reg whword initdir globpat recursesearchindir 
         set searchinfo($searchID,cas) $cas 
         set searchinfo($searchID,reg) $reg
         set searchinfo($searchID,whword) $whword
+        setstateofsearchresultsbuttons_searchinprogress $searchID
         if {!$searchforfilesonly} {
             # search for matches in each file
             foreach filename $filenames {
@@ -465,13 +466,24 @@ proc displaymatchresultswin {searchID} {
     }
 }
 
+proc setstateofsearchresultsbuttons_init {searchID} {
+# disable buttons of the search results window
+# (used during the step where the list of files to search in is built)
+    global matchres
+    $matchres($searchID).f2.buttonClose        configure -state disabled
+    $matchres($searchID).f2.buttonPause        configure -state normal
+    $matchres($searchID).f2.buttonCancel       configure -state normal
+    $matchres($searchID).f2.buttonOpenallfiles configure -state disabled
+}
+
 proc setstateofsearchresultsbuttons_searchinprogress {searchID} {
 # disable buttons of the search results window
 # (used during search)
     global matchres
-    $matchres($searchID).f2.buttonClose  configure -state disabled
-    $matchres($searchID).f2.buttonPause  configure -state normal
-    $matchres($searchID).f2.buttonCancel configure -state normal
+    $matchres($searchID).f2.buttonClose        configure -state disabled
+    $matchres($searchID).f2.buttonPause        configure -state normal
+    $matchres($searchID).f2.buttonCancel       configure -state normal
+    $matchres($searchID).f2.buttonOpenallfiles configure -state normal
 }
 
 proc setstateofsearchresultsbuttons_searchfinished {searchID} {
@@ -479,9 +491,10 @@ proc setstateofsearchresultsbuttons_searchfinished {searchID} {
 # (used after search end or cancel)
     global matchres
     if {[winfo exists $matchres($searchID)]} {
-        $matchres($searchID).f2.buttonClose  configure -state normal
-        $matchres($searchID).f2.buttonPause  configure -state disabled
-        $matchres($searchID).f2.buttonCancel configure -state disabled
+        $matchres($searchID).f2.buttonClose        configure -state normal
+        $matchres($searchID).f2.buttonPause        configure -state disabled
+        $matchres($searchID).f2.buttonCancel       configure -state disabled
+        $matchres($searchID).f2.buttonOpenallfiles configure -state normal
     } else {
         # scipad has been closed during a search in files
         # there is nothing to do
@@ -554,7 +567,13 @@ proc openamatch {searchID w posinresarea} {
 # position, and the match is highlighted
     global pad searchinfo
 
+    # The test on ismapped fixes shrinking of Scipad window under Win7 from
+    # full screen height to the previous geometry
+    # (this did not happen when the Scipad window is full screen, only when
+    # it is full height on Win7 - this is a new display mode of Win7)
+    if {![winfo ismapped $pad]} {
     wm deiconify $pad
+    }
 
     # highlight the selected match in the search results list
     $w tag remove curfoundtext 1.0 end

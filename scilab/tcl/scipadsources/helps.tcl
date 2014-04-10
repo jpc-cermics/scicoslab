@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -144,6 +144,7 @@ if {0} {
     bind $tbox.text <ButtonRelease-2> {break}
     bind $tbox.text <Return> "destroy $tbox;break"
     bind $tbox.text <KP_Enter> "destroy $tbox;break"
+    bind $tbox.text <KeyPress> "break"
     update idletasks
     setwingeom $tbox
     wm resizable $tbox 1 1
@@ -212,7 +213,15 @@ proc invokebrowser {url} {
 
     switch $tcl_platform(platform) {
         "windows" {
-                   set command "[auto_execok start] {} [list $url]"
+                   set command "[auto_execok start] {} \"[list $url]\""
+                   # Substitute & with ^&
+                   # Use case: http://core.tcl.tk/tk/vdiff?from=core-8-5-14&to=core-8-5-15
+                   # Otherwise, it will only open http://core.tcl.tk/tk/vdiff?from=core-8-5-14
+                   # which will... fail!
+                   # Fix: start is an internal command to cmd.exe, and in cmd.exe
+                   #      & is a special character that needs to be escaped
+                   #      ^ is the escape character to use 
+                   regsub -all "&" $command "^&" command
                   }
         "unix"   {
                    foreach browser {firefox mozilla netscape iexplorer opera lynx

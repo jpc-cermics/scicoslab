@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -891,6 +891,9 @@ proc mergepanedwindows1 {pwname} {
             # create list of impacted widgets, i.e. those that need to be repacked
             set torepack [getpwtree $pa]
 
+            # save the sashes positions from all paned windows contained in $pa
+            set sashesrelpos [getrelsashespositionallpw $pa]
+
             # forget the old packing
             foreach w $torepack {
                 destroywidget $w
@@ -904,11 +907,12 @@ proc mergepanedwindows1 {pwname} {
             foreach w $torepack {
                 repackwidget $w $pwname
             }
-            spaceallsashesevenly
+
+            # restore sashes positions by setting them in $pwname
+            setrelsashespositionallpw $pwname $sashesrelpos
         }
     }
 }
-
 
 proc mergepanedwindows2 {pwname} {
 # merge remaining panedwindows according to the new geometry
@@ -974,6 +978,9 @@ proc mergepanedwindows2 {pwname} {
         # create list of impacted widgets, i.e. those that need to be repacked
         set torepack [getpwtree $pwname]
 
+        # save the sashes positions from all paned windows contained in $parpw
+        set sashesrelpos [getrelsashespositionallpw $parpw]
+
         # forget the old packing
         foreach w $torepack {
             destroywidget $w
@@ -987,12 +994,14 @@ proc mergepanedwindows2 {pwname} {
         foreach w $torepack {
             repackwidget $w $parpw $aftopt $befopt
         }
-        spaceallsashesevenly
+
+        # restore sashes positions by setting them in $parpw
+        setrelsashespositionallpw $parpw $sashesrelpos
     }
 }
 
 proc destroywidget {w} {
-# recursive ancillary for proc mergepanedwindows
+# recursive ancillary for proc mergepanedwindows1 and mergepanedwindows2
 
     if {[llength $w] == 2 && [isaframe [lindex $w 0]]} {
         # $w is a frame node list
@@ -1011,7 +1020,9 @@ proc destroywidget {w} {
 }
 
 proc repackwidget {w pwname {aftopt ""} {befopt ""}} {
-# recursive ancillary for proc mergepanedwindows
+# recursive ancillary for proc mergepanedwindows1 and mergepanedwindows2
+# $w is the name of the widget (a frame or a panedwindow) to repack in
+# the panedwindow $pwname after $aftopt and before $befopt panes
     global pwmaxid textfontsize
 
     if {[llength $w] == 2 && [isaframe [lindex $w 0]]} {
@@ -1038,6 +1049,34 @@ proc repackwidget {w pwname {aftopt ""} {befopt ""}} {
     } else {
         # can't happen in principle
         tk_messageBox -message "Unexpected widget in proc repackwidget ($w): please report"
+    }
+}
+
+proc getrelsashespositionallpw {pwname} {
+# recursive ancillary for proc mergepanedwindows1 and mergepanedwindows2
+# this proc produces a nested list of sashes positions, first for the
+# given paned window, then recursively for all paned windows packed in it
+    set sashesrelpos [list [getrelsashesposition $pwname]]
+    foreach w [$pwname panes] {
+        if {[isapanedwindow $w]} {
+            lappend sashesrelpos [getrelsashespositionallpw $w]
+        }
+    }
+    return $sashesrelpos
+}
+
+proc setrelsashespositionallpw {pwname sashesrelpos} {
+# recursive ancillary for proc mergepanedwindows1 and mergepanedwindows2
+# this proc uses a list $sashesrelpos created by proc getrelsashespositionallpw
+# and applies these sashes positions to the given paned window $pwname and
+# the paned windows packed in it
+    set i 0
+    setrelsashesposition $pwname [lindex $sashesrelpos $i]
+    foreach w [$pwname panes] {
+        if {[isapanedwindow $w]} {
+            incr i
+            setrelsashespositionallpw $w [lindex $sashesrelpos $i]
+        }
     }
 }
 
@@ -1373,6 +1412,52 @@ proc spaceallsasheskeeprelsizes {} {
 
 }
 
+proc getrelsashesposition {pwname} {
+# return a list containing the positions of the sashes of the given paned window
+# $pwname, measured relatively to the size of the panedwindow
+    set res {}
+    set orient [$pwname cget -orient]
+    for {set sashind 0} {$sashind < [expr {[llength [$pwname panes]] - 1}]} {incr sashind} {
+        set sashcoords [$pwname sash coord $sashind]
+        foreach {sashx sashy} $sashcoords {}
+        if {$orient eq "horizontal"} {
+            set pwsize [winfo width $pwname]
+            set relsashx [expr {1.0 * $sashx / $pwsize}]
+            set relsashy $sashy
+        } else {
+            set pwsize [winfo height $pwname]
+            set relsashx $sashx
+            set relsashy [expr {1.0 * $sashy / $pwsize}]
+        }
+        lappend res [list $relsashx $relsashy]
+    }
+    return $res
+}
+
+proc setrelsashesposition {pwname sashesrelpos} {
+# set the sashes positions in paned window $pwname by using the relative
+# sashes positions $sashesrelpos (these are supposed to be measured
+# relatively to the size of $pwname)
+    if {$sashesrelpos eq {}} {
+        return
+    }
+    set orient [$pwname cget -orient]
+    for {set sashind 0} {$sashind < [expr {[llength [$pwname panes]] - 1}]} {incr sashind} {
+        set sashrelcoords [lindex $sashesrelpos $sashind]
+        foreach {relsashx relsashy} $sashrelcoords {}
+         if {$orient eq "horizontal"} {
+            set pwsize [winfo width $pwname]
+            set sashx [expr {round(1.0 * $relsashx * $pwsize)}]
+            set sashy $relsashy
+        } else {
+            set pwsize [winfo height $pwname]
+            set sashx $relsashx
+            set sashy [expr {round(1.0 * $relsashy * $pwsize)}]
+        }
+       $pwname sash place $sashind $sashx $sashy
+    }
+}
+
 proc getlayoutstructure {} {
 # create a list representing the complete textarea layout structure,
 # for all saved files (i.e. ignoring "UntitledX.sce" files)
@@ -1423,6 +1508,7 @@ proc constructtainfo {ta} {
         lappend listoftainfo $listoffile("$ta",fullname)
         lappend listoftainfo $listoffile("$ta",encoding)
         lappend listoftainfo [$ta index insert]
+        lappend listoftainfo [gettaselind $ta any] 
     } else {
         # new unsaved files ("UntitledX.sce") are ignored
     }
@@ -1438,7 +1524,7 @@ proc getfullpwstructureinfo {{root ""}} {
 # ordered thanks to the use of [$root panes]
 # this proc is inspired from proc getpwtree but returns a different list
 #
-# the returned list has exactly two elements:
+# the returned list has exactly three elements:
 #    1. the orientation of the given paned window $root
 #    2. a list of elements, each of which being either
 #          a tainfo (see proc constructtainfo)
@@ -1449,30 +1535,44 @@ proc getfullpwstructureinfo {{root ""}} {
 #          this list describes the nested panedwindow informations, and is
 #          the same structure as the one for $root, but this time it gives
 #          information about a child panedwindow of $root
+#    3. the list of sashes {x y} positions of the given paned window $root
+#       (measured relatively to the size of the paned window), if all panes
+#       contain either a non-new textarea or a nested paned window, otherwise
+#       the empty list
 
     global pad
     if {$root == ""} {
         set root $pad.pw0
     }
-    set res {}
+    set res1 {}
     set curorient [$root cget -orient]
+    set sashflag true
     foreach w [$root panes] {
         if {[isapanedwindow $w]} {
-            lappend res [getfullpwstructureinfo $w]
+            lappend res1 [getfullpwstructureinfo $w]
         } elseif {[isaframe $w]} {
             set tainfo [constructtainfo [gettafromwidget $w]]
             if {$tainfo ne {}} {
-                lappend res $tainfo
+                lappend res1 $tainfo
             } else {
                 # unsaved textareas, which produce {} as a result from
                 # proc constructtainfo, are ignored, therefore do nothing
+                # in the $res1 result list, but trace this fact for later
+                # construction of $res2
+                set sashflag false
             }
         } else {
             # should never happen
             tk_messageBox -message "Unexpected widget in proc getfullpwstructureinfo ($w): please report"
         }
     }
-    return [list $curorient $res]
+    if {$sashflag} {
+        # the given paned window $root does only contain saved textareas
+        set res2 [getrelsashesposition $root]
+    } else {
+        set res2 {}
+    }
+    return [list $curorient $res1 $res2]
 }
 
 proc restorelayoutstructure {struct} {
@@ -1516,12 +1616,15 @@ proc restorelayoutstructure {struct} {
 
     # repack all visible textareas
     if {$therearevisibleta} {
-        foreach {listofvisiblenotfoundfiles stilltherearevisibleta} [repackvisiblelayout $visible $pad.pw0 $sandboxta] {}
+        foreach {listofvisiblenotfoundfiles stilltherearevisibleta \
+                 sashesrepositioninfo restoreselinfo} \
+                [repackvisiblelayout $visible $pad.pw0 $sandboxta] {}
         foreach fil $listofvisiblenotfoundfiles {
             lappend listofnotfoundfiles $fil
         }
     } else {
         set stilltherearevisibleta false
+        set restoreselinfo [list ]
     }
 
     # must be before closecurfile below,
@@ -1541,9 +1644,18 @@ proc restorelayoutstructure {struct} {
         if {$stilltherearehiddenta && $stilltherearevisibleta} {
             hidetext [gettextareacur]
         }
+        if {$restoreselinfo ne {}} {
+            set tawithsel [lindex $restoreselinfo 0]
+            set selranges [lindex $restoreselinfo 1]
+            update
+            focustextarea $tawithsel
+            eval "$tawithsel tag add sel $selranges"
+            set startofselind [lindex $selranges 0]
+            $tawithsel see $startofselind
+            $tawithsel mark set insert $startofselind
+        }
     }
 
-    spaceallsashesevenly
     updatepanestitles
     backgroundcolorizetasks
 
@@ -1575,7 +1687,7 @@ proc repackhiddenlayout {hiddennodes sandboxta} {
 
     foreach fileinfo $hiddennodes {
 
-        foreach {dropthis fullna enc insertcursorpoint} $fileinfo {}
+        foreach {dropthis fullna enc insertcursorpoint selranges} $fileinfo {}
         set listoftahavingfile [getlistoftacontainingfile $fullna]
 
         if {$listoftahavingfile eq {}} {
@@ -1595,6 +1707,8 @@ proc repackhiddenlayout {hiddennodes sandboxta} {
                 set newta [gettextareacur]
                 $newta mark set insert $insertcursorpoint
                 $newta see insert
+                # hidden textareas never have selections, therefore
+                # $selranges is always the empty list thus of no use
                 set couldopenatleastonefile true
                 # done once only at the end of this proc
                 #showtext $sandboxta
@@ -1613,6 +1727,8 @@ proc repackhiddenlayout {hiddennodes sandboxta} {
                 set newta [gettextareacur]
                 $newta mark set insert $insertcursorpoint
                 $newta see insert
+                # hidden textareas never have selections, therefore
+                # $selranges is always the empty list thus of no use
                 set couldopenatleastonefile true
                 # done once only at the end of this proc
                 #showtext $sandboxta
@@ -1640,9 +1756,13 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
     global Tk85 pad pwmaxid textfontsize
 
     set listofnotfoundfiles {}
+    set sashesrepositioninfo {}
 
     set orientat   [lindex $subnode 0]
     set panesinfos [lindex $subnode 1]
+    set sashinfos  [lindex $subnode 2]
+
+    set restoreselinfo [list ]
 
     # create a new panedwindow and add it as the currently last pane
     # of the parent panedwindow
@@ -1654,13 +1774,29 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
 
     set couldopenatleastonefile false
 
+    # $sashinfos (saved positions of the sashes) will be used for restoring
+    # these sash positions only if:
+    #    - it is not the empty list (which was caused at saving time by non-saved
+    #      files, which are not restored when reopening Scipad, therefore sash positions
+    #      as they were when leaving Scipad are meaningless at reopen time)
+    #  and
+    #    - all content of the given subnode could be reopened, i.e.
+    #        ~ all files in the subnode could be reopened
+    #        ~ for each panedwindow of the subnode, at least one file of this panedwindow
+    #          could be reopened
+    if {$sashinfos ne {}} {
+        set canusesashinfos true
+    } else {
+        set canusesashinfos false
+    }
+
     # pack each element in the newly created panedwindow $pwname
     foreach apane $panesinfos {
  
         if {[lindex $apane 0] eq "tainfo"} {
 
             # this element is a tainfo
-            foreach {dropthis fullna enc insertcursorpoint} $apane {}
+            foreach {dropthis fullna enc insertcursorpoint selranges} $apane {}
             set listoftahavingfile [getlistoftacontainingfile $fullna]
 
             if {$listoftahavingfile eq {}} {
@@ -1677,6 +1813,7 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
                 }
                 if {!$openactionsuccess} {
                     lappend listofnotfoundfiles $fullna
+                    set canusesashinfos false
                 } else {
                     # pack it at the correct place
                     set newta [gettextareacur]
@@ -1684,6 +1821,12 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
                     packnewbuffer $newta $pwname 1
                     $newta mark set insert $insertcursorpoint
                     $newta see insert
+                    if {$selranges ne {}} {
+                        # $selranges ne {}  may be true for at most one textarea
+                        # (or for several peer textareas, thus $selranges is the
+                        # same for all of them)
+                        set restoreselinfo [list $newta $selranges]
+                    }
                     focustextarea $sandboxta
                     set couldopenatleastonefile true
                 }
@@ -1715,6 +1858,12 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
                     packnewbuffer $newta $pwname 1
                     $newta mark set insert $insertcursorpoint
                     $newta see insert
+                    if {$selranges ne {}} {
+                        # $selranges ne {}  may be true for at most one textarea
+                        # (or for several peer textareas, thus $selranges is the
+                        # same for all of them)
+                        set restoreselinfo [list $newta $selranges]
+                    }
                     if {$splitfrominitiallyvisibleta} {
                         focustextarea $sandboxta
                      } else {
@@ -1739,24 +1888,47 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
 
             # this element is a nested panedwindow
             # (a list structure as returned by proc getfullpwstructureinfo)
-            foreach {recurselistofnotfoundfiles recursecouldopenatleastonefile} [repackvisiblelayout $apane $pwname $sandboxta] {}
+            foreach {recurselistofnotfoundfiles recursecouldopenatleastonefile \
+                     recursesashesrepositioninfo recurserestoreselinfo} \
+                    [repackvisiblelayout $apane $pwname $sandboxta] {}
             foreach fil $recurselistofnotfoundfiles {
                 lappend listofnotfoundfiles $fil
             }
             if {$recursecouldopenatleastonefile} {
                 set couldopenatleastonefile true
+            } else {
+                set canusesashinfos false
+            }
+            foreach recsashrepinfo $recursesashesrepositioninfo {
+                lappend sashesrepositioninfo $recsashrepinfo
+            }
+            if {$recurserestoreselinfo ne {}} {
+                set restoreselinfo $recurserestoreselinfo
             }
         }
     }
 
     if {!$couldopenatleastonefile} {
+
         $parentpwname forget $pwname
+        set sashesrepositioninfo {}
+
+    } else {
+
+        # restore previously saved positions of sashes if this makes sense
+        if {$canusesashinfos} {
+            setrelsashesposition $pwname $sashinfos
+        } else {
+            spacesashesevenly $pwname
+        }
+
     }
 
     # when exiting this proc, $sandboxta must be the active textarea
     #focustextarea $sandboxta  ; # useless since already the case
 
-    return [list $listofnotfoundfiles $couldopenatleastonefile]
+    return [list $listofnotfoundfiles $couldopenatleastonefile \
+                 $sashesrepositioninfo $restoreselinfo]
 }
 
 proc managescroll {scrbar a b} {

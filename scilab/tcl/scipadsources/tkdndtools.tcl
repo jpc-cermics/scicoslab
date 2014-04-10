@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -162,7 +162,18 @@ proc tkdndbind {w} {
         focustextarea %W
         update
         stopcursorblink ; # needed for drags from the outside
-        return %a
+        # Bug fixed: We must put %a into a variable before returning it, and cannot
+        #            directly use    return %a
+        #            Using directly "return %a" causes a crash (on Win7 64 bits at
+        #            least) when dragging an email from Outlook and hovering over
+        #            Scipad afterwards (without even releasing the mouse button1 to
+        #            drop the email). Strange thing.
+        #            Note that the type of the dragged object is text/plain and that
+        #            this dragged text contains no information about where on the
+        #            disk this email can be found, i.e. the email cannot be opened
+        #            by this drag operation
+        set listofactions %a
+        return $listofactions
     }
 
     # break prevents class binding from triggering

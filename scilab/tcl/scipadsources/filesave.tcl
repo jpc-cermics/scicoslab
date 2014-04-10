@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -109,7 +109,7 @@ proc filesaveas {textarea} {
 # and do the save under that filename
     global listoffile pad
     global startdir
-    global bug2672_shows_up
+    global bug2672_shows_up Tkbug3071836_shows_up
     global Tk85 preselectedfilterinopensaveboxes
 
     # filesaveas cannot be executed since it uses getallfunsintextarea
@@ -155,10 +155,18 @@ proc filesaveas {textarea} {
         # make use of TIP242 (-typevariable option)
         # note that $bug2672_shows_up is necessarily false (see
         # definition of bug2672_shows_up)
-        set myfile [tk_getSaveFile -filetypes [knowntypes] -parent $pad \
-                        -initialfile $proposedname -initialdir $startdir \
-                        -typevariable preselectedfilterinopensaveboxes]
+        if {!$Tkbug3071836_shows_up} {
+            set myfile [tk_getSaveFile -filetypes [knowntypes] -parent $pad \
+                            -initialfile $proposedname -initialdir $startdir \
+                            -typevariable preselectedfilterinopensaveboxes]
+        } else {
+            set myfile [tk_getSaveFile -filetypes [knowntypes] -parent $pad \
+                                                       -initialdir $startdir \
+                            -typevariable preselectedfilterinopensaveboxes]
+        }
     } else {
+        # $Tk85 is false, therefore this is necessarily Tk 8.4.x, which
+        # does not suffer from Tk bug 3071836
         if {$bug2672_shows_up} {
             set myfile [tk_getSaveFile -filetypes [knowntypes] \
                             -initialfile $proposedname -initialdir $startdir]
@@ -177,10 +185,18 @@ proc filesaveas {textarea} {
                 # make use of TIP242 (-typevariable option)
                 # note that $bug2672_shows_up is necessarily false (see
                 # definition of bug2672_shows_up)
-                set myfile [tk_getSaveFile -filetypes [knowntypes] -parent $pad \
-                                -initialfile $proposedname -initialdir $startdir \
-                                -typevariable preselectedfilterinopensaveboxes]
+                if {!$Tkbug3071836_shows_up} {
+                    set myfile [tk_getSaveFile -filetypes [knowntypes] -parent $pad \
+                                    -initialfile $proposedname -initialdir $startdir \
+                                    -typevariable preselectedfilterinopensaveboxes]
+                } else {
+                    set myfile [tk_getSaveFile -filetypes [knowntypes] -parent $pad \
+                                                               -initialdir $startdir \
+                                    -typevariable preselectedfilterinopensaveboxes]
+                }
             } else {
+                # $Tk85 is false, therefore this is necessarily Tk 8.4.x, which
+                # does not suffer from Tk bug 3071836
                 if {$bug2672_shows_up} {
                     set myfile [tk_getSaveFile -filetypes [knowntypes] \
                                     -initialfile $proposedname -initialdir $startdir]

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -25,7 +25,7 @@
 #
 
 # Scipad texts in French by Francois Vogel
-# in sync at least with v8.69
+# in sync at least with v8.71
 
 
 # commons
@@ -409,6 +409,8 @@
 ::msgcat::mcset fr_fr "Supported shortcuts: SCI, SCIHOME, ~ (user home directory)" \
                       "Raccourcis utilisables: SCI, SCIHOME, ~ (répertoire de base de l'utilisateur)"
 ::msgcat::mcset fr_fr "Resul&ts in a new window" "&Résultats dans une nouvelle fenêtre"
+::msgcat::mcset fr_fr "Replace options" "Options de remplacement"
+::msgcat::mcset fr_fr "Sp&ecial characters" "C&aractères spéciaux"
 ::msgcat::mcset fr_fr "Search for file names" "Rechercher dans les noms des fichiers"
 ::msgcat::mcset fr_fr "You have given an empty search string. Are you sure you want to search among file names?" \
                    "La chaîne à rechercher est vide. Etes-vous sûr de vouloir rechercher parmi les noms des fichiers ?"
@@ -439,6 +441,8 @@
 ::msgcat::mcset fr_fr "A Scilab comment" "Un commentaire Scilab"
 ::msgcat::mcset fr_fr "A Scilab name" "Un nom Scilab"
 ::msgcat::mcset fr_fr "A Scilab continued line (with dots)" "Une ligne continuée Scilab (avec points de suite)"
+::msgcat::mcset fr_fr "Newline" "Retour chariot"
+::msgcat::mcset fr_fr "Tab" "Tabulation"
 
 
 # findinfiles.tcl
@@ -559,6 +563,7 @@
                      - The Tango Desktop Project (http://tango.freedesktop.org/) (icones)\n\
                      - Pat Thoyts (autoproxy)\n\
                      - Matthias Zenker (tests et feedback)\n\
+                     - Frank Zucchi (tests et feedback)\n\
                      - Tous les contributeurs de comp.lang.tcl\
                        et ceux du wiki Tcl (http://wiki.tcl.tk) dont Scipad\
                        a emprunté plusieurs idées d'implémentation."
@@ -663,6 +668,11 @@
     ::msgcat::mcset fr_fr "Selection to lower case" "Mettre la sélection en minuscules"
     ::msgcat::mcset fr_fr "Switch case of first letter of words" "Changer la casse de la première lettre des mots"
     ::msgcat::mcset fr_fr "Capitalize words" "Mettre la première lettre des mots en majuscules"
+    ::msgcat::mcset fr_fr "Sort" "Trier"
+        ::msgcat::mcset fr_fr "As strings" "Comme des chaînes de caractères"
+        ::msgcat::mcset fr_fr "As real numbers" "Comme des nombres réels"
+            ::msgcat::mcset fr_fr "Ascending" "Croissant"
+            ::msgcat::mcset fr_fr "Descending" "Décroissant"
 
     # menues.tcl - Search menu
     ::msgcat::mcset fr_fr "&Incremental search..." "Recherche &incrémentale..."
@@ -848,6 +858,10 @@
                       "Cette fonction nécessite que les chaînes délimitées par des guillemets simples soient colorisées."
 ::msgcat::mcset fr_fr "Should Scipad colorize these strings from now on?" \
                       "Faut-il dorénavant coloriser ces chaînes de caractères ?"
+::msgcat::mcset fr_fr "Sorting failed: elements do not match the selected type!" \
+                      "Impossible de trier: les éléments ne correspondent pas au type choisi !"
+::msgcat::mcset fr_fr "Can't sort block selection containing empty lines!" \
+                      "Impossible de trier une sélection bloc contenant des lignes vides !"
 
 
 # peerslayout.tcl
@@ -1053,6 +1067,7 @@
 ::msgcat::mcset fr_fr "CONTLINECOLOR" "Ligne incomplète"
 ::msgcat::mcset fr_fr "USERFUNCOLOR" "Fonctions utilisateur"
 ::msgcat::mcset fr_fr "USERVARCOLOR" "Variables utilisateur"
+::msgcat::mcset fr_fr "CLICKABLELINKCOLOR" "Lien cliquable"
 ::msgcat::mcset fr_fr "MODELICAPUNCOLOR" "Ponctuation (Modelica)"
 ::msgcat::mcset fr_fr "MODELICAPARCOLOR" "Parenthèses () (Modelica)"
 ::msgcat::mcset fr_fr "MODELICABRAKCOLOR" "Crochets \\\[\\\] (Modelica)"

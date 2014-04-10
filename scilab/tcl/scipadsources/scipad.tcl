@@ -77,6 +77,7 @@ set dynamickeywords_running false
     # now all the proc source files
     # note: in special circumstances there may be a few lines main level
     # code in these files
+    source [file join $sourcedir toplevels.tcl]
     source [file join $sourcedir popupmenus.tcl]
     source [file join $sourcedir scilabexec.tcl]
     source [file join $sourcedir whichfun.tcl]

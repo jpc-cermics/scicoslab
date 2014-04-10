@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -27,7 +27,7 @@
 proc showpopup_contextual {} {
 # popup a contextual menu at the mouse cursor position
 # if there is no debug session, the popup menu contains the entries of
-# both the debug menu and the edit menu
+# both the exec menu and the edit menu
 # otherwise it is the debug menu, unless the mouse is over a selection
 # in which case the add watch menu may pop up
  
@@ -272,20 +272,4 @@ proc showpopup_tiletitle {w} {
     $pad.poppanetitle add command -label [mcra "Spl&it file (side by side)"] \
         -command {splitwindow horizontal "" file}
     tk_popup $pad.poppanetitle $numx $numy
-}
-
-proc istoplevelopen {toplevelvarname} {
-# return true if the toplevel window whose *name* is given in argument is open
-# return false otherwise
-# Warning: it's the _name_ of the variable containing the toplevel name that must
-# be provided to this proc, not the toplevel name itself, i.e. call it with:
-#   istoplevelopen bptsgui      but not    istoplevelopen $bptsgui
-    global $toplevelvarname
-    if {[info exists $toplevelvarname]} {
-        append toplevelreference {$} $toplevelvarname
-        if {[eval "winfo exists $toplevelreference"]} {
-            return true
-        }
-    }
-    return false
 }

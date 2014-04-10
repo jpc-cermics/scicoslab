@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -222,6 +222,18 @@ proc checkifanythingchangedondisk {w} {
         return
     }
     set checkifanythingchangedondisk_running true
+    # Without the update below, a problem may happen in the following situation:
+    # An email message is dragged from Thunderbird, and dropped onto Scipad
+    # Then the user clicks on the closure cross for this file.
+    # The <FocusIn> event would trigger in parallel the file is closing, and
+    # at the time the changes of the temporary file that was created during
+    # the drag and drop are checked, detection that this file disappeared
+    # from the disk would be done in checkiffilechangedondisk, the user would
+    # be asked for closing the corresponding textarea, and kaboom this textarea
+    # would no longer exist. This update forces closure first, which updates
+    # $listoftextarea, leading to checking if file changed on disk only on the
+    # remaining textareas, and this case can no longer happen
+    update
     foreach ta [filteroutpeers $listoftextarea] {
         checkiffilechangedondisk $ta
     }

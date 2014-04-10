@@ -17,6 +17,41 @@ Many thanks for your reports! Enjoy!
 (*) "soon" exactly means: when the SourceForge 2.0 beta hosting solution
     will offer sufficient reliability - not yet the case (tracker vanishes
     from time to time, and lots of other issues)
+    If this is done some day:
+    The "Bugs & wishlist" entry in the Help menu would no longer open the BUGS
+    file, but open a message box showing the URL of the tracker, or better
+    simply open the default browser with the tracker page.
+    There would be a couple of links more which we could activate then, for
+    example about internationalization in the "Adding Translations" file
+    But then I would put this info on dedicated SourceForge pages that the
+    help menu could open. SF propose a wiki, would this be the good tool?
+    Not sure but what else?
+    Besides, do we really want to be stuck to SourceForge forever, i.e. do
+    we have an interest in closely coupling Scipad with its hosting tools?
+    Probably not. But is this really a problem? An example of successful
+    migration of the version control system AND the tracker from SF to fossil
+    is Tcl/Tk.
+
+Additional notes about the SourceForge 2.0 tracker:
+
+* How to make a search sand save it under a predefined button:
+  -a query is specified as field: searchterm  -- e.g. status:wontfix
+  -you can use the unary operator !
+   and the binary operator &&  -- e.g. !status:wont-fix && !status:closed
+  -custom field names are referred to with an underscore prefix, non-alpha
+   chars replaced by underscore, all lowercased --e.g. _bug_request: Bug
+  -To save a search you have to be logged in as admin, do the actual search
+   and jump back and forth between the tracker page and the tracker
+   configuration subpage under admin. There, the saved searches are dndable,
+   but I didn't really succeed in ordering them.
+
+* The wiki pages and the homepage are a formatted content that deserves backup
+  Since there are only few such pages, backup can be copy-paste. Given the
+  time invested in finding out the formatting tags (which are different, much
+  more limited and less standard than those on other wikis, e.g. scilab wiki),
+  yes, it deserves a backup.
+  The information in those pages are however also in the files in the SVN repo,
+  (in readme.txt for now).
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
@@ -89,6 +124,7 @@ Many thanks for your reports! Enjoy!
  binding, but others such as braceleft do never trigger and gives
  Control_L plus quoteright - depends on keyboard, platform and whatnot...
  See also bug 1542  http://bugzilla.scilab.org/show_bug.cgi?id=1542
+ See also https://groups.google.com/d/topic/comp.lang.tcl/rvVhXDa6awM/discussion
 
 -Some shortcuts may not work on certain platforms. E.g. Control-F1 does not on
  at least one Mandrake 10.1 Official Linux. Was also found on a RH8 machine.
@@ -132,16 +168,6 @@ Many thanks for your reports! Enjoy!
   . only f is colorized as a user variable (shouldn't it be the whole string?)
   . title is colorized as a library function - BUG!
 See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
-
--Scipad places its window on screen according to the coordinates it had during
- the previous session. When this previous session used a dual screen and the
- current session has a single screen, the Scipad window may be displayed
- entirely off-screen
- Unfortunately, it is just not possible from within Tk to find out the
- necessary information, see  http://wiki.tck.tk/10872  and also Tk bug 533519:
- http://sourceforge.net/tracker/?func=detail&aid=533519&group_id=12997&atid=112997
- Same issue with the tooltips of the watch window: if the watch window is
- on screen 2, the tooltips are on screen 1
 
 -Got one report stating that there was a link (in the list of MRU files) to a
  file that, when opened, was not the latest version of that file, and that
@@ -202,7 +228,7 @@ See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
  http://www1.clearlight.com/~oakley/tcl/mclistbox/index.html
 
 -OR, perhaps even better (since tablelist could be used later for other purposes),
- use replace the dual listbox in the configure and watch dialogs by a tablelist
+ replace the dual listbox in the configure and watch dialogs by a tablelist
 
 -use -textvariable with the combo showing the function name in the configure box.
  again, this would automate some sync work
@@ -414,6 +440,20 @@ http://wiki.tcl.tk/15443
     8.4 .text search searches on a per line basis - or use regexp instead
     of .text search, big work...) - Automatically expand the entry widgets
     size according to the length of what is pasted inside them
+    Note: a search string containing literal \n will allow for multiline
+          matches (in 8.5+, but not with 8.4), when searching in regexp
+          mode. The wish above is a bit different: one would like to simply
+          paste multiple lines in the search combobox and run this search
+          in normal (non regexp) mode, and/or paste mutiple lines in the
+          replace combobox and use them as replacement string
+    BUT: is this really still wished since using\n in both the find and
+         replace boxes is now working fine?
+         Perhaps the only thing that needs to be done is replacing newlines
+         by \n literals when pasting in the find or replace box, and
+         preselecting respectively the regexpcase or specialreplchars flags
+  . Replacement string: syntax with \i where i is a digit (portion of string
+    that matched the i'th parenthesized subexpression in the regexp find
+    string) could be implemented
   . More than one find in files thread at the same time
 
 -detect duplicate/missing underlines in the message files
@@ -451,7 +491,7 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/dc0
 http://groups.google.fr/group/comp.lang.tcl/browse_thread/thread/bba512d685cfd751
  This limitation can be overcome by having the notebook widget in a scrollable
  frame and attaching a horizontal scrollbar to it
- Also, chcek out the concept of "Tab group" in Visual Studio (a tiled display,
+ Also, check out the concept of "Tab group" in Visual Studio (a tiled display,
  each tile showing tabbed buffers); obtained by right-clicking on a tab name
 
 -Bugs 6160 and 6161: improvements wrt to xml editing. However, the position
@@ -517,6 +557,11 @@ http://sourceforge.net/tracker/index.php?func=detail&aid=535705&group_id=10894&a
  This is linked to the architecture of Scipad, but it should be fixed since
  it has a big impact on performance with large files
  A possible implementation to check: http://wiki.tcl.tk/22169
+ A possible way to investigate would be to use the "send" (on Linux) or "dde"
+ (on Windows) Tk commands to make another process perform the regexp matching
+ and return the index ranges that need colorization updates. But warning if
+ there is a limit to the size of what can be sent as described in this very
+ old post:  http://computer-programming-forum.com/57-tcl/4af11d22be08afcf.htm
 
 -Wondering if keyposn is called twice in some cases - performance impact!
 
@@ -590,9 +635,14 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
                   in the Scipad project. Then, how to update this
                   structure automatically when releasing new Scipad versions?
      Scicoslab: the problem is to unzip the downloaded package.
-              Tcl8.6 includes zlib. With 8.5 or 8.4, one will have to rely
-              on what is installed on the host machine. Platform dependant,
-              and whatnot...
+              Tcl8.6 includes zlib. However with 8.5 or 8.4, one will have
+              to rely on external zip tools installed on the host machine.
+              Platform dependant, and whatnot...
+              However, there might be a solution with zipper 0.2, that can
+              be found on the Tcl wiki (http://wiki.tcl.tk/36689), and that
+              satisfies itself with vfs::zip of the batteries included distro
+              of Tcl 8.5 (vfs::zip is currently not shipped with Scicoslab,
+              but it could be quite easily)
      Standalone: just forget about auto install. What for, anyway?
 
 -When upgrading the host environment (Scilab or Scicoslab), the previous user
@@ -612,13 +662,6 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  includes genlib("utillib"), which recompiles these macros using the source
  from Scipad
 
--editor() in Scilab 5 should call Scipad instead of SciNotes
- Rationale: if Scipad is installed, then it probably means the user wants to
- use it instead of the built-in editor
- Obs.: exec-ing the Scipad's editor function makes the scinotes button run
-       Scipad (as desired) and no longer scinotes
-       but adding this simple exec in the .start does not work
-
 -Add a "Console show" checkbox in the system menu of Scipad (even when not
  running standalone):  http://wiki.tcl.tk/1006
  Take care about sync'ing this with manual "console show/hide" instructions
@@ -632,7 +675,7 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
 
 -Add a "Preferences advanced edition" command, that would simply edit the
  preferences file of Scipad. Have a confirmation dialog for saving changes
- on quit. Prevent the new defaults from being overwritten by the currenty
+ on quit. Prevent the new defaults from being overwritten by the currently
  existing prefs, for instance by sourcing the modified pref file on edit exit
 
 -Add quick "Search up" and "Search down" items in one of the contextual
@@ -649,11 +692,16 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
 -make <MouseWheel> work when focus is in the entry widget of the incremental
  search toolbar, or when the find/replace dialog is open
 
--create a 64 bits tkdnd dll and make it available in Scipad
-
--(once Scipad 8.70 gets released) update
-   http://sourceforge.net/p/scipad/wiki/32%20bits%20vs%2064%20bits
- since Scipad now distributes tkdnd for win32
+-upgrade tkdnd to 2.x - This is the advice of the author:
+ "The main reason for updating is stability.
+ TkDND 2.x tries to blend better with Tk, i.e. it does not create its own
+ event loop during drags under Linux, which always has been a source of
+ problems. Also, it has OS X support. In general, TkDND 2.x is far better
+ under Linux & OS X. Under windows, no important changes, as everything
+ is handled by the OS actually."
+ Not sure yet whether the right approach is to use the compatibility layer,
+ which should let 1.x tcl code run in tkdnd 2.x, or to restart implementing
+ DnD from scratch with 2.x.
 
 -"offLine" was renamed to "offline" in Scilab 5.4.0:
 http://gitweb.scilab.org/?p=scilab.git;a=commitdiff;h=b4632428214c737bd047d54808fa25dba6c38706
@@ -661,6 +709,32 @@ http://gitweb.scilab.org/?p=scilab.git;a=commitdiff;h=b4632428214c737bd047d54808
  probably NOT implement this change right now, otherwise compatibility
  with older Scilab versions would be lost
 
+-show the 32/64 bits info in the about box:
+    . for the OS
+    . for the Scilab/Scicoslab underlying executable
+    . for the Tcl/Tk underlying version running Scipad
+
+-consider distributing the http package with Scipad since at least version 2.0
+ is needed and all Linux distributions do not provide it
+
+-add a "Reformat" command that would reformat the selection to match either
+ (saved preference) the Scipad window width or a number N of columns:
+ consider the selection as being a single line, find the rightmost (but < N)
+ position showing a blank, insert \n here, trim trailing and leading blanks,
+ and repeat until running out of characters.
+ Draw inspiration from Thunderbird
+
+-support cascade menues in proc concatmenues - would allow to have the sort
+ menu in the context (right-click) menu, or the step-by-step menu when in
+ debug mode
+
+-show the number of matches when searching incrementally (and perhaps with the
+ dialog as well)
+
+-allow for more than one line numbers type (scheme) to be displayed in the
+ margin. implementation: up to 3 line numbers margins, with Options / Line
+ numbers type allowing up to 3 checks instead of just one. Should order of
+ the margins be adjustable? Probably not!
 
 -------------------------------------------------------------------------------
 -------------------------- O L D  B U G S / W I S H E S -----------------------

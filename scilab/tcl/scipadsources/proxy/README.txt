@@ -1,15 +1,12 @@
 ---- autoproxy ----
 
-The autoproxy package is normally distributed with tcllib.
+The autoproxy package is normally distributed with tcllib. However I don't want
+to distribute the entire tcllib with Scipad just for the sake of using autoproxy,
+thus only autoproxy and dependencies are included in the Scipad distribution.
 
-The file in this directory was downloaded on 7 June 2011 from the CVS HEAD
+The file in this directory was downloaded on 9 February 2013 from the CVS HEAD
 from the following address:
 http://tcllib.cvs.sourceforge.net/viewvc/tcllib/tcllib/modules/http/autoproxy.tcl
-
-It was then modified to fix bug 3313923 (in tcllib) as described here:
-http://sourceforge.net/tracker/?func=detail&aid=3313923&group_id=12883&atid=112883
-
-This modified version is distributed with Scipad.
 
 
 ---- uri ----

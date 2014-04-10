@@ -238,7 +238,7 @@ proc TextStyles {t} {
         }
     }
 
-    $t tag configure clickablelink -font $textunderlinedFont
+    $t tag configure clickablelink -font $textunderlinedFont -foreground $CLICKABLELINKCOLOR
 
     # bindings for user variable content display in a tooltip
     $t tag bind uservar <Enter> "update_bubble_uservar enter %W \[winfo pointerxy $pad\] $t"
@@ -302,28 +302,6 @@ proc clickableitem_leave {w tagname} {
     $w tag remove clickablelink 1.0 end
     set mouseoverlink ""
     update_bubble leave $w [winfo pointerxy $pad] [mc "Ctrl+click to follow the link"] true
-}
-
-proc setwingeom {wintoset} {
-# set $wintoset toplevel position such that the window is centered both
-# horizontally and vertically in the screen
-# the window is also set to be of fixed size (i.e. non resizable)
-# note: this proc must obviously be called after the content of $wintoset
-# has been created
-    wm resizable $wintoset 0 0
-    set myx [expr {([winfo screenwidth  $wintoset]/2) - \
-                ([winfo reqwidth  $wintoset]/2)}]
-    set myy [expr {([winfo screenheight $wintoset]/2) - \
-                ([winfo reqheight $wintoset]/2)}]
-    if {$myx >= 0 && $myy >=0} {
-        wm geometry $wintoset +$myx+$myy
-    } else {
-        # the window to center has at least one of its dimensions larger
-        # than the screen
-        # positioning will not work correctly on all wm, therefore
-        # abort and let the window manager place the window
-        # even if it will not be centered
-    }
 }
 
 proc getwindowsmenusortedlistofta {talist} {

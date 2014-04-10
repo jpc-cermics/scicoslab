@@ -253,7 +253,7 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
 
     # select the match to replace from the list of matches
     set foundtextrange [$textarea tag ranges curfoundtext]
-    if {$foundtextrange == {} || !$replacesingle} {
+    if {$foundtextrange == {}} {
         # there is no current match in the text
         # therefore get next match
         foreach {mpos mlen wraparound looped alreadyreplaced} \
@@ -286,6 +286,7 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
     #       textareas have -state disabled, which prevents any modification
     #       of their contents while still not triggering any error when
     #       attempting things like $textarea insert $pos $newtext
+    setmarksatmatchespositions $textarea
     set mepos [$textarea index "$mpos + $mlen char"]
     # show the end of match then the start of it to increase the
     # chances of seeing it entirely even in small areas in tile mode
@@ -293,6 +294,7 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
     $textarea see $mpos
     set sepflag [startatomicedit $textarea]
     $textarea delete $mpos $mepos
+    set replacestr [compilespecialreplacechars $replacestr]
     # the test on replacestr shouldn't be needed and is only here to
     # work around Tk bug 1275237 (still unfixed in Tk8.4.15 and Tk 8.5a6)
     if {$replacestr != ""} {
@@ -300,9 +302,10 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
     }
     endatomicedit $textarea $sepflag
     set uplimit [$textarea index "$mpos linestart"]
-    set dnlimit [$textarea index "$mpos lineend"]
+    set nbofslashn_r [regexp -all -- "\n" $replacestr]
+    set dnlimit [$textarea index "$mpos + $nbofslashn_r l lineend"]
     set uplimit_cl [getstartofcolorization $textarea $mpos]
-    set dnlimit_cl [getendofcolorization $textarea $mpos]
+    set dnlimit_cl [getendofcolorization $textarea $dnlimit]
     colorize $textarea $uplimit $dnlimit $uplimit_cl $dnlimit_cl
     if {$replacesingle} {
         backgroundcolorizetasks
@@ -320,21 +323,22 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
     }
     set lenR [string length $replacestr]
     $textarea tag add replacedtext $mpos  "$mpos + $lenR char"
-    # If replacement occurred starting at the first selected character or
+    # if replacement occurred starting at the first selected character or
     # up to the last selected character, then fakeselection should be extended
-    # by hand since tags have no gravity in Tcl
-    # This is most simply done by always tagging the replaced text as fakeselection
-    # for all replace positions located in the selection
-    if {[$textarea tag ranges fakeselection] != {}} {
-        if {[$textarea compare fakeselection.first <= $mpos] && \
-            [$textarea compare $mpos <= fakeselection.last]} {
-                $textarea tag add fakeselection $mpos  "$mpos + $lenR char"
-        }
+    # by hand since tags have no gravity in Tcl - this is performed by using
+    # the marks fakeselectionstart$i and fakeselectionstop$i which were placed,
+    # with their adequate gravity, for exactly that purpose
+    set allmarks [$textarea mark names]
+    set fakeselectionstartmarks [lsearch -all -inline $allmarks fakeselectionstart*]
+    set fakeselectionstopmarks  [lsearch -all -inline $allmarks fakeselectionstop*]
+    foreach fssta $fakeselectionstartmarks fssto $fakeselectionstopmarks {
+        $textarea tag add fakeselection $fssta $fssto
     }
 
-    # tag the current match as now being replaced, and shift the
-    # remaining not yet replaced matches on the same line
-    setcurmatchasreplaced $textarea $lenR
+    # tag the current match as now being replaced, and correct the
+    # position of the matches in $listofmatch according to the
+    # replacement that has just happened
+    setcurmatchasreplaced $textarea
 
     # prevent the dialog box from hiding the match string
     MoveDialogIfTaggedTextHidden $w $textarea replacedtext
@@ -374,10 +378,6 @@ proc replaceall {w pw mulfilcontext textarea searchstr tosearchfor cas reg sinse
 
     set buffermodifiedsincelastsearch false
 
-    # erase listofmatch so that the first call to replaceit will
-    # reconstruct it
-    forgetlistofmatch
-
     set nbofreplaced 0
 
     # initialize progress bar
@@ -401,7 +401,7 @@ proc replaceall {w pw mulfilcontext textarea searchstr tosearchfor cas reg sinse
         set prevfindres [replaceit $w $pw $mulfilcontext $textarea $tosearchfor \
                                    $cas $reg $sinsel $whword $tags "forwards" $replacestr 0]
         SetProgress $replprogressbar $nbofreplaced $nbofmatches $listoffile("$textarea",displayedname)
-        update idletasks
+        update
         incr nbofreplaced
     }
     incr nbofreplaced -1
@@ -769,34 +769,46 @@ proc getnexteltid {textarea aval alist dir} {
     }
 }
 
-proc setcurmatchasreplaced {textarea lenR} {
-# tag the current match as now being replaced, and shift the
-# remaining not yet replaced matches on the same line
-# this must be done otherwise $listofmatch items could be
-# out of sync with the positions of the matches in the text
-# widget after a replace
-# the amount of shift is $lenR (length of the replacement
-# string) minus the length of the match
+proc setmarksatmatchespositions {ta} {
+# set a mark at each position of $ta listed in $listofmatch
+# these marks are used (and removed) in proc setcurmatchasreplaced
+    global listofmatch
+    set i 1
+    foreach amatch $listofmatch {
+        set amatchpos [lindex $amatch 0]
+        $ta mark set tmpmatchmark$i $amatchpos
+        $ta mark gravity tmpmatchmark$i right
+        incr i
+    }
+}
+
+proc setcurmatchasreplaced {ta} {
+# tag the current match as now being replaced, and correct the
+# position of the matches in $listofmatch according to the
+# replacement that has just happened
     global listofmatch indofcurrentmatch
 
     # tag the current match as a replaced match
+
     set curmatch [lindex $listofmatch $indofcurrentmatch]
     set curmatch [lreplace $curmatch 2 2 1]
     set listofmatch [lreplace $listofmatch $indofcurrentmatch $indofcurrentmatch $curmatch]
 
-    # shift certain matches
-    set lendiff [expr {$lenR - [lindex $curmatch 1]}]
-    scan [lindex $curmatch 0] "%d.%d" curmatchlin curmatchcol
-    set lm $listofmatch
+    # adjust position of the matches in $listofmatches
+
+    set allmarks [$ta mark names]
+    set tmpmatchmarks [lsearch -all -inline $allmarks tmpmatchmark*]
+    set tmpmatchmarks [lsort -dictionary $tmpmatchmarks]
     set i 0
-    foreach mat $lm {
-        scan [lindex $mat 0] "%d.%d" malin macol
-        if {$malin == $curmatchlin && $macol > $curmatchcol} {
-            # shift only the matches located on the same line and after $curmatch
-            set newpos $malin.[expr {$macol + $lendiff}]
-            set listofmatch [lreplace $listofmatch $i $i [lreplace $mat 0 0 $newpos]]
+    foreach atmpmatchmark $tmpmatchmarks amatch $listofmatch {
+        set markind [$ta index $atmpmatchmark]
+        set amatchind [lindex $amatch 0]
+        if {[$ta compare $markind != $amatchind]} {
+            set adjustedamatch [lreplace $amatch 0 0 $markind]
+            set listofmatch [lreplace $listofmatch $i $i $adjustedamatch]
         }
         incr i
+        $ta mark unset $atmpmatchmark
     }
 }
 
@@ -973,37 +985,6 @@ proc MoveDialogIfTaggedTextHidden {w textarea tagname} {
     }
 }
 
-proc totalGeometry {{w .}} {
-# compute the total width and height of a window, as well as its top left
-# corner position
-# this differs from wm geometry in that it includes the decorations width
-# and height
-# this proc was initially copied from http://wiki.tcl.tk/11291
-# related information can be found in http://wiki.tcl.tk/11502
-# it has been slightly modified to accomodate for negative values coming
-# from wm geometry
-# this improvement has been propagated to the wiki
-    set geom [wm geometry $w]
- #   regexp -- {([0-9]+)x([0-9]+)\+([0-9]+)\+([0-9]+)} $geom -> \
-      width height decorationLeft decorationTop
-    scan $geom "%dx%d+%d+%d" width height decorationLeft decorationTop
-    set contentsTop [winfo rooty $w]
-    set contentsLeft [winfo rootx $w]
-
-    # Measure left edge, and assume all edges except top are the
-    # same thickness
-    set decorationThickness [expr {$contentsLeft - $decorationLeft}]
-
-    # Find titlebar and menubar thickness
-    set menubarThickness [expr {$contentsTop - $decorationTop}]
-
-    incr width [expr {2 * $decorationThickness}]
-    incr height $decorationThickness
-    incr height $menubarThickness
-
-    return [list $width $height $decorationLeft $decorationTop]
-}
-
 proc highlightallnotreplacedmatches {textarea listofmatches} {
 # $listofmatches being a result of proc searchforallmatches
 # (either a list of results from proc doonesearch, or the empty list),
@@ -1030,4 +1011,20 @@ proc removeallfindreplacetags {} {
         $textarea tag remove curfoundtext 1.0 end
         $textarea tag remove replacedtext 1.0 end
     }
+}
+
+proc compilespecialreplacechars {replstr} {
+# replace escaped characters in $replstr by their actually corresponding
+# characters, e.g. the 2-letter substring \n is replaced by a single newline
+# character
+# test case:    compilespecialreplacechars {ab\ncd\n\nfgh\t\tijk}
+    global specialreplchars
+    if {$specialreplchars} {
+        foreach {pat droppedname} [regexpsforreplace] {
+            set key $pat
+            set value [subst -nocommands -novariables $pat]
+            set replstr [string map [list $key $value] $replstr]
+        }
+    }
+    return $replstr
 }

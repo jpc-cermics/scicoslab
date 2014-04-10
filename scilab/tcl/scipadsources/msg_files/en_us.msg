@@ -65,6 +65,7 @@
                      - The Tango Desktop Project (http://tango.freedesktop.org/) (icons)\n\
                      - Pat Thoyts (autoproxy)\n\
                      - Matthias Zenker (tests and feedback)\n\
+                     - Frank Zucchi (tests and feedback)\n\
                      - All contributors to comp.lang.tcl\
                        and to the Tcler's wiki (http://wiki.tcl.tk) from which Scipad\
                        borrowed several implementation ideas."
@@ -133,6 +134,7 @@
 ::msgcat::mcset en_us "CONTLINECOLOR" "Continued line"
 ::msgcat::mcset en_us "USERFUNCOLOR" "User defined functions"
 ::msgcat::mcset en_us "USERVARCOLOR" "User defined variables"
+::msgcat::mcset en_us "CLICKABLELINKCOLOR" "Clickable link"
 ::msgcat::mcset en_us "MODELICAPUNCOLOR" "Punctuation (Modelica)"
 ::msgcat::mcset en_us "MODELICAPARCOLOR" "Parentheses () (Modelica)"
 ::msgcat::mcset en_us "MODELICABRAKCOLOR" "Brackets \\\[\\\] (Modelica)"

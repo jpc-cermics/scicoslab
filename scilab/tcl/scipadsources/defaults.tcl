@@ -42,7 +42,7 @@ set fgcolors {FGCOLOR FGLNMARGCOLOR FGUSMLMARGCOLOR FGSMLMARGCOLOR \
         CURCOLOR PARCOLOR BRAKCOLOR \
         BRACCOLOR PUNCOLOR INTFCOLOR COMMCOLOR OPCOLOR QTXTCOLOR \
         REMCOLOR XMLCOLOR NUMCOLOR LFUNCOLOR PDEFCOLOR SCICCOLOR \
-        USERFUNCOLOR USERVARCOLOR \
+        USERFUNCOLOR USERVARCOLOR CLICKABLELINKCOLOR \
         MODELICAPUNCOLOR MODELICAPARCOLOR MODELICABRAKCOLOR MODELICABRACCOLOR \
         MODELICAOPCOLOR MODELICANUMBERCOLOR \
         MODELICAKEYWORDCOLOR MODELICAINTROPCOLOR \
@@ -269,16 +269,13 @@ set modifiedlinemarginmenusetting $modifiedlinemargin
 # recompute $textfontsize and $menufontsize from the preferences file fonts
 settextandmenufontsize
 
+
 ##########################################################################
 # Additional packages
 
 # add path for finding the additional packages in Scilab binary versions
 # (bug 3806) - the paths organization is not the same in binary versions
 # and in the development tree
-# for tkdnd:   $env(SCIINSTALLPATH)/modules/tclsci/tcl
-# for msgcat:  works in Scilab 5.1.1 with the same addition in ::auto_path 
-# Note: On Windows, Scicoslab-4.4.1 contains both tkdnd and msgcat packages
-#       in its distribution
 if {$Scilab5 && !$standaloneScipad} {
     lappend ::auto_path $env(SCIINSTALLPATH)/modules/tclsci/tcl
 } else {
@@ -369,35 +366,19 @@ if {[catch {package require msgcat}] == 0} {
 
 # drag and drop capability using TkDnD
 
-if { [catch {package require tkdnd}] == 0 } {
+if { [catch {package require -exact tkdnd 1.0}] == 0 } {
     # package could be loaded from somewhere
     # (i.e. it is available from outside of Scipad)
     set TkDnDloaded true
 } else {
     # try to load the tkdnd package provided with Scipad
-    # (only for Windows, and only 32 bits version is
-    # available)
-    if {$tcl_platform(platform) eq "windows"} {
-        lappend ::auto_path [file join $sourcedir tkdnd win32]
-        if { [catch {package require tkdnd}] == 0 } {
-            # package could be loaded
-            # (and Scipad is running in a 32 bits Scilab environment)
-            set TkDnDloaded true
-        } else {
-            # remove the path and any info for 32 bits package
-            # unfortunately no 64 bits tkdnd is available for now
-            #  package forget  is needed for an upcoming  package require
-            # to succeed since it failed previously in folder win32
-            # because of wrong architecture
-            package forget tkdnd
-            set ::auto_path [lreplace $::auto_path end end]
-            set TkDnDloaded false
-        }
+    lappend ::auto_path [file join $sourcedir tkdnd]
+    if { [catch {package require -exact tkdnd 1.0}] == 0 } {
+        # package could be loaded
+        set TkDnDloaded true
     } else {
-        # Linux or MacOSX environment
-        # the tkdnd package is supposed to be either provided with Scilab
-        # or installed separately (Scicoslab solution)
-        # in either case,  package require  above should have succeeded
+        # this should never happen under Windows (32 or 64 bits)
+        # nor under Linux (32 or 64 bits)
         set TkDnDloaded false
     }
 }
@@ -412,7 +393,7 @@ namespace import ::combobox::combobox
 
 
 # http is used for checking the internet for an updated Scipad version
-if { [catch {package require http}] == 0 } {
+if { [catch {package require http 2.0}] == 0 } {
     # package is present and loaded
     set httploaded true
 } else {

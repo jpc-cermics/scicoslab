@@ -433,52 +433,6 @@
         selections can be moved or copied also between different Scipad
         subpanes, when tiling is active.</P>
 
-        <P>Drag and drop capabilities in Scipad rely on the TkDnD package
-        (http://sourceforge.net/projects/tkdnd). Presence of this package
-        should be automatically detected by Scipad, enabling the corresponding
-        features at that time. If this is not the case, here are some
-        installation instructions:</P>
-
-        <P>First of all, please note that tkdnd1.0 shall be used. An alpha
-        version of tkdnd2 exists but shouldn't be used with Scipad. Details
-        about reasons for this can be read in comment #4 of bug 2998 (see
-        http://bugzilla.scilab.org/show_bug.cgi?id=2998#c4 ) and in the
-        comp.lang.tcl newsgroup at
-        http://groups.google.fr/group/comp.lang.tcl/browse_thread/thread/6c68d55d4451a463
-        </P>
-
-        <P>Windows platforms (32 bits): Download the full package
-        (<VERB>http://sourceforge.net/projects/tkdnd/files/TkDND/tkDND%201.0a2/tkdnd-1.0a2.tar.gz</VERB>),
-        and uncompress it somewhere. Copy the content of
-        lib\tkdnd and paste it into <VERB>SCI\tcl\tk8.x\tkdnd</VERB>.
-        Then, download
-        <VERB>http://sourceforge.net/projects/tkdnd/files/Windows%20Binaries/tkdnd%201.0a4/libtkdnd10.zip</VERB>
-        from the Windows binaries/tkdnd 1.0a4
-        folder of the same SourceForge repository. Uncompress this somewhere
-        and rename what you get (libtkdnd10.dll) to libtkdnd.dll. Finally
-        copy this libtkdnd.dll and paste it into
-        <VERB>SCI\tcl\tk8.x\tkdnd</VERB>
-        (overwrite the existing file originating from tkdnd-1.0a2.tar.gz).
-        </P>
-
-        <P>Windows platforms (64 bits): Unfortunately no tkdnd package is available for now.
-        </P>
-
-        <P>Linux platforms: The Scicoslab website provides precompiled tkdnd packages
-        that you simply need to install. Scipad should then recognize tkdnd.
-        Another possibility is to grab the latest sources of tkdnd from the CVS
-        (not the SVN because this contains tkdnd2.x) repository at SourceForge,
-        configure, make, and make install. That should be enough for Scipad to
-        know about TkDnD.
-        Alternatively, for i386 platforms, you can download the rpm package
-        (tkdnd-1.0-b2.i386.rpm) from the SourceForge tkdnd project. Install it with rpm -U (may have to force
-        --nodeps if it doesn't recognize an existing Tcl installation). If you
-        have a source version of Scilab/Scicoslab and an installation of Tcl/Tk, check
-        where they are installed (e.g. <VERB>/usr/share/</VERB>) and move the
-        newly created directory <VERB>/usr/lib/tkdnd1.0/</VERB> to there. If
-        you have a binary version of Scilab/Scicoslab, move <VERB>tkdnd1.0/</VERB> to
-        <VERB>SCI/tcl/</VERB>, where the supplied Tcl/Tk binaries are.</P>
-
         <P></P>
       </ITEM>
     </ITEMIZE>

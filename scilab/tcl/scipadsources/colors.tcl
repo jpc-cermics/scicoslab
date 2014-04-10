@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the
 #  individual authors, listed in the header of each file
@@ -59,6 +59,7 @@ proc setallcolorstodefault {} {
     set CONTLINECOLOR "lemonchiffon"
     set USERFUNCOLOR {#02a5f2}
     set USERVARCOLOR {#b90746}
+    set CLICKABLELINKCOLOR "blue"
     set MODELICAPUNCOLOR $PUNCOLOR
     set MODELICAPARCOLOR $PARCOLOR
     set MODELICABRAKCOLOR $BRAKCOLOR

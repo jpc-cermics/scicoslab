@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2012 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -340,30 +340,4 @@ proc pleaseuseabetterscilabversion {bugnumber {furtherrefs {}}} {
                [concat [mc "Please visit the Scipad project page at"] $ScipadprojectatSourceForgeURL]
     set tit [mc "Feature missing from Scilab 5"]
     tk_messageBox -message $mes -icon error -title $tit -parent $pad
-}
-
-proc setscipadicon {toplevelname} {
-# give $toplevelname the Scipad icon in the task bar and in its titlebar
-    global tcl_platform pad ntgiconsdir
-    if {$tcl_platform(platform) == "windows" && $tcl_platform(osVersion) == "5.0"} {
-        # special case for Windows 2000: just do nothing
-        # we cannot rely on catch {wm iconphoto ...} because this produces
-        # a black square icon on Win 2000 (bug 3416)
-        # <TODO> the proper fix would be to use
-        #          wm iconbitmap $toplevelname $iconicofile
-        #        but the question is how to create the ico file from the existing
-        #        icon in GIF format
-        # doing nothing here means Scipad will receive the Tk icon, which is fine
-    } else {
-        # other platforms or other Windows versions (see bug 3105)
-        # wm iconphoto is officially implemented in Tk 8.5 only
-        # however it is also in Tk 8.4.8 onwards
-        # see http://groups.google.com/group/comp.lang.tcl/browse_thread/thread/8c6e1a59ea384573
-        # to avoid testing for complicated versions and platforms, I lazily catch this...
-        # there is anyway no fallback when wm iconphoto is not supported
-        # (wm iconbitmap with an ico file, on Windows only... well, let's wait for bug reports, if any!)
-        set iconimage [image create photo $pad.icon1 -format gif \
-                            -file [file join $ntgiconsdir scipad-editor.gif]]
-        catch {wm iconphoto $toplevelname $iconimage}
-    }
 }

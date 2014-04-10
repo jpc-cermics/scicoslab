@@ -125,10 +125,20 @@ if {[catch {ScilabEval ";" "sync" "seq"}] != 0} {
 
 # On Vista (osVersion is 6.0) there is bug 2672 which happens with the 8.4
 # series of Tcl/Tk only
+# This issue also happens with Windows 7 (osVersion is 6.1), but with a
+# different incarnation, see
+#   https://groups.google.com/forum/#!topic/comp.soft-sys.math.scilab/6J6NyQwlF4M
+# The -parent option has problems in Vista and Win 7 in Tk 8.4.15 at least,
+# but no longer in Tk 8.4.18. However given that Tk 8.4 is now (July 2013)
+# deprecated, and since only Scilab-4.1.2 uses it among the Scilab/Scicoslab
+# current versions, the workaround will be geared in for all Tk 8.4.x
+# versions (simpler, although not completely minimal)
 # This flag allows for easy checking whether the workaround for this
 # bug must be geared in or not
 
-if {$tcl_platform(platform) == "windows" && $tcl_platform(osVersion) == "6.0" && !$Tk85} {
+if {$tcl_platform(platform) == "windows"                 && \
+    [string compare $tcl_platform(osVersion) "6.0"] >= 0 && \
+    !$Tk85} {
     # don't use the -parent option in tk_get*File
     set bug2672_shows_up true
 } else {
@@ -173,7 +183,7 @@ if { ($Tk86 && [package vcompare [info patchlevel] 8.6b3 ] >= 0)           || \
     set Tkbug3021557_shows_up false
 } else {
     set Tkbug3021557_shows_up true
-}    
+}
 
 
 # There was a bug in Tk with respect to  $ta mark next $ind  that returned
@@ -198,7 +208,58 @@ if { ($Tk86 && [package vcompare [info patchlevel] 8.6b3 ] >= 0)           || \
     set Tkbug3288113_shows_up false
 } else {
     set Tkbug3288113_shows_up true
-}    
+}
+
+
+# It is possible that, on Scipad opening, the Scipad window be out of the
+# virtual root area when two monitors were used when Scipad was last exited
+# and now there is only one monitor, or after a resolution change by the user
+#
+# Restoring the correct Scipad window position was not possible due to
+# Tk bug 533519:
+#   http://sourceforge.net/tracker/?func=detail&atid=112997&aid=533519&group_id=12997
+#  winfo . vroot(x|y|width|height)  could not be used on Windows to get
+# the size and position of the virtual root window because it erroneously
+# gave the size and position of the screen
+#
+# This bug has been fixed in Tk 8.6 on 29/04/2012, and in Tk 8.4 and 8.5 on 02/05/2012
+# This fix is therefore only available in Tk 8.4.20, Tk 8.5.12 and Tk 8.6b3 (or
+# higher than one of these).
+
+if { $tcl_platform(platform) == "windows" && \
+     ( ($Tk86 && [package vcompare [info patchlevel] 8.6b3 ] >= 0)           || \
+       ($Tk85 && [package vcompare [info patchlevel] 8.5.12] >= 0 && !$Tk86) || \
+       (         [package vcompare [info patchlevel] 8.4.20] >= 0 && !$Tk85)    \
+      ) } {
+    set Tkbug533519_shows_up false
+} else {
+    set Tkbug533519_shows_up true
+}
+
+
+# There was a crash in Tk on tk_getSaveFile in at least some versions of Windows,
+# which was reported as Tk bugs 3071836 and 3146418:
+#   http://sourceforge.net/tracker/index.php?func=detail&aid=3071836&group_id=12997&atid=112997
+#   http://sourceforge.net/tracker/index.php?func=detail&aid=3146418&group_id=12997&atid=112997
+# This bug was created by a commit on 05/01/2010:
+#   in core-8-5-branch:      http://core.tcl.tk/tk/info/f9049c72a7
+#   in trunk (8.6 branch):   http://core.tcl.tk/tk/info/e47383bdeb
+# and was fixed on 24/11/2010:
+#   in core-8-5-branch:      http://core.tcl.tk/tk/info/86a806c278
+#   in trunk (8.6 branch):   http://core.tcl.tk/tk/info/94cb1f50c3
+# Therefore:
+#   in the 8.4 branch,         this bug was never present
+#   in the 8.5 branch,         this bug was present in Tk 8.5.9 only
+#   in the trunk (8.6) branch, this bug was present in Tk 8.6b2 only
+
+if { $tcl_platform(platform) == "windows" && \
+     ( ($Tk86 && [package vcompare [info patchlevel] 8.6b2 ] == 0)           || \
+       ($Tk85 && [package vcompare [info patchlevel] 8.5.9]  == 0 && !$Tk86)    \
+      ) } {
+    set Tkbug3071836_shows_up true
+} else {
+    set Tkbug3071836_shows_up false
+}
 
 
 # End of flags to trim Scipad to the host environment

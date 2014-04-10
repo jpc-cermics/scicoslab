@@ -1,8 +1,64 @@
-Francois VOGEL, 28/04/12
+Francois VOGEL, 26/03/14
   * Automatic conversion to the ScicosLab environment
-  * version --> 8.70-Scicoslab
+  * version --> 8.72-Scicoslab
 
-Francois VOGEL, 28/04/12
+Francois VOGEL, 18/02/14
+ * Added sort command (for strings or real numbers, ascending or descending)
+   in the edit menu
+ * Updated autoproxy package to version 1.5.3, which includes my fix for
+   tcllib bug 3313923: http://sourceforge.net/tracker/?func=detail&aid=3313923&group_id=12883&atid=112883
+ * The selection is now saved and restored across Scipad sessions
+ * Clickable links are better seen through colorization of the link text
+ * Fixed: URLs containing the ampersand (&) character were truncated
+   in the external internet browser on Windows
+ * Fixed an issue with replace: the text could be replaced at a wrong
+   position when searching in regexp mode for a search pattern matching
+   one or more \n (testcase: search for \n, replace with a comma)
+ * Fixed bug when reopening Scipad after closure with only modified files
+   visible and the user did not save any of them
+ * Fixed bug when closing a temporary file created during a drag and drop
+   operation
+ * Fixed crash when dragging an email from MS Outlook over Scipad
+ * Worked around slowdown with File/Open under Scilab-4.1.2
+ * Made error message more explicit when Scipad cannot be installed in
+   Scilab-5.4.1 due to missing "modules_manager" module
+ * Fixed shrinking of Scipad window under Win7 when opening a match from
+   Find in files results window
+ * Fixed: Capitalize words did not work for first word of each line in a
+   multiline selection
+ * version --> 8.72
+
+Francois VOGEL, 31/08/12
+ * Gathered all procs related to toplevels management in a dedicated file
+ * Fixed error at startup under certain Linux OSs providing http 1.0 only
+ * Fixed: Scipad can no longer open off-screen (requires a Tk version that
+   includes the fix for Tk bug 533519)
+ * Fixed: Trying to input text in the "Changelog", "Bugs & Wishlist", or
+   "Adding translations" window no longer triggers a Tcl error
+ * Fixed Tcl error when starting a block selection in environments running
+   Tk 8.4
+ * Fixed multiline (regexp) search and replace: the text could be replaced
+   at a wrong position when searching in regexp mode for a search pattern
+   matching one or more \n in the found string
+ * Fixed: After Replace all, the buffer could still contain matches that
+   should have been replaced
+ * Fixed Tcl error when clicking the "Open all files" button in the find in
+   files results window during the building of the list of files to search in
+   (this button is now greyed during this step)
+ * Fixed: The progress bar is updated even if scrolling of the text widget is
+   needed during replace all
+ * Fixed: The limits of the selection is correctly maintained when replacing
+   at selection boundaries
+ * Worked around possible crash when saving files on Windows (Tk bugs 3071836
+   and 3146418)
+ * Multiline replace: replacing by a string containing special (escaped)
+   characters, such as \n or \t, is now possible
+ * Sashes positions are now saved and restored across Scipad sessions,
+   recreating the layout of the tiles (Mondrian picture) with their specific
+   sizes when reopening Scipad
+ * Scipad now distributes tkdnd for both Windows and Linux, each in both 32
+   and 64 bits versions (thanks to Georgios Petasis for providing the tkdnd
+   binaries)
  * version --> 8.71
 
 Francois VOGEL, 22/01/12

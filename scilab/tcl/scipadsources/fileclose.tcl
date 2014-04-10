@@ -28,7 +28,7 @@
 # procs closing textareas and files
 ##################################################
 #
-# High level architecure of the closing procs:
+# High level architecture of the closing procs:
 #
 #   closeallreallyall
 #   closeallbutcurrentfilekeeppeers

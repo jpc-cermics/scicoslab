@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2013 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the
 #  individual authors, listed in the header of each file
@@ -1247,6 +1247,21 @@ proc docolorizeusernames {tag colorizeusername} {
     # <TODO> try to see whether performance could be improved by
     #        constructing a shorter regexp pattern based on common letters
     #        in the names, i.e.  foo(?:1|2|3)|bar(?:1|4)|...
+    #        note: according to RE experts, there is no point in going
+    #              down that path, see:
+    #              https://groups.google.com/forum/?hl=fr&fromgroups#!topic/comp.lang.tcl/FRzBlXvDyiE
+    #              Opinion is that since "the pattern changes at *runtime*,
+    #              the regexp recompilation is costly. At some point it'll
+    #              be worth even ditching REs altogether and using hashing
+    #              over fixed-sized sliding substrings, or similar hacks."
+    #        but: an interesting approach was suggested in the above thread,
+    #             consisting in constructing a regexp pattern with only the
+    #             candidates that have string length equal to the length of
+    #             the string to match. However this is not adapted to the
+    #             present case where we're regexp matching the full text of
+    #             the textarea against the pattern, in order to collect just
+    #             the list of matching indices (we're not interested in which
+    #             part of the textarea matched which part of the pattern)
     # <TODO> try to resurrect the old approach for scilab keywords, now
     #        used to colorize Modelica keywords - this is based on regexp
     #        matching (with a simple regexp, thus quick), followed by a
