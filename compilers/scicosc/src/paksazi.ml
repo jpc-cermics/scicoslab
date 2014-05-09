@@ -39,33 +39,63 @@ let close_out oc = Pervasives.flush oc;
   Pervasives.close_out oc
 ;;
 
-let rec read_data ib data =
-  let rec read_blk ib blk =
+let read_blk ib _blk =
+  let res = ref [] in 
+  let rct = ref true in 
+  while !rct do 
     try
-      bscanf ib " %d %d %d %d %s "
-        (fun a b c d s ->
-         let vec = Array.init a (fun _i -> bscanf ib " %d " (fun x -> x)) in
-         { typ = s; insz = a; outsz = b; clkinsz = c; clkoutsz = d;
-           depu_ = vec; } ::
-         read_blk ib blk)
+      ignore 
+	(
+	 bscanf ib " %d %d %d %d %s "
+	   (fun a b c d s ->
+             let vec = Array.init a (fun _i -> bscanf ib " %d " (fun x -> x)) in
+	     res := 
+               { typ = s; insz = a; outsz = b; clkinsz = c; clkoutsz = d;
+		 depu_ = vec; } :: !res ))
     with
-    | Scanf.Scan_failure _ib -> List.rev blk in
-  let rec read_conn ib conn =
-    try
-      bscanf ib " %d %d %d %d "
-        (fun a b c d ->
-         [| a; b; c; d; |] ::
-         read_conn ib conn)
-    with
-    | Scanf.Scan_failure _ib -> List.rev conn in
+    | Scanf.Scan_failure _ib -> 
+	rct := false;
+  done;
+  List.rev !res 
+;;
 
-  bscanf ib " %s " (function
-  | "BLOCKS" -> data.blks <- read_blk ib []; read_data ib data
-  | "CONNECT" -> data.connect <- read_conn ib []; read_data ib data
-  | "CLKCONNECT" -> data.clkconnect <- read_conn ib []; read_data ib data
-  | "END" -> read_data ib data
-  | _ -> data
-  )
+(* 
+let rec read_conn ib conn =
+  try
+    bscanf ib " %d %d %d %d "
+      (fun a b c d ->
+        [| a; b; c; d; |] ::
+        read_conn ib conn)
+  with
+  | Scanf.Scan_failure _ib -> List.rev conn
+;;
+*)
+
+let read_conn ib _conn =
+  let res = ref [] in 
+  let rct = ref true in 
+  while !rct do 
+    try
+      ignore 
+	(bscanf ib " %d %d %d %d "
+	   (fun a b c d ->
+	     res := [| a; b; c; d; |] :: !res ))
+    with
+    | Scanf.Scan_failure _ib -> 
+	rct := false;
+  done;
+  List.rev !res 
+;;
+
+let rec read_data ib data =
+  bscanf ib " %s " 
+    (function
+      | "BLOCKS" -> data.blks <- read_blk ib []; read_data ib data
+      | "CONNECT" -> data.connect <- read_conn ib []; read_data ib data
+      | "CLKCONNECT" -> data.clkconnect <- read_conn ib []; read_data ib data
+      | "END" -> read_data ib data
+      | _ -> data
+    )
 ;;
 
 exception AlgebraicLoop;;
@@ -127,7 +157,7 @@ type block= {
 let get_port i j = { blk = i; prt = j; };;
 
 let create_inports insz connmat i =
-  let h i k v l =
+  let h i k l v =
     match v with
     | [| x; y; m; n; |] when m = i && n = k ->
       SetOrderedports.add (get_port x y) l
@@ -136,13 +166,14 @@ let create_inports insz connmat i =
     match k with
     | -1 -> ll
     | _ ->
-      List.fold_right (h i k) connmat SetOrderedports.empty ::
-      create_entry (k - 1) connmat i ll in
-  create_entry insz connmat i []
+	List.fold_left (h i k) SetOrderedports.empty connmat ::
+	create_entry (k - 1) connmat i ll in
+  let res = create_entry insz connmat i [] in 
+  res 
 ;;
 
 let create_outports outsz connmat i =
-  let g i j v l =
+  let g i j l v =
     match v with
     | [| x; y; m; n; |] when x = i && y = j ->
       SetOrderedports.add (get_port m n) l
@@ -151,9 +182,10 @@ let create_outports outsz connmat i =
     match j with
     | -1 -> ll
     | _ ->
-      List.fold_right (g i j) connmat SetOrderedports.empty ::
+      List.fold_left  (g i j) SetOrderedports.empty connmat ::
       create_entry (j - 1) connmat i ll in
-  create_entry outsz connmat i []
+  let res = create_entry outsz connmat i [] in
+  res
 ;;
 
 let is_0activated clkconnect i =
@@ -361,6 +393,11 @@ let rec pak_ersi blklst =
   if not !finished then pak_ersi blklst
 ;;
 
+(* ^ should be used with care 
+ * a print function should print 
+ *)
+
+(*
 let print_list_ports l str =
   let txt = ref "=[" in
   List.iter
@@ -368,6 +405,17 @@ let print_list_ports l str =
      txt := !txt ^ "\n" ^ string_of_int p.blk ^ "," ^ string_of_int p.prt)
     l;
   str ^ !txt ^ "]\n"
+;;
+*)
+
+let print_list_ports oc l str =
+  let print_ports oc l = 
+    List.iter
+      (fun {blk = b ; prt = p;} -> 
+         Printf.fprintf oc "\n%d,%d" b p) 
+      l in 
+  Printf.fprintf oc "%s=[%a]\n" 
+    str print_ports l
 ;;
 
 let print_list_blocks l str =
@@ -844,7 +892,7 @@ let find_ext_cord blklst =
     SetOrderedports.fold
       (fun port blks -> Hashtbl.find blklst port.blk :: blks)
       exe_cord' []
-  and g block exe_cord =
+  and g exe_cord block =
     let ind = ref 1 and nevprt = ref 0 in
     for i = 1 to Array.length block.ev_ins - 1 do
       if SetOrderedports.mem { blk = block.number; prt = i; } exe_cord' then
@@ -853,7 +901,7 @@ let find_ext_cord blklst =
     done;
     SetOrderedports.add { blk = block.number; prt = !nevprt; } exe_cord in
 
-  List.fold_right g exec_cord_blks SetOrderedports.empty
+  List.fold_left g  SetOrderedports.empty exec_cord_blks
 ;;
 
 let block_initialise2 blklst level blocknum =
@@ -979,13 +1027,14 @@ let paksazi blklst =
      | _ ->
        (* print_port_set ext_cord; printf "\nordclki %s"
             (print_list_ports ordclki ""); *)
-       let ordclki' =
-         List.fold_right
-           (fun ai b ->
-            if SetOrderedports.exists (iscovered ai) ext_cord
-            then { blk = ai.blk; prt = -(ai.prt); } :: b
-            else ai :: b)
-           ordclki [] in
+       let ordclki' = List.rev 
+	   (
+            List.fold_left
+              (fun b ai ->
+		if SetOrderedports.exists (iscovered ai) ext_cord
+		then { blk = ai.blk; prt = -(ai.prt); } :: b
+		else ai :: b)
+              [] ordclki ) in
        Hashtbl.replace ordclk i ordclki')
     ordclk;
   Hashtbl.add ordclk { blk = (-2); prt = 1; } oord;
@@ -1085,12 +1134,89 @@ let get_event_number blklst =
   event_number
 ;;
 
-let sci_print_ord ordclk blklst =
+
+
+let sci_print_ord oc ordclk blklst =
+
+  let print_port oc n i = 
+    let port = { blk = n; prt = i; } in
+    if Hashtbl.mem ordclk port then
+      let ports = Hashtbl.find ordclk port in
+      List.iter
+        (fun {blk = b; prt = p; } ->
+  	  Printf.fprintf oc "\n%d,%d" b p)
+        ports in 
+  
+  let print_ptr oc accu n i =
+    let port = { blk = n; prt = i; } in
+    if Hashtbl.mem ordclk port then
+      let ports = Hashtbl.find ordclk port in
+      Printf.fprintf oc ";%d" (List.length ports + accu);
+      (List.length ports + accu)
+    else
+      (
+       Printf.fprintf oc "%d;" accu;
+       accu) in
+  
+  let print_ordclk_i oc n ev_out = 
+    let lim = Array.length ev_out - 1 in
+    let rec loop i = 
+      if i <= lim then 
+	(
+	 print_port oc n i;
+	 loop (i + 1)
+	) in
+    loop 1 in
+
+  let print_ordptr_i oc accu1 n ev_out = 
+    let lim = Array.length ev_out - 1 in
+    let rec loop i accu = 
+      if i > lim then accu else
+      let accu = print_ptr oc accu n i in
+      loop (i + 1) accu in
+    loop 1 accu1 in
+  
+  let print_ordptr oc () = 
+    let lim = Hashtbl.length blklst - 1 in
+    let rec loop n accu = 
+      if n >= lim then () else
+      let accu = 
+        if Hashtbl.mem blklst n then
+          let b = Hashtbl.find blklst n in
+	  print_ordptr_i oc accu n b.ev_outs
+        else
+	  accu in
+      loop (n + 1) accu in
+    loop 1 1 in
+  
+  let print_ordclk oc () = 
+    let lim = Hashtbl.length blklst - 1 in
+    let rec loop n  = 
+      if n >= lim then () else
+      begin
+	if Hashtbl.mem blklst n then
+	  begin 
+            let b = Hashtbl.find blklst n in
+	    print_ordclk_i oc n b.ev_outs;
+	  end;
+	loop (n + 1) 
+      end in
+    loop 1 in
+  
+  Printf.fprintf oc 
+    "ordptr = [1%a];\n\
+     ordclk = [%a];\n"
+    print_ordptr ()
+    print_ordclk ()
+;;
+(*
+
   let ordptr = ref "[1" and counter = ref 1 and ordclkstr = ref "[" in
   let nblk = Hashtbl.length blklst in
   for n=1 to nblk do (
     if Hashtbl.mem blklst n then
       let b = Hashtbl.find blklst n in
+
       for i = 1 to Array.length b.ev_outs - 1 do
        (*printf "==%d,%d==" n i;*)
        try
@@ -1108,6 +1234,7 @@ let sci_print_ord ordclk blklst =
    done;
   "ordptr = " ^ !ordptr ^ "]\n ordclk=" ^ !ordclkstr ^ "]"
 ;;
+*)
 
 let sci_print_critev critev event_number =
   let txt =
@@ -1146,18 +1273,20 @@ let print_sci_file blklst ordclk critev filename =
   let oc = open_out filename in
   fprintf oc "%s"
     "function [ordptr,ordclk,critical,ztyp_blocks,dup,cord,oord,zord,iord,err_blks,err_msg,ok]=test_comp()\n";
-  fprintf oc "%s" (sci_print_ord ordclk blklst);
+  prerr_endline "pakzazi 9";
+  sci_print_ord oc ordclk blklst;
+  prerr_endline "pakzazi 9";
   fprintf oc "%s" (sci_print_critev critev event_number);
+  prerr_endline "pakzazi 9";
   fprintf oc "%s" (sci_print_typz blklst);
+  prerr_endline "pakzazi 9";
   fprintf oc "%s" (sci_print_duplicate blklst);
-  fprintf oc "%s"
-    (print_list_ports (Hashtbl.find ordclk { blk = 0; prt = 1; }) "cord");
-  fprintf oc "%s"
-    (print_list_ports (Hashtbl.find ordclk { blk = (-1); prt = 1; }) "iord");
-  fprintf oc "%s"
-    (print_list_ports (Hashtbl.find ordclk { blk = (-2); prt = 1; }) "oord");
-  fprintf oc "%s"
-    (print_list_ports (Hashtbl.find ordclk { blk = (-3); prt = 1; }) "zord");
+  prerr_endline "pakzazi 9";
+  print_list_ports oc (Hashtbl.find ordclk { blk = 0; prt = 1; }) "cord";
+  print_list_ports oc (Hashtbl.find ordclk { blk = (-1); prt = 1; }) "iord";
+  print_list_ports oc (Hashtbl.find ordclk { blk = (-2); prt = 1; }) "oord";
+  print_list_ports oc (Hashtbl.find ordclk { blk = (-3); prt = 1; }) "zord";
+  prerr_endline "pakzazi 9";
   fprintf oc "%s" "ok=1,err_blks=[],err_msg=''\n";
   fprintf oc "%s" "endfunction\n";
   close_out oc;
@@ -1167,17 +1296,32 @@ let main () =
   try
     let ib = Scanning.from_file "datacos" in
     let data = read_data ib { blks = []; connect = []; clkconnect = []; } in
+    (* Printf.printf "one";print_endline ""; *)
     let blklst = init_blklst data in
+    (* Printf.printf "two";print_endline ""; *)
     comp_iord blklst;
+    (* Printf.printf "three";print_endline ""; *)
     pak_ersi blklst;
+    (* Printf.printf "four";print_endline ""; *)
     upAllEvents blklst;
+    (* Printf.printf "five";print_endline ""; *)
     test_alg_loop blklst;
+    (* Printf.printf "six";print_endline ""; *)
     let ordclk = paksazi blklst in
+    (* Printf.printf "seven";print_endline ""; *)
     let critev = get_critev blklst ordclk in
-    print_sci_file blklst ordclk critev "mlcos.sci"
+    (* Printf.printf "height";print_endline ""; *)
+    print_sci_file blklst ordclk critev "mlcos.sci";
+    (* Printf.printf "end";print_endline ""; *)
   with
   | AlgebraicLoop -> ()
 ;;
 
 main ()
 ;;
+
+(*
+ Local Variables:
+  compile-command: "cd ..; make"
+  End:
+*)
