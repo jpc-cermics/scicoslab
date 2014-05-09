@@ -154,14 +154,15 @@ type block= {
 }
 ;;
 
-let get_port i j = { blk = i; prt = j; };;
+let make_port i j = { blk = i; prt = j; };;
 
 let create_inports insz connmat i =
   let h i k l v =
     match v with
     | [| x; y; m; n; |] when m = i && n = k ->
-      SetOrderedports.add (get_port x y) l
+      SetOrderedports.add (make_port x y) l
     | _ -> l in
+
   let rec create_entry k connmat i ll =
     match k with
     | -1 -> ll
@@ -176,8 +177,9 @@ let create_outports outsz connmat i =
   let g i j l v =
     match v with
     | [| x; y; m; n; |] when x = i && y = j ->
-      SetOrderedports.add (get_port m n) l
+      SetOrderedports.add (make_port m n) l
     | _ -> l in
+
   let rec create_entry j connmat i ll =
     match j with
     | -1 -> ll
@@ -207,10 +209,41 @@ let create_clkinports b clkconnect i =
     Array.of_list (List.rev (create_inports b.clkinsz clkconnect i))
 ;;
 
-let init_blklst data =
-  let rec constr_blklst connect clkconnect blks blkslst i =
+let blkinit =
+  let rec block = {
+    number = -1;
+    orig_number = -1;
+    block_typ = "c";
+    reg_ins = Array.of_list [ SetOrderedports.empty; ];
+    reg_outs = Array.of_list [ SetOrderedports.empty; ];
+    ev_ins = Array.of_list [ SetOrderedports.empty; ];
+    ev_outs =
+    Array.of_list [ SetOrderedports.empty; SetOrderedports.empty; ];
+    depu = [||];
+    inher = false;
+    typx = false;
+    typz = false;
+    const = false;
+    continuous = false;
+    critical = false;
+    is_primary = -1;
+    is_active = -1;
+    weak_prev_nodes = [];
+    strong_prev_nodes = [];
+    root = block;
+    index = 0;
+    in_component = false;
+    not_visited = true;
+  } in
+  block
+;;
+
+let init_blk_tbl data blk_tbl =
+
+  let rec constr_blk_tbl connect clkconnect blks i =
+    prerr_endline (Printf.sprintf "booo %d\n" i);
     match blks with
-    | [] -> blkslst
+    | [] -> ()
     | b :: ll ->
       let rec block = {
         number = i;
@@ -236,40 +269,11 @@ let init_blklst data =
         in_component = false;
         not_visited = true;
       } in
-      Hashtbl.add blkslst i block;
-      constr_blklst connect clkconnect ll blkslst (i + 1) in
+      Hashtbl.add blk_tbl i block;
+      constr_blk_tbl connect clkconnect ll (i + 1) in
 
-  let blkinit =
-    let rec block = {
-      number = -1;
-      orig_number = -1;
-      block_typ = "c";
-      reg_ins = Array.of_list [ SetOrderedports.empty; ];
-      reg_outs = Array.of_list [ SetOrderedports.empty; ];
-      ev_ins = Array.of_list [ SetOrderedports.empty; ];
-      ev_outs =
-        Array.of_list [ SetOrderedports.empty; SetOrderedports.empty; ];
-      depu = [||];
-      inher = false;
-      typx = false;
-      typz = false;
-      const = false;
-      continuous = false;
-      critical = false;
-      is_primary = -1;
-      is_active = -1;
-      weak_prev_nodes = [];
-      strong_prev_nodes = [];
-      root = block;
-      index = 0;
-      in_component = false;
-      not_visited = true;
-    } in
-    block in
-
-  let blklst = Hashtbl.create 100000 in
-  Hashtbl.add blklst (-1) blkinit;
-  constr_blklst data.connect data.clkconnect data.blks blklst 0
+  Hashtbl.add blk_tbl (-1) blkinit;
+  constr_blk_tbl data.connect data.clkconnect data.blks 0
 ;;
 
 
@@ -282,33 +286,33 @@ let rec add_ports bnum n l =
     else add_ports bnum (m - 1) l
 ;;
 
-let get_allclocks blklst =
+let get_allclocks blk_tbl =
   let f block_num blocki l =
     add_ports block_num ((Array.length blocki.ev_outs) - 1) l in
-  List.rev (Hashtbl.fold f blklst [])
+  List.rev (Hashtbl.fold f blk_tbl [])
 ;;
 
 
-let get_clocks blklst =
+let get_clocks blk_tbl =
   let f block_num blocki l =
     match blocki.block_typ with
     | "l" -> l
     | _ -> add_ports block_num ((Array.length blocki.ev_outs) - 1) l in
-  List.rev (Hashtbl.fold f blklst [])
+  List.rev (Hashtbl.fold f blk_tbl [])
 ;;
 
-let add_evouts blklst port portset =
- (Hashtbl.find blklst port.blk).ev_outs.(port.prt) <-
+let add_evouts blk_tbl port portset =
+ (Hashtbl.find blk_tbl port.blk).ev_outs.(port.prt) <-
     SetOrderedports.union
-      (Hashtbl.find blklst port.blk).ev_outs.(port.prt) portset
+      (Hashtbl.find blk_tbl port.blk).ev_outs.(port.prt) portset
 ;;
 
-let add_evins blklst portset porti =
-  let f blklst porti port =
-    (Hashtbl.find blklst port.blk).ev_ins.(port.prt) <-
+let add_evins blk_tbl portset porti =
+  let f blk_tbl porti port =
+    (Hashtbl.find blk_tbl port.blk).ev_ins.(port.prt) <-
        SetOrderedports.add porti
-         (Hashtbl.find blklst port.blk).ev_ins.(port.prt) in
-  SetOrderedports.iter (f blklst porti) portset
+         (Hashtbl.find blk_tbl port.blk).ev_ins.(port.prt) in
+  SetOrderedports.iter (f blk_tbl porti) portset
 ;;
 
 let print_portset portset =
@@ -363,14 +367,14 @@ let get_activating_blocks block =
   prtset_to_blkset (get_activating_ports block)
 ;;
 
-let comp_iord blklst =
+let comp_iord blk_tbl =
   let f blk block =
     if block.const && not (blk < 1) then
-      add_link (Hashtbl.find blklst (-1)) 1 block 0 in
-  Hashtbl.iter f blklst
+      add_link (Hashtbl.find blk_tbl (-1)) 1 block 0 in
+  Hashtbl.iter f blk_tbl
 ;;
 
-let rec pak_ersi blklst =
+let rec pak_ersi blk_tbl =
   let finished = ref true in
   let f _blk block =
     if block.inher then (
@@ -379,18 +383,18 @@ let rec pak_ersi blklst =
         SetOrderedports.fold
           (fun p s ->
            SetOrderedports.union
-            (get_activating_ports (Hashtbl.find blklst p.blk)) s)
+            (get_activating_ports (Hashtbl.find blk_tbl p.blk)) s)
           block.reg_ins.(i) SetOrderedports.empty in
       let oldsize = ref (SetOrderedports.cardinal block.ev_ins.(i)) in
       SetOrderedports.iter
         (fun p ->
-         add_link (Hashtbl.find blklst p.blk) p.prt block i)
+         add_link (Hashtbl.find blk_tbl p.blk) p.prt block i)
         all_act_ports;
       let newsize = SetOrderedports.cardinal block.ev_ins.(i) in
       if not (!oldsize = newsize) then finished := false
     done) in
-  Hashtbl.iter f blklst;
-  if not !finished then pak_ersi blklst
+  Hashtbl.iter f blk_tbl;
+  if not !finished then pak_ersi blk_tbl
 ;;
 
 (* ^ should be used with care 
@@ -441,12 +445,12 @@ let sci_print_file_error err_blks err_msg filename =
   raise AlgebraicLoop
 ;;
 
-let test_alg_loop blklst =
+let test_alg_loop blk_tbl =
 
   let f port =
 
     let rec g blk =
-      let bl = Hashtbl.find blklst blk in
+      let bl = Hashtbl.find blk_tbl blk in
       match bl.block_typ with
       | "l" ->
         if bl.in_component then (
@@ -454,7 +458,7 @@ let test_alg_loop blklst =
             Hashtbl.fold
               (fun i bl l ->
                if bl.in_component then i :: l else l)
-              blklst [] in
+              blk_tbl [] in
           sci_print_file_error err_blks "Algebraic event loop" "mlcos.sci");
         bl.in_component <- true;
         for i = 1 to Array.length bl.ev_outs - 1 do
@@ -465,88 +469,88 @@ let test_alg_loop blklst =
         for i = 1 to Array.length bl.reg_outs - 1 do
           SetOrderedports.iter
             (fun x ->
-             let xb = Hashtbl.find blklst x.blk in
+             let xb = Hashtbl.find blk_tbl x.blk in
              if xb.in_component && xb.block_typ = "l" then (
                let err_blks =
                  Hashtbl.fold
                    (fun i bl l ->
                     if bl.in_component then i :: l else l)
-                   blklst [] in
+                   blk_tbl [] in
                sci_print_file_error err_blks "Algebraic event loop" "mlcos.sci"))
             bl.reg_outs.(i)
         done in
     SetOrderedblocks.iter g
-      (prtset_to_blkset (Hashtbl.find blklst port.blk).ev_outs.(port.prt)) in
+      (prtset_to_blkset (Hashtbl.find blk_tbl port.blk).ev_outs.(port.prt)) in
 
-  List.iter f (get_clocks blklst)
+  List.iter f (get_clocks blk_tbl)
 ;;
 
 
-let find_sblocks blklst =
+let find_sblocks blk_tbl =
   let f bnum blocki l =
     match blocki.block_typ with
     | "l" -> SetOrderedblocks.add bnum l
     | _ -> l in
-  Hashtbl.fold f blklst SetOrderedblocks.empty
+  Hashtbl.fold f blk_tbl SetOrderedblocks.empty
 ;;
 
-let print_blockinfo blklst block =
+let print_blockinfo blk_tbl block =
   let f x a = x ^ "-" ^ print_portset a in
   sprintf "Block number %d :" block ^
-  Array.fold_left f "\n reg_ins: " (Hashtbl.find blklst block).reg_ins ^
-  Array.fold_left f "\n reg_outs: " (Hashtbl.find blklst block).reg_outs ^
-  Array.fold_left f "\n ev_ins: " (Hashtbl.find blklst block).ev_ins ^
-  Array.fold_left f "\n ev_outs: " (Hashtbl.find blklst block).ev_outs ^
-  sprintf "\n type: %s \n" (Hashtbl.find blklst block).block_typ
+  Array.fold_left f "\n reg_ins: " (Hashtbl.find blk_tbl block).reg_ins ^
+  Array.fold_left f "\n reg_outs: " (Hashtbl.find blk_tbl block).reg_outs ^
+  Array.fold_left f "\n ev_ins: " (Hashtbl.find blk_tbl block).ev_ins ^
+  Array.fold_left f "\n ev_outs: " (Hashtbl.find blk_tbl block).ev_outs ^
+  sprintf "\n type: %s \n" (Hashtbl.find blk_tbl block).block_typ
 ;;
 
-let print_blocks_info blklst filename =
+let print_blocks_info blk_tbl filename =
   let oc = open_out filename in
-  let g blknum _blk l = print_blockinfo blklst blknum ^ "\n" ^ l in
-  fprintf oc "%s" (Hashtbl.fold g blklst "");
+  let g blknum _blk l = print_blockinfo blk_tbl blknum ^ "\n" ^ l in
+  fprintf oc "%s" (Hashtbl.fold g blk_tbl "");
   close_out oc
 ;;
 
-let modify_links blklst block inter =
+let modify_links blk_tbl block inter =
   SetOrderedports.iter
     (fun port ->
      for i = 1 to Array.length block.ev_outs - 1 do
-       remove_link block i (Hashtbl.find blklst port.blk) port.prt
+       remove_link block i (Hashtbl.find blk_tbl port.blk) port.prt
      done;
      SetOrderedports.iter
        (fun porti ->
         add_link
-          (Hashtbl.find blklst porti.blk) porti.prt
-          (Hashtbl.find blklst port.blk) port.prt)
+          (Hashtbl.find blk_tbl porti.blk) porti.prt
+          (Hashtbl.find blk_tbl port.blk) port.prt)
        block.ev_ins.(1))
     inter
 ;;
 
-let upEvent blklst block =
+let upEvent blk_tbl block =
   let inter = ref SetOrderedports.empty in
   inter := block.ev_outs.(1);
   for i = 2 to Array.length block.ev_outs - 1 do
     inter := SetOrderedports.inter !inter block.ev_outs.(i)
   done;
-  modify_links blklst block !inter;
+  modify_links blk_tbl block !inter;
   not (SetOrderedports.is_empty !inter)
 ;;
 
-let upEvents blklst sblkset not_finished =
-  let f blklst sblk not_finished =
-    upEvent blklst (Hashtbl.find blklst sblk) || not_finished in
-  SetOrderedblocks.fold (f blklst) sblkset not_finished
+let upEvents blk_tbl sblkset not_finished =
+  let f blk_tbl sblk not_finished =
+    upEvent blk_tbl (Hashtbl.find blk_tbl sblk) || not_finished in
+  SetOrderedblocks.fold (f blk_tbl) sblkset not_finished
 ;;
 
-let upAllEvents blklst =
-  let rec f blklst sblkset not_finished =
-    if upEvents blklst sblkset not_finished
-    then f blklst sblkset false else false in
-  ignore (f blklst (find_sblocks blklst) false)
+let upAllEvents blk_tbl =
+  let rec f blk_tbl sblkset not_finished =
+    if upEvents blk_tbl sblkset not_finished
+    then f blk_tbl sblkset false else false in
+  ignore (f blk_tbl (find_sblocks blk_tbl) false)
 ;;
 
-let get_primary blklst port =
-  prtset_to_blkset (Hashtbl.find blklst port.blk).ev_outs.(port.prt)
+let get_primary blk_tbl port =
+  prtset_to_blkset (Hashtbl.find blk_tbl port.blk).ev_outs.(port.prt)
 ;;
 
 let get_event_activates_ports block =
@@ -562,7 +566,7 @@ let get_event_activates block =
   prtset_to_blkset (get_event_activates_ports block)
 ;;
 
-let block_initialise blklst _blocknum block =
+let block_initialise blk_tbl _blocknum block =
   let depend_on =
     let union = ref SetOrderedblocks.empty in
     for i = 1 to Array.length block.reg_ins - 1 do
@@ -579,34 +583,34 @@ let block_initialise blklst _blocknum block =
        let synchrolinks =
          SetOrderedports.filter
             (fun x ->
-             (Hashtbl.find blklst x.blk).block_typ = "l")
+             (Hashtbl.find blk_tbl x.blk).block_typ = "l")
             block.ev_ins.(i) in
        union := SetOrderedblocks.union !union (prtset_to_blkset synchrolinks)
      done;
      !union in
 
    block.weak_prev_nodes <-
-     SetOrderedblocks.fold (fun elt s -> Hashtbl.find blklst elt :: s)
+     SetOrderedblocks.fold (fun elt s -> Hashtbl.find blk_tbl elt :: s)
        (SetOrderedblocks.union
          (SetOrderedblocks.union depend_on event_depend_on)
          event_activates)
        [];
    block.strong_prev_nodes <-
-      SetOrderedblocks.fold (fun elt s -> Hashtbl.find blklst elt :: s)
+      SetOrderedblocks.fold (fun elt s -> Hashtbl.find blk_tbl elt :: s)
      (SetOrderedblocks.union depend_on event_depend_on)
      []
 ;;
 
-let main_initialise blklst =
-  Hashtbl.iter (block_initialise blklst) blklst
+let main_initialise blk_tbl =
+  Hashtbl.iter (block_initialise blk_tbl) blk_tbl
 ;;
 
-let constr_prim_list primary blklst =
-  let f primaryi l = Hashtbl.find blklst primaryi :: l in
+let constr_prim_list primary blk_tbl =
+  let f primaryi l = Hashtbl.find blk_tbl primaryi :: l in
   SetOrderedblocks.fold f primary []
 ;;
 
-let initialise level primarylist blklst =
+let initialise level primarylist blk_tbl =
   let g primaryi = (* print_int primaryi.number; *)
     primaryi.is_primary <- !level in
 
@@ -616,7 +620,7 @@ let initialise level primarylist blklst =
      block.not_visited <- true;
      block.root <- block;
      block.in_component <- false;
-     List.iter h (constr_prim_list (get_event_activates block) blklst) in
+     List.iter h (constr_prim_list (get_event_activates block) blk_tbl) in
 
   List.iter g primarylist;
   List.iter h primarylist;
@@ -638,9 +642,9 @@ let top stack = match !stack with
 ;;
 
 
-let pre_order blklst primarylist level str =
+let pre_order blk_tbl primarylist level str =
   level:= !level + 1;
-  initialise level primarylist blklst;
+  initialise level primarylist blk_tbl;
   let stack = ref []
   and index = ref 0
   and res_ref = ref [] in
@@ -687,13 +691,13 @@ let pre_order blklst primarylist level str =
   List.rev !res_ref
 ;;
 
-let duplicate bl blklst port =
+let duplicate bl blk_tbl port =
   let empty_ports _ = SetOrderedports.empty in
-  let get_newblock_num blklst =
+  let get_newblock_num blk_tbl =
     let m = ref (-1) in
-    Hashtbl.iter (fun bnum _block -> if bnum > !m then m := bnum) blklst;
+    Hashtbl.iter (fun bnum _block -> if bnum > !m then m := bnum) blk_tbl;
     !m + 1 in
-  let newblk = get_newblock_num blklst in
+  let newblk = get_newblock_num blk_tbl in
   let rec newblock = {
      number = newblk;
      orig_number = bl.orig_number;
@@ -718,28 +722,28 @@ let duplicate bl blklst port =
      in_component = false;
      not_visited = true;
   } in
-  Hashtbl.add blklst newblk newblock;
+  Hashtbl.add blk_tbl newblk newblock;
   (* printf "adding new block %d duplicating %d\n" newblk bl.number;*)
   SetOrderedports.iter
-    (fun p -> add_reglink (Hashtbl.find blklst p.blk) p.prt newblock 1)
+    (fun p -> add_reglink (Hashtbl.find blk_tbl p.blk) p.prt newblock 1)
     bl.reg_ins.(1);
   for i = 1 to Array.length bl.ev_outs - 1 do
     SetOrderedports.iter
-      (fun p -> add_link newblock i (Hashtbl.find blklst p.blk) p.prt)
+      (fun p -> add_link newblock i (Hashtbl.find blk_tbl p.blk) p.prt)
       bl.ev_outs.(i)
   done;
-  remove_link (Hashtbl.find blklst port.blk) port.prt bl 1;
-  add_link (Hashtbl.find blklst port.blk) port.prt newblock 1;
+  remove_link (Hashtbl.find blk_tbl port.blk) port.prt bl 1;
+  add_link (Hashtbl.find blk_tbl port.blk) port.prt newblock 1;
   newblock
 ;;
 
-let new_duplicate bl blklst ports =
+let new_duplicate bl blk_tbl ports =
   let empty_ports _ = SetOrderedports.empty in
-  let get_newblock_num blklst =
+  let get_newblock_num blk_tbl =
     let m = ref (-1) in
-    Hashtbl.iter (fun bnum _block -> if bnum > !m then m:=bnum) blklst;
+    Hashtbl.iter (fun bnum _block -> if bnum > !m then m:=bnum) blk_tbl;
     !m + 1 in
-  let newblk = get_newblock_num blklst in
+  let newblk = get_newblock_num blk_tbl in
   let rec newblock = {
     number = newblk;
     orig_number = bl.orig_number;
@@ -764,31 +768,31 @@ let new_duplicate bl blklst ports =
     in_component = false;
     not_visited = true;
   } in
-  Hashtbl.add blklst newblk newblock;
+  Hashtbl.add blk_tbl newblk newblock;
   (* printf "adding new block %d duplicating %d\n" newblk bl.number;*)
   SetOrderedports.iter
-    (fun p -> add_reglink (Hashtbl.find blklst p.blk) p.prt newblock 1)
+    (fun p -> add_reglink (Hashtbl.find blk_tbl p.blk) p.prt newblock 1)
     bl.reg_ins.(1);
   for i = 1 to Array.length bl.ev_outs - 1 do
     SetOrderedports.iter
-      (fun p -> add_link newblock i (Hashtbl.find blklst p.blk) p.prt)
+      (fun p -> add_link newblock i (Hashtbl.find blk_tbl p.blk) p.prt)
       bl.ev_outs.(i)
   done;
   SetOrderedports.iter
     (fun port ->
-     remove_link (Hashtbl.find blklst port.blk) port.prt bl 1;
-      add_link (Hashtbl.find blklst port.blk) port.prt newblock 1)
+     remove_link (Hashtbl.find blk_tbl port.blk) port.prt bl 1;
+      add_link (Hashtbl.find blk_tbl port.blk) port.prt newblock 1)
     ports;
   newblock
 ;;
 
-let rec update_diag bl blk_list blklst port =
+let rec update_diag bl blk_list blk_tbl port =
    (* printf "pivot %d; list=" bl.number;
   List.iter (fun x -> printf " %d" x.number) blk_list;printf "\n";*)
   if SetOrderedports.cardinal bl.ev_ins.(1) = 1 then (
     let g blockj =
       for j = 0 to Array.length blockj.ev_ins - 1 do
-        let bport = Hashtbl.find blklst port.blk in
+        let bport = Hashtbl.find blk_tbl port.blk in
         if SetOrderedports.mem
              { blk = blockj.number; prt = j; }
              bport.ev_outs.(port.prt)
@@ -798,17 +802,17 @@ let rec update_diag bl blk_list blklst port =
             add_link bl i blockj j;
           done);
       done;
-      block_initialise blklst blockj.number blockj in
+      block_initialise blk_tbl blockj.number blockj in
 
     List.iter g blk_list;
-    block_initialise blklst bl.number bl;
+    block_initialise blk_tbl bl.number bl;
     bl
   )
   else (
-    let newblock = duplicate bl blklst port in
-    block_initialise blklst bl.number bl;
-    block_initialise blklst newblock.number newblock;
-    update_diag newblock blk_list blklst port;
+    let newblock = duplicate bl blk_tbl port in
+    block_initialise blk_tbl bl.number bl;
+    block_initialise blk_tbl newblock.number newblock;
+    update_diag newblock blk_list blk_tbl port;
   )
 ;;
 
@@ -816,17 +820,17 @@ let block_list_to_num_list blist =
    List.fold_left (fun l b -> b.number :: l) [] blist
 ;;
 
-let ordonnance blklst port level =
-  let primary = get_primary blklst port in
-  let primarylist = constr_prim_list primary blklst in
+let ordonnance blk_tbl port level =
+  let primary = get_primary blk_tbl port in
+  let primarylist = constr_prim_list primary blk_tbl in
   let ordered_list = (* printf " port (%d,%d) " port.blk port.prt;*)
-    pre_order blklst primarylist level "weak" in
+    pre_order blk_tbl primarylist level "weak" in
   let f ord x =
     match x with
     | [ xi ] -> xi :: ord
     | _ ->
       let first = ref true and to_move_down = ref [] in
-      let k = pre_order blklst x level "strong" in
+      let k = pre_order blk_tbl x level "strong" in
       let g ord ki =
         match ki with
         | [] -> ord
@@ -847,7 +851,7 @@ let ordonnance blklst port level =
            !is_in)
           !to_move_down;
       (if not (!to_move_down = [])
-       then update_diag (List.nth ord 0) !to_move_down blklst port
+       then update_diag (List.nth ord 0) !to_move_down blk_tbl port
        else List.nth ord 0) :: List.tl ord in
 
   let ord = List.fold_left f [] ordered_list
@@ -862,26 +866,26 @@ let ordonnance blklst port level =
   List.fold_left g [] ord
 ;;
 
-let rec update_todo blklst ordclki todo' =
+let rec update_todo blk_tbl ordclki todo' =
   match ordclki with
   | [] -> todo'
   | { blk = blk; prt = _nevprt; } :: ll ->
-    let blocki = Hashtbl.find blklst blk in
+    let blocki = Hashtbl.find blk_tbl blk in
     if blocki.block_typ = "l" then
-      update_todo blklst ll
+      update_todo blk_tbl ll
         (add_ports blk (Array.length blocki.ev_outs - 1) todo')
-   else update_todo blklst ll todo'
+   else update_todo blk_tbl ll todo'
 ;;
 
-let find_ext_cord blklst =
-  let cord = (Hashtbl.find blklst 0).ev_outs.(1) in
+let find_ext_cord blk_tbl =
+  let cord = (Hashtbl.find blk_tbl 0).ev_outs.(1) in
   let rec f ext_cord exti =
     if not (SetOrderedports.is_empty exti) then (
       let exti' =
         SetOrderedports.fold
           (fun x a ->
            SetOrderedports.union a
-             (get_event_activates_ports (Hashtbl.find blklst x.blk)))
+             (get_event_activates_ports (Hashtbl.find blk_tbl x.blk)))
           exti SetOrderedports.empty in
       f (SetOrderedports.union ext_cord exti) exti' )
     else ext_cord in
@@ -890,7 +894,7 @@ let find_ext_cord blklst =
 
   let exec_cord_blks =
     SetOrderedports.fold
-      (fun port blks -> Hashtbl.find blklst port.blk :: blks)
+      (fun port blks -> Hashtbl.find blk_tbl port.blk :: blks)
       exe_cord' []
   and g exe_cord block =
     let ind = ref 1 and nevprt = ref 0 in
@@ -904,8 +908,8 @@ let find_ext_cord blklst =
   List.fold_left g  SetOrderedports.empty exec_cord_blks
 ;;
 
-let block_initialise2 blklst level blocknum =
-  let block = Hashtbl.find blklst blocknum in
+let block_initialise2 blk_tbl level blocknum =
+  let block = Hashtbl.find blk_tbl blocknum in
   let depend_on =
     let union = ref SetOrderedblocks.empty in
     for i = 1 to Array.length block.reg_ins - 1 do
@@ -919,7 +923,7 @@ and event_depend_on =
   for i = 0 to Array.length block.ev_ins - 1 do
     let synchrolinks =
       SetOrderedports.filter
-        (fun x -> (Hashtbl.find blklst x.blk).block_typ = "l")
+        (fun x -> (Hashtbl.find blk_tbl x.blk).block_typ = "l")
         block.ev_ins.(i) in
     union := SetOrderedblocks.union !union (prtset_to_blkset synchrolinks)
   done;
@@ -927,7 +931,7 @@ and event_depend_on =
 
   block.strong_prev_nodes <-
     SetOrderedblocks.fold
-      (fun elt s -> Hashtbl.find blklst elt :: s)
+      (fun elt s -> Hashtbl.find blk_tbl elt :: s)
       (SetOrderedblocks.union depend_on event_depend_on) [];
   block.is_active <- level;
   block.not_visited <- true;
@@ -949,12 +953,12 @@ let print_port_set set =
   printf "%s" ss
 ;;
 
-let get_ozord blklst ext_cord ordclk level =
+let get_ozord blk_tbl ext_cord ordclk level =
   (* print_block_set ext_cord;*)
   let cord = Hashtbl.find ordclk { blk = 0; prt = 1; } in
   (* List.iter (fun p -> printf "cordi=%d " p.blk) cord; *)
   level:= !level + 1;
-  SetOrderedblocks.iter (block_initialise2 blklst !level) ext_cord;
+  SetOrderedblocks.iter (block_initialise2 blk_tbl !level) ext_cord;
   let rec f block =
     block.is_primary <- !level;
     (* printf "\n l=%d \n" !level;print_int block.number; *)
@@ -967,27 +971,27 @@ let get_ozord blklst ext_cord ordclk level =
       block.strong_prev_nodes in
   SetOrderedblocks.iter
     (fun x ->
-     let block = Hashtbl.find blklst x in
+     let block = Hashtbl.find blk_tbl x in
      if block.typx then f block)
     ext_cord;
 
   let oord =
     List.filter
       (fun x ->
-       (* printf "ispri=%d  level=%d" (Hashtbl.find blklst x.blk).is_primary !level;*)
-       (Hashtbl.find blklst x.blk).is_primary = !level)
+       (* printf "ispri=%d  level=%d" (Hashtbl.find blk_tbl x.blk).is_primary !level;*)
+       (Hashtbl.find blk_tbl x.blk).is_primary = !level)
       cord in
   level := !level+1;
-  SetOrderedblocks.iter (block_initialise2 blklst !level) ext_cord;
+  SetOrderedblocks.iter (block_initialise2 blk_tbl !level) ext_cord;
   SetOrderedblocks.iter
     (fun x ->
-     let block = Hashtbl.find blklst x in
+     let block = Hashtbl.find blk_tbl x in
      if block.typz then f block)
     ext_cord;
   let zord =
     List.filter
       (fun x ->
-       (Hashtbl.find blklst x.blk).is_primary = !level)
+       (Hashtbl.find blk_tbl x.blk).is_primary = !level)
     cord in
   (* List.iter (fun p-> printf "ordi=%d " p.blk) oord; *)
   (oord, zord)
@@ -999,26 +1003,26 @@ let print_todo l =
   printf "\n"
 ;;
 
-let paksazi blklst =
-  Hashtbl.iter (block_initialise blklst) blklst;
+let paksazi blk_tbl =
+  Hashtbl.iter (block_initialise blk_tbl) blk_tbl;
   let level = ref 1 in
   let ordclk = Hashtbl.create 10000 in
-  let todo = get_clocks blklst in
+  let todo = get_clocks blk_tbl in
   let rec pak todo = (* print_todo todo; *)
     match todo with
     | [] -> ordclk
     | port :: todo' ->
       if not (Hashtbl.mem ordclk port) then (
-        let ordclki = ordonnance blklst port level in
+        let ordclki = ordonnance blk_tbl port level in
         Hashtbl.add ordclk port ordclki;
-        let new_todo = update_todo blklst ordclki todo' in
+        let new_todo = update_todo blk_tbl ordclki todo' in
         pak new_todo)
       else pak todo' in
 
   let ordclk = pak todo
-  and ext_cord = find_ext_cord blklst in
+  and ext_cord = find_ext_cord blk_tbl in
   let ext_cord_blk = prtset_to_blkset ext_cord in
-  let (oord,zord) = get_ozord blklst ext_cord_blk ordclk level in
+  let (oord,zord) = get_ozord blk_tbl ext_cord_blk ordclk level in
   let iscovered p1 p2 = p1.blk = p2.blk && (p1.prt land p2.prt) = p1.prt in
   Hashtbl.iter
     (fun i ordclki ->
@@ -1040,29 +1044,29 @@ let paksazi blklst =
   Hashtbl.add ordclk { blk = (-2); prt = 1; } oord;
   Hashtbl.add ordclk { blk = (-3); prt = 1; } zord;
   SetOrderedblocks.iter
-    (fun i -> (Hashtbl.find blklst i).continuous <- true)
+    (fun i -> (Hashtbl.find blk_tbl i).continuous <- true)
     ext_cord_blk;
   Hashtbl.iter
     (fun _i b -> if not b.continuous then (b.typx <- false; b.typz <- false))
-    blklst;
+    blk_tbl;
   ordclk
 ;;
 
-let is_critical blklst _critev _porti ordclki =
+let is_critical blk_tbl _critev _porti ordclki =
   let rec f ordclki =
     match ordclki with
     | [] -> false
     | p :: ordclki' ->
-      (Hashtbl.find blklst p.blk).critical && p.prt > 0 || f ordclki' in
+      (Hashtbl.find blk_tbl p.blk).critical && p.prt > 0 || f ordclki' in
   f ordclki
 ;;
 
-let get_critev blklst ordclk =
+let get_critev blk_tbl ordclk =
   List.iter
-    (fun x -> (Hashtbl.find blklst x.blk).critical <- true)
+    (fun x -> (Hashtbl.find blk_tbl x.blk).critical <- true)
     (Hashtbl.find ordclk { blk = (-2); prt = 1; });
   List.iter
-    (fun x -> (Hashtbl.find blklst x.blk).critical <- true)
+    (fun x -> (Hashtbl.find blk_tbl x.blk).critical <- true)
     (Hashtbl.find ordclk { blk = (-3); prt = 1; });
   let depend_on_block _i block set =
     if block.critical then (
@@ -1075,13 +1079,13 @@ let get_critev blklst ordclk =
       ) else set in
 
   SetOrderedblocks.iter
-     (fun b -> (Hashtbl.find blklst b).critical <- true)
-     (Hashtbl.fold depend_on_block blklst SetOrderedblocks.empty);
+     (fun b -> (Hashtbl.find blk_tbl b).critical <- true)
+     (Hashtbl.fold depend_on_block blk_tbl SetOrderedblocks.empty);
   let critev = Hashtbl.create 10000 in
   Hashtbl.iter
     (fun porti ordclki ->
      if porti.blk > 0 then
-       if is_critical blklst critev porti ordclki
+       if is_critical blk_tbl critev porti ordclki
        then Hashtbl.add critev porti true
        else Hashtbl.add critev porti false)
     ordclk;
@@ -1103,24 +1107,24 @@ let print_critev critev =
     critev " "
 ;;
 
-let print_typz blklst =
+let print_typz blk_tbl =
   sprintf "\n Ztype blocks: " ^
   Hashtbl.fold
     (fun i b a ->
      if b.typz then a ^ " " ^ sprintf " %d " i else a)
-    blklst " "
+    blk_tbl " "
 ;;
 
-let print_duplicate blklst =
+let print_duplicate blk_tbl =
   sprintf "\n Duplicate blocks: \n" ^
   Hashtbl.fold
     (fun _i b a ->
      if b.number > 0 then
        a ^ " " ^ sprintf " %d .. %d\n" b.number b.orig_number else a)
-    blklst " "
+    blk_tbl " "
 ;;
 
-let get_event_number blklst =
+let get_event_number blk_tbl =
   let event_number = Hashtbl.create 100 in
   let k = ref 1 in
   Hashtbl.iter
@@ -1130,16 +1134,16 @@ let get_event_number blklst =
          Hashtbl.add event_number { blk = n; prt = i; } !k;
          k := !k +1;
        done)
-    blklst;
+    blk_tbl;
   event_number
 ;;
 
 
 
-let sci_print_ord oc ordclk blklst =
+let sci_print_ord oc ordclk blk_tbl =
 
   let print_port oc n i = 
-    let port = { blk = n; prt = i; } in
+    let port = make_port n i in
     if Hashtbl.mem ordclk port then
       let ports = Hashtbl.find ordclk port in
       List.iter
@@ -1148,7 +1152,7 @@ let sci_print_ord oc ordclk blklst =
         ports in 
   
   let print_ptr oc accu n i =
-    let port = { blk = n; prt = i; } in
+    let port = make_port n i in
     if Hashtbl.mem ordclk port then
       let ports = Hashtbl.find ordclk port in
       Printf.fprintf oc ";%d" (List.length ports + accu);
@@ -1177,12 +1181,12 @@ let sci_print_ord oc ordclk blklst =
     loop 1 accu1 in
   
   let print_ordptr oc () = 
-    let lim = Hashtbl.length blklst - 1 in
+    let lim = Hashtbl.length blk_tbl - 1 in
     let rec loop n accu = 
       if n >= lim then () else
       let accu = 
-        if Hashtbl.mem blklst n then
-          let b = Hashtbl.find blklst n in
+        if Hashtbl.mem blk_tbl n then
+          let b = Hashtbl.find blk_tbl n in
 	  print_ordptr_i oc accu n b.ev_outs
         else
 	  accu in
@@ -1190,13 +1194,13 @@ let sci_print_ord oc ordclk blklst =
     loop 1 1 in
   
   let print_ordclk oc () = 
-    let lim = Hashtbl.length blklst - 1 in
+    let lim = Hashtbl.length blk_tbl - 1 in
     let rec loop n  = 
       if n >= lim then () else
       begin
-	if Hashtbl.mem blklst n then
+	if Hashtbl.mem blk_tbl n then
 	  begin 
-            let b = Hashtbl.find blklst n in
+            let b = Hashtbl.find blk_tbl n in
 	    print_ordclk_i oc n b.ev_outs;
 	  end;
 	loop (n + 1) 
@@ -1212,10 +1216,10 @@ let sci_print_ord oc ordclk blklst =
 (*
 
   let ordptr = ref "[1" and counter = ref 1 and ordclkstr = ref "[" in
-  let nblk = Hashtbl.length blklst in
+  let nblk = Hashtbl.length blk_tbl in
   for n=1 to nblk do (
-    if Hashtbl.mem blklst n then
-      let b = Hashtbl.find blklst n in
+    if Hashtbl.mem blk_tbl n then
+      let b = Hashtbl.find blk_tbl n in
 
       for i = 1 to Array.length b.ev_outs - 1 do
        (*printf "==%d,%d==" n i;*)
@@ -1248,39 +1252,39 @@ let sci_print_critev critev event_number =
   txt ^ "]\n"
 ;;
 
-let sci_print_typz blklst =
+let sci_print_typz blk_tbl =
   let txt =
     sprintf "\n ztyp_blocks=[ " ^
     Hashtbl.fold
       (fun i b a -> if b.typz then a ^ " " ^ sprintf " %d " i else a)
-      blklst " " in
+      blk_tbl " " in
   txt ^ "]\n"
 ;;
 
-let sci_print_duplicate blklst =
+let sci_print_duplicate blk_tbl =
   let txt = sprintf "\n dup=[" ^
   Hashtbl.fold
     (fun _i b a ->
      if b.number > 0
      then a ^ " " ^ sprintf "\n %d,%d" b.number b.orig_number
      else a)
-    blklst " " in
+    blk_tbl " " in
   txt ^ "]\n"
 ;;
 
-let print_sci_file blklst ordclk critev filename =
-  let event_number = get_event_number blklst in
+let print_sci_file blk_tbl ordclk critev filename =
+  let event_number = get_event_number blk_tbl in
   let oc = open_out filename in
   fprintf oc "%s"
     "function [ordptr,ordclk,critical,ztyp_blocks,dup,cord,oord,zord,iord,err_blks,err_msg,ok]=test_comp()\n";
   prerr_endline "pakzazi 9";
-  sci_print_ord oc ordclk blklst;
+  sci_print_ord oc ordclk blk_tbl;
   prerr_endline "pakzazi 9";
   fprintf oc "%s" (sci_print_critev critev event_number);
   prerr_endline "pakzazi 9";
-  fprintf oc "%s" (sci_print_typz blklst);
+  fprintf oc "%s" (sci_print_typz blk_tbl);
   prerr_endline "pakzazi 9";
-  fprintf oc "%s" (sci_print_duplicate blklst);
+  fprintf oc "%s" (sci_print_duplicate blk_tbl);
   prerr_endline "pakzazi 9";
   print_list_ports oc (Hashtbl.find ordclk { blk = 0; prt = 1; }) "cord";
   print_list_ports oc (Hashtbl.find ordclk { blk = (-1); prt = 1; }) "iord";
@@ -1296,23 +1300,24 @@ let main () =
   try
     let ib = Scanning.from_file "datacos" in
     let data = read_data ib { blks = []; connect = []; clkconnect = []; } in
-    (* Printf.printf "one";print_endline ""; *)
-    let blklst = init_blklst data in
-    (* Printf.printf "two";print_endline ""; *)
-    comp_iord blklst;
-    (* Printf.printf "three";print_endline ""; *)
-    pak_ersi blklst;
-    (* Printf.printf "four";print_endline ""; *)
-    upAllEvents blklst;
-    (* Printf.printf "five";print_endline ""; *)
-    test_alg_loop blklst;
-    (* Printf.printf "six";print_endline ""; *)
-    let ordclk = paksazi blklst in
-    (* Printf.printf "seven";print_endline ""; *)
-    let critev = get_critev blklst ordclk in
-    (* Printf.printf "height";print_endline ""; *)
-    print_sci_file blklst ordclk critev "mlcos.sci";
-    (* Printf.printf "end";print_endline ""; *)
+     Printf.printf "one";print_endline ""; 
+    let blk_tbl = Hashtbl.create 100000 in
+    init_blk_tbl data blk_tbl;
+    Printf.printf "two";print_endline ""; 
+    comp_iord blk_tbl;
+     Printf.printf "three";print_endline ""; 
+    pak_ersi blk_tbl;
+     Printf.printf "four";print_endline ""; 
+    upAllEvents blk_tbl;
+     Printf.printf "five";print_endline ""; 
+    test_alg_loop blk_tbl;
+     Printf.printf "six";print_endline ""; 
+    let ordclk = paksazi blk_tbl in
+     Printf.printf "seven";print_endline ""; 
+    let critev = get_critev blk_tbl ordclk in
+     Printf.printf "height";print_endline ""; 
+    print_sci_file blk_tbl ordclk critev "mlcos.sci";
+     Printf.printf "end";print_endline ""; 
   with
   | AlgebraicLoop -> ()
 ;;
