@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -42,20 +42,30 @@ proc istoplevelopen {toplevelvarname} {
 
 proc setwingeom {wintoset} {
 # set $wintoset toplevel position such that the window is centered both
-# horizontally and vertically in the screen
+# horizontally and vertically in the Scipad window
 # the window is also set to be of fixed size (i.e. non resizable)
 # note: this proc must obviously be called after the content of $wintoset
 # has been created
+    global pad Tkbug533519_shows_up
+
     wm resizable $wintoset 0 0
-    set myx [expr {([winfo screenwidth  $wintoset]/2) - \
-                ([winfo reqwidth  $wintoset]/2)}]
-    set myy [expr {([winfo screenheight $wintoset]/2) - \
-                ([winfo reqheight $wintoset]/2)}]
-    if {$myx >= 0 && $myy >=0} {
+
+    if {$Tkbug533519_shows_up} {
+        # Don't try to center the window, it will fail because
+        #   winfo $pad vroot(x|y|width|height)  returns
+        # screen characteristics instead of vroot data
+        return
+    }
+    
+    set myx [expr {[winfo rootx $pad] + \
+                ([winfo width  $pad]/2) - ([winfo reqwidth  $wintoset]/2)}]
+    set myy [expr {[winfo rooty $pad] + \
+                ([winfo height $pad]/2) - ([winfo reqheight $wintoset]/2)}]
+    if {$myx >= 0 && $myy >=0 && \
+        $myx < [winfo vrootwidth $pad] && $myy < [winfo vrootheight $pad]} {
         wm geometry $wintoset +$myx+$myy
     } else {
-        # the window to center has at least one of its dimensions larger
-        # than the screen
+        # upper left pixel of the window to center is off screen
         # positioning will not work correctly on all wm, therefore
         # abort and let the window manager place the window
         # even if it will not be centered

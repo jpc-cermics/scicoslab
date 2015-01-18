@@ -44,6 +44,7 @@ Additional notes about the SourceForge 2.0 tracker:
    and jump back and forth between the tracker page and the tracker
    configuration subpage under admin. There, the saved searches are dndable,
    but I didn't really succeed in ordering them.
+  -See also:  https://sourceforge.net/p/scipad/tickets/search_help/
 
 * The wiki pages and the homepage are a formatted content that deserves backup
   Since there are only few such pages, backup can be copy-paste. Given the
@@ -52,6 +53,8 @@ Additional notes about the SourceForge 2.0 tracker:
   yes, it deserves a backup.
   The information in those pages are however also in the files in the SVN repo,
   (in readme.txt for now).
+  Update: an export tool is now available from SF 2.0
+          see also http://sourceforge.net/p/forge/site-support/7207/
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
@@ -184,7 +187,8 @@ See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
 
 -superhuge lines do not display, more precisely the only part of the line
  that is displayed is what is before the insertion cursor
- This is Tk bug 1449858.
+ This is Tk bug 1449858, aka 2032 in Fossil!
+ http://sourceforge.net/p/tktoolkit/bugs/2032/
 
 -the encoding setting sometimes unexpectedly switches to utf-8. Can't reproduce.
 
@@ -634,6 +638,9 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
                   into how to set up a remote repository at SourceForge
                   in the Scipad project. Then, how to update this
                   structure automatically when releasing new Scipad versions?
+              (*) Also, this should be investigated as well for creation of
+                  a custom repository:
+                  http://hg.code.sf.net/p/myscitools/code/file/tip/atoms_scripts/atomsCreateIndex
      Scicoslab: the problem is to unzip the downloaded package.
               Tcl8.6 includes zlib. However with 8.5 or 8.4, one will have
               to rely on external zip tools installed on the host machine.
@@ -689,9 +696,6 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  but this should probably be done in the status bar and not in a tooltip,
  see proc showinfo_menu_file, showinfo_menu_wind
 
--make <MouseWheel> work when focus is in the entry widget of the incremental
- search toolbar, or when the find/replace dialog is open
-
 -upgrade tkdnd to 2.x - This is the advice of the author:
  "The main reason for updating is stability.
  TkDND 2.x tries to blend better with Tk, i.e. it does not create its own
@@ -717,24 +721,25 @@ http://gitweb.scilab.org/?p=scilab.git;a=commitdiff;h=b4632428214c737bd047d54808
 -consider distributing the http package with Scipad since at least version 2.0
  is needed and all Linux distributions do not provide it
 
--add a "Reformat" command that would reformat the selection to match either
- (saved preference) the Scipad window width or a number N of columns:
- consider the selection as being a single line, find the rightmost (but < N)
- position showing a blank, insert \n here, trim trailing and leading blanks,
- and repeat until running out of characters.
- Draw inspiration from Thunderbird
-
 -support cascade menues in proc concatmenues - would allow to have the sort
  menu in the context (right-click) menu, or the step-by-step menu when in
  debug mode
-
--show the number of matches when searching incrementally (and perhaps with the
- dialog as well)
 
 -allow for more than one line numbers type (scheme) to be displayed in the
  margin. implementation: up to 3 line numbers margins, with Options / Line
  numbers type allowing up to 3 checks instead of just one. Should order of
  the margins be adjustable? Probably not!
+
+-Ticket #15 at Scipad project page (SourceForge): support the docking system of
+ Scilab (available since Scilab 5.4.0)
+
+-proc escapespecialchars is probably a mistake. Check for removal and replace
+ escapespecialchars $str  by  [list $str]
+
+-Use the icons of the toolbar - at least - in front of menu items
+
+-When quitting with unsaved changes, propose to see these changes with respect
+ to the saved version of the file. Use an underlying diff tool .
 
 -------------------------------------------------------------------------------
 -------------------------- O L D  B U G S / W I S H E S -----------------------

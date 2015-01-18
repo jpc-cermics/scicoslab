@@ -183,6 +183,28 @@ if {1} {
     # set dumpchset [arrayval chset]
     # then, from Scilab, it's possible to:  TCL_EvalStr("arrayval chset","scipad")
 
+    proc dumpallvars {} {
+    # puts all visible variables in a file
+    # warning: hard link to the filename here!
+        uplevel #0 {
+            set FNTS "C:/Users/francois/Desktop/ALLVARS.txt"
+            set FNTSid [open "C:/Users/francois/Desktop/ALLVARS.txt" w]
+            set allvars [info vars]
+            foreach avar $allvars {
+                # skip variables from this very proc
+                if {$avar in [list FNTS FNTSid allvars avar]} {
+                    continue
+                }
+                # write in file, distinguishing variables and arrays
+                if {[catch {puts $FNTSid "$avar:\t\t\t[set $avar]"}] != 0} {
+                    # variable is array
+                    puts $FNTSid "Array $avar:\n[arrayval $avar]"
+                }
+            }
+            close $FNTSid
+            puts "[llength $allvars] variables or arrays written in file $FNTS"
+        }
+   }
 
     proc stacktrace {} {
     # return the calling stack in a string

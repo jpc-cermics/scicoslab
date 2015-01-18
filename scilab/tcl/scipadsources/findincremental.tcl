@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -101,6 +101,7 @@ proc showincremfindcontrols {} {
     bind $incfind.entry <Return>       {incsearchnext}
     bind $incfind.entry <Shift-Return> {incsearchprevious}
     bind $incfind.entry <Escape>       {closeincremfindcontrols}
+    bind $incfind.entry <MouseWheel>   {[gettextareacur] yview scroll [expr {-(%D/3)}] pixels}
 
     focusincsearchentry
 
@@ -173,11 +174,11 @@ proc launchnewincsearch {searchedstr} {
         after cancel $launchnewincsearch_command_id
 
         set launchnewincsearch_command_id \
-                [after 500 [list after 1 [list catch [list dolaunchnewincsearch [escapespecialchars $searchedstr] ] ] ]]
+                [after 500 [list after 1 [list catch [list dolaunchnewincsearch $searchedstr] ] ]]
 
     } else {
 
-        dolaunchnewincsearch [escapespecialchars $searchedstr]
+        dolaunchnewincsearch $searchedstr
 
     }
 
@@ -216,9 +217,39 @@ proc incsearchprevious {} {
         showincremfindcontrols
     }
 
-    focusincsearchentry
+    # use the selection, if there is one, as preset search term
+    set ta [gettextareacur]
+    set selindices [gettaselind $ta single]
 
-    incsearchfindit $incsearchstring "backwards"
+    if {$selindices != ""} {
+
+        foreach {sta sto} $selindices {}
+        set incsearchstring [$ta get $sta $sto]
+        $ta tag remove sel 1.0 end
+        # launching proc incsearchfindit not to be done, it will
+        # automatically trigger by changing $incsearchstring
+        # because the entry field has -textvariable incsearchstring
+        # and -validate key -validatecommand "launchnewincsearch %P"
+
+        # <TODO>: There is a problem here!
+        #         Select some text, then Shift-F3: the search is
+        #         run _forwards_ instead of backwards
+        #         This is because, as per above comment, proc
+        #         launchnewincsearch is run, which eventually runs 
+        #         incsearchfindit $searchedstr "forwards"
+        #         Further Shift-F3 however do not go through this
+        #         path and are OK.
+        #         For the moment this is an acceptable drawback in
+        #         regard of the benefit of having the selection
+        #         used as search term
+
+    } else {
+
+        incsearchfindit $incsearchstring "backwards"
+
+    }
+
+    focusincsearchentry
 }
 
 proc incsearchnext {} {
@@ -232,9 +263,27 @@ proc incsearchnext {} {
         showincremfindcontrols
     }
 
-    focusincsearchentry
+    # use the selection, if there is one, as preset search term
+    set ta [gettextareacur]
+    set selindices [gettaselind $ta single]
 
-    incsearchfindit $incsearchstring "forwards"
+    if {$selindices != ""} {
+
+        foreach {sta sto} $selindices {}
+        set incsearchstring [$ta get $sta $sto]
+        $ta tag remove sel 1.0 end
+        # launching proc incsearchfindit not to be done, it will
+        # automatically trigger by changing $incsearchstring
+        # because the entry field has -textvariable incsearchstring
+        # and -validate key -validatecommand "launchnewincsearch %P"
+
+    } else {
+
+        incsearchfindit $incsearchstring "forwards"
+
+    }
+
+    focusincsearchentry
 }
 
 proc incsearchfindit {tosearchfor dir} {
@@ -259,6 +308,9 @@ proc incsearchfindit {tosearchfor dir} {
     set findres [findit thiswidgetdoesnotexist $pad false $ta \
                         $tosearchfor $incmatchcase "standard" \
                         false $incwholeword [list ] $dir]
+
+    set totalnumberofmatches [expr {[llength [$ta tag ranges anyfoundtext]] / 2}]
+    showinfo "$totalnumberofmatches [mc "matches found"]"
 
     if {$findres ne "nomatchatall"} {
         # there was a match

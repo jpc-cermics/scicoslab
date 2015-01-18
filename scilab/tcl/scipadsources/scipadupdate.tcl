@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -204,7 +204,8 @@ proc periodiccheckfornewerscipadversion {} {
     set nowsecs [clock seconds]
     set recheckinterval "smallest"
 
-    if {[expr {$nowsecs - $scipadupdatelasttimecheckedsecs}] > [timeintervalsecs $scipadupdatecheckinterval]} {
+    if {[expr {$nowsecs - $scipadupdatelasttimecheckedsecs}] > [timeintervalsecs $scipadupdatecheckinterval] && \
+        $scipadupdatecheckinterval ne "never"} {
 
         # elapsed time since last check is large enough to allow for a new check
 
@@ -220,7 +221,7 @@ proc periodiccheckfornewerscipadversion {} {
             # check interval must be longer than the minimum, in order to avoid
             # an apparent freeze of Scipad every [timeintervalsecs "smallest"]
             # (which is a minute)
-            # note that ::httep::geturl may take a few seconds even with the
+            # note that ::http::geturl may take a few seconds even with the
             # -command option: it will not return immediately when there is an
             # error such as  "couldn't open socket: no such device or address"
             scan $timeittakes "%d %s" timeittakesms dropthis

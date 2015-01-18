@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -26,17 +26,43 @@
 
 proc showinfo {message} {
 # Temporarily display a string in the message area
-    global pad
+
+    global pad global showinfocurrentid
+
+    if {![info exist showinfocurrentid]} {
+        set showinfocurrentid 0
+    }
+    incr showinfocurrentid
+
     $pad.statusmes configure -state normal
-    $pad.statusmes configure -text " "
     $pad.statusmes configure -text "$message"
-    after 5000 catch delinfo
+
+    after 5000 "delinfo $showinfocurrentid"
 }
 
-proc delinfo {} {
-    global pad
-    $pad.statusmes configure -state normal
-    $pad.statusmes configure -text " " 
+proc delinfo {{infoid 0}} {
+# Delete the message area
+# Deletion can be forced by sending just delinfo 0
+# (or even just delinfo)
+# Otherwise, deletion will only happen if no more recent
+# message has been displayed since message with id $infoid
+# got displayed - this avoids deletions of successive
+# messages happening too early, for instance (display
+# duration being 5s, as set in proc showinfo):
+#    00:00 - showinfo "hello"
+#    00:04 - showinfo "world"
+#    00:05 --> the message area would otherwise be
+#              deleted after only just one second by
+#              the delinfo scheduled 5s after display
+#              of "hello"
+
+    global pad showinfocurrentid
+
+    if {$infoid == $showinfocurrentid ||
+        $infoid == 0} {
+        $pad.statusmes configure -state normal
+        $pad.statusmes configure -text " " 
+    }
 }
 
 proc keyposn {textarea} {

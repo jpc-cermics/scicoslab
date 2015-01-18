@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -67,7 +67,7 @@ set listofpref "$colorpref wordWrap \
        maintoolbarvisibleflag maintoolbarsmalliconsflag \
        autodetectproxy forcedproxyhost forcedproxyport \
        proxyauthentication rememberauthentication \
-       findresultsinnewwindow"
+       fileglobpat initdir findresultsinnewwindow layoutstartdir"
 
 # those are the preferences which are going to be saved (unconditionally, i.e. always)
 # as lists
@@ -137,6 +137,7 @@ set proxyauthentication false
 set geturlauthheaders [list ]  ; # the base64-encoded thing may be saved in the preferences file
 set rememberauthentication false
 set findresultsinnewwindow true
+unset -nocomplain layoutstartdir  ; # no default value for this variable
 
 # End of saved preferences
 ##########################################################################

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -68,7 +68,7 @@ proc closeallreallyall {} {
         # the user clicked cancel during the questions asking
         # about saving the modified textareas
         # --> don't save or close anything
-        return
+        return "aborted"
 
     } else {
         # close all ta, save those asked by the user
@@ -77,6 +77,7 @@ proc closeallreallyall {} {
         set exitwhenlastclosed false
         closelistofta $listoftatoclose $listoftatosave
         set exitwhenlastclosed $exitwhenlastclosed_saved
+        return "allwereclosed"
     }
 }
 

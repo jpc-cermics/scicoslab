@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -401,6 +401,9 @@ proc findtextdialog {typ} {
                            }
                          }
 
+    # make mouse wheel work in the text area with the find/replace dialog
+    bind $find <MouseWheel> {[gettextareacur] yview scroll [expr {-(%D/3)}] pixels}
+
     setwingeom $find
     wm deiconify $find
 
@@ -771,8 +774,7 @@ proc multiplefilesfindreplace {w frit} {
         }
     }
 
-    # escape the characters that have a meaning in a Tcl string or a regexp
-    set tosearchfor [escapespecialchars $SearchString]
+    set tosearchfor $SearchString
 
     # check if the regexp given or constructed is valid
     if {$regexpcase == "regexp" && ![isregexpstringvalid $tosearchfor $pw]} {
@@ -980,8 +982,7 @@ proc multiplefilesreplaceall {w} {
         return
     }
 
-    # escape the characters that have a meaning in a Tcl string or a regexp
-    set tosearchfor [escapespecialchars $SearchString]
+    set tosearchfor $SearchString
 
     # check if the regexp given or constructed is valid
     if {$regexpcase == "regexp" && ![isregexpstringvalid $tosearchfor $pw]} {
@@ -1076,27 +1077,6 @@ proc setparentwname {w} {
     return $pw
 }
 
-proc escapespecialchars {str} {
-# escape certain special characters that have a meaning in a Tcl string,
-# or in a regexp
-# these chars are \ " $ [ ] ?
-# use of this proc:
-#    - find/replace strings
-#    - watched variable names (debugger)
-#    - Scilab function arguments in the configure box (debugger)
-#    - variable names detection (for colorization and completion)
-# note: braces {} are not dealt with in this proc because:
-#    - they can be found or replaced without escaping
-#    - they can't be part of Scilab variables names
-    set str [string map {"\\" "\\\\"} $str]
-    set str [string map {"\"" "\\\""} $str]
-    set str [string map {"\$" "\\\$"} $str]
-    set str [string map {"\[" "\\\["} $str]
-    set str [string map {"\]" "\\\]"} $str]
-    set str [string map {"\?" "\\\?"} $str]
-    return $str
-}
-
 proc isregexpstringvalid {tosearchfor pw} {
 # possible errors in regexp compilation are detected at this point
 # this can happen easily since the user can enter any expression and
@@ -1105,7 +1085,7 @@ proc isregexpstringvalid {tosearchfor pw} {
     # attempt to regexp search
     # what is inside the catch{} should be identical (i.e. the eval is needed)
     # to the line actually performing the search in proc doonesearch
-    if {[catch { eval "[gettextareacur] search -regexp -- \"$tosearchfor\" 1.0 end" } ]} {
+    if {[catch { eval [concat "[gettextareacur] search -regexp --" [list $tosearchfor] " 1.0 end" ] } ]} {
         tk_messageBox -message \
             [mc "The string to regexp search for cannot be compiled by Tcl.\nCheck again, maybe certain characters should be escaped."] \
             -parent $pw -title [mc "Find"] -icon error
@@ -1158,6 +1138,7 @@ proc regexpsforfind {} {
         {?} [mc "Zero or one"] \
         {[]} [mc "Any one character in the set"] \
         {[^]} [mc "Any one character not in the set"] \
+        {()} [mc "Subexpression"] \
         {|} [mc "Or"] \
         {^} [mc "Beginning of line"] \
         {$} [mc "End of line"] \
@@ -1184,6 +1165,9 @@ proc regexpsforreplace {} {
     return [list \
         {\n} [mc "Newline"] \
         {\t} [mc "Tab"] \
+        {\1} [mc "1st parenthesized subexpression"] \
+        {\2} [mc "2nd parenthesized subexpression"] \
+        {\3} [mc "3rd parenthesized subexpression"] \
     ]
 }
 

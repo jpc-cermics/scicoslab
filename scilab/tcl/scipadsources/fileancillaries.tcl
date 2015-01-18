@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -54,8 +54,27 @@ proc knowntypes {} {
                       "{\"$cosfiles\"" "{*.cosf}}" \
                       "{\"$xmlfiles\"" "{*.xml *.xsd *.dtd}}" \
                       "{\"$modfiles\"" "{*.mo}}" \
-                      "{\"$allfiles\"" "{*.* *}}" ]
+                      [knowntypes_layoutfiles] \
+                      [knowntypes_allfiles] ]
     return $types
+}
+
+proc knowntypes_layoutfiles_or_allfiles {} {
+    set types [concat [knowntypes_layoutfiles] \
+                      [knowntypes_allfiles] ]
+    return $types
+}
+
+proc knowntypes_layoutfiles {} {
+    set layfiles [mc "Layout files"]
+    set type [concat "{\"$layfiles\"" "{*.lay}}" ]
+    return $type
+}
+
+proc knowntypes_allfiles {} {
+    set allfiles [mc "All files"]
+    set type [concat "{\"$allfiles\"" "{*.* *}}" ]
+    return $type
 }
 
 proc knownextensions {} {

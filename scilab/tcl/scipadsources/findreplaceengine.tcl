@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -293,8 +293,8 @@ proc replaceit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword ta
     $textarea see $mepos
     $textarea see $mpos
     set sepflag [startatomicedit $textarea]
+    set replacestr [compilespecialreplacechars $replacestr $tosearchfor [$textarea get $mpos $mepos] $reg]
     $textarea delete $mpos $mepos
-    set replacestr [compilespecialreplacechars $replacestr]
     # the test on replacestr shouldn't be needed and is only here to
     # work around Tk bug 1275237 (still unfixed in Tk8.4.15 and Tk 8.5a6)
     if {$replacestr != ""} {
@@ -526,14 +526,15 @@ proc doonesearch {textarea sta sto str dir cas reg whword listoftags} {
         lappend optlist -strictlimits
     }
 
-    # quotes around $str are mandatory to find strings that include spaces
-    set MatchPos [ eval "$textarea search $optlist -- \"$str\" $sta $sto" ]
+    # [list ] around $str is mandatory to find strings that include spaces,
+    # or strings containing characters that have a meaning in a Tcl string
+    set MatchPos [ eval [concat "$textarea search $optlist --" [list $str] "$sta $sto" ] ]
 
     if {$MatchPos != ""} {
         # check if the match found satisfies the required constraints
         while {![arefindconstraintssatisfied $whword $listoftags $textarea $MatchPos $MatchLength]} {
             set sta [$textarea index "$MatchPos + $MatchLength c"]
-            set MatchPos [ eval "$textarea search $optlist -- \"$str\" $sta $sto" ]
+            set MatchPos [ eval [concat "$textarea search $optlist --" [list $str] "$sta $sto" ] ]
             if {$MatchPos == ""} {
                 # no match candidates left
                 break
@@ -1013,17 +1014,44 @@ proc removeallfindreplacetags {} {
     }
 }
 
-proc compilespecialreplacechars {replstr} {
-# replace escaped characters in $replstr by their actually corresponding
-# characters, e.g. the 2-letter substring \n is replaced by a single newline
-# character
-# test case:    compilespecialreplacechars {ab\ncd\n\nfgh\t\tijk}
+proc compilespecialreplacechars {replstr searchstr matchingtext regexpsearch} {
+# for regexp replacements, manage the "n'th parenthesized subexpression"
+# case (see help regsub)
+# in addition, regexp or standard replacements, replace escaped characters
+# in $replstr by their actually corresponding characters, e.g. the 2-letter
+# substring \n is replaced by a single newline character
+# test cases:
+#   standard replacement, with special characters \n and \t:
+#       compilespecialreplacechars {ab\ncd\n\nfgh\t\tij\k} "" "" "standard"
+#               --> returns:  "ab
+#                              cd
+#
+#                              fgh		ij\k"
+#   regexp replacement, with n'th parenthesized subexpression substitution:
+#       compilespecialreplacechars {\1ico is better} {tex(mex) I like} "texmex I like" "regexp"
+#               --> returns:  "mexico is better"
+#       compilespecialreplacechars {\1 \3 \2} {a(b(cd)e(f)g)h} "abcdefgh" "regexp"
+#               --> returns:  "bcdefg f cd"
+#   both at the same time:
+#       compilespecialreplacechars {Wow!\n\1ico is\t\tbetter} {tex(mex) I like} "texmex I like" "regexp"
+#               --> returns:  "Wow!
+#                              mexico is		better"
+
     global specialreplchars
     if {$specialreplchars} {
+        if {$regexpsearch eq "regexp"} {
+            set replstr [regsub -all -- $searchstr $matchingtext $replstr]
+        }
+        # at this point there is no longer any \1, \2 ... in $replstr
+        # except in case these are vanilla strings to use for replace
+        # in the standard i.e. non-regexp case
+        # in this case however they shall not be substituted
         foreach {pat droppedname} [regexpsforreplace] {
-            set key $pat
-            set value [subst -nocommands -novariables $pat]
-            set replstr [string map [list $key $value] $replstr]
+            if {![string match {\\[0-9]} $pat]} {
+                set key $pat
+                set value [subst -nocommands -novariables $pat]
+                set replstr [string map [list $key $value] $replstr]
+            }
         }
     }
     return $replstr

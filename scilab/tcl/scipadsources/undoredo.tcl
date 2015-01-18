@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -252,7 +252,7 @@ proc resetmodified {textarea {clearstacks "keepundoredostacks"}} {
     # the modified flag is also common to all peers
     $textarea edit modified false
 
-    foreach ta [getpeerlist $textarea] {
+    foreach ta [getfullpeerset $textarea] {
         if {$clearstacks == "clearundoredostacks"} {
             set listoffile("$ta",undostackdepth) 0
             set listoffile("$ta",redostackdepth) 0

@@ -146,9 +146,9 @@ function scipad(varargin)
         // when making the release for Scicoslab
         // Warning: don't change even a space here, or change
         //          makeScipadReleases.tcl accordingly
-        ScipadVerString   = "8.72";
+        ScipadVerString   = "8.73";
         ScipadVer_major   = "8";
-        ScipadVer_minor   = "72";
+        ScipadVer_minor   = "73";
         ScipadVer_details = "{}";
     end
 

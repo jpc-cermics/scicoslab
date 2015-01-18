@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the
 #  individual authors, listed in the header of each file
@@ -1499,6 +1499,7 @@ proc schememenus {textarea} {
         # Scilab language scheme
         # enable "Load into scilab" entries
         $pad.filemenu.exec entryconfigure $MenuEntryId($pad.filemenu.exec.[mcra "&Load into Scilab"]) -state normal
+        $pad.filemenu.exec entryconfigure $MenuEntryId($pad.filemenu.exec.[mcra "Load into Scilab (to &cursor)"]) -state normal
         $pad.filemenu.exec entryconfigure $MenuEntryId($pad.filemenu.exec.[mcra "Load &all into Scilab"]) -state normal
         # restore bindings
         bindenable $pad execfile
@@ -1513,6 +1514,7 @@ proc schememenus {textarea} {
         # language scheme is xml or modelica or none
         # disable "Load into scilab" entries
         $pad.filemenu.exec entryconfigure $MenuEntryId($pad.filemenu.exec.[mcra "&Load into Scilab"]) -state disabled
+        $pad.filemenu.exec entryconfigure $MenuEntryId($pad.filemenu.exec.[mcra "Load into Scilab (to &cursor)"]) -state disabled
         $pad.filemenu.exec entryconfigure $MenuEntryId($pad.filemenu.exec.[mcra "Load &all into Scilab"]) -state disabled
         # remove bindings
         binddisable $pad execfile

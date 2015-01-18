@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -134,7 +134,7 @@ proc findinfiles {tosearchfor cas reg whword initdir globpat recursesearchindir 
 
 proc getallfilenames {searchID initdir globpat recursesearch} {
 # return all the file names matching $globpat in directory $initdir
-    global tcl_platform pausesearchflag cancelsearchflag
+    global pausesearchflag cancelsearchflag
     global searchhiddenfiles openerrorfiles
 
     set fnames {}
@@ -375,12 +375,7 @@ proc displaymatchresultswin {searchID} {
         # prevent from closing using the upper right cross
         wm protocol $matchres($searchID) WM_DELETE_WINDOW {#}
         wm resizable $matchres($searchID) 1 1
-        set myx 0
-        set myw [winfo screenwidth $pad]
-        set myh [expr {[winfo screenheight $pad] / 5}]
-        set myy [expr {[winfo screenheight $pad] * 2/3}]
-        wm geometry $matchres($searchID) "=$myw\x$myh+$myx+$myy"
-
+ 
         # this is for the text results area and the scrollbars
         frame $matchres($searchID).f1
 
@@ -456,13 +451,27 @@ proc displaymatchresultswin {searchID} {
         $matchres($searchID).f1.resarea tag raise curfoundtext anyfoundtext
         bind $matchres($searchID).f1.resarea <Double-Button-1>                          "openpointedmatch $searchID %W %x %y ; break"
         bind $matchres($searchID).f1.resarea <<Modified>> {break}
+        bind $matchres($searchID).f1.resarea <Control-c>                                "copytextfrommatchreswin %W"
+
         # prevent unwanted Text class bindings from triggering
         bind $matchres($searchID).f1.resarea <Button-3> {break}
         bind $matchres($searchID).f1.resarea <Shift-Button-3> {break}
         bind $matchres($searchID).f1.resarea <Control-Button-3> {break}
         bind $matchres($searchID).f1.resarea <ButtonRelease-2> {break}
+        bind $matchres($searchID).f1.resarea <KeyPress> {break}
 
         wm deiconify $matchres($searchID)
+
+        # place the results window on screen, taking window decoration into
+        # account so as to prevent the window from leaking on the neighbour
+        # screen
+        set myx 0
+        set myw [winfo screenwidth $pad]
+        set myh [expr {[winfo screenheight $pad] / 5}]
+        set myy [expr {[winfo screenheight $pad] * 2/3}]
+        wm geometry $matchres($searchID) "=$myw\x$myh+$myx+$myy"
+        update
+        wm geometry $matchres($searchID) [totalGeometryInv $matchres($searchID) $myw $myh $myx $myy]
     }
 }
 
@@ -758,4 +767,10 @@ proc openallmatchingfiles {searchID} {
             }
         }
     }
+}
+
+proc copytextfrommatchreswin {w} {
+# copy the selected text from the match results window and place it in the clipboard
+    foreach {sta sto} [$w tag ranges sel] {}
+    sendtoclipboard $w [$w get $sta $sto]
 }

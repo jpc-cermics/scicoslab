@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2009 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -1413,6 +1413,26 @@ proc updatebptcomplexityindicators_bp {{NbBreakpointedMacros -1} {NbBreakpoints 
         SetProgress $totbptsindic $NbBreakpoints $ScilabCodeMaxBreakpoints [mc "Breakpoints"] {0.6 0.8}
         SetProgress $bptfunsindic $NbBreakpointedMacros $ScilabCodeMaxBreakpointedMacros [mc "Breakpointed functions"] {0.6 0.8}
     }
+}
+
+proc escapespecialchars {str} {
+# escape certain special characters that have a meaning in a Tcl string,
+# or in a regexp
+# these chars are \ " $ [ ] ?
+# use of this proc:
+#    - watched variable names (debugger)
+#    - Scilab function arguments in the configure box (debugger)
+#    - variable names detection (for colorization and completion)
+# note: braces {} are not dealt with in this proc because:
+#    - they can be found or replaced without escaping
+#    - they can't be part of Scilab variables names
+    set str [string map {"\\" "\\\\"} $str]
+    set str [string map {"\"" "\\\""} $str]
+    set str [string map {"\$" "\\\$"} $str]
+    set str [string map {"\[" "\\\["} $str]
+    set str [string map {"\]" "\\\]"} $str]
+    set str [string map {"\?" "\\\?"} $str]
+    return $str
 }
 
 proc duplicatechars {st ch} {

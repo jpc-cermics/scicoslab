@@ -1,6 +1,45 @@
-Francois VOGEL, 26/03/14
+Francois VOGEL, 18/01/15
   * Automatic conversion to the ScicosLab environment
-  * version --> 8.72-Scicoslab
+  * version --> 8.73-Scicoslab
+
+Francois VOGEL, 06/01/15
+ * Added new features:
+    . Save and restore layouts (arrangement, position and size of the tiles
+      in the Scipad window)
+    . Join selected lines
+    . Reformat selected lines (arrange text as lines with fixed line width),
+      with possibility of inserting leading and trailing strings - A preview
+      window shows what will be obtained
+ * Improved features and usability of find/replace:
+    . Made replace support n'th parenthesized subexpression substitution
+    . Added display of the number of matches found during incremental search
+    . Incremental find dialog uses the selection (if any) as preset search
+      term
+    . Made mouse wheel (scrolling) work when the incremental search toolbar
+      or the find/replace dialog is open
+    . Fixed bug when searching for strings containing Tcl special characters
+      such as [
+    . Fixed bug when trying typing text in the results window of search in
+      files
+    . Fixed size of the results window of find in files
+    . Fixed incorrect buffer switching when opening a find in files match
+      result
+    . Find in files remembers the file glob pattern to search and the initial
+      directory across Scipad sessions
+    . Selected text in the results window of search in file can be copied
+ * Shift-Button-2 on a pane title switches to a buffer backwards in the list
+   of hidden buffers
+ * Better management of the message area at the bottom of the Scipad window
+ * Fixed short Scipad hang during startup on a fresh Scipad installation
+   that never saw an Internet connection, and with "never" selected as
+   frequency for checking for updates
+ * Fixed bug when clicking on the empty item of the Goto line combobox for
+   line in function
+ * Fixed centering of Scipad child windows
+ * Fixed greying of Execute menu items after switching schemes
+ * Fixed missing clearing of the undo/redo stack for all peers when reverting
+   a file to its saved version
+ * version --> 8.73
 
 Francois VOGEL, 18/02/14
  * Added sort command (for strings or real numbers, ascending or descending)

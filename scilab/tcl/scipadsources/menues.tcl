@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -184,6 +184,13 @@ proc createmenues {} {
                      -command \"sortselection -real -increasing\" "
             eval "$pad.filemenu.edit.sort.reals add command [me "Descending"] \
                      -command \"sortselection -real -decreasing\" "
+    $pad.filemenu.edit add separator
+    eval "$pad.filemenu.edit add command [me "Join selected lines"] \
+               [ca joinlinesnotspacetrim]"
+    eval "$pad.filemenu.edit add command [me "Join selected lines (trim spaces)"] \
+               [ca joinlineswithspacetrim]"
+    eval "$pad.filemenu.edit add command [me "Reformat selected lines..."] \
+               [ca reformatlinesdialog]"
 
     #search menu
     menu $pad.filemenu.search -tearoff 1
@@ -665,8 +672,6 @@ proc createmenues {} {
     # windows menu
     menu $pad.filemenu.wind -tearoff 1 -title [mc "Opened Files"]
     eval "$pad.filemenu add cascade [me "&Windows"] -menu $pad.filemenu.wind "
-# the bindings for the next 3 items need to invoke the item itself instead
-# of a proc -- therefore we leave them hardwired
     eval "$pad.filemenu.wind add command [me "&Maximize"] \
             [ca {maximizebuffer}] "
     eval "$pad.filemenu.wind add command [me "&Split"] \
@@ -698,6 +703,14 @@ proc createmenues {} {
                [ca {switchbuffersinpane "current" "backward"}] "
     eval "$pad.filemenu.wind add command [me "Show next hidden buffer in the current tile"] \
                [ca {switchbuffersinpane "current" "forward"}] "
+    $pad.filemenu.wind add separator
+    # layouts sub-menu
+    menu $pad.filemenu.wind.layouts -tearoff 0
+    eval "$pad.filemenu.wind add cascade [me "La&youts"] -menu $pad.filemenu.wind.layouts "
+        eval "$pad.filemenu.wind.layouts add command [me "&Load layout..."] \
+            [ca {openlayout}] "
+        eval "$pad.filemenu.wind.layouts add command [me "&Save layout as..."] \
+            [ca {savelayoutas}] "
     $pad.filemenu.wind add separator
     set FirstBufferNameInWindowsMenu [expr {[$pad.filemenu.wind index last] + 1}]
     foreach ta $listoftextarea {

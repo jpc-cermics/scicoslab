@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -216,29 +216,4 @@ proc getuseranswerstoasksaveconfirm {listoftatocheck quittype} {
 
     showtext $curta
     return $listoftatosave
-}
-
-proc savelayoutstructureatendofprevsession {} {
-# this proc updates the layout structure currently open in Scipad
-# this list is a saved preference that will be later used to restore
-# the state of Scipad when the next session will be started
-# note that the decision of saving the layout structure does not depend
-# on the variable loadpreviouslyopenedfilesonstartup, it is always done
-
-    global layoutstructureatendofprevsession
-    set layoutstructureatendofprevsession [getlayoutstructure]
-}
-
-proc restorelayoutstructureatendofprevsession {} {
-# open the files that were opened when the previous Scipad session was closed
-# a warning is triggered in case a file cannot be found
-
-    global loadpreviouslyopenedfilesonstartup
-    global layoutstructureatendofprevsession
-
-    if {!$loadpreviouslyopenedfilesonstartup} {
-        return
-    } else {
-        restorelayoutstructure $layoutstructureatendofprevsession
-    }
 }

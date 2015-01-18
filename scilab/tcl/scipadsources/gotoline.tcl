@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -194,11 +194,11 @@ proc updatefuntogotowithselectedfunincombo {comboname selectedvalue} {
         # package when user selected the empty item in the listbox)
         #   - do this generically: use stringifyfunid instead of
         #     just $comboname configure -value $unklabel
-        #   - switch -command option off before changing the value of the
-        #     combobox, otherwise it triggers another evaluation of the
-        #     present proc and this is an infinite loop!
+        #   - switch -commandstate option off before changing the value
+        #     of the combobox, otherwise it triggers another evaluation
+        #     of the present proc and this is an infinite loop!
         $comboname configure -commandstate disabled
-        $comboname configure -value [stringifyfunid $thefuntogoto]
+        $comboname configure -value [stringifyfunid $funtogoto]
         $comboname configure -commandstate normal
     } else {
         # normal case, when the user selects an item in the listbox of the combobox

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -212,6 +212,8 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
                                               $pad.filemenu.wind invoke 1"
     bind $tapwfr.topbar             <Button-2>        {switchbuffersinpane %W "forward"}
     bind $tapwfr.panetitle          <Button-2>        {switchbuffersinpane %W "forward"}
+    bind $tapwfr.topbar             <Shift-Button-2>  {switchbuffersinpane %W "backward"}
+    bind $tapwfr.panetitle          <Shift-Button-2>  {switchbuffersinpane %W "backward"}
     bind $tapwfr.topbar             <Button-3>        {showpopup_tiletitle %W}
     bind $tapwfr.panetitle          <Button-3>        {showpopup_tiletitle %W}
     bind $tapwfr.panetitle          <Enter> "update_bubble_panetitle enter %W \[winfo pointerxy $pad\] $textarea"
@@ -1579,8 +1581,12 @@ proc restorelayoutstructure {struct} {
 # parse the layout structure $struct and recreate it
 # assert: Scipad has just been launched, and only has
 #         the empty initial textarea
+#         OR
+#         there is only a single empty textarea open,
+#         which is the case for instance after a call
+#         to closeallreallyall
 
-    global Tk85 pad restorelayoutrunning
+    global Tk85 pad restorelayoutrunning closeinitialbufferallowed
 
     set restorelayoutrunning true
 
@@ -1596,11 +1602,16 @@ proc restorelayoutstructure {struct} {
     # a temporary textarea is used for packing all the files
     # this textarea always corresponds to the first pane of the root ($pad.pw0) panedwindow
     if {$therearehiddenta || $therearevisibleta} {
-        # note that closure of the initial empty textarea is done here
+        # owing to code genericity, the temporary "sandboxta" in which everything
+        # is rebuilt must not be the initial empty textarea with its special
+        # auto-close feature
+        # therefore, closure of the initial empty textarea is done here
         # which is wanted because it has to be controlled (as opposed
         # to left to the first openfile encountered in the process
         # that follows)
-        filesetasnew "NoRestoreLayoutRunningCheck"
+        if {$closeinitialbufferallowed} {
+            filesetasnew "NoRestoreLayoutRunningCheck"
+        }
         set sandboxta [gettextareacur]
     }
 
@@ -1771,6 +1782,28 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
     panedwindow $pwname -orient $orientat -opaqueresize true
     $parentpwname add $pwname
     $parentpwname paneconfigure $pwname -minsize [expr {$textfontsize * 2}]
+
+    # tricky: this is needed to have a very small first pane of the main
+    # panedwindow so that the second pane that was added two lines above
+    # has the largest possible room, which in turn results in placing
+    # sashes correctly (at the end of the present proc) with no "clamping"
+    # issue resulting in wrong sashes positions in some cases
+    # this problem was seen in the following case:
+    # . layout file (test.lay):
+    #   {hidden {tainfo {C:/Users/francois/Documents/Development/Divers bazar/runtcltkcomp-fossil debug.bat} cp1252 3.27 {}} {tainfo {C:/Users/francois/Documents/Development/Documents Scilab/Compilation/Compilation scicoslab cygwin+mingw/Compil scicoslab.txt} cp1252 23.10 {}}} {visible {vertical {{tainfo C:/Users/francois/Documents/Development/scipad-svn/trunk/tools/installScipadInScilab5.sce cp1252 7.26 {}} {horizontal {{tainfo {C:/Users/francois/Documents/Development/Divers bazar/Tk workflow with fossil.txt} cp1252 1.0 {}} {tainfo C:/Users/francois/Documents/Development/scipad-svn/trunk/src/readme.txt cp1252 4.6 {}}} {{0.09932885906040269 1}}}} {{1 0.9202551834130781}}}}
+    # . load this layout from Scipad: OK
+    # . load again the same layout from Scipad: sashes position wrong
+    # . again: OK
+    # . again: sashes position wrong
+    # . ...and so on, it was OK once over two tries
+    # the three lines below fix this issue
+    if {$parentpwname eq "$pad.pw0"} {
+        $parentpwname sash place 0 0 0
+    }
+    # <TODO>: a better fix for this issue would be to restore sashes position
+    #         after full reconstruction of the panedwindow tree, instead of
+    #         restoring the sashes positions after reconstruction of each nested
+    #         level
 
     set couldopenatleastonefile false
 

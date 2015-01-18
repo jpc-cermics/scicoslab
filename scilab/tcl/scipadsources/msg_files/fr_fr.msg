@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -53,6 +53,9 @@
 ::msgcat::mcset fr_fr "No action taken" "Aucun changement effectué"
 ::msgcat::mcset fr_fr "replacements done" "remplacements effectués"
 ::msgcat::mcset fr_fr "Error message:" "Message d'erreur :"
+::msgcat::mcset fr_fr "Open file" "Ouvrir fichier"
+::msgcat::mcset fr_fr "Save as" "Enregistrer sous"
+::msgcat::mcset fr_fr "matches found" "correspondances trouvées"
 
 
 # colorize.tcl
@@ -315,7 +318,6 @@
                     empty file with the same name?" \
                    "n'existe plus. Voulez-vous créer un nouveau fichier\
                     portant ce nom ?"
-::msgcat::mcset fr_fr "Open file" "Ouvrir fichier"
 #::msgcat::mcset fr_fr "The file" "Le fichier" ;# defined in the "commons" section
     ::msgcat::mcset fr_fr "is already opened! Save the current opened file to another name and reopen it from disk!" "est déjà ouvert! Sauvez-le sous un autre nom et rouvrez-le à partir du disque !"
 ::msgcat::mcset fr_fr "File" "Fichier"
@@ -349,7 +351,6 @@
                       "Attention, au moment de la sauvegarde les fins de ligne seront remplacées par le caractère"
 ::msgcat::mcset fr_fr "line endings unless you change this in the Options menu." \
                       "à moins que ce choix soit modifié dans le menu Options."
-::msgcat::mcset fr_fr "Save as" "Enregistrer sous"
 ::msgcat::mcset fr_fr "Scilab files" "Fichiers Scilab"
 ::msgcat::mcset fr_fr "Scicos files" "Fichiers Scicos"
 ::msgcat::mcset fr_fr "XML files" "Fichiers XML"
@@ -427,6 +428,7 @@
 ::msgcat::mcset fr_fr "Zero or one" "Zéro ou un"
 ::msgcat::mcset fr_fr "Any one character in the set" "Un caractère quelconque de l'ensemble"
 ::msgcat::mcset fr_fr "Any one character not in the set" "Un caractère quelconque hors de l'ensemble"
+::msgcat::mcset fr_fr "Subexpression" "Sous-expression"
 ::msgcat::mcset fr_fr "Or" "Ou"
 ::msgcat::mcset fr_fr "Beginning of line" "Début de ligne"
 ::msgcat::mcset fr_fr "End of line" "Fin de ligne"
@@ -443,6 +445,9 @@
 ::msgcat::mcset fr_fr "A Scilab continued line (with dots)" "Une ligne continuée Scilab (avec points de suite)"
 ::msgcat::mcset fr_fr "Newline" "Retour chariot"
 ::msgcat::mcset fr_fr "Tab" "Tabulation"
+::msgcat::mcset fr_fr "1st parenthesized subexpression" "1ère sous-expression entre parenthèses"
+::msgcat::mcset fr_fr "2nd parenthesized subexpression" "2ème sous-expression entre parenthèses"
+::msgcat::mcset fr_fr "3rd parenthesized subexpression" "3ème sous-expression entre parenthèses"
 
 
 # findinfiles.tcl
@@ -466,7 +471,6 @@
 #::msgcat::mcset fr_fr "Ignored files" "Fichiers ignorés" ;# defined in the "commons" section
 ::msgcat::mcset fr_fr "Searching in file:" "Recherche dans :"
 ::msgcat::mcset fr_fr "End of file search:" "Fin de la recherche:"
-::msgcat::mcset fr_fr "matches found" "correspondances trouvées"
 ::msgcat::mcset fr_fr "searched files" "fichiers examinés"
 ::msgcat::mcset fr_fr "Constructing file list:" "Construction de la liste des fichiers:"
 ::msgcat::mcset fr_fr "&Previous" "&Précédent"
@@ -604,6 +608,15 @@
 ::msgcat::mcset fr_fr "Code editing is not allowed during debug!" "Impossible de modifier le code durant le débug !"
 
 
+# layouts.tcl
+::msgcat::mcset fr_fr "Unrecoverable error encountered while parsing the file." "Erreur irrécupérable lors de l'analyse du contenu du fichier."
+::msgcat::mcset fr_fr "Either the file is corrupted, or this is not a layout file at all." "Soit le fichier est corrompu, soit il ne contient pas d'informations d'agencement des vues."
+::msgcat::mcset fr_fr "Scipad will now exit." "Scipad va maintenant se fermer."
+::msgcat::mcset fr_fr "Unrecoverable error" "Erreur irrécupérable"
+::msgcat::mcset fr_fr "Error while reading the layout file" "Erreur à la lecture des informations d'agencement"
+::msgcat::mcset fr_fr "Saved successfully!" "Enregistré avec succès !"
+
+
 # menues.tcl
 ::msgcat::mcset fr_fr "&File" "&Fichier"
 ::msgcat::mcset fr_fr "&Edit" "&Edition"
@@ -673,6 +686,9 @@
         ::msgcat::mcset fr_fr "As real numbers" "Comme des nombres réels"
             ::msgcat::mcset fr_fr "Ascending" "Croissant"
             ::msgcat::mcset fr_fr "Descending" "Décroissant"
+    ::msgcat::mcset fr_fr "Join selected lines" "Joindre les lignes sélectionnées"
+    ::msgcat::mcset fr_fr "Join selected lines (trim spaces)" "Joindre les lignes sélectionnées (rogner les espaces)"
+    ::msgcat::mcset fr_fr "Reformat selected lines..." "Reformater les lignes sélectionnées..."
 
     # menues.tcl - Search menu
     ::msgcat::mcset fr_fr "&Incremental search..." "Recherche &incrémentale..."
@@ -831,6 +847,9 @@
     ::msgcat::mcset fr_fr "Switch focus to next already visible buffer" "Basculer vers le buffer suivant déjà visible"
     ::msgcat::mcset fr_fr "Show previous hidden buffer in the current tile" "Montrer le buffer caché précédent dans la vue courante"
     ::msgcat::mcset fr_fr "Show next hidden buffer in the current tile" "Montrer le buffer caché suivant dans la vue courante"
+    ::msgcat::mcset fr_fr "La&youts" "&Agencements"
+        ::msgcat::mcset fr_fr "&Load layout..." "&Charger un agencement..."
+        ::msgcat::mcset fr_fr "&Save layout as..." "&Enregistrer un agencement..."
 
     # menues.tcl - Help menu
     ::msgcat::mcset fr_fr "&Help..." "&Aide..."
@@ -862,6 +881,16 @@
                       "Impossible de trier: les éléments ne correspondent pas au type choisi !"
 ::msgcat::mcset fr_fr "Can't sort block selection containing empty lines!" \
                       "Impossible de trier une sélection bloc contenant des lignes vides !"
+::msgcat::mcset fr_fr "Reformat lines" "Reformater des lignes"
+::msgcat::mcset fr_fr "Number of characters:" "Nombre de caractères"
+::msgcat::mcset fr_fr "Window width" "Largeur de la fenêtre"
+::msgcat::mcset fr_fr "Leading strings to prepend with" "Chaîne à insérer en début de ligne"
+::msgcat::mcset fr_fr "First line:" "Première ligne :"
+::msgcat::mcset fr_fr "Next lines:" "Lignes suivantes :"
+::msgcat::mcset fr_fr "Trailing strings to append" "Chaîne à ajouter en fin de ligne"
+::msgcat::mcset fr_fr "Last line:" "Dernière ligne :"
+::msgcat::mcset fr_fr "Previous lines:" "Lignes précédentes :"
+::msgcat::mcset fr_fr "Reset" "Effacer"
 
 
 # peerslayout.tcl
@@ -1007,6 +1036,10 @@
 
 
 # tkdndtools.tcl
+::msgcat::mcset fr_fr "The dropped file seems to be a Scipad layout file." "Ce fichier semble être un fichier d'arrangement de fenêtres de Scipad."
+::msgcat::mcset fr_fr "Scipad will open it as such." "Scipad va l'ouvrir en tant que tel."
+::msgcat::mcset fr_fr "Click Cancel to open as a text file instead." "Cliquer sur Annuler pour l'ouvrir plutôt en tant que fichier de texte."
+::msgcat::mcset fr_fr "Layout file detected" "Fichier d'arrangement détecté"
 ::msgcat::mcset fr_fr "Missing package" "Paquet manquant"
 ::msgcat::mcset fr_fr "Warning: Package TkDnD could not be found. Installation instructions: type help scipad in Scilab." \
                       "Attention: Le paquet TkDnD n'a pas été trouvé. Instructions d'installation: taper help scipad dans Scilab."

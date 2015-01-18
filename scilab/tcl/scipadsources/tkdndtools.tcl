@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -249,8 +249,31 @@ proc tkdndbind {w} {
 }
 
 proc droplistoffilesontextarea {w} {
-    global restorelayoutrunning
+    global pad
+    global restorelayoutrunning tileprocalreadyrunning
+
     if {$restorelayoutrunning} {return}
+    if {$tileprocalreadyrunning} {return}
+
+    # if a single .lay file is dropped, then consider this is a layout file
+    # instead of opening it as a text file, unless the user disagrees
+    if {[llength $w] == 1} {
+        set w0 [lindex $w 0]
+        if {[file isfile $w0] && [file extension $w0] eq ".lay"} {
+            set mes [mc "The dropped file seems to be a Scipad layout file."]
+            append mes " "
+            append mes [mc "Scipad will open it as such."]
+            append mes "\n"
+            append mes [mc "Click Cancel to open as a text file instead."]
+            set tit [mc "Layout file detected"]
+            set answ [tk_messageBox -message $mes -type okcancel -icon info -title $tit -parent $pad]
+            if {$answ eq "ok"} {
+                doopenlayoutfile $w0
+                return
+            }
+        }
+    }
+
     guarded_openlistoffiles $w currenttile substpercentseq
 }
 

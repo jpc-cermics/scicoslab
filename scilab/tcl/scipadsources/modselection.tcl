@@ -36,7 +36,7 @@ proc selectall {} {
 
 proc selectline {} {
 # ancillary for un/comment, un/indent
-# select a physical line of text
+# select the physical line of text where the insert cursor lies
     set ta [gettextareacur]
     set i1 [$ta index "insert linestart"]
     set i2 [$ta index "insert lineend"]
@@ -424,13 +424,13 @@ proc IndentSel {} {
         }
 
         endatomicedit $ta $sepflag
-
-        # update menues contextually
-        keyposn $ta
     }
 
     $ta mark set insert $savedinsertindex
     $ta see $savedinsertindex
+
+    # update menues contextually
+    keyposn $ta
 }
 
 proc UnIndentSel {} {
@@ -471,17 +471,17 @@ proc UnIndentSel {} {
         apply_RE_to_sel_text $ta "(^ {1,$indentspaces})|(^\\t)" ""
 
         endatomicedit $ta $sepflag
-
-        # update menues contextually
-        keyposn $ta
     }
 
     $ta mark set insert $savedinsertindex
     $ta see $savedinsertindex
+
+    # update menues contextually
+    keyposn $ta
 }
 
 proc apply_RE_to_sel_text {ta REpat repltext} {
-# ancillary for un/comment, un/indent, rot13, converttabstospaces
+# ancillary for un/comment, un/indent, converttabstospaces
 # and convertspacestotabsinsel
 # the textarea $ta is supposed to have a selection
 # in that selection, a regsub is performed using $REpat and the
@@ -1269,4 +1269,363 @@ proc sortselection {typeofelts order} {
     # update menues contextually
     keyposn $ta
 
+}
+
+proc joinlinesnotspacetrim {{mode realrun}} {
+    return [joinlines false $mode]
+}
+
+proc joinlineswithspacetrim {{mode realrun}} {
+    return [joinlines true $mode]
+}
+
+proc joinlines {trimspaces mode} {
+# join all lines from the selection such that they make a single line
+# lines are joined together by removing the trailing \n
+# moreover, if $trimspaces true then leading and trailing white space
+# of each line is trimmed and a space character is inserted between
+# joined lines
+# in any case:
+#     leading white space of the first line is not changed
+#     trailing white space of the last line is not changed
+# note: block selection is (obviously) not supported
+# if $mode is "realrun", the current textarea is really changed
+# otherwise, the text resulting from reformatting is returned but no change is
+# made in the current textarea
+
+    set ta [gettextareacur]
+
+    set selindices [gettaselind $ta single]
+
+    if {$selindices == {}} {
+        # no current selection: do nothing
+        showinfo [mc "No text selected!"]
+
+    } else {
+        # a single (contiguous) selection exists in $ta
+
+        set sepflag [startatomicedit $ta]
+
+        foreach {sta sto} $selindices {}
+
+        # if the end of the selection is the start of a line, we will
+        # consider that the user intends to join lines up to the end
+        # of the selection, but keep the \n of the selection end
+        if {[$ta compare $sto == "$sto linestart"]} {
+            set sto [$ta index "$sto - 1 char"]
+        }
+        set seltext [$ta get $sta $sto]
+
+        if {$trimspaces} {
+            set patS {[[:space:]]*\n[[:space:]]*}
+            set patR " "
+        } else {
+            set patS {\n}
+            set patR ""
+        }
+        set nbreplace [regsub -all -- $patS $seltext $patR newtext]
+
+        if {$mode eq "realrun"} {
+            if {$nbreplace > 0} {
+                $ta tag remove sel 1.0 end
+                $ta mark set insert $sta
+                $ta delete $sta $sto
+                puttext $ta $newtext "forceinsert"
+                $ta tag add sel $sta "$sta lineend"
+            } else {
+                # do nothing since there was no match (the selection spans
+                # no \n, i.e. it lies on a single line)
+            }
+        }
+
+        endatomicedit $ta $sepflag
+
+    }
+
+    # update menues contextually
+    keyposn $ta
+
+    return $newtext
+}
+
+proc reformatlinesdialog {} {
+# ask the user about how many characters should the reformated lines be,
+# and launch reformatting
+
+    global pad menuFont textFont refdlg reformatlinewidth
+    global reformatleadingstring1stline reformatleadingstringotherlines
+    global reformattrailingstringlastline reformattrailingstringotherline
+
+    if {[gettaselind [gettextareacur] single] == {}} {
+        # no current selection: do nothing
+        showinfo [mc "No text selected!"]
+        return
+    }
+
+    if {![info exist reformatlinewidth]} {
+        clearreformatlines
+    }
+
+    set refdlg $pad.reformatlines
+    toplevel $refdlg -class Dialog
+    wm transient $refdlg $pad
+    wm withdraw $refdlg
+    setscipadicon $refdlg
+    wm title $refdlg [mc "Reformat lines"]
+
+    frame $refdlg.params
+
+    frame $refdlg.params.f1
+    label $refdlg.params.f1.l1 -text [mc "Number of characters:"] -font $menuFont
+    entry $refdlg.params.f1.e1 -textvariable reformatlinewidth -justify center \
+            -width 8 -font $textFont
+    button $refdlg.params.f1.b1 -text [mc "Window width"] -font $menuFont \
+            -command "getwindowlinewidth"
+    pack $refdlg.params.f1.l1 $refdlg.params.f1.e1 $refdlg.params.f1.b1 \
+            -side left -anchor w -pady 5 -padx 3
+
+    labelframe $refdlg.params.f2 -text [mc "Leading strings to prepend with"] \
+            -borderwidth 2 -relief groove -font $menuFont
+    label $refdlg.params.f2.l1 -text [mc "First line:"] -font $menuFont
+    entry $refdlg.params.f2.e1 -textvariable reformatleadingstring1stline \
+            -justify left -font $textFont
+    label $refdlg.params.f2.l2 -text [mc "Next lines:"] -font $menuFont
+    entry $refdlg.params.f2.e2 -textvariable reformatleadingstringotherlines \
+            -justify left -font $textFont
+    grid $refdlg.params.f2.l1 -row 0 -column 0 -sticky w
+    grid $refdlg.params.f2.e1 -row 0 -column 1 -sticky we
+    grid $refdlg.params.f2.l2 -row 1 -column 0 -sticky w
+    grid $refdlg.params.f2.e2 -row 1 -column 1 -sticky we
+    grid columnconfigure $refdlg.params.f2 1 -weight 1
+
+    labelframe $refdlg.params.f3 -text [mc "Trailing strings to append"] \
+            -borderwidth 2 -relief groove -font $menuFont
+    label $refdlg.params.f3.l1 -text [mc "Last line:"] -font $menuFont
+    entry $refdlg.params.f3.e1 -textvariable reformattrailingstringlastline \
+            -justify left -font $textFont
+    label $refdlg.params.f3.l2 -text [mc "Previous lines:"] -font $menuFont
+    entry $refdlg.params.f3.e2 -textvariable reformattrailingstringotherline \
+            -justify left -font $textFont
+    grid $refdlg.params.f3.l1 -row 0 -column 0 -sticky w
+    grid $refdlg.params.f3.e1 -row 0 -column 1 -sticky we
+    grid $refdlg.params.f3.l2 -row 1 -column 0 -sticky w
+    grid $refdlg.params.f3.e2 -row 1 -column 1 -sticky we
+    grid columnconfigure $refdlg.params.f3 1 -weight 1
+
+    frame $refdlg.params.f9
+    set bestwidth [mcmaxra "OK" "Cancel" "Reset"]
+    button $refdlg.params.f9.ok -text [mc "OK"] -font $menuFont -width $bestwidth \
+            -command "reformatlines ; destroy $refdlg"
+    button $refdlg.params.f9.cancel -text [mc "Cancel"] -font $menuFont \
+            -width $bestwidth -command "destroy $refdlg"
+    button $refdlg.params.f9.reset -text [mc "Reset"] -font $menuFont \
+            -width $bestwidth -command "clearreformatlines"
+    pack $refdlg.params.f9.ok $refdlg.params.f9.cancel $refdlg.params.f9.reset \
+            -side left -pady 5 -padx 20
+
+    pack $refdlg.params.f1 $refdlg.params.f2 $refdlg.params.f3 $refdlg.params.f9
+    pack configure $refdlg.params.f2 -expand 1 -fill x -padx 3 -pady 7
+    pack configure $refdlg.params.f3 -expand 1 -fill x -padx 3 -pady 7
+
+    frame $refdlg.preview
+
+    text $refdlg.preview.t -font $textFont -state disabled -wrap none \
+            -height 13 -yscrollcommand "managescroll $refdlg.preview.sb"
+    pack $refdlg.preview.t -in $refdlg.preview -side left -expand 1 -fill both
+    scrollbar $refdlg.preview.sb -command "$refdlg.preview.t" -takefocus 0
+    $refdlg.preview.sb set [lindex [$refdlg.preview.t yview] 0] \
+            [lindex [$refdlg.preview.t yview] 1]
+    pack $refdlg.preview.sb -in $refdlg.preview -side right -expand 0 -fill y \
+            -before $refdlg.preview.t
+
+    updatereformatpreview
+
+    pack $refdlg.params $refdlg.preview -side left -anchor n
+
+    update idletasks
+    setwingeom $refdlg
+    wm deiconify $refdlg
+
+    focus $refdlg.params.f1.e1
+    grab $refdlg
+
+    # validation of the width entry to prevent the user to enter nasty things
+    $refdlg.params.f1.e1 configure -validate all -vcmd "validreformatlinewidth $refdlg %P"
+
+    # validations for updating the preview area
+    $refdlg.params.f2.e1 configure -validate all -vcmd "updatereformatpreview"
+    $refdlg.params.f2.e2 configure -validate all -vcmd "updatereformatpreview"
+    $refdlg.params.f3.e1 configure -validate all -vcmd "updatereformatpreview"
+    $refdlg.params.f3.e2 configure -validate all -vcmd "updatereformatpreview"
+
+    $refdlg.params.f1.e1 selection range 0 end
+
+    bind $refdlg <Return> {reformatlines ; destroy [winfo toplevel %W]}
+    bind $refdlg <Escape> {destroy [winfo toplevel %W]}
+
+}
+
+proc validreformatlinewidth {w value} {
+# a valid entry value for reformat line width is a positive integer only
+    if {[string is integer -strict $value] &&
+        $value >= 0} {
+        after idle {updatereformatpreview}
+        return true
+    } else {
+        return false
+    }
+}
+
+proc clearreformatlines {} {
+# reset values of the reformat lines dialog to defaults
+    global reformatleadingstring1stline reformatleadingstringotherlines
+    global reformattrailingstringlastline reformattrailingstringotherline
+    getwindowlinewidth  ; # this sets reformatlinewidth
+    set reformatleadingstring1stline ""
+    set reformatleadingstringotherlines ""
+    set reformattrailingstringlastline ""
+    set reformattrailingstringotherline ""
+}
+
+proc getwindowlinewidth {} {
+# set the current line width as the number of characters that fit in the
+# textara width
+# warning: this is accurate for fixed width fonts only
+    global reformatlinewidth textFont
+    # "0" because of man -width: "If the font does not have a uniform width
+    # then the width of the character “0” is used in translating from
+    # character units to screen units"
+    set fontwidth [font measure $textFont "0"]
+    set tawidth [winfo width [gettextareacur]]
+    set reformatlinewidth [expr {$tawidth / $fontwidth}]
+}
+
+proc updatereformatpreview {} {
+    after idle {idleupdatereformatpreview}
+    # this is a validation proc
+    return true
+}
+
+proc idleupdatereformatpreview {} {
+# update the text shown in the preview area of the reformat lines dialog
+    global refdlg reformatlinewidth
+    $refdlg.preview.t configure -state normal
+    $refdlg.preview.t delete 1.0 end
+    $refdlg.preview.t insert 1.0 [reformatlines dryrun]
+    $refdlg.preview.t configure -state disabled
+    $refdlg.preview.t configure -width $reformatlinewidth
+    # this is a validation proc
+    return true
+}
+
+proc reformatlines {{mode realrun}} {
+# re-arrange selected lines by joining them and inserting hard (\n) word
+# wrapping at most at a given distance $reformatlinewidth from the
+# beginning of the line
+# additional strings may be prepended/appended on each line:
+# - prepended string may be different for first line (compared to next lines)
+# - appended string may be different for last line (compared to previous lines)
+# if $mode is "realrun", the current textarea is really changed
+# otherwise, the text resulting from reformatting is returned but no change is
+# made in the current textarea
+# note: block selection is (obviously) not supported
+
+    global reformatlinewidth
+    global reformatleadingstring1stline reformatleadingstringotherlines
+    global reformattrailingstringlastline reformattrailingstringotherline
+
+    # assert: a single (contiguous) selection exists in $ta
+
+    set ta [gettextareacur]
+
+    set savedinsertindex [$ta index insert]
+
+    set sepflag [startatomicedit $ta]
+
+    set selindices [gettaselind $ta single]
+    foreach {sta sto} $selindices {}
+    $ta mark set leftbound [$ta index $sta]
+    $ta mark gravity leftbound left
+    $ta mark set rightbound [$ta index $sto]
+    $ta mark gravity rightbound right
+
+    set seltext [joinlineswithspacetrim $mode]
+    
+    $ta mark set insert leftbound
+    if {$mode eq "realrun"} {
+        foreach {sta sto} [gettaselind $ta single] {}
+    }
+
+    set newtext ""
+    set curlinetext ""
+    set textchanged false
+    set firstline true
+
+    set sllead1 [string length $reformatleadingstring1stline]
+    set slleadn [string length $reformatleadingstringotherlines]
+    set sltraillast [string length $reformattrailingstringlastline]
+    set sltrailn [string length $reformattrailingstringotherline]
+    set threshold [expr { $reformatlinewidth - max( \
+            $sllead1 + $sltraillast , \
+            $sllead1 + $sltrailn , \
+            $slleadn + $sltraillast , \
+            $slleadn + $sltrailn )}]
+
+    foreach word [split $seltext " "] {
+        set curlinelength [string length $curlinetext]
+        set wordlength [string length $word]
+        # at least one word shall go on each line, even if this
+        # word is longer than $nbchar, thus test on $curlinelength == 0
+        if {[expr {$curlinelength + $wordlength}] < $threshold || \
+                $curlinelength == 0} {
+            # the word can go on the line (sufficient space left)
+            append curlinetext $word " "
+        } else {
+            # not enough space left on the line for the word, remove
+            # trailing space and start dealing with a new line
+            set curlinetext [string range $curlinetext 0 end-1]
+            if {$firstline} {
+                append newtext $reformatleadingstring1stline \
+                        $curlinetext $reformattrailingstringotherline "\n"
+                set firstline false
+            } else {
+                append newtext $reformatleadingstringotherlines \
+                        $curlinetext $reformattrailingstringotherline "\n"
+            }
+            set curlinetext "$word "
+        }
+    }
+    if {$firstline} {
+        append newtext $reformatleadingstring1stline \
+                [string range $curlinetext 0 end-1] \
+                $reformattrailingstringlastline
+    } else {
+        append newtext $reformatleadingstringotherlines \
+                [string range $curlinetext 0 end-1] \
+                $reformattrailingstringlastline
+    }
+
+    if {$mode eq "realrun"} {
+        if {$seltext ne $newtext} {
+            $ta tag remove sel 1.0 end
+            $ta mark set insert $sta
+            $ta delete $sta $sto
+            puttext $ta $newtext "forceinsert"
+            $ta tag add sel leftbound rightbound
+        } else {
+            # do nothing since there was no change
+        }
+    }
+
+    $ta mark unset leftbound rightbound
+
+    endatomicedit $ta $sepflag
+
+    $ta mark set insert $savedinsertindex
+    $ta see $savedinsertindex
+
+    # update menues contextually
+    keyposn $ta
+
+    return $newtext
 }

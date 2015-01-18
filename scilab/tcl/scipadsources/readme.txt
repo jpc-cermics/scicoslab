@@ -98,7 +98,6 @@ Installation steps are:
      If the command above returns true, then the existing version of Scipad
      must be removed first through:
 
-        atomsSetConfig("offLine","False");
         atomsRemove("scipad")
 
      Then quit Scilab 5 and restart it
@@ -230,11 +229,6 @@ In this script you have to replace:
 
 Remove Scipad by issueing the following command:
 
-  atomsRemove("scipad");
-
-If the above triggers an error, try:
-
-  atomsSetConfig("offLine","False");
   atomsRemove("scipad");
 
 

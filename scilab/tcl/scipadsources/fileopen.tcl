@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -328,7 +328,7 @@ proc showopenwin {tiledisplay} {
     showinfo [mc "Open file"]
 
     # if the current textarea does not have an associated pathname, then
-    # remember the latest path used for opening files
+    # remember the latest path used for opening/saving files
     # otherwise use this pathname and preselect the extension to
     # match the one of this pathname
     foreach {curtapath curtaext} [getpathandext [gettextareacur]] {}
@@ -374,15 +374,20 @@ proc isfilealreadyopen {file} {
 
 proc openfileifexists {file} {
 # wrapper to openfile, but issues a warning if the file does not exist (anymore).
-# if file is already open, action is the same as hitting the entry in the windows
-# menu
+# if the file is already open:
+#   - if the current textarea show it, nothing is done
+#   - otherwise action is the same as hitting the entry in the windows menu
     global listoffile pad
     global tileprocalreadyrunning
     if {$tileprocalreadyrunning} {return}
     if {[isfilealreadyopen $file]} {
-        set ta [lindex [getlistoftacontainingfile $file] 0]
-        set i [extractindexfromlabel $pad.filemenu.wind $listoffile("$ta",displayedname)]
-        $pad.filemenu.wind invoke $i
+        if {$listoffile("[gettextareacur]",fullname) eq $file} {
+            # nothing to do
+        } else {
+            set ta [lindex [getlistoftacontainingfile $file] 0]
+            set i [extractindexfromlabel $pad.filemenu.wind $listoffile("$ta",displayedname)]
+            $pad.filemenu.wind invoke $i
+        }
         return 1
     } else {
         if {[file exists $file]} {

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2014 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -126,7 +126,7 @@ proc filesaveas {textarea} {
     }
 
     # if the current textarea does not have an associated pathname, then
-    # remember the latest path used for opening files
+    # remember the latest path used for opening/saving files
     # otherwise use this pathname and preselect the extension to
     # match the one of this pathname
     foreach {curtapath curtaext} [getpathandext [gettextareacur]] {}
