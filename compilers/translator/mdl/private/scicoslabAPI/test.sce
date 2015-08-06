@@ -17,7 +17,7 @@
 
   cd(cwd);
 
-  f=MDL+"genr_block/test/explicit/sldemo_autotrans.mdl.output";
+  f="e:/SVN/simport/test_data/mdl/explicit/simport/QuarterCarEKF.sci";
 
   exec(f,-1);
   scicos(scsm);
