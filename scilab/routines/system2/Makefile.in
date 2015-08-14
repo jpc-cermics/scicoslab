@@ -67,5 +67,6 @@ intmacr2tree.o: ../stack-c.h
 
 
 formatnumber.o : formatnumber.f 
-	$(FC) -g  -c formatnumber.f -o formatnumber.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c formatnumber.f -o formatnumber.o
 
