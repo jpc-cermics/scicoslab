@@ -39,4 +39,6 @@ sp.o: spd.h ../machine.h
 # gcc version 4.0.2 20051125 (Red Hat 4.0.2-8)
 
 pars03.o: pars03.f
-	 $(FC) @FC_OPTIONS1@ -c pars03.f 
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c pars03.f 
+
