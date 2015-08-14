@@ -19,6 +19,7 @@ c
 c
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
+      bintg=0
 c     
 c     nordre est le numero d'ordre de cet external dans la structure
 c     de donnee,

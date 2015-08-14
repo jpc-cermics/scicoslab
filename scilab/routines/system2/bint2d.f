@@ -26,6 +26,7 @@ c     du simulateur
 c     
       iero=0
       mrhs=2
+      bint2d=0.0d0
 c     
       ilp=iadr(lstk(top))
       il=istk(ilp+nordre)
