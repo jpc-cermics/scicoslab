@@ -27,7 +27,23 @@
 #include <gdk/gdkx.h>
 #include <glib-object.h>
 #include <vte/vte.h>
-#include "../config.h" 
+
+/* #include "tumbi48.xpm" */
+
+static void increase_font_size(GtkWidget *widget, gpointer data);
+static void decrease_font_size(GtkWidget *widget, gpointer data);
+static void menu_increase_font_size(GtkWidget *widget, gpointer data);
+static void menu_decrease_font_size(GtkWidget *widget, gpointer data);
+static void menu_normal_font_size(GtkWidget *widget, gpointer data);
+
+static gint font_def_size=0;
+
+typedef struct _fsize_data fsize_data;
+struct _fsize_data 
+{
+  GtkWidget *widget;
+  gpointer data;
+};
 
 static void
 window_title_changed(GtkWidget *widget, gpointer win)
@@ -54,29 +70,28 @@ icon_title_changed(GtkWidget *widget, gpointer win)
 	    VTE_TERMINAL(widget)->icon_title);
 }
 
-static void
+
 char_size_changed(GtkWidget *widget, guint width, guint height, gpointer data)
 {
-  VteTerminal *terminal;
   GtkWindow *window;
   GdkGeometry geometry;
-  int xpad, ypad;
+  GtkBorder *inner_border;
 
-  g_return_if_fail(GTK_IS_WINDOW(data));
-  g_return_if_fail(VTE_IS_TERMINAL(widget));
+  g_assert(GTK_IS_WINDOW(data));
+  g_assert(VTE_IS_TERMINAL(widget));
 
-  terminal = VTE_TERMINAL(widget);
   window = GTK_WINDOW(data);
-  if (!GTK_WIDGET_REALIZED (window)) return;
+  if (!gtk_widget_get_realized (GTK_WIDGET (window)))
+    return;
 
-  vte_terminal_get_padding(terminal, &xpad, &ypad);
-  
+  gtk_widget_style_get (widget, "inner-border", &inner_border, NULL);
   geometry.width_inc = width;
   geometry.height_inc = height;
-  geometry.base_width = xpad;
-  geometry.base_height = ypad;
-  geometry.min_width = xpad + width * 2;
-  geometry.min_height = ypad + height * 2;
+  geometry.base_width = inner_border ? (inner_border->left + inner_border->right) : 0;
+  geometry.base_height = inner_border ? (inner_border->top + inner_border->bottom) : 0;
+  geometry.min_width = geometry.base_width + width * 2;
+  geometry.min_height = geometry.base_height + height * 2;
+  gtk_border_free (inner_border);
 
   gtk_window_set_geometry_hints(window, widget, &geometry,
 				GDK_HINT_RESIZE_INC |
@@ -84,42 +99,39 @@ char_size_changed(GtkWidget *widget, guint width, guint height, gpointer data)
 				GDK_HINT_MIN_SIZE);
 }
 
-
 static void
 char_size_realized(GtkWidget *widget, gpointer data)
 {
-	VteTerminal *terminal;
-	GtkWindow *window;
-	GdkGeometry geometry;
-	guint width, height;
-	int xpad, ypad;
+  VteTerminal *terminal;
+  GtkWindow *window;
+  GdkGeometry geometry;
+  guint width, height;
+  GtkBorder *inner_border;
 
-	g_assert(GTK_IS_WINDOW(data));
-	g_assert(VTE_IS_TERMINAL(widget));
+  g_assert(GTK_IS_WINDOW(data));
+  g_assert(VTE_IS_TERMINAL(widget));
 
-	terminal = VTE_TERMINAL(widget);
-	window = GTK_WINDOW(data);
-	if (!GTK_WIDGET_REALIZED (window))
-		return;
+  terminal = VTE_TERMINAL(widget);
+  window = GTK_WINDOW(data);
+  if (!gtk_widget_get_realized (GTK_WIDGET(window)))
+    return;
 
-	vte_terminal_get_padding(terminal, &xpad, &ypad);
+  gtk_widget_style_get (widget, "inner-border", &inner_border, NULL);
+  width = vte_terminal_get_char_width (terminal);
+  height = vte_terminal_get_char_height (terminal);
+  geometry.width_inc = width;
+  geometry.height_inc = height;
+  geometry.base_width = inner_border ? (inner_border->left + inner_border->right) : 0;
+  geometry.base_height = inner_border ? (inner_border->top + inner_border->bottom) : 0;
+  geometry.min_width = geometry.base_width + width * 2;
+  geometry.min_height = geometry.base_height + height * 2;
+  gtk_border_free (inner_border);
 
-	width = vte_terminal_get_char_width (terminal);
-	height = vte_terminal_get_char_height (terminal);
-	geometry.width_inc = width;
-	geometry.height_inc = height;
-	geometry.base_width = xpad;
-	geometry.base_height = ypad;
-	geometry.min_width = xpad + width * 2;
-	geometry.min_height = ypad + height * 2;
-
-	gtk_window_set_geometry_hints(window, widget, &geometry,
-				      GDK_HINT_RESIZE_INC |
-				      GDK_HINT_BASE_SIZE |
-				      GDK_HINT_MIN_SIZE);
+  gtk_window_set_geometry_hints(window, widget, &geometry,
+				GDK_HINT_RESIZE_INC |
+				GDK_HINT_BASE_SIZE |
+				GDK_HINT_MIN_SIZE);
 }
-
-
 
 static void
 deleted_and_quit(GtkWidget *widget, GdkEvent *event, gpointer data)
@@ -172,30 +184,53 @@ paste_cb (GtkWidget *widget)
 
 static GtkWidget *popup_menu = NULL ; 
 
-static GtkWidget *create_menu (GtkWidget *wterminal)
+static GtkWidget *create_menu (GtkWidget *wterminal,  gpointer data) 
 {
   GtkWidget *menu;
   GtkWidget *menuitem;
   VteTerminal *terminal =  VTE_TERMINAL(wterminal);
+  static fsize_data data1={NULL,NULL};
+  
+  g_return_if_fail(GTK_IS_WINDOW(data));
   
   if ( popup_menu != NULL) gtk_widget_destroy (popup_menu);
-
+  
   popup_menu = menu = gtk_menu_new ();
   
+  /* copy */
   menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_COPY, NULL);
   gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
   gtk_widget_show (menuitem);
   g_signal_connect_swapped (menuitem, "activate",
 			    G_CALLBACK (copy_cb),wterminal);
-
   gtk_widget_set_sensitive (menuitem,vte_terminal_get_has_selection (terminal) ? TRUE: FALSE);
-  
+
+  /* paste */
   menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_PASTE, NULL);
   gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
   gtk_widget_show (menuitem);
   g_signal_connect_swapped (menuitem, "activate",
 			    G_CALLBACK (paste_cb),wterminal);
   
+  /* zoom data */
+  data1.data = data;
+  data1.widget = wterminal;
+
+  /* zoom in */
+  menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_ZOOM_IN, NULL);
+  gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
+  gtk_widget_show (menuitem);
+  g_signal_connect(menuitem, "activate", G_CALLBACK(menu_increase_font_size),&data1);
+  /* zoom in */
+  menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_ZOOM_OUT, NULL);
+  gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
+  gtk_widget_show (menuitem);
+  g_signal_connect(menuitem, "activate", G_CALLBACK(menu_decrease_font_size),&data1);
+  /* zoom def */
+  menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_ZOOM_100, NULL);
+  gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
+  gtk_widget_show (menuitem);
+  g_signal_connect(menuitem, "activate", G_CALLBACK(menu_normal_font_size),&data1);
   return menu;
 }
 
@@ -211,7 +246,7 @@ button_pressed(GtkWidget *widget, GdkEventButton *event, gpointer data)
   switch (event->button) {
   case 3:
     terminal = VTE_TERMINAL(widget);
-    menu =   create_menu (widget);
+    menu =   create_menu (widget,data);
     gtk_menu_popup (GTK_MENU (menu), NULL, NULL,
 		    NULL, NULL,0,gtk_get_current_event_time());
     return TRUE;
@@ -347,18 +382,25 @@ adjust_font_size(GtkWidget *widget, gpointer data, gint howmuch)
 
   /* Calculate the new font size. */
   desired = pango_font_description_copy(vte_terminal_get_font(terminal));
-  newsize = pango_font_description_get_size(desired) / PANGO_SCALE;
-  newsize += howmuch;
+  if ( howmuch == 0 )
+    {
+      newsize = ( font_def_size == 0 ) ? 10 : font_def_size;
+    }
+  else 
+    {
+      newsize = pango_font_description_get_size(desired) / PANGO_SCALE;
+      newsize += howmuch;
+    }
   pango_font_description_set_size(desired,
 				  CLAMP(newsize, 4, 144) * PANGO_SCALE);
-
   /* Change the font, then resize the window so that we have the same
-   * number of rows and columns. */
+   * number of rows and columns. 
+   */
   vte_terminal_set_font(terminal, desired);
   gtk_window_resize(GTK_WINDOW(data),
 		    columns * terminal->char_width + owidth,
 		    rows * terminal->char_height + oheight);
-
+  
   pango_font_description_free(desired);
 }
 
@@ -373,6 +415,29 @@ decrease_font_size(GtkWidget *widget, gpointer data)
 {
   adjust_font_size(widget, data, -1);
 }
+
+static void
+menu_increase_font_size(GtkWidget *widget, gpointer data)
+{
+  fsize_data *data1 = data;
+  adjust_font_size(data1->widget,data1->data, 1);
+}
+
+static void
+menu_decrease_font_size(GtkWidget *widget, gpointer data)
+{
+  fsize_data *data1 = data;
+  adjust_font_size(data1->widget,data1->data, -1);
+}
+
+static void
+menu_normal_font_size(GtkWidget *widget, gpointer data)
+{
+  fsize_data *data1 = data;
+  adjust_font_size(data1->widget,data1->data, 0);
+}
+
+
 
 static gboolean
 read_and_feedXXX(GIOChannel *source, GIOCondition condition, gpointer data)
@@ -411,6 +476,10 @@ clipboard_get(GtkClipboard *clipboard, GtkSelectionData *selection_data,
   return;
 }
 
+
+
+
+
 static void
 take_xconsole_ownership(GtkWidget *widget, gpointer data)
 {
@@ -444,16 +513,15 @@ take_xconsole_ownership(GtkWidget *widget, gpointer data)
 			       G_OBJECT(widget));
 }
 
-
-
 int
 main(int argc, char **argv)
 {
-  char *sci_path;
+  const PangoFontDescription *desired;
+  GdkPixbuf *pixbuf;
   char **command_argv;
   int cmdindex =0;
   GtkWidget *window, *hbox, *scrollbar, *widget, *vbox, *socket_button;
-  char str_sock[1024];
+  char buf[56];
   char *env_add[] = {NULL, NULL};
   const char *background = NULL;
   gboolean transparent = FALSE, audible = TRUE, blink = TRUE,
@@ -463,6 +531,7 @@ main(int argc, char **argv)
   long lines = 5000;
   const char *message = "Launching interactive shell...\r\n";
   const char *font = NULL;
+  const char *name = NULL;
   const char *terminal = NULL;
   const char *command = NULL;
   const char *working_directory = NULL;
@@ -473,6 +542,7 @@ main(int argc, char **argv)
   GdkColor fore, back, tint;
   const char *usage = "Usage: %s "
     "[ [-B image] | [-T] ] "
+    "[-N name] "
     "[-2] "
     "[-a] "
     "[-b] "
@@ -515,13 +585,16 @@ main(int argc, char **argv)
   }
   argv2[i] = NULL;
   g_assert(i < (g_list_length(args) + 2));
-
+  
   /* Parse some command-line options. */
-  while ( cmdindex == 0 && (opt = getopt(argc, argv, "B:T2abe:df:ghkn:st:w:-")) != -1) {
+  while ( cmdindex == 0 && (opt = getopt(argc, argv, "B:TN:2abe:df:ghkn:st:w:-")) != -1) {
     gboolean bail = FALSE;
     switch (opt) {
     case 'B':
       background = optarg;
+      break;
+    case 'N':
+      name  = optarg;
       break;
     case 'T':
       transparent = TRUE;
@@ -588,9 +661,9 @@ main(int argc, char **argv)
   gtk_disable_setlocale();
   setlocale(LC_ALL,"");
 #endif 
+
   gtk_init(&argc, &argv);
   gdk_window_set_debug_updates(debug);
-
   /* Create a window to hold the scrolling shell, and hook its
    * delete event to the quit function.. */
   window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
@@ -598,31 +671,15 @@ main(int argc, char **argv)
 				GTK_RESIZE_IMMEDIATE);
   g_signal_connect(G_OBJECT(window), "delete_event",
 		   GTK_SIGNAL_FUNC(deleted_and_quit), window);
-  gtk_window_set_title (GTK_WINDOW (window), PACKAGE_NAME);
-
-  /* set icon if found and ignore if not found 
-   *
-   */
-  if ((sci_path = getenv("SCI")) != NULL)
-    {
-      gchar *filename=NULL;
-      GdkPixbuf *pixbuf;
-      GError *error = NULL;
-      filename=g_build_filename(sci_path,ICON_NAME, NULL);
-      pixbuf = gdk_pixbuf_new_from_file(filename, &error);
-      if( ! pixbuf ) 
-	{
-	  /* g_print("%s\n", error->message); */
-	  g_error_free(error);	  
-	}
-      else
-	{
-	  gtk_window_set_icon(GTK_WINDOW(window), pixbuf);
-	}
-      g_free(filename);
-    }
-
-  gtk_window_set_wmclass (GTK_WINDOW (window), "scilab", "Scilab");
+  if ( name != NULL) 
+    gtk_window_set_title (GTK_WINDOW (window), name);
+  else 
+    gtk_window_set_title (GTK_WINDOW (window), "Nsp");
+  /* 
+  pixbuf = gdk_pixbuf_new_from_xpm_data (tumbi48_xpm);
+  gtk_window_set_icon(GTK_WINDOW(window),pixbuf);
+  */
+  gtk_window_set_wmclass (GTK_WINDOW (window), "nsp", "Nsp");
 
   /* create vbox */
   
@@ -683,7 +740,7 @@ main(int argc, char **argv)
 
   /* Connect to the "button-press" event. */
   g_signal_connect(G_OBJECT(widget), "button-press-event",
-		   G_CALLBACK(button_pressed), widget);
+		   G_CALLBACK(button_pressed), window);
 
   /* Connect to application request signals. */
   g_signal_connect(G_OBJECT(widget), "iconify-window",
@@ -722,7 +779,7 @@ main(int argc, char **argv)
   /*vte_terminal_set_cursor_blinks(VTE_TERMINAL(widget), blink); */
   /* replaced by */
   /*
-  vte_terminal_set_cursor_blink_mode (VTE_TERMINAL(widget),VTE_CURSOR_BLINK_SYSTEM);
+    vte_terminal_set_cursor_blink_mode (VTE_TERMINAL(widget),VTE_CURSOR_BLINK_SYSTEM);
   */
   vte_terminal_set_scroll_background(VTE_TERMINAL(widget), scroll);
   vte_terminal_set_scroll_on_output(VTE_TERMINAL(widget), FALSE);
@@ -746,7 +803,12 @@ main(int argc, char **argv)
   /* Set the default font. */
   if (font != NULL) 
     {
-      vte_terminal_set_font_from_string(VTE_TERMINAL(widget), font);
+      char *f_name = g_strdup(font);
+      int i ;
+      for ( i = 0 ; i < strlen(f_name); i++) 
+	if ( f_name[i] == '-') f_name[i]= ' ';
+      vte_terminal_set_font_from_string(VTE_TERMINAL(widget), f_name);
+      g_free(f_name);
     }
   else 
     {
@@ -754,7 +816,7 @@ main(int argc, char **argv)
     }
 
   gtk_widget_grab_focus (widget);
-
+  
 
   /* Go for it! */
   g_object_add_weak_pointer(G_OBJECT(widget), (gpointer*)&widget);
@@ -763,8 +825,8 @@ main(int argc, char **argv)
   gtk_widget_realize(widget);
   gtk_widget_show_all(window);
   /* need show all before getting the socket id */
-  sprintf(str_sock,"SCIWIN=%ld",GDK_WINDOW_XWINDOW(socket_button->window));
-  env_add[0]= str_sock;
+  sprintf(buf,"SCIWIN=%ld",GDK_WINDOW_XWINDOW(socket_button->window));
+  env_add[0]=buf;
   /* Launch a shell. */
   if ( cmdindex != 0 ) command_argv = &argv[cmdindex];
   vte_terminal_fork_command(VTE_TERMINAL(widget),
@@ -776,6 +838,10 @@ main(int argc, char **argv)
     vte_terminal_feed_child(VTE_TERMINAL(widget),
 			    "pwd\n", -1);
   }
+
+  desired = vte_terminal_get_font(VTE_TERMINAL(widget));
+  font_def_size = pango_font_description_get_size(desired) / PANGO_SCALE;
+  
   
   gtk_main();
   g_assert(widget == NULL);
