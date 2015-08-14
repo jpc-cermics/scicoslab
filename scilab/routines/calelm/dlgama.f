@@ -1,5 +1,5 @@
 CS    REAL FUNCTION ALGAMA(X)
-      DOUBLE PRECISION FUNCTION DLGAMA(X)
+      DOUBLE PRECISION FUNCTION DLGAMASCI(X)
 C----------------------------------------------------------------------
 C
 C This routine calculates the LOG(GAMMA) function for a positive real
@@ -291,7 +291,7 @@ C----------------------------------------------------------------------
 C  Final adjustments and return
 C----------------------------------------------------------------------
 CS    ALGAMA = RES
-      DLGAMA = RES
+      DLGAMASCI = RES
       RETURN
 C ---------- Last line of DLGAMA ----------
       END
