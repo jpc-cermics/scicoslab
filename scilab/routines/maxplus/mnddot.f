@@ -9,7 +9,8 @@ c
       double precision mpadd
       integer i,incx,incy,ix,iy,m,mp1,n
 c
-      if(n.le.0)return
+      mnddot = 0
+      if(n.le.0) return
       if(incx.eq.1.and.incy.eq.1)go to 20
 c
 c        code for unequal increments or equal increments

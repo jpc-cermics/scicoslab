@@ -16,15 +16,17 @@
 #define max(M,N) ((M) > (N) ? (M) : (N))
 #define notzero(x) (x>testepsilon)
 
-static void print_matrix(double *B,int n,int q);
-static void  print_vector(double *b,int n);
-static double norm(double *U, int n, int p);
+/* static void print_matrix(double *B,int n,int q); */
+/* static void  print_vector(double *b,int n); */
+/* static double norm(double *U, int n, int p); */
+/* static int solve(double *A, int n, int p, double *B, double *C, int r, double **U,double precision);*/
 static int rowbasis2(double *A,int n,double *B,double **U, double precision);
 static int rowbasis3(double *A,int n,double *B,int p,double *U, double **UU, double precision);
 static double scalar_star(double a);
 static double secure_max_add(double a,double b,double c,double d);
 static void product_line(int i, double *A, int n, int p, double *B, int q, double *C);
-static int solve(double *A, int n, int p, double *B, double *C, int r, double **U,double precision);
+
+
 
 
 int in_span(double *A, int n, int p, double *b, double precision)
@@ -645,6 +647,7 @@ static void product_line(int i, double *A, int n, int p, double *B, int q, doubl
  * solve is numerically unstable it should not be used 
  */
 
+#if 0
 static int solve(double *A, int n, int p, double *B, double *C, int r, double **U,double precision)
 { 
   int q,i,j;
@@ -715,6 +718,8 @@ static int solve(double *A, int n, int p, double *B, double *C, int r, double **
   free(*UUU);
   return(q);
 }
+#endif 
+
 
 int solve2(double *A, int n, int p, double *B, double **SOLUTIONS, double precision)
 { int q,qnew,i;
@@ -762,6 +767,7 @@ int solve2(double *A, int n, int p, double *B, double **SOLUTIONS, double precis
   return(q);
 }
 
+#if 0
 static double norm(double *U, int n, int p)
 {
   double m;
@@ -771,6 +777,7 @@ static double norm(double *U, int n, int p)
     m=max(m,U[i]);
   return(abs(m));
 }
+#endif 
 
 int solve3(double *A, int n, int p, double *B, double **SOLUTIONS, double precision)
 {
@@ -816,7 +823,7 @@ int solve3(double *A, int n, int p, double *B, double **SOLUTIONS, double precis
 }
 
 
-
+#if 0
 static void print_matrix(double *B,int n,int q)
 {
   int k,l;
@@ -829,7 +836,9 @@ static void print_matrix(double *B,int n,int q)
       printf("\n");
     }
 }
+#endif 
 
+#if 0
 static void  print_vector(double *b,int n)
 {
   int k;
@@ -837,3 +846,4 @@ static void  print_vector(double *b,int n)
     printf("%g\t",b[k]);
   printf("\n");
 }
+#endif 
