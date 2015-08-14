@@ -294,7 +294,7 @@ sciGetPointerFromHandle (long handle)
 sciRelationShip *
 sciGetRelationship (sciPointObj * pobj)
 {
-  sciRelationShip *tmp=NULL;
+  /* sciRelationShip *tmp=NULL; */
   switch (sciGetEntityType (pobj))
     {
     case SCI_FIGURE:
@@ -368,7 +368,7 @@ sciGetRelationship (sciPointObj * pobj)
       return  &(pLABEL_FEATURE (pobj)->text.relationship);
       break;
     case SCI_UIMENU: 
-      tmp=&(pUIMENU_FEATURE (pobj)->label.relationship);
+      /* tmp=&(pUIMENU_FEATURE (pobj)->label.relationship); */
       return  &(pUIMENU_FEATURE (pobj)->label.relationship);
       break;
     default:
@@ -774,7 +774,7 @@ sciDelThisToItsParent (sciPointObj * pthis, sciPointObj * pparent)
 {
   int tmp = 0;
   sciSons *OneSon = (sciSons *) NULL;
-  sciSons *OneSonprev = (sciSons *) NULL;
+  /* sciSons *OneSonprev = (sciSons *) NULL; */
 
   switch (sciGetEntityType (pthis))
     {
@@ -809,11 +809,11 @@ sciDelThisToItsParent (sciPointObj * pthis, sciPointObj * pparent)
     case SCI_UIMENU:
       /* recherche de l'objet a effacer*/
       OneSon = (sciGetRelationship (pparent)->psons);
-      OneSonprev = OneSon;
+      /* OneSonprev = OneSon; */
       tmp = 0;
       while ( (OneSon != NULL) &&  (OneSon->pointobj != pthis) )
 	{
-	  OneSonprev = OneSon;/* on garde une trace du precedent*/
+	  /* OneSonprev = OneSon;/\* on garde une trace du precedent*\/ */
 	  OneSon = (sciSons *) OneSon->pnext;
 	}/* fin du while */
       /* dans quel cas de figure somme nous ? */

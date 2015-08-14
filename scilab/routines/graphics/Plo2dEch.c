@@ -1205,7 +1205,7 @@ int zoom_box(double *bbox,int *x_pixel, int *y_pixel)
 	      double xmin, ymin;
 	      double xmax, ymax;
 	      double zmin, zmax;
-	      sciSons *psonstmp = (sciSons *) NULL;
+	      /* sciSons *psonstmp = (sciSons *) NULL; */
 	      double epsilon = 1e-16;
 
 	      int box3d[4];

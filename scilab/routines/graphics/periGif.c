@@ -1170,9 +1170,7 @@ static void ColorInitGif(void)
 
 void C2F(set_cGif)(integer i)
 {
-  integer j;
-  j=Max(Min(i,ScilabGCGif.Numcolors+1),0);
-/*  FPRINTF((file,"\n%d Setcolorcolormap",(int)j)); */
+  // j=Max(Min(i,ScilabGCGif.Numcolors+1),0);
 }
 
 
@@ -2342,14 +2340,14 @@ char symb_listGif[] = {
 
 static void C2F(displaysymbolsGif)(char *str, integer *n, integer *vx, integer *vy)
 {
-  int col, i, c;
+  int  i, c;
   /*
    if (GifIm == (gdImagePtr)0 ) {
       sciprint("xinit must be called before any action \r\n");
       return 0;
     }
 	*/ /* Normally, this part should stand here too no?? F.Leray 26.07.04 */
-  col = ( ScilabGCGif.CurColorStatus ==1) ? ScilabGCGif.CurColor : ScilabGCGif.CurPattern ;
+  // col = ( ScilabGCGif.CurColorStatus ==1) ? ScilabGCGif.CurColor : ScilabGCGif.CurPattern ;
   for (i = 0; i < *n; i++) {
       c = Char2Int(symb_listGif[ScilabGCGif.CurHardSymb]);
       gdImageSymb(GifIm, GifFont, vx[i], vy[i], c,GifLineColor());

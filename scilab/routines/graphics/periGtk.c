@@ -658,7 +658,7 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
 #endif
   GTK_locator_info rec_info ; 
   int win = -1,i;
-  int motion,release,ok;
+  int motion,release;
   int wincount = GetWinsMaxId()+1;
   if (wincount == 0) 
     {
@@ -670,10 +670,8 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
   /* checks  if we already have something on the queue **/ 
   
   win=-1;
-  ok=0;
   while (CheckClickQueue(&win,x1,yy1,ibutton,&motion,&release) == 1) {
     *iwin = win ;
-    ok=1;
     return ;
   }
     

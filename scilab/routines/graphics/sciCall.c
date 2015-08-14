@@ -128,7 +128,7 @@ void Objfpoly (x,y,n,style,hdl,shading)
      long * hdl;
 { 
   int fillcolor, contourcolor;
-  sciPointObj *psubwin, *pobj;
+  sciPointObj *psubwin;// *pobj;
   int closed = 1; /* we close the polyline by default */
   psubwin = (sciPointObj *)sciGetSelectedSubWin (sciGetCurrentFigure ());
   
@@ -159,7 +159,7 @@ void Objfpoly (x,y,n,style,hdl,shading)
 					    1,1,&contourcolor,&fillcolor,NULL,NULL,NULL,TRUE,TRUE,FALSE,FALSE));
       }
       
-      pobj = sciGetCurrentObj();
+      /* pobj = sciGetCurrentObj(); */
       *hdl=sciGetHandle(sciGetCurrentObj ());  
     }
 }
@@ -323,7 +323,7 @@ void Objplot3d (fname,isfac,izcol,x,y,z,zcol,m,n,theta,alpha,legend,iflag,ebox,m
 
   sciPointObj  * pNewSurface = NULL ;
   sciSubWindow * ppsubwin = NULL;
-  BOOL bounds_changed = FALSE; /* cannot be used here because we have to force redrawing since there is no way to avoid merge (=> complete redraaw) */
+  /* BOOL bounds_changed = FALSE; /\* cannot be used here because we have to force redrawing since there is no way to avoid merge (=> complete redraaw) *\/ */
 
   /* Initialisation drect A.C pour debuggueur */
   drect[0]=0;
@@ -479,8 +479,7 @@ void Objplot3d (fname,isfac,izcol,x,y,z,zcol,m,n,theta,alpha,legend,iflag,ebox,m
       drect[4] = Min(pSUBWIN_FEATURE(psubwin)->SRect[4],drect[4]); /*zmin*/
       drect[5] = Max(pSUBWIN_FEATURE(psubwin)->SRect[5],drect[5]); /*zmax*/
     }
-    if (iflag[1] != 0) 
-      bounds_changed = update_specification_bounds(psubwin, drect,3);
+    if (iflag[1] != 0) /* bounds_changed =*/ update_specification_bounds(psubwin, drect,3);
   } 
   
   if(iflag[1] != 0)

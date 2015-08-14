@@ -44,7 +44,7 @@ int C2F(graphicsmodels) ()
   integer i ,m;
   char dir;
   sciHandleTab *newhd1, *newhd2;
-  sciPointObj * pobj = NULL;
+  /* sciPointObj * pobj = NULL; */
   sciSubWindow * ppobj = NULL;
   double tab[] = {0.,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.}; /* graduations init. tmptab */
   sciSubWindow * ppaxesmdl = NULL;
@@ -381,7 +381,7 @@ int C2F(graphicsmodels) ()
   /* Adding default Labels inside Axes */
   /*------------------------------------------------------------------------------------*/
  
-  pobj = paxesmdl;
+  /* pobj = paxesmdl; */
   ppobj = pSUBWIN_FEATURE(paxesmdl);
   
   /******************************  title *************************/
@@ -1129,7 +1129,7 @@ int InitAxesModel()
   char dir;
   int i;
   double tab[] = {0.,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.}; /* graduations init. tmptab */
-  sciPointObj * pobj = NULL;
+  /* sciPointObj * pobj = NULL; */
   sciSubWindow * ppobj = NULL;
   sciSubWindow * ppaxesmdl = pSUBWIN_FEATURE (paxesmdl);
 
@@ -1258,7 +1258,7 @@ int InitAxesModel()
   /* Adding default Labels inside Axes */
   /*------------------------------------------------------------------------------------*/
  
-  pobj = paxesmdl;
+  /* pobj = paxesmdl; */
   ppobj = pSUBWIN_FEATURE(paxesmdl);
   
   /******************************  title *************************/

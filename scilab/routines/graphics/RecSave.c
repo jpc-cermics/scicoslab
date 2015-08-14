@@ -13,7 +13,7 @@
 #include "Rec.h"
 
 extern void C2F(syncexec)(char * str, int *ns, int *ierr, int *seq);
-extern void  xdrstdio_create();
+/* extern void  xdrstdio_create(); */
 
 static int SaveTPlot __PARAMS((char *type, char *plot));
 static int SaveD  __PARAMS((double x));

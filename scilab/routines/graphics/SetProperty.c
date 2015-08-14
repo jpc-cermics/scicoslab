@@ -2653,10 +2653,7 @@ sciSetXorMode (sciPointObj * pobj, int value)
 void
 sciSetVisibility (sciPointObj * pobj, BOOL value)
 {  
-  sciSons *psonstmp;
-
-  psonstmp = sciGetSons ((sciPointObj *) pobj);
-  
+  /* sciSons *psonstmp = sciGetSons ((sciPointObj *) pobj); */
   switch (sciGetEntityType (pobj))
     {
     case SCI_FIGURE:

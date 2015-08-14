@@ -45,8 +45,7 @@
 #endif
 
 #define assert(ex) {if (!(ex)){ sciprint("Graphic Load/Save Error \r\n");return(0);}}
-
-extern void  xdrstdio_create();
+/* extern void   xdrstdio_create(XDR *, FILE *, enum xdr_op); */
 
 static char *SciF_version;
 static int LoadVectC(),LoadLI(),LoadVectLI(), LoadVectF(),LoadC(),LoadD();
@@ -168,7 +167,7 @@ static int LoadNEch()
 
 static int LoadPlot()
 {
-  integer n=0, nstyle;
+  integer n=0; // nstyle;
   struct plot2d_rec *lplot;
   lplot= ((struct plot2d_rec *) MALLOC(sizeof(struct plot2d_rec)));
   if (lplot != NULL)
@@ -177,7 +176,7 @@ static int LoadPlot()
       if (LoadLI(&lplot->n2) == 0) return(0);
       if (LoadVectC(&(lplot->name)) == 0) return(0);
       if (LoadVectC(&(lplot->xf)) == 0) return(0);
-      if (lplot->n1==1 ) nstyle= lplot->n1+1;else nstyle= lplot->n1;
+      /* if (lplot->n1==1 ) nstyle= lplot->n1+1;else nstyle= lplot->n1; */
       switch (lplot->xf[0])
 	{
 	case 'g': n=(lplot->n1)*(lplot->n2);break;

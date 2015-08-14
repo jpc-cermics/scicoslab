@@ -267,8 +267,8 @@ static int Contour2D(ptr_level_f func, char *name, double *x, double *y, double 
   integer N[3],i;
   double drect[6];
   sciPointObj * psubwin = NULL;  /* Adding F.Leray 22.04.04 */
-  BOOL bounds_changed = FALSE;
-  BOOL axes_properties_changed = FALSE;
+  /* BOOL bounds_changed = FALSE; */
+  /* BOOL axes_properties_changed = FALSE; */
   
   /** Boundaries of the frame **/
   if(version_flag() != 0)
@@ -315,14 +315,11 @@ static int Contour2D(ptr_level_f func, char *name, double *x, double *y, double 
 	  drect[1] = Max(pSUBWIN_FEATURE(psubwin)->SRect[1],drect[1]); /*xmax*/
 	  drect[3] = Max(pSUBWIN_FEATURE(psubwin)->SRect[3],drect[3]); /*ymax*/
 	}
-	if (strflag[1] != '0')
-	  bounds_changed = update_specification_bounds(psubwin, drect,2);
+        if (strflag[1] != '0') /* bounds_changed = */ update_specification_bounds(psubwin, drect,2);
       } 
-
-      if(pSUBWIN_FEATURE (psubwin)->FirstPlot == TRUE) bounds_changed = TRUE;
-
-      axes_properties_changed = strflag2axes_properties(psubwin, strflag);
+      /* if(pSUBWIN_FEATURE (psubwin)->FirstPlot == TRUE) bounds_changed = TRUE; */
       
+      /* axes_properties_changed = */ strflag2axes_properties(psubwin, strflag);
       pSUBWIN_FEATURE (psubwin)->FirstPlot = FALSE; /* just after strflag2axes_properties */
     }
   

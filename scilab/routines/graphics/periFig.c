@@ -1414,7 +1414,7 @@ void C2F(drawlineXfig)(int *x1, int *yy1, int *x2, int *y2)
 void C2F(drawsegmentsXfig)(char *str, int *vx, int *vy, int *n, int *style, int *iflag, int *v7, double *dx1, double *dx2, double *dx3, double *dx4)
 {
   int NDvalue,i;
-  int l_style,style_val,pen_color,fill_color,areafill;
+  int l_style,style_val,pen_color,fill_color;
   int verbose=0,Dnarg,Dvalue[10],Dvalue1[10];
 
   if ( ScilabGCXfig_is_initialized == FALSE ) {
@@ -1440,7 +1440,7 @@ void C2F(drawsegmentsXfig)(char *str, int *vx, int *vy, int *n, int *style, int 
       C2F(getdashXfig)(&verbose,Dvalue1,&Dnarg,vdouble);
       set_dash(Dvalue1[0],&l_style,&style_val);
 
-      areafill = -1;
+      //areafill = -1;
       fill_color = WHITE;
       FPRINTF((file,"# Object : %d %s -<%d>- \n", (int)i,"segments", ScilabGCXfig.CurPattern));
       FPRINTF((file,"2 1 %d %d %d %d 0 0 -1 %d.000 0 0 0 0 0 2\n",
@@ -1462,7 +1462,7 @@ void C2F(drawsegmentsXfig)(char *str, int *vx, int *vy, int *n, int *style, int 
 void C2F(drawarrowsXfig)(char *str, int *vx, int *vy, int *n, int *as, int *style, int *iflag, double *dx1, double *dx2, double *dx3, double *dx4)
 {
   int i;
-  int l_style,style_val,pen_color,fill_color,areafill;
+  int l_style,style_val,pen_color,fill_color;//areafill;
   int verbose=0,Dnarg,Dvalue[10],Dvalue1[10],NDvalue;
 
   if ( ScilabGCXfig_is_initialized == FALSE ) {
@@ -1484,7 +1484,7 @@ void C2F(drawarrowsXfig)(char *str, int *vx, int *vy, int *n, int *as, int *styl
       C2F(getdashXfig)(&verbose,Dvalue1,&Dnarg,vdouble);
            set_dash(Dvalue1[0],&l_style,&style_val);
       /** Only draws **/
-      areafill = -1;
+      // areafill = -1;
       fill_color = WHITE;
       FPRINTF((file,"# Object : %d %s -<%d>-\n", (int)i,"arrows", ScilabGCXfig.CurPattern));
       FPRINTF((file,"2 1 %d %d %d %d 0 0 -1 %d.000 0 0 0 1 0 2\n",

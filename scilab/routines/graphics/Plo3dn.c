@@ -666,7 +666,7 @@ void C2F (plot3dn) (sciPointObj * pobj, double *x, double *y, double *z,
 void C2F (fac3dn) (sciPointObj * pobj, double *x, double *y, double *z,
                    double * cvect, integer * p, integer * q, int *DPI)
 {
-  integer polysize, npoly, whiteid, verbose = 0, narg, hiddencolor, front_size;
+  integer  npoly, whiteid, verbose = 0, narg, hiddencolor, front_size;
   integer *polyx, *polyy, *locindex, fill[4];
   integer * col = NULL ; /* color vector */
   integer * rear_x   = NULL ;
@@ -763,7 +763,7 @@ void C2F (fac3dn) (sciPointObj * pobj, double *x, double *y, double *z,
         sciprint (" index[%d]=%d\r\n", i, locindex[i]);
       locindex[i] = Min (Max (0, locindex[i]), *q - 1);
     }
-  polysize = (*p) + 1;
+  // polysize = (*p) + 1;
   npoly = 1;
 
   C2F (dr) ("xget", "lastpattern", &verbose, &whiteid, &narg, PI0, PI0, PI0,

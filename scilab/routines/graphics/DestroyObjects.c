@@ -585,8 +585,6 @@ int
 DestroyAxes (sciPointObj * pthis)
 {
   int i;
-  char **str;
-
   FREE (pAXES_FEATURE (pthis)->user_data);
   pAXES_FEATURE (pthis)->size_of_user_data = 0;
   
@@ -595,7 +593,7 @@ DestroyAxes (sciPointObj * pthis)
     return -1;
   FREE (pAXES_FEATURE(pthis)->vx);
   FREE (pAXES_FEATURE(pthis)->vy);
-  str=pAXES_FEATURE(pthis)->str;
+  // str=pAXES_FEATURE(pthis)->str;
   for (i=Max(pAXES_FEATURE(pthis)->nx,pAXES_FEATURE(pthis)->ny)-1;i<0;i--) 
     FREE (pAXES_FEATURE(pthis)->str); 
   FREE (pAXES_FEATURE(pthis)->str);

@@ -133,7 +133,7 @@ void axis_draw2(strflag)
      char strflag[];
 { 
   /* using foreground to draw axis */
-  integer verbose=0,narg,xz[10],fg,i,color; 
+  integer verbose=0,narg,xz[10],fg,i;
   /*  int isoflag = -1; */
   char c = (strlen(strflag) >= 3) ? strflag[2] : '1';
   C2F(dr)("xget","foreground",&verbose,&fg,&narg,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
@@ -145,7 +145,7 @@ void axis_draw2(strflag)
   psubwin = sciGetSelectedSubWin (sciGetCurrentFigure ());
   
   /* F.Leray test on color here*/
-  color=sciGetBackground(psubwin);
+  /* color=sciGetBackground(psubwin); */
   
   switch ( c) 
     {
@@ -529,7 +529,7 @@ void Sci_Axis(char pos, char xy_type, double *x, int *nx, double *y, int *ny,
 	      char *str[], int subtics, char *format, int fontsize, int textcolor, 
 	      int fontstyle, int ticscolor, char logflag, int seg_flag, int axisbuild_flag)
 {
-  int Nx=0,Ny=0,debug,j;
+  int Nx=0,Ny=0,j;
   double angle=0.0,vxx,vxx1;
   int vx[2],vy[2],xm[2],ym[2];
   char c_format[32]; /* was 5 */
@@ -669,7 +669,7 @@ void Sci_Axis(char pos, char xy_type, double *x, int *nx, double *y, int *ny,
       /** the horizontal segment **/
 
       /*F.Leray 26.02.04*/
-      debug = version_flag();
+      /* debug = version_flag(); */
 
       vx[0] =  XScale(x_convert(xy_type, x , 0)); /* C EST LA que se calcule les positions initiales et finales (en x et y) de la barre support de l'axe des abscisses */
       vx[1] =  XScale(x_convert(xy_type, x , Nx-1));
@@ -2499,8 +2499,8 @@ static int SciAxisNew(char pos,sciPointObj *psubwin, double xy, int fontsize,int
   
   char c_format[5];
   integer xx=0,yy=0;
-  integer barlength;
-  integer fontid[2],fontsize_kp, narg,verbose=0,logrect[4],smallersize=0,color_kp; 
+  /* integer barlength; */
+  integer fontid[2], narg,verbose=0,logrect[4],smallersize=0,color_kp; 
   sciSubWindow * ppsubwin = pSUBWIN_FEATURE(psubwin);
   double xminval, yminval, xmaxval, ymaxval;
   
@@ -2524,11 +2524,14 @@ static int SciAxisNew(char pos,sciPointObj *psubwin, double xy, int fontsize,int
   fontid[0]= fontstyle;
   
   C2F(dr)("xget","font",&verbose,fontid,&narg,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
-  fontsize_kp = fontid[1] ;
+  /* fontsize_kp = fontid[1] ; */
   if (fontsize == -1 )
-    { fontid[0]= 0; fontid[1]= 1;  fontsize_kp = fontid[1] ;
-    fontid[0]= fontstyle;
-    C2F(dr)("xset","font",fontid,fontid+1,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);}
+    { 
+      fontid[0]= 0; fontid[1]= 1;  
+      // fontsize_kp = fontid[1] ;
+      fontid[0]= fontstyle;
+      C2F(dr)("xset","font",fontid,fontid+1,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
+    }
   
   if ( fontsize != -1 ) 
     {
@@ -2560,7 +2563,7 @@ static int SciAxisNew(char pos,sciPointObj *psubwin, double xy, int fontsize,int
     if ( /*ppsubwin->axes.axes_visible[0]*/ TRUE )
     {
       
-      barlength =  (integer) (Cscale.WIRect1[3]/50.0);
+      /* barlength =  (integer) (Cscale.WIRect1[3]/50.0); */
       
       lastxindex = ppsubwin->axes.nxgrads - 1;
       
@@ -2582,7 +2585,7 @@ static int SciAxisNew(char pos,sciPointObj *psubwin, double xy, int fontsize,int
     /** Vertical axes **/
     if( /*ppsubwin->axes.axes_visible[1] ==*/ TRUE){
     
-      barlength =  (integer) (Cscale.WIRect1[2]/75.0);
+      /* barlength =  (integer) (Cscale.WIRect1[2]/75.0); */
       
       lastyindex = ppsubwin->axes.nygrads - 1;
       ChoixFormatE(c_format,

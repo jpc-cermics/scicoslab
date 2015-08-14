@@ -2460,8 +2460,6 @@ sciGetParentFigure (sciPointObj * pobj)
     case SCI_LABEL: /* F.Leray 28.05.04 */
     case SCI_UIMENU:
       {
-        sciPointObj * figure ;
-        figure = sciGetScilabXgc ((sciPointObj *) pobj)->mafigure;
         return sciGetScilabXgc ((sciPointObj *) pobj)->mafigure;
       }  
       break;
@@ -4559,9 +4557,7 @@ sciGetIdFigure (int *vect, int *id, int *flag)
   *id=0;
   while (hdl != NULL)
     { 
-      sciFigure * ppfigure = NULL; 
       pobj=(sciPointObj *) sciGetPointerFromHandle (hdl->index);
-      ppfigure = pFIGURE_FEATURE(pobj);
       if (sciGetEntityType(pobj) == SCI_FIGURE)
 	{
 	  if (*flag) vect[*id] = sciGetNum(pobj);

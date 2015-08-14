@@ -3046,7 +3046,6 @@ sciAttachPopMenu (sciPointObj *pthis, sciPointObj *pPopMenu)
 sciPointObj * ConstructUimenu (sciPointObj * pparent, char *label,char *callback,BOOL handle_visible)
 {
   sciPointObj *pobj = (sciPointObj *) NULL;
-  sciUimenu *ppobj=NULL;
 
   if ( (sciGetEntityType (pparent) == SCI_FIGURE) || (sciGetEntityType (pparent) == SCI_UIMENU) )
     {
@@ -3059,7 +3058,7 @@ sciPointObj * ConstructUimenu (sciPointObj * pparent, char *label,char *callback
 	  FREE(pobj);
 	  return (sciPointObj *) NULL;
 	}
-      ppobj=pUIMENU_FEATURE (pobj);
+      // ppobj=pUIMENU_FEATURE (pobj);
       if (sciAddNewHandle (pobj) == -1)
 	{
 	  FREE(pobj->pfeatures);

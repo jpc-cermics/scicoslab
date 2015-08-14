@@ -770,7 +770,8 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
   sciPointObj *psubwin = NULL;
   sciSubWindow * ppsubwin = NULL;
   int ns=2,iflag=0,gstyle,trois=3,dash[6];
-  double xx[4],yy[4],zz[4],vxx1,vyy1,vzz1;
+  // double xx[4],yy[4],zz[4];
+  double vxx1,vyy1,vzz1;
   integer i,xm,ym,vx[2],vy[2],xg[2],yg[2],j;
   integer fontid_old[2], textcolor_old;
 
@@ -787,7 +788,6 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
   int xm4[4], ym4[4];
   char str[] = "xv";
   int close=1;
-  int largeur, hauteur;
   int zero=0;
   int rect1[4];
 /*   int old_rect[4]; */
@@ -851,11 +851,13 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
   if ( textcolor != -1 || ticscolor != -1 ) 
     C2F(dr)("xget","pattern",&verbose,&color_kp,&narg,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);    
  
+#if 0
   for (i=0; i<3 ; i++) {
     xx[i]=pSUBWIN_FEATURE (psubwin)->axes.xlim[i];
     yy[i]=pSUBWIN_FEATURE (psubwin)->axes.ylim[i];
     zz[i]=pSUBWIN_FEATURE (psubwin)->axes.zlim[i];
   } 
+#endif 
 
   /* main title */ /* We fix the title always at the top */
   rect[0]= Cscale.WIRect1[0];
@@ -1499,8 +1501,8 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
        
       /* computation of the bounding box even when the string is turned */
       
-      largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
-      hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
+      // largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
+      // hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
       
       if(sciGetIsFilled(ppsubwin->mon_z_label) == TRUE){
 	int background = sciGetBackground(ppsubwin->mon_z_label);
@@ -2095,8 +2097,8 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
 	  
 	  /* computation of the bounding box even when the string is turned */
 	  
-	  largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
-	  hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
+	  //largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
+	  //hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
 	  
 	  if(sciGetIsFilled(ppsubwin->mon_x_label) == TRUE){
 	    int background = sciGetBackground(ppsubwin->mon_x_label);
@@ -2685,8 +2687,8 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
 	  
 	  /* computation of the bounding box even when the string is turned */
 	  
-	  largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
-	  hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
+	  // largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
+	  // hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
 	  
 	  if(sciGetIsFilled(ppsubwin->mon_y_label) == TRUE){
 	    int background = sciGetBackground(ppsubwin->mon_y_label);
@@ -3274,8 +3276,8 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
 	  
 	  /* computation of the bounding box even when the string is turned */
 	  
-	  largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
-	  hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
+	  // largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
+	  // hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
 	  
 	  if(sciGetIsFilled(ppsubwin->mon_x_label) == TRUE){
 	    int background = sciGetBackground(ppsubwin->mon_x_label);
@@ -3857,8 +3859,8 @@ int Axes3dStrings2(integer *ixbox, integer *iybox, integer *xind)
 	  
 	  /* computation of the bounding box even when the string is turned */
 	  
-	  largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
-	  hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
+	  //largeur = Max(abs(xm4[3] - xm4[1]),abs(xm4[2] - xm4[0]));
+	  // hauteur = Max(abs(ym4[3] - ym4[1]),abs(ym4[2] - ym4[0]));
 	  
 	  if(sciGetIsFilled(ppsubwin->mon_y_label) == TRUE){
 	    int background = sciGetBackground(ppsubwin->mon_y_label);
@@ -4990,7 +4992,7 @@ int labels2D_draw(sciPointObj * psubwin)
           yy1 = yy1 + hauteur;
         }
         else {
-          int xm[4], ym[4];
+          int xm[4];// ym[4];
           double cosangle, sinangle;
           cosangle = cos((360-89)*M_PI/180);
           sinangle = sin((360-89)*M_PI/180);
@@ -4999,12 +5001,12 @@ int labels2D_draw(sciPointObj * psubwin)
           xm[1] = round(cosangle*rect1[2]);
           xm[2] = round(cosangle*rect1[2] + sinangle*(-rect1[3]));
           xm[3] = round(sinangle*(-rect1[3]));
-    
+	  /* 
           ym[0] = 0;
           ym[1] = round(-sinangle*rect1[2]);
           ym[2] = round(-sinangle*rect1[2] + cosangle*(-rect1[3]));
           ym[3] = round(cosangle*(-rect1[3]));
-    
+	  */
           hauteur = Max(abs(xm[3] - xm[1]),abs(xm[2] - xm[0]));
     
           yy1 = yy1 + hauteur;
@@ -5016,7 +5018,7 @@ int labels2D_draw(sciPointObj * psubwin)
 	  
         /* hauteur */
         if(font_angle>=180 && font_angle <= 360){
-          int xm[4], ym[4];
+          int xm[4];// ym[4];
           double cosangle, sinangle;
           cosangle = cos((360-89)*M_PI/180);
           sinangle = sin((360-89)*M_PI/180);
@@ -5025,12 +5027,12 @@ int labels2D_draw(sciPointObj * psubwin)
           xm[1] = round(cosangle*rect1[2]);
           xm[2] = round(cosangle*rect1[2] + sinangle*(-rect1[3]));
           xm[3] = round(sinangle*(-rect1[3]));
-	    
+	  /* 
           ym[0] = 0;
           ym[1] = round(-sinangle*rect1[2]);
           ym[2] = round(-sinangle*rect1[2] + cosangle*(-rect1[3]));
           ym[3] = round(cosangle*(-rect1[3]));
-	    
+	  */
           hauteur = Max(abs(xm[3] - xm[1]),abs(xm[2] - xm[0]));
 	    
           yy1 = yy1 - hauteur;
@@ -5169,7 +5171,7 @@ int labels2D_draw(sciPointObj * psubwin)
           x1 = x1 - largeur;
         }
         else if(font_angle>=180 && font_angle <= 360){
-          int xm[4], ym[4];
+          int xm[4]; // ym[4];
           double cosangle, sinangle;
           cosangle = cos((360-179)*M_PI/180);
           sinangle = sin((360-179)*M_PI/180);
@@ -5178,16 +5180,16 @@ int labels2D_draw(sciPointObj * psubwin)
           xm[1] = round(cosangle*rect1[2]);
           xm[2] = round(cosangle*rect1[2] + sinangle*(-rect1[3]));
           xm[3] = round(sinangle*(-rect1[3]));
-    
+	  /* 
           ym[0] = 0;
           ym[1] = round(-sinangle*rect1[2]);
           ym[2] = round(-sinangle*rect1[2] + cosangle*(-rect1[3]));
           ym[3] = round(cosangle*(-rect1[3]));
-    
+	  */
           largeur = Max(abs(xm[3] - xm[1]),abs(xm[2] - xm[0]));
         }
         else if(font_angle>90 && font_angle < 180){
-          int xm[4], ym[4];
+          int xm[4];// ym[4];
           double cosangle, sinangle;
           cosangle = cos((360-89)*M_PI/180);
           sinangle = sin((360-89)*M_PI/180);
@@ -5196,12 +5198,12 @@ int labels2D_draw(sciPointObj * psubwin)
           xm[1] = round(cosangle*rect1[2]);
           xm[2] = round(cosangle*rect1[2] + sinangle*(-rect1[3]));
           xm[3] = round(sinangle*(-rect1[3]));
-    
+	  /* 
           ym[0] = 0;
           ym[1] = round(-sinangle*rect1[2]);
           ym[2] = round(-sinangle*rect1[2] + cosangle*(-rect1[3]));
           ym[3] = round(cosangle*(-rect1[3]));
-    
+	  */
           largeur = Max(abs(xm[3] - xm[1]),abs(xm[2] - xm[0]));
     
           x1 = x1 - largeur;
@@ -5216,18 +5218,18 @@ int labels2D_draw(sciPointObj * psubwin)
           /* do nothing more */
         }
         else if(font_angle>270 && font_angle <= 360){
-          int xm[4], ym[4];
+          int xm[4];// ym[4];
 
           xm[0] = 0;
           xm[1] = round(cosangle*rect1[2]);
           xm[2] = round(cosangle*rect1[2] + sinangle*(-rect1[3]));
           xm[3] = round(sinangle*(-rect1[3]));
-          
+          /* 
           ym[0] = 0;
           ym[1] = round(-sinangle*rect1[2]);
           ym[2] = round(-sinangle*rect1[2] + cosangle*(-rect1[3]));
           ym[3] = round(cosangle*(-rect1[3]));
-    
+	  */
           largeur = Max(abs(xm[3] - xm[1]),abs(xm[2] - xm[0]));
     
           x1 = x1 - xm[3];
@@ -5235,18 +5237,18 @@ int labels2D_draw(sciPointObj * psubwin)
         }
         else
         {
-          int xm[4], ym[4];
+          int xm[4];// ym[4];
 
           xm[0] = 0;
           xm[1] = round(cosangle*rect1[2]);
           xm[2] = round(cosangle*rect1[2] + sinangle*(-rect1[3]));
           xm[3] = round(sinangle*(-rect1[3]));
-    
+	  /* 
           ym[0] = 0;
           ym[1] = round(-sinangle*rect1[2]);
           ym[2] = round(-sinangle*rect1[2] + cosangle*(-rect1[3]));
           ym[3] = round(cosangle*(-rect1[3]));
-    
+	  */
           largeur = Max(abs(xm[3] - xm[1]),abs(xm[2] - xm[0]));
     
           x1 = x1 + largeur;
@@ -5408,7 +5410,7 @@ int  ComputeCorrectXindAndInsideUD(double Theta,double Alpha, double *dbox, inte
   double sint = 0.5 ;
   double cosa = 0.5 ;
   double sina = 0.5 ;
-  double xbox[8], ybox[8], zbox[8];
+  double xbox[8], ybox[8];// zbox[8];
 
   if( Theta != 0.0 )
   {
@@ -5429,38 +5431,36 @@ int  ComputeCorrectXindAndInsideUD(double Theta,double Alpha, double *dbox, inte
   
   xbox[0]=TRX(dbox[0],dbox[2],dbox[4]); /* transfo. 3D of [xmin,ymin,zmin] */
   ybox[0]=TRY(dbox[0],dbox[2],dbox[4]); /* into [xbox[0],ybox[0],zbox[0] ] */
-  zbox[0]=TRZ(dbox[0],dbox[2],dbox[4]); /*                                 */ 
+  //zbox[0]=TRZ(dbox[0],dbox[2],dbox[4]); /*                                 */ 
   
   xbox[1]=TRX(dbox[0],dbox[3],dbox[4]); /* transfo. 3D of [xmin,ymax,zmin] */
   ybox[1]=TRY(dbox[0],dbox[3],dbox[4]); /* into [xbox[1],ybox[1],zbox[1] ] */
-  zbox[1]=TRZ(dbox[0],dbox[3],dbox[4]); /*                                 */
+  //zbox[1]=TRZ(dbox[0],dbox[3],dbox[4]); /*                                 */
   
   xbox[2]=TRX(dbox[1],dbox[3],dbox[4]); /* transfo. 3D of [xmax,ymax,zmin] */
   ybox[2]=TRY(dbox[1],dbox[3],dbox[4]); /* into [xbox[2],ybox[2],zbox[2] ] */
-  zbox[2]=TRZ(dbox[1],dbox[3],dbox[4]); /*                                 */
+  //zbox[2]=TRZ(dbox[1],dbox[3],dbox[4]); /*                                 */
   
   xbox[3]=TRX(dbox[1],dbox[2],dbox[4]); /* transfo. 3D of [xmax,ymin,zmin] */
   ybox[3]=TRY(dbox[1],dbox[2],dbox[4]); /* into [xbox[3],ybox[3],zbox[3] ] */
-  zbox[3]=TRZ(dbox[1],dbox[2],dbox[4]); /*                                 */
+  //zbox[3]=TRZ(dbox[1],dbox[2],dbox[4]); /*                                 */
   
   xbox[4]=TRX(dbox[0],dbox[2],dbox[5]); /* transfo. 3D of [xmin,ymin,zmax] */
   ybox[4]=TRY(dbox[0],dbox[2],dbox[5]); /* into [xbox[4],ybox[4],zbox[4] ] */
-  zbox[4]=TRZ(dbox[0],dbox[2],dbox[5]); /*                                 */
+  //zbox[4]=TRZ(dbox[0],dbox[2],dbox[5]); /*                                 */
   
   xbox[5]=TRX(dbox[0],dbox[3],dbox[5]); /* transfo. 3D of [xmin,ymax,zmax] */
   ybox[5]=TRY(dbox[0],dbox[3],dbox[5]); /* into [xbox[5],ybox[5],zbox[5] ] */
-  zbox[5]=TRZ(dbox[0],dbox[3],dbox[5]); /*                                 */
+  //zbox[5]=TRZ(dbox[0],dbox[3],dbox[5]); /*                                 */
   
   xbox[6]=TRX(dbox[1],dbox[3],dbox[5]); /* transfo. 3D of [xmax,ymax,zmax] */
   ybox[6]=TRY(dbox[1],dbox[3],dbox[5]); /* into [xbox[6],ybox[6],zbox[6] ] */
-  zbox[6]=TRZ(dbox[1],dbox[3],dbox[5]); /*                                 */
+  //zbox[6]=TRZ(dbox[1],dbox[3],dbox[5]); /*                                 */
   
   xbox[7]=TRX(dbox[1],dbox[2],dbox[5]); /* transfo. 3D of [xmax,ymin,zmax] */
   ybox[7]=TRY(dbox[1],dbox[2],dbox[5]); /* into [xbox[7],ybox[7],zbox[7] ] */
-  zbox[7]=TRZ(dbox[1],dbox[2],dbox[5]); /*                                 */
-  
-  
-  
+  //zbox[7]=TRZ(dbox[1],dbox[2],dbox[5]); /*                                 */
+    
   /* indices */
    sciAxesVerticesIndices( InsideU, InsideD, xbox, ybox, xind ) ;
  
@@ -6458,10 +6458,10 @@ void DrawMerge3d(sciPointObj *psubwin, sciPointObj *pmerge, int * DPI)
     case SCI_SURFACE:
       if ( pSURFACE_FEATURE (pobj)->typeof3d == SCI_PLOT3D )
       { /* x,y,Z */
-	int l,k,n1,n2;
+	int l,k,n1; // n2;
 
 	n1= pSURFACE_FEATURE (pobj)->dimzx;
-	n2= pSURFACE_FEATURE (pobj)->dimzy;
+	//n2= pSURFACE_FEATURE (pobj)->dimzy;
 	l=(int)(index/(n1-1));
 	k=index-l*(n1-1);
 
@@ -6523,7 +6523,7 @@ void DrawMerge3d(sciPointObj *psubwin, sciPointObj *pmerge, int * DPI)
 	  }
 	}
   
-	n2= pSURFACE_FEATURE (pobj)->dimzy;
+	// n2= pSURFACE_FEATURE (pobj)->dimzy;
 	X[0]=X[1]=xtmp[0];
 	X[2]=X[3]=xtmp[1];
 
@@ -6825,10 +6825,10 @@ void DrawMerge3d(sciPointObj *psubwin, sciPointObj *pmerge, int * DPI)
     switch (sciGetEntityType (pobj)) {  
     case SCI_SURFACE:
       if (pSURFACE_FEATURE (pobj)->typeof3d == SCI_PLOT3D) { /* x,y,Z */
-        int l,k,n1,n2;
+        int l,k,n1;//n2;
           
         n1= pSURFACE_FEATURE (pobj)->dimzx;
-        n2= pSURFACE_FEATURE (pobj)->dimzy;
+        //n2= pSURFACE_FEATURE (pobj)->dimzy;
         l=(int)(index/(n1-1));
         k=index-l*(n1-1);
 
@@ -6890,7 +6890,7 @@ void DrawMerge3d(sciPointObj *psubwin, sciPointObj *pmerge, int * DPI)
           }
         }
 	  
-        n2= pSURFACE_FEATURE (pobj)->dimzy;
+        //n2= pSURFACE_FEATURE (pobj)->dimzy;
         X[0]=X[1]=xtmp[0];
         X[2]=X[3]=xtmp[1];
         Z[0]=ztmp[0];
@@ -7553,13 +7553,13 @@ sciDrawObj (sciPointObj * pobj)
   int fontstyle_zero = 0; /*To fill Sci_Axis for Axes objects */
   integer isoflag =0;     /*  for 3d isoview mode*/
 
-  sciSurface * ppsurface = NULL; /* debug */
-  sciAxes *paxes = (sciAxes *) NULL; /* debug */
+  /* sciSurface * ppsurface = NULL; /\* debug *\/ */
+  /* sciAxes *paxes = (sciAxes *) NULL; /\* debug *\/ */
   /*   sciPointObj * pfigure = NULL;  sciPointObj * psubwin = NULL;/\* debug *\/  */
   sciSubWindow * ppsubwin = NULL; /* debug */
   int i,j;
   /* variable pour le set_scale update_frame_bounds*/
-  double subwin[4], framevalues[4];
+  // double subwin[4];// framevalues[4];
 
   int nb_curves = 0, *curves_size = NULL, jk; /* for SCI_POLYLINE */
   double **xvect = (double **) NULL;
@@ -7567,12 +7567,12 @@ sciDrawObj (sciPointObj * pobj)
   double **zvect = (double **) NULL;
   int result_trans3d = 1;
   BOOL drawline = TRUE;
-  int nb_curves_bar = 0;
+  // int nb_curves_bar = 0;
   
   double bar_width = 0.;
-  double * x_shift = NULL;
+  // double * x_shift = NULL;
   double * y_shift = NULL;
-  double * z_shift = NULL;
+  // double * z_shift = NULL;
   double tempvect = 0.;
 
   /* get the number of curves/polylines created */
@@ -7584,14 +7584,15 @@ sciDrawObj (sciPointObj * pobj)
 
 /*   int nb_vertices=0; */
 
-  subwin[0]    = 0;
-  subwin[1]    = 0;
-  subwin[2]   = 1;
-  subwin[3]    = 1;
-  framevalues[0] = 0;
-  framevalues[1] = 0;
-  framevalues[2] = 1;
-  framevalues[3] = 1;
+  /* subwin[0]    = 0; */
+  /* subwin[1]    = 0; */
+  /* subwin[2]   = 1; */
+  /* subwin[3]    = 1; */
+  
+  /* framevalues[0] = 0; */
+  /* framevalues[1] = 0; */
+  /* framevalues[2] = 1; */
+  /* framevalues[3] = 1; */
   
   /* driver test */
   
@@ -8609,9 +8610,9 @@ sciDrawObj (sciPointObj * pobj)
       logflags[3]='\0';
      
 
-      x_shift = pPOLYLINE_FEATURE (pobj)->x_shift;
+      //x_shift = pPOLYLINE_FEATURE (pobj)->x_shift;
       y_shift = pPOLYLINE_FEATURE (pobj)->y_shift;
-      z_shift = pPOLYLINE_FEATURE (pobj)->z_shift;
+      //z_shift = pPOLYLINE_FEATURE (pobj)->z_shift;
     
 
       /* //////////////////////////////////////////////////////////////// */
@@ -8636,7 +8637,7 @@ sciDrawObj (sciPointObj * pobj)
 #endif  
       n1 = pPOLYLINE_FEATURE (pobj)->n1;
       /* n2 = 1; */ /* the number of curves is always 1 since we draw each one line at a given time */
-      nb_curves_bar = pPOLYLINE_FEATURE (pobj)->n2;
+      /* nb_curves_bar = pPOLYLINE_FEATURE (pobj)->n2; */
       closeflag = pPOLYLINE_FEATURE (pobj)->closed; /* 0 or 1 */
       
       /***/
@@ -9573,7 +9574,7 @@ sciDrawObj (sciPointObj * pobj)
           C2F(dr)("xstring",sciGetText (pobj),&x1,&yy1,PI0,&flagx,PI0,PI0,&anglestr, PD0,PD0,PD0,0L,0L);
         }
         else { /* SS for xstringb should be improved*/
-          integer w1, h1;
+          // integer w1;h1;
           w1  = XDouble2Pixel (pTEXT_FEATURE (pobj)->wh[0]);
           h1 = YDouble2Pixel (pTEXT_FEATURE (pobj)->wh[1]);
           x[0] = sciGetFontForeground (pobj);/*la dash est de la meme couleur que le foreground*/
@@ -9629,7 +9630,7 @@ sciDrawObj (sciPointObj * pobj)
       */
 
       /* variable tmpAxes init. for debugging: */
-      paxes = pAXES_FEATURE(pobj);
+      // paxes = pAXES_FEATURE(pobj);
 
 
       Sci_Axis(pAXES_FEATURE(pobj)->dir,pAXES_FEATURE (pobj)->tics,pAXES_FEATURE(pobj)->vx,
@@ -9652,7 +9653,7 @@ sciDrawObj (sciPointObj * pobj)
       break;
     case SCI_SURFACE:
      
-      ppsurface = pSURFACE_FEATURE (pobj);
+      /* ppsurface = pSURFACE_FEATURE (pobj); */
 
       if (pSUBWIN_FEATURE (sciGetParentSubwin(pobj) )->facetmerge) break;  
       if (!sciGetVisibility(pobj)) break;
@@ -10595,7 +10596,7 @@ int IsInsideRectangle(int * rect, int *point)
 int AdaptGraduationsOnYBottomLeft(int iof, int x, int y, int size, integer *Ticsdir, int *fontid, sciPointObj * psubwin, double yminval, double ymaxval, double fx, double fy, double fz)
 {
   int i;
-  int nbtics, nbsubtics;
+  int nbtics; // nbsubtics;
   int lastyindex;
   int old_rect[4];
   int nb_grads_max = 0;
@@ -10628,7 +10629,7 @@ int AdaptGraduationsOnYBottomLeft(int iof, int x, int y, int size, integer *Tics
 		 ((ppsubwin->axes.ygrads[lastyindex])-(ppsubwin->axes.ygrads[0]))/(lastyindex));
   
   nbtics = ppsubwin->axes.nygrads;
-  nbsubtics = ppsubwin->axes.nbsubtics[1];
+  /* nbsubtics = ppsubwin->axes.nbsubtics[1]; */
   
   
   for(i=0;i<nbtics;i++) grads_tmp[i] = ppsubwin->axes.ygrads[i];
@@ -10837,7 +10838,7 @@ int AdaptGraduationsOnYBottomLeft(int iof, int x, int y, int size, integer *Tics
 int AdaptGraduationsOnXBottomLeft(int iof, int x, int y, int size, integer *Ticsdir, int *fontid, sciPointObj * psubwin, double xminval, double xmaxval, double fx, double fy, double fz)
 {
   int i;
-  int nbtics, nbsubtics;
+  int nbtics; // nbsubtics;
   int lastxindex;
   int old_rect[4];
   int nb_grads_max = 0;
@@ -10870,7 +10871,7 @@ int AdaptGraduationsOnXBottomLeft(int iof, int x, int y, int size, integer *Tics
 		 ((ppsubwin->axes.xgrads[lastxindex])-(ppsubwin->axes.xgrads[0]))/(lastxindex));
   
   nbtics = ppsubwin->axes.nxgrads;
-  nbsubtics = ppsubwin->axes.nbsubtics[0];
+  /* nbsubtics = ppsubwin->axes.nbsubtics[0]; */
   
   
   for(i=0;i<nbtics;i++) grads_tmp[i] = ppsubwin->axes.xgrads[i];
@@ -11078,7 +11079,7 @@ int AdaptGraduationsOnXBottomLeft(int iof, int x, int y, int size, integer *Tics
 int AdaptGraduationsOnYBottomRight(int iof, int x, int y, int size, integer *Ticsdir, int *fontid, sciPointObj * psubwin, double yminval, double ymaxval, double fx, double fy, double fz)
 {
   int i;
-  int nbtics, nbsubtics;
+  int nbtics; // nbsubtics;
   int lastyindex;
   int old_rect[4];
   int nb_grads_max = 0;
@@ -11111,7 +11112,7 @@ int AdaptGraduationsOnYBottomRight(int iof, int x, int y, int size, integer *Tic
 		 ((ppsubwin->axes.ygrads[lastyindex])-(ppsubwin->axes.ygrads[0]))/(lastyindex));
   
   nbtics = ppsubwin->axes.nygrads;
-  nbsubtics = ppsubwin->axes.nbsubtics[1];
+  /* nbsubtics = ppsubwin->axes.nbsubtics[1]; */
   
   
   for(i=0;i<nbtics;i++) grads_tmp[i] = ppsubwin->axes.ygrads[i];
@@ -11308,7 +11309,7 @@ int AdaptGraduationsOnYBottomRight(int iof, int x, int y, int size, integer *Tic
 int AdaptGraduationsOnXBottomRight(int iof, int x, int y, int size, integer *Ticsdir, int *fontid, sciPointObj * psubwin, double xminval, double xmaxval, double fx, double fy, double fz)
 {
   int i;
-  int nbtics, nbsubtics;
+  int nbtics; // nbsubtics;
   int lastxindex;
   int old_rect[4];
   int nb_grads_max = 0;
@@ -11341,7 +11342,7 @@ int AdaptGraduationsOnXBottomRight(int iof, int x, int y, int size, integer *Tic
 		 ((ppsubwin->axes.xgrads[lastxindex])-(ppsubwin->axes.xgrads[0]))/(lastxindex));
   
   nbtics = ppsubwin->axes.nxgrads;
-  nbsubtics = ppsubwin->axes.nbsubtics[0];
+  /* nbsubtics = ppsubwin->axes.nbsubtics[0]; */
   
   
   for(i=0;i<nbtics;i++) grads_tmp[i] = ppsubwin->axes.xgrads[i];
@@ -11541,7 +11542,7 @@ int AdaptGraduationsOnXBottomRight(int iof, int x, int y, int size, integer *Tic
 int AdaptGraduationsOnZ(int x, int y, int size, integer *Ticsdir, int *fontid, sciPointObj * psubwin, double zminval, double zmaxval, double fx, double fy, double fz)
 {
   int i;
-  int nbtics, nbsubtics;
+  int nbtics; // nbsubtics;
   int lastzindex;
   int old_rect[4];
   int nb_grads_max = 0;
@@ -11576,7 +11577,7 @@ int AdaptGraduationsOnZ(int x, int y, int size, integer *Ticsdir, int *fontid, s
 		 ((ppsubwin->axes.zgrads[lastzindex])-(ppsubwin->axes.zgrads[0]))/(lastzindex));
   
   nbtics = ppsubwin->axes.nzgrads;
-  nbsubtics = ppsubwin->axes.nbsubtics[2];
+  /* nbsubtics = ppsubwin->axes.nbsubtics[2]; */
 
 
   for(i=0;i<nbtics;i++) grads_tmp[i] = ppsubwin->axes.zgrads[i];

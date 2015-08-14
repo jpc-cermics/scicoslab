@@ -110,7 +110,7 @@ static void C2F(plot3dg)(char *name, int (*func) (/* ??? */), double *x, double 
 {
   static integer InsideU[4],InsideD[4],fg,fg1,dc;
   /* solid = color of 3D frame */
-  integer polysize,npoly,whiteid,verbose=0,narg;
+  integer polysize, whiteid,verbose=0,narg;
   integer *polyx,*polyy,*fill;
   double xbox[8],ybox[8],zbox[8];
   static integer cache;
@@ -174,7 +174,7 @@ static void C2F(plot3dg)(char *name, int (*func) (/* ??? */), double *x, double 
   if (fg1==-1) fg1=0;   
   for ( i =0 ; i < (*q)-1 ; i++)   fill[i]= dc ;
   polysize=5;
-  npoly= (*q)-1; 
+  /* npoly= (*q)-1;  */
   /** Choix de l'ordre de parcourt **/
   switch (cache)
     {
@@ -256,7 +256,7 @@ static void C2F(fac3dg)(char *name, int iflag, double *x, double *y, double *z, 
   integer polysize,npoly,whiteid,verbose=0,narg;
   integer *polyx,*polyy,*locindex,fill[4]; /* Modified by polpoth 4/5/2000 fill[4] instead of fill[1] */
   double xbox[8],ybox[8],zbox[8],*polyz;
-  static integer cache;
+  /* static integer cache; */
   static double zmin,zmax;
   integer i,flag_det=0,flag_det0=0,flag_det1=0,flag_det2=0,flag_det3=0;
   /** If Record is on **/
@@ -289,12 +289,12 @@ static void C2F(fac3dg)(char *name, int iflag, double *x, double *y, double *z, 
   if (fg1==-1) fg1=0;  
   if (zbox[InsideU[0]] > zbox[InsideD[0]])
     {
-      cache=InsideD[0];
+      /* cache=InsideD[0]; */
       if (flag[2] >=2 )DrawAxis(xbox,ybox,InsideD,fg1);
     }
   else 
     {
-      cache=InsideU[0]-4;
+      /* cache=InsideU[0]-4; */
       if (flag[2] >=2 )DrawAxis(xbox,ybox,InsideU,fg1);
     }
   polyz = graphic_alloc(5,(*q),sizeof(double));
@@ -916,7 +916,7 @@ void SetEch3d1(double *xbox, double *ybox, double *zbox, double *bbox, double *t
   static integer aaint[]={2,10,2,10};
   int verbose=0,wdim[2],narg;
   char logf[2];
-  double R,xo,yo,zo,dx,dy,dz,hx,hy,hx1,hy1,Teta,Alpha;
+  double R,xo,yo,dx,dy,dz,hx,hy,hx1,hy1,Teta,Alpha;
   integer wmax=0,hmax=0;
   static double cost=0.5,sint=0.5,cosa=0.5,sina=0.5;
   Teta=*teta;
@@ -997,7 +997,7 @@ void SetEch3d1(double *xbox, double *ybox, double *zbox, double *bbox, double *t
       R= (double) sqrt(dx*dx + dy*dy + dz*dz)/2;
       xo= (double) (xbox[0]+xbox[6])/2 ;
       yo= (double) (ybox[0]+ybox[6])/2 ;
-      zo= (double) (zbox[0]+zbox[6])/2 ;
+      /* zo= (double) (zbox[0]+zbox[6])/2 ; */
       xmmin=  (double) xo - R ;
       xmmax=  (double) xo + R ;
       ymmax=  (double) -yo + R ;

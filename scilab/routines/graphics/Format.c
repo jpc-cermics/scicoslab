@@ -625,9 +625,9 @@ void grds(xminv, xmaxv, gr, nticks, thewidth, tst0, scal)
 {
   double span,width,low,up;
   double nup,nlow;
-  int res,k;
+  int k;
   span=*xmaxv-*xminv;
-  res=gradu2(&span, thewidth, scal);
+  gradu2(&span, thewidth, scal);
   width=*thewidth* *scal;
 
   nlow= ROUND(*xminv/ width);low=nlow* width;
