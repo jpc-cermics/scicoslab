@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include "../stack-c.h"
 #include "IsEqualVar.h"
+#include "../graphics/Math.h"
 
 static int IsEqualDoubleMat(double *d1, double *d2);
 static int IsEqualPolyMat(double *d1, double *d2);
@@ -851,17 +852,29 @@ static int IsEqualDoubleArrayIEEE(int n, double *d1, double *d2)
 
 static int IsEqualDoubleArrayBinary(int n, double *d1, double *d2)
 {
-  unsigned int dl = sizeof(double);
   int i;
-  unsigned char *l1 = (unsigned char *)d1;
-  unsigned char *l2 = (unsigned char *)d2;
+  /* unsigned int dl = sizeof(double); */
+  /* unsigned char *l1 = (unsigned char *)d1; */
+  /* unsigned char *l2 = (unsigned char *)d2; */
   /*DEBUG_BASE("binary comparison of %d doubles \n",n);*/
   if (n == 0) return 1;
   for (i = 0; i<n; i++)
     {
+#if 1 
+      if ( ISNAN(d1[i]) ) 
+	{
+	  if ( ! ISNAN(d2[i])) goto DIFFER;
+	}
+      else
+	{
+	  if ISNAN(d2[i]) goto DIFFER;
+	  if ( d2[i]!= d1[i]) goto DIFFER;
+	}
+#else
       int j;
       for (j=0 ; j < dl ; j++)
 	if (l1[j+ i*dl] != l2[j+i*dl]) goto DIFFER;
+#endif
     }
   // fprintf(stderr,"IsEqualDoubleArrayBinary are equals %f %f\n",d1[0],d2[0]);
   return 1;
