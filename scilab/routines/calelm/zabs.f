@@ -1,5 +1,5 @@
 *DECK ZABS
-      DOUBLE PRECISION FUNCTION ZABS (ZR, ZI)
+      DOUBLE PRECISION FUNCTION ZABSSCI (ZR, ZI)
 C***BEGIN PROLOGUE  ZABS
 C***SUBSIDIARY
 C***PURPOSE  Subsidiary to ZBESH, ZBESI, ZBESJ, ZBESK, ZBESY, ZAIRY and
@@ -31,11 +31,11 @@ C-----------------------------------------------------------------------
       IF (S.EQ.0.0D+0) GO TO 20
       IF (U.GT.V) GO TO 10
       Q = U/V
-      ZABS = V*SQRT(1.D+0+Q*Q)
+      ZABSSCI = V*SQRT(1.D+0+Q*Q)
       RETURN
    10 Q = V/U
-      ZABS = U*SQRT(1.D+0+Q*Q)
+      ZABSSCI = U*SQRT(1.D+0+Q*Q)
       RETURN
-   20 ZABS = 0.0D+0
+   20 ZABSSCI = 0.0D+0
       RETURN
       END

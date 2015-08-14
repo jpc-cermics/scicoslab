@@ -23,15 +23,15 @@ C     COMPLEX CK,CNORM,CONE,CTWO,CZERO,PT,P1,P2,RZ,SUM,Y,Z
      * CNORMR, CONEI, CONER, FKAP, FKK, FLAM, FNF, FNU, PTI, PTR, P1I,
      * P1R, P2I, P2R, RAZ, RHO, RHO2, RZI, RZR, SCLE, STI, STR, SUMI,
      * SUMR, TFNF, TOL, TST, YI, YR, ZEROI, ZEROR, ZI, ZR, DGAMLN,
-     * D1MACH, ZABS
+     * D1MACH, ZABSSCI
       INTEGER I, IAZ, IDUM, IFNU, INU, ITIME, K, KK, KM, KODE, M, N, NZ
       DIMENSION YR(N), YI(N)
-      EXTERNAL ZABS, ZEXP, ZLOG
+      EXTERNAL ZABSSCI, ZEXP, ZLOG
       DATA ZEROR,ZEROI,CONER,CONEI / 0.0D0, 0.0D0, 1.0D0, 0.0D0 /
 C***FIRST EXECUTABLE STATEMENT  ZMLRI
       SCLE = D1MACH(1)/TOL
       NZ=0
-      AZ = ZABS(ZR,ZI)
+      AZ = ZABSSCI(ZR,ZI)
       IAZ = AZ
       IFNU = FNU
       INU = IFNU + N - 1
@@ -65,7 +65,7 @@ C-----------------------------------------------------------------------
         P1I = PTI
         CKR = CKR + RZR
         CKI = CKI + RZI
-        AP = ZABS(P2R,P2I)
+        AP = ZABSSCI(P2R,P2I)
         IF (AP.GT.TST*AK*AK) GO TO 20
         AK = AK + 1.0D0
    10 CONTINUE
@@ -98,12 +98,12 @@ C-----------------------------------------------------------------------
         P1I = PTI
         CKR = CKR + RZR
         CKI = CKI + RZI
-        AP = ZABS(P2R,P2I)
+        AP = ZABSSCI(P2R,P2I)
         IF (AP.LT.TST) GO TO 30
         IF (ITIME.EQ.2) GO TO 40
-        ACK = ZABS(CKR,CKI)
+        ACK = ZABSSCI(CKR,CKI)
         FLAM = ACK + SQRT(ACK*ACK-1.0D0)
-        FKAP = AP/ZABS(P1R,P1I)
+        FKAP = AP/ZABSSCI(P1R,P1I)
         RHO = MIN(FLAM,FKAP)
         TST = TST*SQRT(RHO/(RHO*RHO-1.0D0))
         ITIME = 2
@@ -197,7 +197,7 @@ C     IN THE DENOMINATOR BY SQUARING LARGE QUANTITIES
 C-----------------------------------------------------------------------
       P2R = P2R + SUMR
       P2I = P2I + SUMI
-      AP = ZABS(P2R,P2I)
+      AP = ZABSSCI(P2R,P2I)
       P1R = 1.0D0/AP
       CALL ZEXP(PTR, PTI, STR, STI)
       CKR = STR*P1R

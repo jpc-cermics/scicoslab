@@ -53,13 +53,13 @@ C    *ZETA2,ZTH
      * SUMAI, SUMAR, SUMBI, SUMBR, TEST, TFNI, TFNR, THPI, TOL, TZAI,
      * TZAR, T2I, T2R, UPI, UPR, WI, WR, W2I, W2R, ZAI, ZAR, ZBI, ZBR,
      * ZCI, ZCR, ZEROI, ZEROR, ZETAI, ZETAR, ZETA1I, ZETA1R, ZETA2I,
-     * ZETA2R, ZI, ZR, ZTHI, ZTHR, ZABS, AC, D1MACH
+     * ZETA2R, ZI, ZR, ZTHI, ZTHR, ZABSSCI, AC, D1MACH
       INTEGER IAS, IBS, IPMTR, IS, J, JR, JU, K, KMAX, KP1, KS, L, LR,
      * LRP1, L1, L2, M, IDUM
       DIMENSION AR(14), BR(14), C(105), ALFA(180), BETA(210), GAMA(30),
      * AP(30), PR(30), PI(30), UPR(14), UPI(14), CRR(14), CRI(14),
      * DRR(14), DRI(14)
-      EXTERNAL ZABS, ZLOG, ZSQRT
+      EXTERNAL ZABSSCI, ZLOG, ZSQRT
       DATA AR(1), AR(2), AR(3), AR(4), AR(5), AR(6), AR(7), AR(8),
      1     AR(9), AR(10), AR(11), AR(12), AR(13), AR(14)/
      2     1.00000000000000000D+00,     1.04166666666666667D-01,
@@ -469,7 +469,7 @@ C-----------------------------------------------------------------------
       RFN13 = 1.0D0/FN13
       W2R = CONER - ZBR*ZBR + ZBI*ZBI
       W2I = CONEI - ZBR*ZBI - ZBR*ZBI
-      AW2 = ZABS(W2R,W2I)
+      AW2 = ZABSSCI(W2R,W2I)
       IF (AW2.GT.0.25D0) GO TO 130
 C-----------------------------------------------------------------------
 C     POWER SERIES FOR ABS(W2).LE.0.25D0
@@ -593,7 +593,7 @@ C-----------------------------------------------------------------------
       ZETA1I = ZCI*FNU
       ZETA2R = WR*FNU
       ZETA2I = WI*FNU
-      AZTH = ZABS(ZTHR,ZTHI)
+      AZTH = ZABSSCI(ZTHR,ZTHI)
       ANG = THPI
       IF (ZTHR.GE.0.0D0 .AND. ZTHI.LT.0.0D0) GO TO 140
       ANG = HPI

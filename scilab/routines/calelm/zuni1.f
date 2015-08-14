@@ -19,7 +19,7 @@ C     FORMULA FOR ORDERS FNU TO FNU+NLAST-1 BECAUSE FNU+NLAST-1.LT.FNUL.
 C     Y(I)=CZERO FOR I=NLAST+1,N
 C
 C***SEE ALSO  ZBESI, ZBESK
-C***ROUTINES CALLED  D1MACH, ZABS, ZUCHK, ZUNIK, ZUOIK
+C***ROUTINES CALLED  D1MACH, ZABSSCI, ZUCHK, ZUNIK, ZUOIK
 C***REVISION HISTORY  (YYMMDD)
 C   830501  DATE WRITTEN
 C   910415  Prologue converted to Version 4.0 format.  (BAB)
@@ -30,11 +30,11 @@ C    *S2,Y,Z,ZETA1,ZETA2
      * CSCL, CSRR, CSSR, CWRKI, CWRKR, C1R, C2I, C2M, C2R, ELIM, FN,
      * FNU, FNUL, PHII, PHIR, RAST, RS1, RZI, RZR, STI, STR, SUMI,
      * SUMR, S1I, S1R, S2I, S2R, TOL, YI, YR, ZEROI, ZEROR, ZETA1I,
-     * ZETA1R, ZETA2I, ZETA2R, ZI, ZR, CYR, CYI, D1MACH, ZABS
+     * ZETA1R, ZETA2I, ZETA2R, ZI, ZR, CYR, CYI, D1MACH, ZABSSCI
       INTEGER I, IFLAG, INIT, K, KODE, M, N, ND, NLAST, NN, NUF, NW, NZ
       DIMENSION BRY(3), YR(N), YI(N), CWRKR(16), CWRKI(16), CSSR(3),
      * CSRR(3), CYR(2), CYI(2)
-      EXTERNAL ZABS
+      EXTERNAL ZABSSCI
       DATA ZEROR,ZEROI,CONER / 0.0D0, 0.0D0, 1.0D0 /
 C***FIRST EXECUTABLE STATEMENT  ZUNI1
       NZ = 0
@@ -64,7 +64,7 @@ C-----------------------------------------------------------------------
       IF (KODE.EQ.1) GO TO 10
       STR = ZR + ZETA2R
       STI = ZI + ZETA2I
-      RAST = FN/ZABS(STR,STI)
+      RAST = FN/ZABSSCI(STR,STI)
       STR = STR*RAST*RAST
       STI = -STI*RAST*RAST
       S1R = -ZETA1R + STR
@@ -86,7 +86,7 @@ C-----------------------------------------------------------------------
         IF (KODE.EQ.1) GO TO 40
         STR = ZR + ZETA2R
         STI = ZI + ZETA2I
-        RAST = FN/ZABS(STR,STI)
+        RAST = FN/ZABSSCI(STR,STI)
         STR = STR*RAST*RAST
         STI = -STI*RAST*RAST
         S1R = -ZETA1R + STR
@@ -106,7 +106,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     REFINE  TEST AND SCALE
 C-----------------------------------------------------------------------
-        APHI = ZABS(PHIR,PHII)
+        APHI = ZABSSCI(PHIR,PHII)
         RS1 = RS1 + LOG(APHI)
         IF (ABS(RS1).GT.ELIM) GO TO 110
         IF (I.EQ.1) IFLAG = 1
@@ -135,7 +135,7 @@ C-----------------------------------------------------------------------
         YI(M) = S2I*CSRR(IFLAG)
    80 CONTINUE
       IF (ND.LE.2) GO TO 100
-      RAST = 1.0D0/ZABS(ZR,ZI)
+      RAST = 1.0D0/ZABSSCI(ZR,ZI)
       STR = ZR*RAST
       STI = -ZI*RAST
       RZR = (STR+STR)*RAST

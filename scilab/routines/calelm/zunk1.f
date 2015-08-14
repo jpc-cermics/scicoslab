@@ -29,13 +29,14 @@ C    *C1,C2,PHI,PHID,RZ,SUM,SUMD,S1,S2,Y,Z,ZETA1,ZETA1D,ZETA2,ZETA2D,ZR
      * FNF, FNU, PHIDI, PHIDR, PHII, PHIR, PI, RAST, RAZR, RS1, RZI,
      * RZR, SGN, STI, STR, SUMDI, SUMDR, SUMI, SUMR, S1I, S1R, S2I,
      * S2R, TOL, YI, YR, ZEROI, ZEROR, ZETA1I, ZETA1R, ZETA2I, ZETA2R,
-     * ZET1DI, ZET1DR, ZET2DI, ZET2DR, ZI, ZR, ZRI, ZRR, D1MACH, ZABS
+     * ZET1DI, ZET1DR, ZET2DI, ZET2DR, ZI, ZR, ZRI, ZRR, D1MACH, 
+     * ZABSSCI
       INTEGER I, IB, IFLAG, IFN, IL, INIT, INU, IUF, K, KDFLG, KFLAG,
      * KK, KODE, MR, N, NW, NZ, INITD, IC, IPARD, J, M
       DIMENSION BRY(3), INIT(2), YR(N), YI(N), SUMR(2), SUMI(2),
      * ZETA1R(2), ZETA1I(2), ZETA2R(2), ZETA2I(2), CYR(2), CYI(2),
      * CWRKR(16,3), CWRKI(16,3), CSSR(3), CSRR(3), PHIR(2), PHII(2)
-      EXTERNAL ZABS
+      EXTERNAL ZABSSCI
       DATA ZEROR,ZEROI,CONER / 0.0D0, 0.0D0, 1.0D0 /
       DATA PI / 3.14159265358979324D0 /
 C***FIRST EXECUTABLE STATEMENT  ZUNK1
@@ -76,7 +77,7 @@ C-----------------------------------------------------------------------
         IF (KODE.EQ.1) GO TO 20
         STR = ZRR + ZETA2R(J)
         STI = ZRI + ZETA2I(J)
-        RAST = FN/ZABS(STR,STI)
+        RAST = FN/ZABSSCI(STR,STI)
         STR = STR*RAST*RAST
         STI = -STI*RAST*RAST
         S1R = ZETA1R(J) - STR
@@ -96,7 +97,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     REFINE  TEST AND SCALE
 C-----------------------------------------------------------------------
-        APHI = ZABS(PHIR(J),PHII(J))
+        APHI = ZABSSCI(PHIR(J),PHII(J))
         RS1 = RS1 + LOG(APHI)
         IF (ABS(RS1).GT.ELIM) GO TO 60
         IF (KDFLG.EQ.1) KFLAG = 1
@@ -144,7 +145,7 @@ C-----------------------------------------------------------------------
    70 CONTINUE
       I = N
    75 CONTINUE
-      RAZR = 1.0D0/ZABS(ZRR,ZRI)
+      RAZR = 1.0D0/ZABSSCI(ZRR,ZRI)
       STR = ZRR*RAZR
       STI = -ZRI*RAZR
       RZR = (STR+STR)*RAZR
@@ -167,7 +168,7 @@ C-----------------------------------------------------------------------
       IF (KODE.EQ.1) GO TO 80
       STR = ZRR + ZET2DR
       STI = ZRI + ZET2DI
-      RAST = FN/ZABS(STR,STI)
+      RAST = FN/ZABSSCI(STR,STI)
       STR = STR*RAST*RAST
       STI = -STI*RAST*RAST
       S1R = ZET1DR - STR
@@ -183,7 +184,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     REFINE ESTIMATE AND TEST
 C-----------------------------------------------------------------------
-      APHI = ZABS(PHIDR,PHIDI)
+      APHI = ZABSSCI(PHIDR,PHIDI)
       RS1 = RS1+LOG(APHI)
       IF (ABS(RS1).LT.ELIM) GO TO 100
    95 CONTINUE
@@ -298,7 +299,7 @@ C-----------------------------------------------------------------------
         IF (KODE.EQ.1) GO TO 200
         STR = ZRR + ZET2DR
         STI = ZRI + ZET2DI
-        RAST = FN/ZABS(STR,STI)
+        RAST = FN/ZABSSCI(STR,STI)
         STR = STR*RAST*RAST
         STI = -STI*RAST*RAST
         S1R = -ZET1DR + STR
@@ -318,7 +319,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     REFINE  TEST AND SCALE
 C-----------------------------------------------------------------------
-        APHI = ZABS(PHIDR,PHIDI)
+        APHI = ZABSSCI(PHIDR,PHIDI)
         RS1 = RS1 + LOG(APHI)
         IF (ABS(RS1).GT.ELIM) GO TO 260
         IF (KDFLG.EQ.1) IFLAG = 1

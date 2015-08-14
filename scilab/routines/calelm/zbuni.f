@@ -24,11 +24,11 @@ C***END PROLOGUE  ZBUNI
 C     COMPLEX CSCL,CSCR,CY,RZ,ST,S1,S2,Y,Z
       DOUBLE PRECISION ALIM, AX, AY, CSCLR, CSCRR, CYI, CYR, DFNU,
      * ELIM, FNU, FNUI, FNUL, GNU, RAZ, RZI, RZR, STI, STR, S1I, S1R,
-     * S2I, S2R, TOL, YI, YR, ZI, ZR, ZABS, ASCLE, BRY, C1R, C1I, C1M,
-     * D1MACH
+     * S2I, S2R, TOL, YI, YR, ZI, ZR, ZABSSCI, ASCLE, BRY, C1R, C1I,
+     * D1MACH,  C1M
       INTEGER I, IFLAG, IFORM, K, KODE, N, NL, NLAST, NUI, NW, NZ
       DIMENSION YR(N), YI(N), CYR(2), CYI(2), BRY(3)
-      EXTERNAL ZABS
+      EXTERNAL ZABSSCI
 C***FIRST EXECUTABLE STATEMENT  ZBUNI
       NZ = 0
       AX = ABS(ZR)*1.7321D0
@@ -58,7 +58,7 @@ C-----------------------------------------------------------------------
    20 CONTINUE
       IF (NW.LT.0) GO TO 50
       IF (NW.NE.0) GO TO 90
-      STR = ZABS(CYR(1),CYI(1))
+      STR = ZABSSCI(CYR(1),CYI(1))
 C----------------------------------------------------------------------
 C     SCALE BACKWARD RECURRENCE, BRY(3) IS DEFINED BUT NEVER USED
 C----------------------------------------------------------------------
@@ -84,7 +84,7 @@ C----------------------------------------------------------------------
       S1I = CYI(2)*CSCLR
       S2R = CYR(1)*CSCLR
       S2I = CYI(1)*CSCLR
-      RAZ = 1.0D0/ZABS(ZR,ZI)
+      RAZ = 1.0D0/ZABSSCI(ZR,ZI)
       STR = ZR*RAZ
       STI = -ZI*RAZ
       RZR = (STR+STR)*RAZ

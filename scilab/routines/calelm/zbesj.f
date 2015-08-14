@@ -144,7 +144,7 @@ C                 of a complex argument and nonnegative order, ACM
 C                 Transactions on Mathematical Software, 12 (September
 C                 1986), pp. 265-273.
 C
-C***ROUTINES CALLED  D1MACH, I1MACH, ZABS, ZBINU
+C***ROUTINES CALLED  D1MACH, I1MACH, ZABSSCI, ZBINU
 C***REVISION HISTORY  (YYMMDD)
 C   830501  DATE WRITTEN
 C   890801  REVISION DATE from Version 3.2
@@ -156,10 +156,10 @@ C
 C     COMPLEX CI,CSGN,CY,Z,ZN
       DOUBLE PRECISION AA, ALIM, ARG, CII, CSGNI, CSGNR, CYI, CYR, DIG,
      * ELIM, FNU, FNUL, HPI, RL, R1M5, STR, TOL, ZI, ZNI, ZNR, ZR,
-     * D1MACH, BB, FN, AZ, ZABS, ASCLE, RTOL, ATOL, STI
+     * D1MACH, BB, FN, AZ, ZABSSCI, ASCLE, RTOL, ATOL, STI
       INTEGER I, IERR, INU, INUH, IR, K, KODE, K1, K2, N, NL, NZ, I1MACH
       DIMENSION CYR(N), CYI(N)
-      EXTERNAL ZABS
+      EXTERNAL ZABSSCI
       DATA HPI /1.57079632679489662D0/
 C
 C***FIRST EXECUTABLE STATEMENT  ZBESJ
@@ -196,7 +196,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     TEST FOR PROPER RANGE
 C-----------------------------------------------------------------------
-      AZ = ZABS(ZR,ZI)
+      AZ = ZABSSCI(ZR,ZI)
       FN = FNU+(N-1)
       AA = 0.5D0/TOL
       BB = I1MACH(9)*0.5D0

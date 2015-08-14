@@ -42,10 +42,10 @@ C    *ZR
      * ASCLE, AX, AY, BSUMI, BSUMR, CWRKI, CWRKR, CZI, CZR, ELIM, FNN,
      * FNU, GNN, GNU, PHII, PHIR, RCZ, STR, STI, SUMI, SUMR, TOL, YI,
      * YR, ZBI, ZBR, ZEROI, ZEROR, ZETA1I, ZETA1R, ZETA2I, ZETA2R, ZI,
-     * ZNI, ZNR, ZR, ZRI, ZRR, D1MACH, ZABS
+     * ZNI, ZNR, ZR, ZRI, ZRR, D1MACH, ZABSSCI
       INTEGER I, IDUM, IFORM, IKFLG, INIT, KODE, N, NN, NUF, NW
       DIMENSION YR(N), YI(N), CWRKR(16), CWRKI(16)
-      EXTERNAL ZABS, ZLOG
+      EXTERNAL ZABSSCI, ZLOG
       DATA ZEROR,ZEROI / 0.0D0, 0.0D0 /
       DATA AIC / 1.265512123484645396D+00 /
 C***FIRST EXECUTABLE STATEMENT  ZUOIK
@@ -91,7 +91,7 @@ C-----------------------------------------------------------------------
      * ZETA1I, ZETA2R, ZETA2I, ASUMR, ASUMI, BSUMR, BSUMI)
       CZR = -ZETA1R + ZETA2R
       CZI = -ZETA1I + ZETA2I
-      AARG = ZABS(ARGR,ARGI)
+      AARG = ZABSSCI(ARGR,ARGI)
    50 CONTINUE
       IF (KODE.EQ.1) GO TO 60
       CZR = CZR - ZBR
@@ -101,7 +101,7 @@ C-----------------------------------------------------------------------
       CZR = -CZR
       CZI = -CZI
    70 CONTINUE
-      APHI = ZABS(PHIR,PHII)
+      APHI = ZABSSCI(PHIR,PHII)
       RCZ = CZR
 C-----------------------------------------------------------------------
 C     OVERFLOW TEST
@@ -164,13 +164,13 @@ C-----------------------------------------------------------------------
      * ZETA1I, ZETA2R, ZETA2I, ASUMR, ASUMI, BSUMR, BSUMI)
       CZR = -ZETA1R + ZETA2R
       CZI = -ZETA1I + ZETA2I
-      AARG = ZABS(ARGR,ARGI)
+      AARG = ZABSSCI(ARGR,ARGI)
   160 CONTINUE
       IF (KODE.EQ.1) GO TO 170
       CZR = CZR - ZBR
       CZI = CZI - ZBI
   170 CONTINUE
-      APHI = ZABS(PHIR,PHII)
+      APHI = ZABSSCI(PHIR,PHII)
       RCZ = CZR
       IF (RCZ.LT.(-ELIM)) GO TO 180
       IF (RCZ.GT.(-ALIM)) RETURN

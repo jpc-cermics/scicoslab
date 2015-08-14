@@ -27,13 +27,13 @@ C
      * FI, FK, FKS, FMUI, FMUR, FNU, FPI, FR, G1, G2, HPI, PI, PR, PTI,
      * PTR, P1I, P1R, P2I, P2M, P2R, QI, QR, RAK, RCAZ, RTHPI, RZI,
      * RZR, R1, S, SMUI, SMUR, SPI, STI, STR, S1I, S1R, S2I, S2R, TM,
-     * TOL, TTH, T1, T2, YI, YR, ZI, ZR, DGAMLN, D1MACH, ZABS, ELM,
+     * TOL, TTH, T1, T2, YI, YR, ZI, ZR, DGAMLN, D1MACH, ZABSSCI, ELM,
      * CELMR, ZDR, ZDI, AS, ALAS, HELIM, CYR, CYI
       INTEGER I, IFLAG, INU, K, KFLAG, KK, KMAX, KODE, KODED, N, NZ,
      * IDUM, I1MACH, J, IC, INUB, NW
       DIMENSION YR(N), YI(N), CC(8), CSSR(3), CSRR(3), BRY(3), CYR(2),
      * CYI(2)
-      EXTERNAL ZABS, ZEXP, ZLOG, ZSQRT
+      EXTERNAL ZABSSCI, ZEXP, ZLOG, ZSQRT
 C     COMPLEX Z,Y,A,B,RZ,SMU,FU,FMU,F,FLRZ,CZ,S1,S2,CSH,CCH
 C     COMPLEX CK,P,Q,COEF,P1,P2,CBK,PT,CZERO,CONE,CTWO,ST,EZ,CS,DK
 C
@@ -50,7 +50,7 @@ C
      3    -2.15241674114950973D-04,    -2.01348547807882387D-05,
      4     1.13302723198169588D-06,     6.11609510448141582D-09/
 C***FIRST EXECUTABLE STATEMENT  ZBKNU
-      CAZ = ZABS(ZR,ZI)
+      CAZ = ZABSSCI(ZR,ZI)
       CSCLR = 1.0D0/TOL
       CRSCR = TOL
       CSSR(1) = CSCLR
@@ -332,7 +332,7 @@ C-----------------------------------------------------------------------
 C     COMPUTE (P2/CS)=(P2/ABS(CS))*(CONJG(CS)/ABS(CS)) FOR BETTER
 C     SCALING
 C-----------------------------------------------------------------------
-      TM = ZABS(CSR,CSI)
+      TM = ZABSSCI(CSR,CSI)
       PTR = 1.0D0/TM
       S1R = P2R*PTR
       S1I = P2I*PTR
@@ -349,7 +349,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     COMPUTE P1/P2=(P1/ABS(P2)*CONJG(P2)/ABS(P2) FOR SCALING
 C-----------------------------------------------------------------------
-      TM = ZABS(P2R,P2I)
+      TM = ZABSSCI(P2R,P2I)
       PTR = 1.0D0/TM
       P1R = P1R*PTR
       P1I = P1I*PTR
@@ -484,7 +484,7 @@ C-----------------------------------------------------------------------
         S1I = STI
         CKR = CKR+RZR
         CKI = CKI+RZI
-        AS = ZABS(S2R,S2I)
+        AS = ZABSSCI(S2R,S2I)
         ALAS = LOG(AS)
         P2R = -ZDR+ALAS
         IF(P2R.LT.(-ELIM)) GO TO 263

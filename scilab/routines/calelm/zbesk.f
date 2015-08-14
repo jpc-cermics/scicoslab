@@ -156,10 +156,10 @@ C***END PROLOGUE  ZBESK
 C
 C     COMPLEX CY,Z
       DOUBLE PRECISION AA, ALIM, ALN, ARG, AZ, CYI, CYR, DIG, ELIM, FN,
-     * FNU, FNUL, RL, R1M5, TOL, UFL, ZI, ZR, D1MACH, ZABS, BB
+     * FNU, FNUL, RL, R1M5, TOL, UFL, ZI, ZR, D1MACH, ZABSSCI, BB
       INTEGER IERR, K, KODE, K1, K2, MR, N, NN, NUF, NW, NZ, I1MACH
       DIMENSION CYR(N), CYI(N)
-      EXTERNAL ZABS
+      EXTERNAL ZABSSCI
 C***FIRST EXECUTABLE STATEMENT  ZBESK
       IERR = 0
       NZ=0
@@ -196,7 +196,7 @@ C-----------------------------------------------------------------------
 C-----------------------------------------------------------------------
 C     TEST FOR PROPER RANGE
 C-----------------------------------------------------------------------
-      AZ = ZABS(ZR,ZI)
+      AZ = ZABSSCI(ZR,ZI)
       FN = FNU + (NN-1)
       AA = 0.5D0/TOL
       BB = I1MACH(9)*0.5D0

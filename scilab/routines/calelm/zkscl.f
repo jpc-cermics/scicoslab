@@ -23,11 +23,11 @@ C***END PROLOGUE  ZKSCL
 C     COMPLEX CK,CS,CY,CZERO,RZ,S1,S2,Y,ZR,ZD,CELM
       DOUBLE PRECISION ACS, AS, ASCLE, CKI, CKR, CSI, CSR, CYI,
      * CYR, ELIM, FN, FNU, RZI, RZR, STR, S1I, S1R, S2I,
-     * S2R, TOL, YI, YR, ZEROI, ZEROR, ZRI, ZRR, ZABS,
+     * S2R, TOL, YI, YR, ZEROI, ZEROR, ZRI, ZRR, ZABSSCI,
      * ZDR, ZDI, CELMR, ELM, HELIM, ALAS
       INTEGER I, IC, IDUM, KK, N, NN, NW, NZ
       DIMENSION YR(N), YI(N), CYR(2), CYI(2)
-      EXTERNAL ZABS, ZLOG
+      EXTERNAL ZABSSCI, ZLOG
       DATA ZEROR,ZEROI / 0.0D0 , 0.0D0 /
 C***FIRST EXECUTABLE STATEMENT  ZKSCL
       NZ = 0
@@ -38,7 +38,7 @@ C***FIRST EXECUTABLE STATEMENT  ZKSCL
         S1I = YI(I)
         CYR(I) = S1R
         CYI(I) = S1I
-        AS = ZABS(S1R,S1I)
+        AS = ZABSSCI(S1R,S1I)
         ACS = -ZRR + LOG(AS)
         NZ = NZ + 1
         YR(I) = ZEROR
@@ -91,7 +91,7 @@ C
         S1I = CSI
         CKR = CKR + RZR
         CKI = CKI + RZI
-        AS = ZABS(S2R,S2I)
+        AS = ZABSSCI(S2R,S2I)
         ALAS = LOG(AS)
         ACS = -ZDR + ALAS
         NZ = NZ + 1
