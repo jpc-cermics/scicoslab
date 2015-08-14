@@ -55,7 +55,7 @@ int gset(fname,fname_len)
 {
   long int l3;
   integer m1,n1,l1,m2,n2,l2,numrow3,numcol3,num,cur,na,verb=0;
-  unsigned long hdl; 
+  unsigned long hdl;
   int lw,t2;
   BOOL vis_save;
   sciPointObj *pobj;
@@ -79,7 +79,7 @@ int gset(fname,fname_len)
   CheckRhs(2,3);
   CheckLhs(0,1);
   /*  set or create a graphic window */
-  switch(VarType(1)) 
+  switch(VarType(1))
     {
     case 1: /* tclsci handle */
       lw = 1 + Top - Rhs;
@@ -96,33 +96,33 @@ int gset(fname,fname_len)
 	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_y_label) /* Addings here F.Leray 10.06.04 */
 	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_z_label))
 	{
-	  if (m1!=1||n1!=1) { 
+	  if (m1!=1||n1!=1) {
 	    lw = 1 + Top - Rhs;
 	    C2F(overload)(&lw,"set",3);return 0;
 	  }
 	  if (version_flag() ==0)
-	    hdl = (unsigned long)*hstk(l1); /* Puts the value of the Handle to hdl */ 
+	    hdl = (unsigned long)*hstk(l1); /* Puts the value of the Handle to hdl */
 	  else
 	    hdl = (unsigned long)0;
 	  if (hdl == (unsigned long)0 )
 	    pobj = (sciPointObj *) NULL;
 	  else
 	    pobj = sciGetPointerFromHandle(hdl);
-	} 
-      else 
+	}
+      else
 	{
 	  hdl = (unsigned long)*hstk(l1);
 	  pobj = sciGetPointerFromHandle(hdl);
 	}
 
-      GetRhsVar(2,"c",&m2,&n2,&l2); /* Gets the command name */  
+      GetRhsVar(2,"c",&m2,&n2,&l2); /* Gets the command name */
       if ( *hstk(l1) != sciGetHandle(pfiguremdl) && *hstk(l1) != sciGetHandle(paxesmdl)
 	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_title)
 	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_x_label)
-	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_y_label) 
+	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_y_label)
 	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_z_label))
-	if ((strcmp(cstk(l2),"old_style") !=0) 
-	    &&(strcmp(cstk(l2),"default_figure") !=0) 
+	if ((strcmp(cstk(l2),"old_style") !=0)
+	    &&(strcmp(cstk(l2),"default_figure") !=0)
 	    && (strcmp(cstk(l2),"default_axes") !=0) ) SciWin();
       if (strcmp(cstk(l2),"user_data")==0) {
 	/* set pobj->user_data*/
@@ -130,7 +130,7 @@ int gset(fname,fname_len)
 	int **user_data_ptr,*data_ptr;
 	int delete_user_data=0;
 
-	if (VarType(3) == 1) { 
+	if (VarType(3) == 1) {
 	  GetRhsVar(3,"d",&numrow3,&numcol3,&l3);
 	  if (numrow3==0||numcol3==0) delete_user_data=1;
 	}
@@ -170,27 +170,27 @@ int gset(fname,fname_len)
       t2=sciType(cstk(l2),pobj);
       if (t2<0) {
 	Scierror(999,"%s: unknown property name '%s' \r\n",fname,cstk(l2));
-	return 0;} 
-      if (VarType(3) != t2) { 
+	return 0;}
+      if (VarType(3) != t2) {
 	Scierror(999,"%s: uncompatible values for property type  '%s' \r\n",fname,cstk(l2));
-	return 0;} 
+	return 0;}
       if (VarType(3) == 1)  GetRhsVar(3,"d",&numrow3,&numcol3,&l3);
       if (VarType(3) == 9)  GetRhsVar(3,"h",&numrow3,&numcol3,&l3);
-      if (VarType(3) == 10) 
+      if (VarType(3) == 10)
 	{ if ((strcmp(cstk(l2),"tics_labels") !=0)
 	      && ((strcmp(cstk(l2),"auto_ticks")) !=0)
 	      && ((strcmp(cstk(l2),"axes_visible")) !=0)
 	      && ((strcmp(cstk(l2),"axes_reverse")) !=0))
-	  {GetRhsVar(3,"c",&numrow3,&numcol3,&l3);} 
+	  {GetRhsVar(3,"c",&numrow3,&numcol3,&l3);}
 	else
 	  GetRhsVar(3,"S",&numrow3,&numcol3,&l3); }
       break;
-    case 10:/* first is a string argument so it's a gset("command",[param]) */ 
+    case 10:/* first is a string argument so it's a gset("command",[param]) */
       CheckRhs(2,2);
       GetRhsVar(1,"c",&m2,&n2,&l2);
       if (strcmp(cstk(l2),"default_figure") !=0 && strcmp(cstk(l2),"default_axes") !=0 )
 	{
-	  if ((strcmp(cstk(l2),"old_style") ==0) || 
+	  if ((strcmp(cstk(l2),"old_style") ==0) ||
 	      (strcmp(cstk(l2),"current_figure") ==0)) {
 	    hdl = (unsigned long)0;
 	    pobj = (sciPointObj *) NULL;
@@ -199,11 +199,11 @@ int gset(fname,fname_len)
 	    {
 	      SciWin();
 	      if (version_flag() == 0 )
-		if ((strcmp(cstk(l2),"zoom_") !=0) && 
-		    (strcmp(cstk(l2),"auto_") !=0) && 
-		    (strcmp(cstk(l2),"clip_box") !=0) )   
-		  hdl = (unsigned long ) sciGetHandle(sciGetCurrentObj ()) ; 
-		else  
+		if ((strcmp(cstk(l2),"zoom_") !=0) &&
+		    (strcmp(cstk(l2),"auto_") !=0) &&
+		    (strcmp(cstk(l2),"clip_box") !=0) )
+		  hdl = (unsigned long ) sciGetHandle(sciGetCurrentObj ()) ;
+		else
 		  hdl = (unsigned long ) sciGetHandle(sciGetSelectedSubWin (sciGetCurrentFigure ()));
 	      else
 		hdl = (unsigned long)0;
@@ -221,9 +221,9 @@ int gset(fname,fname_len)
       t2=sciType(cstk(l2),pobj);
       if (t2<0) {
 	Scierror(999,"%s: unknown property name '%s' \r\n",fname,cstk(l2));
-	return 0;} 
+	return 0;}
       if (VarType(2) != t2)
-	if(strcmp(cstk(l2),"current_figure") != 0 && VarType(2) !=1 ){  
+	if(strcmp(cstk(l2),"current_figure") != 0 && VarType(2) !=1 ){
 	  /* F.Leray : special unique case here set("current_figure", HANDLE);*/
 	  /* HANDLE type is 9 */
 	  Scierror(999,"%s: uncompatible values for property type  '%s' \r\n",fname,cstk(l2));
@@ -237,8 +237,8 @@ int gset(fname,fname_len)
 	    && ((strcmp(cstk(l2),"auto_ticks")) !=0)
 	    && ((strcmp(cstk(l2),"axes_visible")) !=0)
 	    && ((strcmp(cstk(l2),"axes_reverse")) !=0))
-	  {GetRhsVar(2,"c",&numrow3,&numcol3,&l3);} 
-	else 
+	  {GetRhsVar(2,"c",&numrow3,&numcol3,&l3);}
+	else
 	  GetRhsVar(2,"S",&numrow3,&numcol3,&l3);
       }
       break;
@@ -260,7 +260,7 @@ int gset(fname,fname_len)
 						strcmp(cstk(l2),"z_ticks")==0))
       {
 	char * sizeNotEqual = "Ticks location and label vectors must have the same size.\r\n" ;
-        
+
         if(VarType(3) != 16){
 	  Scierror(999,"%s: Incorrect argument, must be a Tlist!\r\n",fname);
 	  return -1;
@@ -268,7 +268,7 @@ int gset(fname,fname_len)
 
 	GetRhsVar(3,"t",&m3tl,&n3tl,&l3tl);
 	GetListRhsVar(3,2,"d",&numrow[0],&numcol[0],&ptrindex[0]);
-       
+
         if ( numrow[0] == 0 && numcol[0] == 0 )
         {
           if ( ElementType( 3, 3 ) == 1 )
@@ -298,7 +298,7 @@ int gset(fname,fname_len)
             return -1 ;
           }
         }
-        	
+
         if(setticks(cstk(l2),pobj, ptrindex,ptrindexS, numrow, numcol) != 0) return 0;
 
       }
@@ -358,7 +358,7 @@ int gset(fname,fname_len)
 	  }
 	  GetRhsVar(3,"t",&m3tl,&n3tl,&l3tl);
 
-	  /* GetListRhsVar(3,1,"d",&numrow[0],&numcol[0],&lxyzcol[0]); 
+	  /* GetListRhsVar(3,1,"d",&numrow[0],&numcol[0],&lxyzcol[0]);
 	     Not good because 3,1 is the string character "3d x y z [en option col]"*/
 	  GetListRhsVar(3,2,"d",&numrow[0],&numcol[0],&lxyzcol[0]);
 	  GetListRhsVar(3,3,"d",&numrow[1],&numcol[1],&lxyzcol[1]);
@@ -392,7 +392,7 @@ int gset(fname,fname_len)
 	}
     }
     else
-      { 
+      {
 	/* F.Leray 02.05.05 : main case (using sciGetPoint routine inside GetProperty.c) */
 	int l_l3=l3;
 	if (sciSet(pobj, cstk(l2), &l_l3, &numrow3, &numcol3)!=0) {
@@ -403,32 +403,32 @@ int gset(fname,fname_len)
 
     if (!(vis_save==0&&sciGetVisibility(pobj)==0)) {/* do not redraw figure if object remains invisible */
       if ((strcmp(cstk(l2),"figure_style") !=0) &&
-	  (strcmp(cstk(l2),"old_style") !=0 ) && 
+	  (strcmp(cstk(l2),"old_style") !=0 ) &&
 	  (strcmp(cstk(l2),"current_axes") !=0) &&
-	  (strcmp(cstk(l2),"default_figure") !=0) && 
+	  (strcmp(cstk(l2),"default_figure") !=0) &&
 	  (strcmp(cstk(l2),"default_axes") !=0) &&
 	  (pobj != pfiguremdl) && (pobj != paxesmdl)
 	  && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_title
 	  && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_x_label
 	  && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_y_label
 	  && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_z_label ){ /* Addings F.Leray 10.06.04 */
-	num= sciGetNumFigure (pobj);    
+	num= sciGetNumFigure (pobj);
 	C2F (dr) ("xget", "window",&verb,&cur,&na,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
-	C2F (dr) ("xset", "window",&num,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);  
+	C2F (dr) ("xset", "window",&num,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
 
         /* The merge object need to be rebuild */
         if ( sciIsMergeable( pobj ) && pSUBWIN_FEATURE(sciGetParentSubwin( pobj ))->facetmerge )
         {
           Merge3d( sciGetParentSubwin( pobj ) ) ;
         }
-        
+
 	sciDrawObj(sciGetParentFigure(pobj)); /* F.Leray we redraw here*/
 
 	C2F (dr) ("xset", "window",&cur,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
       }
     }
   }
-  else 
+  else
     {
       int l_l3=l3;
       if (sciSet((sciPointObj *) NULL, cstk(l2), &l_l3, &numrow3, &numcol3)!=0) {
@@ -449,7 +449,7 @@ static int setticks(char * xyztick, sciPointObj* psubwin, int * ptrindex,char **
   int i,row,col,prod,old_prod;
 
   row = *numrow;
-  col = *numcol; 
+  col = *numcol;
   prod = row * col;
 
   if(strcmp(xyztick,"x_ticks")==0)
@@ -480,7 +480,7 @@ static int setticks(char * xyztick, sciPointObj* psubwin, int * ptrindex,char **
 
       if(ppsubwin->axes.u_xlabels != NULL)
 	for(i=0;i<old_prod;i++) { /* we free the old vector components (size == old_prod) */
-	  FREE(ppsubwin->axes.u_xlabels[i]); 
+	  FREE(ppsubwin->axes.u_xlabels[i]);
 	  ppsubwin->axes.u_xlabels[i] = NULL;}
 
       FREE(ppsubwin->axes.u_xlabels); ppsubwin->axes.u_xlabels = NULL;
@@ -608,7 +608,7 @@ int setchampdata(sciPointObj *pobj, int *value, int *numrow, int *numcol, char *
     return 0;
   }
 
-  if (m1 * n1 == 0 || m2 * n2 == 0 || m3 * n3 == 0 || m4 * n4 == 0) { LhsVar(1)=0; return 0;} 
+  if (m1 * n1 == 0 || m2 * n2 == 0 || m3 * n3 == 0 || m4 * n4 == 0) { LhsVar(1)=0; return 0;}
 
   /* Update the dimensions Nbr1 and Nbr2 */
   ppsegs->Nbr1 = m1;
@@ -689,7 +689,7 @@ int setgrayplotdata(sciPointObj *pobj, int *value, int *numrow, int *numcol, cha
     return 0;
   }
 
-  if (m1 * n1 == 0 || m2 * n2 == 0 || m3 * n3 == 0 ) { LhsVar(1)=0; return 0;} 
+  if (m1 * n1 == 0 || m2 * n2 == 0 || m3 * n3 == 0 ) { LhsVar(1)=0; return 0;}
 
   /* Update the dimensions nx and ny */
   ppgrayplot->nx = m1;
@@ -771,14 +771,14 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
       Scierror(999,"%s:  Inside the Tlist (third argument): The first and third arguments have incompatible length\r\n",fname);
       return 0;
     }
-    if ( m1*n1 <= 1 || m2*n2 <= 1 ) 
+    if ( m1*n1 <= 1 || m2*n2 <= 1 )
       {
 	Scierror(999,"%s: Inside the Tlist (third argument):The first and second arguments should be of size >= 2\r\n",fname);
 	return 0;
       }
   }
 
-  if (m1 * n1 == 0 || m2 * n2 == 0 || m3 * n3 == 0) { LhsVar(1)=0; return 0;} 
+  if (m1 * n1 == 0 || m2 * n2 == 0 || m3 * n3 == 0) { LhsVar(1)=0; return 0;}
   /* SciWin();
      C2F(scigerase)();*/
 
@@ -805,7 +805,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
 	}
     }
   else
-    { 
+    {
       /* case isfac=0;*/
       if(psurf->isfac != 0)
 	{
@@ -814,9 +814,9 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
 	}
     }
 
-  
+
   /* check the monotony on x and y */
-  
+
   if ( psurf->isfac == 1 )
   {
     /* x is considered as a matrix */
@@ -834,7 +834,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
   {
     dimvectx = -1;
   }
-  
+
   if(dimvectx>1){
     /* test the monotony on x*/
     if(stk(l1)[0] >= stk(l1)[1]) /* decreasing */
@@ -910,11 +910,11 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
 	psurf->flag_y = 1;
       }
   }
-  
+
   /* Update of the dimzx, dimzy depends on  m3, n3: */
   psurf->dimzx = m3;
   psurf->dimzy = n3;
-  
+
 
   /* Free the old values... */
   FREE(psurf->pvecx); psurf->pvecx = NULL;
@@ -932,7 +932,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
   if ((pvecy = MALLOC (m2*n2 * sizeof (double))) == NULL) {
     FREE(pvecx); pvecx = (double *) NULL;
     return -1;
-  } 
+  }
   if ((pvecz = MALLOC (m3*n3 * sizeof (double))) == NULL) {
     FREE(pvecx); pvecx = (double *) NULL;
     FREE(pvecy); pvecy = (double *) NULL;
@@ -948,7 +948,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
 
   for(i=0;i< m3*n3;i++)
     pvecz[i] = stk(l3)[i];
-  
+
   if(flagc ==1) /* F.Leray There is a color matrix */
     {
       if(m3n * n3n != 0) /* Normally useless test here: means we have a color vector or matrix */
@@ -961,7 +961,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
 	      return -1;
 	    }
 
-	  for (j = 0;j < (m3n)*(n3n); j++)  
+	  for (j = 0;j < (m3n)*(n3n); j++)
 	    psurf->inputCMoV[j] = stk(l3n)[j];
 
 	}
@@ -973,7 +973,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
       else if(psurf->flagcolor == 3)
 	{
 	  nc = psurf->dimzx * psurf->dimzy;
-	}  
+	}
       else
 	nc=0;
 
@@ -1023,7 +1023,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
 	  /* We have just enough information to fill the psurf->zcol array*/
 	  for (j = 0;j < nc; j++)   /* nc value is dimzy*/
 	    psurf->zcol[j]= psurf->inputCMoV[j];
-	}  
+	}
       /* case flagcolor == 4*/
       else if(psurf->flagcolor==4 && ( m3n==1 || n3n ==1)) /* it means we have a vector in Color input: 1 color per facet in input*/
 	{
@@ -1052,7 +1052,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
       else if(psurf->flagcolor == 3)
 	{
 	  nc = psurf->dimzx *  psurf->dimzy;
-	} 
+	}
       else
 	nc=0;
 
@@ -1102,7 +1102,7 @@ int set3ddata(sciPointObj *pobj, int *value, int *numrow, int *numcol, int flagc
   psurf->n3n = n3n;
 
   /* We need to rebuild ...->color matrix */
-  if(psurf->flagcolor != 0 && psurf->flagcolor !=1){ 
+  if(psurf->flagcolor != 0 && psurf->flagcolor !=1){
     if(psurf->cdatamapping == 0){ /* scaled */
       FREE(psurf->color);
       LinearScaling2Colormap(pobj);
@@ -1135,18 +1135,18 @@ void updateMenus( struct BCG * XGC )
   {
     extern void RefreshGraphToolBar(struct BCG * ScilabGC);
     extern void RefreshMenus(struct BCG * ScilabGC);
-    
+
     RefreshMenus(XGC);
     RefreshGraphToolBar(XGC);
   }
 #else
   {
     /* XXXXXXXXXXXXXXXX a faire */
-#ifndef WITH_GTK 
+#ifndef WITH_GTK
     extern void refreshMenus( struct BCG * ScilabGC ) ;
     refreshMenus( XGC ) ;
     /* no toolbar under linux */
-#endif 
+#endif
   }
 #endif
 
@@ -1160,7 +1160,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 {
   int xtmp;
   int  i,num,v=1,na,id,cur,verb=0;
-  double dv=0.0; 
+  double dv=0.0;
   char   **ptr;
   sciPointObj *psubwin, *figure, *tmpobj;
   struct BCG *XGC;
@@ -1175,15 +1175,15 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_y_label
       && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_z_label ) /* Addings F.Leray 10.06.04 */
     {
-      if (pobj != (sciPointObj *)NULL) 
+      if (pobj != (sciPointObj *)NULL)
 			{
-				psubwin = sciGetSelectedSubWin (sciGetCurrentFigure ()); 
+				psubwin = sciGetSelectedSubWin (sciGetCurrentFigure ());
       }
 
-      if ((pobj == (sciPointObj *)NULL) && 
-	  (strcmp(marker,"old_style") !=0 ) && 
-	  (strcmp(marker,"figure_style") != 0) && 
-	  (strcmp(marker,"current_figure") != 0)) 
+      if ((pobj == (sciPointObj *)NULL) &&
+	  (strcmp(marker,"old_style") !=0 ) &&
+	  (strcmp(marker,"figure_style") != 0) &&
+	  (strcmp(marker,"current_figure") != 0))
 	{
 	  if (version_flag() == 0)
 	    strcpy(error_message,"handle not valid");
@@ -1193,14 +1193,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	}
     }
 
-  /***************** graphics mode *******************************/ 
+  /***************** graphics mode *******************************/
   if (strcmp(marker,"color_map") == 0)
     sciSetColormap((sciPointObj *)pobj, stk(*value), *numrow, *numcol);
   else if (strcmp(marker,"old_style") == 0) {
-    if ((strcmp(cstk(*value),"on") == 0)) 
+    if ((strcmp(cstk(*value),"on") == 0))
       versionflag = 1;
     else if ((strcmp(cstk(*value),"off") == 0))
-      versionflag = 0; 
+      versionflag = 0;
     else {
       strcpy(error_message,"old_style must be 'on' or 'off'");
       return -1;
@@ -1215,21 +1215,21 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 	    sciXClearFigure();
 
-            
+
 #ifdef WITH_TK
             /* close ged to prevent errors when using it */
             sciDestroyGed() ;
 #endif
 	    C2F(dr)("xget","gc",&verb,&v,&v,&v,&v,&v,(double *)&XGC,&dv,&dv,&dv,5L,10L);
-	
+
 	    if (XGC->mafigure != (sciPointObj *)NULL) {
 		DestroyAllGraphicsSons(XGC->mafigure);
 		DestroyFigure (XGC->mafigure);
-		XGC->mafigure = (sciPointObj *)NULL; 
+		XGC->mafigure = (sciPointObj *)NULL;
 	    }
-	    
+
 	    XGC->graphicsversion = 1; /* Adding F.Leray 23.07.04 : we switch to old graphic mode */
-            
+
             /* remove the Insert menu and purge the Edit menu in old style */
             /* A.Cornet, JB Silvy 12/2005 */
             updateMenus( XGC ) ;
@@ -1243,17 +1243,17 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		}
 		#endif*/
 	    C2F(dr1)("xset","default",&v,&v,&v,&v,&v,&v,&dv,&dv,&dv,&dv,5L,7L);
-	    
+
 	    /* Add xclear to refresh toolbar for Windows */
-	    C2F (dr) ("xclear", "v", PI0, PI0, PI0, PI0, PI0, PI0, PD0, PD0, PD0, 
+	    C2F (dr) ("xclear", "v", PI0, PI0, PI0, PI0, PI0, PI0, PD0, PD0, PD0,
 		      PD0, 0L, 0L);
 	  }
 	}
-	else if ((strcmp(cstk(*value),"new") == 0)) {   
+	else if ((strcmp(cstk(*value),"new") == 0)) {
 	  if (version_flag() == 1)  {
-	    C2F(dr1)("xset","default",&v,&v,&v,&v,&v,&v,&dv,&dv,&dv,&dv,5L,7L);      
-	    
-	    C2F(dr)("xget","window",&verb,&num,&na,&v,&v,&v,&dv,&dv,&dv,&dv,5L,7L); 
+	    C2F(dr1)("xset","default",&v,&v,&v,&v,&v,&v,&dv,&dv,&dv,&dv,5L,7L);
+
+	    C2F(dr)("xget","window",&verb,&num,&na,&v,&v,&v,&dv,&dv,&dv,&dv,5L,7L);
 	    C2F(dr)("xstart","v",&num,&v,&v,&v,&v,&v,&dv,&dv,&dv,&dv,7L,2L);
 	    XGC=(struct BCG *) sciGetCurrentScilabXgc ();
 	    if ((figure = ConstructFigure (XGC)) != NULL) {
@@ -1274,31 +1274,31 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  }
 	}
 	else {
-	  strcpy(error_message,"Figure style must be 'old' or 'new'");    
+	  strcpy(error_message,"Figure style must be 'old' or 'new'");
 	  return -1;
 	}
       }
     else{
-      strcpy(error_message,"Cannot set the style of a model");    
+      strcpy(error_message,"Cannot set the style of a model");
       return -1;
-    }  
-  }  
+    }
+  }
   else if (strcmp(marker,"pixel_drawing_mode") == 0) {
     if (sciGetEntityType (pobj) == SCI_FIGURE) {
       v=-1;
       for (i=0;i<16;i++) {
 	if (strcmp(cstk(*value),pmodes[i])==0) {v=i;break;}
       }
-      if (v>=0) 
+      if (v>=0)
 	sciSetXorMode((sciPointObj *) pobj, v);
       else {
-	strcpy(error_message,"Invalid value");  
+	strcpy(error_message,"Invalid value");
 	return -1;
-      }  
+      }
     }
     else
       {strcpy(error_message,"pixel_drawing_mode: unknown property for this handle");return -1;}
-  }  
+  }
   else if (strcmp(marker,"default_values") == 0) {
     if (*stk(*value) == 1)
       {
@@ -1313,19 +1313,19 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       strcpy(error_message,"Value must be 1 to set default values");
       return -1;
     }
-  }  
+  }
   else if (strcmp(marker,"visible") == 0) {
-    if ((strcmp(cstk(*value),"on") == 0)) 
-      sciSetVisibility((sciPointObj *)pobj, TRUE); 
-    else if ((strcmp(cstk(*value),"off") == 0))  
-      sciSetVisibility((sciPointObj *)pobj, FALSE); 
+    if ((strcmp(cstk(*value),"on") == 0))
+      sciSetVisibility((sciPointObj *)pobj, TRUE);
+    else if ((strcmp(cstk(*value),"off") == 0))
+      sciSetVisibility((sciPointObj *)pobj, FALSE);
     else
       {strcpy(error_message,"Value must be 'on' or 'off'");return -1;}
-  } 
-  else if (strcmp(marker,"auto_resize") == 0)  { 
-    if ((strcmp(cstk(*value),"on") == 0)) 
-      sciSetResize((sciPointObj *) pobj, TRUE); 
-    else if ((strcmp(cstk(*value),"off") == 0))  
+  }
+  else if (strcmp(marker,"auto_resize") == 0)  {
+    if ((strcmp(cstk(*value),"on") == 0))
+      sciSetResize((sciPointObj *) pobj, TRUE);
+    else if ((strcmp(cstk(*value),"off") == 0))
       sciSetResize((sciPointObj *) pobj, FALSE);
     else
       {strcpy(error_message,"Value must be 'on' or 'off'");return -1;}
@@ -1335,11 +1335,11 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
   else if ((strcmp(marker,"current_obj") == 0) || (strcmp(marker,"current_entity") == 0))
     {
       tmpobj=(sciPointObj *)sciGetPointerFromHandle((unsigned long)hstk(*value)[0]);
-      if (tmpobj == (sciPointObj *)NULL) 
+      if (tmpobj == (sciPointObj *)NULL)
 	{strcpy(error_message,"Object is not valid");return -1;}
       sciSetCurrentObj(tmpobj);
     }
-  else if (strcmp(marker,"current_axes") == 0) 
+  else if (strcmp(marker,"current_axes") == 0)
     {
       tmpobj =(sciPointObj *)sciGetPointerFromHandle((unsigned long)hstk(*value)[0]);
       if (tmpobj == (sciPointObj *) NULL)
@@ -1361,7 +1361,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else
 	{strcpy(error_message,"Object is not an Axes Entity");return -1;}
     }
-  else if (strcmp(marker,"current_figure") == 0) 
+  else if (strcmp(marker,"current_figure") == 0)
     {
       if (VarType(2) == 9) {
 	tmpobj =(sciPointObj *)sciGetPointerFromHandle((unsigned long)hstk(*value)[0]);
@@ -1377,7 +1377,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else{
 	strcpy(error_message,"Bad argument to determine the current figure: should be a window number or a handle (available under new graphics mode only)");return -1;
       }
-      
+
       C2F(dr1)("xset","window",&num,&v,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,4L,6L);
 
       if(version_flag() == 0){
@@ -1388,22 +1388,22 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
     }
 
-  /************************  figure Properties *****************************/ 
+  /************************  figure Properties *****************************/
   else if (strcmp(marker,"figure_position") == 0)
     {
       sciSetFigurePos ((sciPointObj *)pobj, (int)stk(*value)[0], (int)stk(*value)[1]);
-    } 
+    }
   else if (strcmp(marker,"axes_size") == 0)
     {
       if (sciGetEntityType (pobj) != SCI_FIGURE) {
 	sprintf(error_message,"%s property undefined for this object",marker);
 	return -1;
       }
-      pFIGURE_FEATURE((sciPointObj *)pobj)->windowdimwidth=(int)stk(*value)[0];  
+      pFIGURE_FEATURE((sciPointObj *)pobj)->windowdimwidth=(int)stk(*value)[0];
       pFIGURE_FEATURE((sciPointObj *)pobj)->windowdimheight=(int)stk(*value)[1];
       if ((sciPointObj *)pobj != pfiguremdl) {
 	num=pFIGURE_FEATURE(pobj)->number;
-	C2F(dr)("xget","window",&verb,&cur,&na,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);  
+	C2F(dr)("xget","window",&verb,&cur,&na,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
 	C2F(dr)("xset","window",&num,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
 	C2F(dr)("xset","wdim",
 		&(pFIGURE_FEATURE((sciPointObj *)pobj)->windowdimwidth),
@@ -1411,18 +1411,18 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
 	C2F(dr)("xset","window",&cur,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
       }
-    } 
+    }
   else if (strcmp(marker,"figure_size") == 0)
     {
       if (sciGetEntityType (pobj) != SCI_FIGURE) {
 	sprintf(error_message,"%s property undefined for this object",marker);
 	return -1;
       }
-      pFIGURE_FEATURE((sciPointObj *)pobj)->figuredimwidth=(int)stk(*value)[0];  
+      pFIGURE_FEATURE((sciPointObj *)pobj)->figuredimwidth=(int)stk(*value)[0];
       pFIGURE_FEATURE((sciPointObj *)pobj)->figuredimheight=(int)stk(*value)[1];
       if ((sciPointObj *)pobj != pfiguremdl) {
 	num=pFIGURE_FEATURE(pobj)->number;
-	C2F(dr)("xget","window",&verb,&cur,&na,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);  
+	C2F(dr)("xget","window",&verb,&cur,&na,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
 	C2F(dr)("xset","window",&num,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
 	C2F(dr)("xset","wpdim",
 		&(pFIGURE_FEATURE((sciPointObj *)pobj)->figuredimwidth),
@@ -1452,7 +1452,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       sciSetNum(pfiguremdl, &id);
   }
   else if (strcmp(marker,"rotation_style") == 0)
-    { 
+    {
       if (sciGetEntityType (pobj) != SCI_FIGURE) {
 	sprintf(error_message,"%s property undefined for this object",marker);
 	return -1;
@@ -1464,7 +1464,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else  {strcpy(error_message,"Nothing to do (value must be 'unary/multiple')"); return -1;}
     }
   else if (strcmp(marker,"immediate_drawing") == 0)
-    { 
+    {
       if (sciGetEntityType (pobj) != SCI_FIGURE) {
 	sprintf(error_message,"%s property undefined for this object",marker);
 	return -1;
@@ -1498,7 +1498,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       if(sciGetEntityType(pobj) != SCI_POLYLINE)
 	{strcpy(error_message,"interp_color_vector can only be set on Polyline objects"); return -1;}
 
-      if(((*numcol) == 3 && pPOLYLINE_FEATURE(pobj)->dim_icv == 3) || 
+      if(((*numcol) == 3 && pPOLYLINE_FEATURE(pobj)->dim_icv == 3) ||
 	 ((*numcol) == 4 && pPOLYLINE_FEATURE(pobj)->dim_icv == 4))
 	{
 	  int tmp[4];
@@ -1522,19 +1522,19 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       }
       else
 	pPOLYLINE_FEATURE (pobj)->isinterpshaded = FALSE;
-    } 
+    }
   else if (strcmp(marker,"foreground") == 0)
     {
       sciSetForeground((sciPointObj *)pobj, (int) stk(*value)[0]);
     }
   else if (strcmp(marker,"fill_mode") == 0)
-    { 
+    {
       if (strcmp(cstk(*value),"on")==0 )
 	sciSetIsFilled((sciPointObj *)pobj,TRUE);
       else if (strcmp(cstk(*value),"off")==0 )
 	sciSetIsFilled((sciPointObj *)pobj,FALSE);
       else  {strcpy(error_message,"Nothing to do (value must be 'on/off')"); return -1;}
-    }  
+    }
   else if (strcmp(marker,"thickness") == 0)  {
     sciSetLineWidth((sciPointObj *) pobj,(int) *stk(*value));
   }
@@ -1553,9 +1553,13 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     else  {strcpy(error_message,"Value must be 'on/off'"); return -1;}
   }
   else if (strcmp(marker,"surface_mode") == 0) {
-    if((sciGetEntityType(pobj) == SCI_PLOT3D) ||
-       (sciGetEntityType(pobj) == SCI_FAC3D)  ||
-       (sciGetEntityType(pobj) == SCI_SURFACE)){
+    int tag = FALSE;
+    if ( sciGetEntityType(pobj) == SCI_SURFACE)
+      {
+	tag = pSURFACE_FEATURE (pobj)->typeof3d==SCI_PLOT3D
+	  ||  pSURFACE_FEATURE (pobj)->typeof3d==SCI_FAC3D;
+      }
+    if ( sciGetEntityType(pobj) == SCI_SURFACE && tag ){
       if (strcmp(cstk(*value),"on")==0 )
 	sciSetIsLine((sciPointObj *) pobj,1);
       else if (strcmp(cstk(*value),"off")==0 )
@@ -1583,7 +1587,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     else  {strcpy(error_message,"Value must be 'point/tabulated'"); return -1;}
   }
   else if (strcmp(marker,"mark_size") == 0) {
-    /* sciSetIsMark((sciPointObj *) pobj, TRUE); */ 
+    /* sciSetIsMark((sciPointObj *) pobj, TRUE); */
     /* F.Leray 27.01.05 commented because mark_size is automatically launched */
     /* in tcl/tk editor (which causes marks appearance even when unwanted). */
     sciSetMarkSize((sciPointObj *) pobj, (int)*stk(*value));
@@ -1601,7 +1605,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     sciSetMarkBackground((sciPointObj *) pobj, (int)*stk(*value));
   }
   else if (strcmp(marker,"bar_width") == 0)
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_POLYLINE){
 	double valeur = stk(*value)[0];
 	pPOLYLINE_FEATURE (pobj)->bar_width = valeur;
@@ -1610,7 +1614,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	{strcpy(error_message,"Object has no bar shift");return -1;}
     }
   else if (strcmp(marker,"bar_layout") == 0)
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_POLYLINE){
 	if(strcmp(cstk(*value),"grouped") == 0)
 	  pPOLYLINE_FEATURE (pobj)->bar_layout = 0;
@@ -1623,7 +1627,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	{strcpy(error_message,"Object has no bar style");return -1;}
     }
   else if (strcmp(marker,"x_shift") == 0)
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_POLYLINE){
 	int num = 0;
 	if(*numcol > 1 && *numrow > 1){
@@ -1637,14 +1641,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    strcpy(error_message,"Wrong size for input vector.");
 	    return -1;
 	  }
-      
+
 	FREE(pPOLYLINE_FEATURE (pobj)->x_shift);
 	pPOLYLINE_FEATURE (pobj)->x_shift = (double *) NULL;
-	
+
 	if(num != 0){
 	  if ((pPOLYLINE_FEATURE (pobj)->x_shift = (double *) MALLOC (num * sizeof (double))) == NULL){
 	    strcpy(error_message,"No memory left for allocating temporary tics_coord");return -1;}
-	  
+
 	  for (i=0;i<num;i++)
 	    pPOLYLINE_FEATURE (pobj)->x_shift[i] = *stk(*value+i);
 	}
@@ -1653,7 +1657,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	{strcpy(error_message,"Object has no x_shift");return -1;}
     }
   else if (strcmp(marker,"y_shift") == 0)
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_POLYLINE){
 	int num = 0;
 	if(*numcol > 1 && *numrow > 1){
@@ -1667,14 +1671,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    strcpy(error_message,"Wrong size for input vector.");
 	    return -1;
 	  }
-      
+
 	FREE(pPOLYLINE_FEATURE (pobj)->y_shift);
 	pPOLYLINE_FEATURE (pobj)->y_shift = (double *) NULL;
 
 	if(num != 0){
 	  if ((pPOLYLINE_FEATURE (pobj)->y_shift = (double *) MALLOC (num * sizeof (double))) == NULL){
 	    strcpy(error_message,"No memory left for allocating temporary tics_coord");return -1;}
-	  
+
 	  for (i=0;i<num;i++)
 	    pPOLYLINE_FEATURE (pobj)->y_shift[i] = *stk(*value+i);
 	}
@@ -1683,7 +1687,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	{strcpy(error_message,"Object has no y_shift");return -1;}
     }
   else if (strcmp(marker,"z_shift") == 0)
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_POLYLINE){
 	int num = 0;
 	if(*numcol > 1 && *numrow > 1){
@@ -1697,14 +1701,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    strcpy(error_message,"Wrong size for input vector.");
 	    return -1;
 	  }
-      
+
 	FREE(pPOLYLINE_FEATURE (pobj)->z_shift);
 	pPOLYLINE_FEATURE (pobj)->z_shift = (double *) NULL;
-	
+
 	if(num != 0){
 	  if ((pPOLYLINE_FEATURE (pobj)->z_shift = (double *) MALLOC (num * sizeof (double))) == NULL){
 	    strcpy(error_message,"No memory left for allocating temporary tics_coord");return -1;}
-	  
+
 	  for (i=0;i<num;i++)
 	    pPOLYLINE_FEATURE (pobj)->z_shift[i] = *stk(*value+i);
 	}
@@ -1714,7 +1718,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     }
 
   else if (strcmp(marker,"polyline_style") == 0)
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_POLYLINE){
 	int valeur = (int)stk(*value)[0];
 	if ((valeur==1) || (valeur==2) ||
@@ -1757,7 +1761,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       sciSetFontForeground(pobj,(int)*stk(*value));} /* F.Leray 08.04.04 */
     else
       {strcpy(error_message,"font_color property does not exist for this handle");return -1;}
-  }	
+  }
   else if (strcmp(marker,"font_style") == 0)
     {
       xtmp = (int) *stk(*value);
@@ -1779,7 +1783,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  pTEXT_FEATURE (pobj)->fill =  0;
 	else if  (strcmp(cstk(*value),"filled") ==  0)
 	  pTEXT_FEATURE (pobj)->fill =  1;
-	else  
+	else
 	  {strcpy(error_message,"Value must be 'off', 'centered' or 'filled'");
 	  return -1;}
       }
@@ -1823,33 +1827,33 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       sciSetAutoScale((sciPointObj *) pobj, FALSE);
     else  {strcpy(error_message,"Value must be 'on/off'"); return -1;}
   }
-  else if ((strcmp(marker,"zoom_box") == 0) && (sciGetEntityType (pobj) == SCI_SUBWIN)) { 
+  else if ((strcmp(marker,"zoom_box") == 0) && (sciGetEntityType (pobj) == SCI_SUBWIN)) {
     /* On doit avoir avoir une matrice 4x1 */
     if (*numcol * *numrow == 4)
-      scizoom(stk(*value),pobj);  
+      scizoom(stk(*value),pobj);
     else if (*numcol * *numrow == 0)
       unzoom();
     else
       {strcpy(error_message,"Argument must be a vector of size 4");return -1;}
 
-  } 
+  }
   else if ((strcmp(marker,"zoom_state") == 0)  && (sciGetEntityType (pobj) == SCI_SUBWIN)){
     if ((strcmp(cstk(*value),"on") == 0))
-      { 
+      {
 	if (!sciGetZooming((sciPointObj *)pobj))
 	  {strcpy(error_message,"set zoom box ( set('zoom_box',[xmin ymin xmax ymax]))");return -1;}
 	else
 	  {strcpy(error_message,"Object is already zoomed");return -1;}
       }
-    else if ((strcmp(cstk(*value),"off") == 0)) 
+    else if ((strcmp(cstk(*value),"off") == 0))
       { unzoom();
       sciSetZooming((sciPointObj *)pobj,FALSE);
-      } 
+      }
     else
       {strcpy(error_message,"Value must be 'on/off'");       return -1;}
-  }  
+  }
   /***********************************************/
-  else if (strcmp(marker,"clip_box") == 0)  { 
+  else if (strcmp(marker,"clip_box") == 0)  {
     /* On doit avoir avoir une matrice 4x1 */
     if (*numcol * *numrow == 4){
       sciSetClipping((sciPointObj *)pobj, stk(*value));
@@ -1857,11 +1861,11 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     }
     else {strcpy(error_message,"Argument must be a vector of size 4");return -1;}
 
-  } 
+  }
   else if (strcmp(marker,"clip_state") == 0) {
     if ((strcmp(cstk(*value),"clipgrf") == 0))
       sciSetIsClipping( (sciPointObj *)pobj,0);
-    else if ((strcmp(cstk(*value),"off") == 0)) 
+    else if ((strcmp(cstk(*value),"off") == 0))
       sciSetIsClipping( (sciPointObj *)pobj,-1);
     else if ((strcmp(cstk(*value),"on") == 0))
       /*       if(sciGetClipping(pobj) != NULL){ */
@@ -1873,14 +1877,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       }
     else
       {strcpy(error_message,"Value must be 'clipgrf', 'on' or 'off'"); return -1;}
-  }		
+  }
   else if (strcmp(marker,"data") == 0){
     CheckAndUpdate_x_shift(pobj,*numrow); /* used only on Polyline */
     CheckAndUpdate_y_shift(pobj,*numrow); /* used only on Polyline */
     CheckAndUpdate_z_shift(pobj,*numrow); /* used only on Polyline */
-    
+
     sciSetPoint((sciPointObj *)pobj, stk(*value), numrow, numcol);
-    
+
   }
 
   /**************** callback *********************/
@@ -1929,16 +1933,16 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     }
 
   else if (strcmp(marker,"tics_direction") == 0)
-    {   
+    {
       if (pAXES_FEATURE (pobj)->ny == 1)
-	{ 
-	  if(strcmp(cstk(*value),"top") == 0) 
+	{
+	  if(strcmp(cstk(*value),"top") == 0)
 	    strncpy(&(pAXES_FEATURE (pobj)->dir),"u",1);
 	  else if (strcmp(cstk(*value),"bottom") == 0)
 	    strncpy(&(pAXES_FEATURE (pobj)->dir),"d",1);
 	  else
 	    {strcpy(error_message,"Second argument must be 'top' or 'bottom'");return -1;}
-	} 
+	}
       else
 	{
 	  if(strcmp(cstk(*value),"right") == 0)
@@ -1950,7 +1954,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	}
     }
   else if (strcmp(marker,"x_location") == 0)
-    {  
+    {
       char loc;
       if(strcmp(cstk(*value),"top") == 0)
 	loc='u';
@@ -1958,7 +1962,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	loc='d';
       else if (strcmp(cstk(*value),"middle") == 0)
 	loc='c';
-      else  
+      else
 	{strcpy(error_message,"Second argument must be 'top', 'bottom' or 'middle'");return -1;}
       if (sciGetEntityType (pobj) == SCI_SUBWIN)
 	pSUBWIN_FEATURE (pobj)->axes.xdir = loc;
@@ -1966,7 +1970,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	{strcpy(error_message,"x_location property does not exist for this handle");return -1;}
     }
   else if (strcmp(marker,"y_location") == 0)
-    {   
+    {
       char loc;
       if(strcmp(cstk(*value),"left") == 0)
 	loc='l';
@@ -1974,24 +1978,24 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	loc='r';
       else if (strcmp(cstk(*value),"middle") == 0)
 	loc='c';
-      else  
+      else
 	{strcpy(error_message,"Second argument must be 'left', 'right' or 'middle'");return -1;}
       if (sciGetEntityType (pobj) == SCI_SUBWIN)
 	pSUBWIN_FEATURE (pobj)->axes.ydir = loc;
       else
 	{strcpy(error_message,"x_location property does not exist for this handle");return -1;}
     }
-  else if (strcmp(marker,"tight_limits") == 0) 
-    {                   
-      if ((strcmp(cstk(*value),"off") == 0)) 
+  else if (strcmp(marker,"tight_limits") == 0)
+    {
+      if ((strcmp(cstk(*value),"off") == 0))
 	pSUBWIN_FEATURE (pobj)->tight_limits=FALSE;
       else if ((strcmp(cstk(*value),"on") == 0))
 	pSUBWIN_FEATURE (pobj)->tight_limits=TRUE;
       else
 	{strcpy(error_message,"Second argument must be 'on' or 'off'");return -1;}
-    } 
+    }
   else if (strcmp(marker,"closed") == 0)
-    { 
+    {
       if(sciGetEntityType(pobj) != SCI_POLYLINE)
 	{strcpy(error_message,"closed property does not exist for this handle");return -1;}
 
@@ -2000,9 +2004,9 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else if (strcmp(cstk(*value),"off")==0 )
 	pPOLYLINE_FEATURE(pobj)->closed = 0;
       else  {strcpy(error_message,"Nothing to do (value must be 'on/off')"); return -1;}
-    } 
+    }
   else if (strcmp(marker,"auto_position") == 0)
-    { 
+    {
       if(sciGetEntityType(pobj) != SCI_LABEL)
 	{strcpy(error_message,"auto_position does not exist for this handle");return -1;}
 
@@ -2011,9 +2015,9 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else if (strcmp(cstk(*value),"off")==0 )
 	pLABEL_FEATURE(pobj)->auto_position = FALSE;
       else  {strcpy(error_message,"Nothing to do (value must be 'on/off')"); return -1;}
-    }  
+    }
   else if (strcmp(marker,"auto_rotation") == 0)
-    { 
+    {
       if(sciGetEntityType(pobj) != SCI_LABEL)
 	{strcpy(error_message,"auto_rotation does not exist for this handle");return -1;}
 
@@ -2022,7 +2026,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else if (strcmp(cstk(*value),"off")==0 )
 	pLABEL_FEATURE(pobj)->auto_rotation = FALSE;
       else  {strcpy(error_message,"Nothing to do (value must be 'on/off')"); return -1;}
-    } 
+    }
   else if (strcmp(marker,"position") == 0)
     {
       if ( sciGetAutoPosition( pobj ) )
@@ -2044,13 +2048,13 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       }
     }
   /* F.Leray adding auto_ticks flags */
-  else if (strcmp(marker,"auto_ticks") == 0) 
+  else if (strcmp(marker,"auto_ticks") == 0)
     {
       if(*numcol == 1){
 
 	ptr= *(char ***)value;
 
-	if ((strcmp(ptr[0],"off") == 0)) 
+	if ((strcmp(ptr[0],"off") == 0))
 	  {
 	    pSUBWIN_FEATURE (pobj)->axes.auto_ticks[0]=FALSE;
 	    pSUBWIN_FEATURE (pobj)->axes.auto_ticks[1]=FALSE;
@@ -2071,24 +2075,24 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 	for (i = 0; i < *numcol; i++ )
 	  {
-	    if ((strcmp(ptr[i],"off") == 0)) 
+	    if ((strcmp(ptr[i],"off") == 0))
 	      pSUBWIN_FEATURE (pobj)->axes.auto_ticks[i]=FALSE;
 	    else if ((strcmp(ptr[i],"on") == 0))
 	      pSUBWIN_FEATURE (pobj)->axes.auto_ticks[i]=TRUE;
 	    else
 	      {strcpy(error_message,"Second argument must be 'on' or 'off'");return -1;}
-	  }	
+	  }
       }
       else
 	{strcpy(error_message,"Number of the second argument must be taken between 1 to 3");return -1;}
     }
-  else if (strcmp(marker,"axes_reverse") == 0) 
+  else if (strcmp(marker,"axes_reverse") == 0)
     {
       if(*numcol == 1){
 
 	ptr= *(char ***)value;
 
-	if ((strcmp(ptr[0],"off") == 0)) 
+	if ((strcmp(ptr[0],"off") == 0))
 	  {
 	    pSUBWIN_FEATURE (pobj)->axes.reverse[0]=FALSE;
 	    pSUBWIN_FEATURE (pobj)->axes.reverse[1]=FALSE;
@@ -2109,24 +2113,24 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 	for (i = 0; i < *numcol; i++ )
 	  {
-	    if ((strcmp(ptr[i],"off") == 0)) 
+	    if ((strcmp(ptr[i],"off") == 0))
 	      pSUBWIN_FEATURE (pobj)->axes.reverse[i]=FALSE;
 	    else if ((strcmp(ptr[i],"on") == 0))
 	      pSUBWIN_FEATURE (pobj)->axes.reverse[i]=TRUE;
 	    else
 	      {strcpy(error_message,"Second argument must be 'on' or 'off'");return -1;}
-	  }	
+	  }
       }
       else
 	{strcpy(error_message,"Number of the second argument must be taken between 1 to 3");return -1;}
     }
 
-  else if (strcmp(marker,"view") == 0) 
-    { 
+  else if (strcmp(marker,"view") == 0)
+    {
       /* DJ.A 2003 */
-      if (sciGetEntityType (pobj) == SCI_SUBWIN) {                  
-	if ((strcmp(cstk(*value),"2d") == 0)) 
-	  {  
+      if (sciGetEntityType (pobj) == SCI_SUBWIN) {
+	if ((strcmp(cstk(*value),"2d") == 0))
+	  {
 	    if(pSUBWIN_FEATURE (pobj)->is3d == FALSE) return 0;  /* Adding F.Leray 18.0604 */
 	    if (sciGetSurface(pobj) == (sciPointObj *) NULL)
 	      {
@@ -2134,30 +2138,30 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		pSUBWIN_FEATURE (pobj)->project[2]= 0;
 	      }
 	    pSUBWIN_FEATURE (pobj)->theta_kp=pSUBWIN_FEATURE (pobj)->theta;
-	    pSUBWIN_FEATURE (pobj)->alpha_kp=pSUBWIN_FEATURE (pobj)->alpha;  
+	    pSUBWIN_FEATURE (pobj)->alpha_kp=pSUBWIN_FEATURE (pobj)->alpha;
 	    pSUBWIN_FEATURE (pobj)->alpha  = 0.0;
 	    pSUBWIN_FEATURE (pobj)->theta  = 270.0;
 	    if(sciGetCurrentScilabXgc () != (struct BCG *) NULL)
 	      UpdateSubwinScale(pobj);
 	    /* 	    sciRedrawFigure(); /\* F.Leray 10.06.04 Adding 2 lines here... *\/ */
 	    pSUBWIN_FEATURE (pobj)->is3d = FALSE; /*...and here */
-	  } 
+	  }
 	else if ((strcmp(cstk(*value),"3d") == 0)){
 	  if(pSUBWIN_FEATURE (pobj)->is3d == TRUE) return 0; /* Adding F.Leray 18.0604 */
 	  pSUBWIN_FEATURE (pobj)->is3d = TRUE;
 	  Obj_RedrawNewAngle(pobj,pSUBWIN_FEATURE (pobj)->theta_kp,pSUBWIN_FEATURE (pobj)->alpha_kp);
 	  wininfo("alpha=%.1f,theta=%.1f",pSUBWIN_FEATURE (pobj)->alpha_kp,pSUBWIN_FEATURE (pobj)->theta_kp);
-	}            
+	}
 	else
 	  {strcpy(error_message,"Second argument must be '2d' or '3d'");return -1;}
       }
       else
 	{strcpy(error_message,"view property does not exist for this handle");return -1;}
 
-    } 
+    }
   else if (strcmp(marker,"axes_bounds") == 0) {
     if (sciGetEntityType (pobj) == SCI_SUBWIN) {
-      if (*numrow * *numcol != 4) 
+      if (*numrow * *numcol != 4)
 	{strcpy(error_message,"Second argument must have 4 elements r");return -1;}
       for (i=0;i<4;i++) {
 	pSUBWIN_FEATURE (pobj)->WRect[i]=stk(*value)[i];
@@ -2172,7 +2176,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
   }
   else if (strcmp(marker,"data_bounds") == 0) {
     if (sciGetEntityType (pobj) == SCI_SUBWIN) {
-      
+
       /* JB Silvy 09/11/05 */
       sciSubWindow * ppSubWin = pSUBWIN_FEATURE (pobj) ;
       double * bounds = stk(*value) ;
@@ -2300,7 +2304,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
       /* copy the values in the axis */
       if ( *numrow * *numcol == 4 )
-      { 
+      {
         /* 2D */
         ppSubWin->SRect[0] = xMin ;
         ppSubWin->SRect[1] = xMax ;
@@ -2323,7 +2327,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
     }
     else if (sciGetEntityType (pobj) == SCI_SURFACE) {
-      if (*numrow * *numcol != 6) 
+      if (*numrow * *numcol != 6)
 	{strcpy(error_message,"Second argument must have 6 elements ");return -1;}
       for (i=0;i<6;i++) {
 	pSURFACE_FEATURE (pobj)->ebox[i]=stk(*value)[i];
@@ -2333,9 +2337,9 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       {strcpy(error_message,"data_bounds property does not exist for this handle");return -1;}
   }
   else if (strcmp(marker,"margins") == 0) {
-    if (sciGetEntityType (pobj) == SCI_SUBWIN) {   
+    if (sciGetEntityType (pobj) == SCI_SUBWIN) {
       /**DJ.Abdemouche 2003**/
-      if (*numrow * *numcol != 4) 
+      if (*numrow * *numcol != 4)
 	{strcpy(error_message,"Second argument must have 4 elements ");return -1;}
       pSUBWIN_FEATURE (pobj)->ARect[0]=stk(*value)[0];
       pSUBWIN_FEATURE (pobj)->ARect[1]=stk(*value)[1];
@@ -2344,7 +2348,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     else
       {strcpy(error_message,"margins property does not exist for this handle");return -1;}
   }
-  else if (strcmp(marker,"tics_color") == 0) {   
+  else if (strcmp(marker,"tics_color") == 0) {
     if (sciGetEntityType (pobj) == SCI_AXES)
       pAXES_FEATURE (pobj)->ticscolor = (int)stk(*value)[0];
     else if (sciGetEntityType (pobj) == SCI_SUBWIN){
@@ -2354,10 +2358,10 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     else
       {strcpy(error_message,"tics_color property does not exist for this handle");return -1;}
   }
-  else if (strcmp(marker,"tics_style") == 0) { 
+  else if (strcmp(marker,"tics_style") == 0) {
     if((strcmp(cstk(*value),"v") != 0)&&
        (strcmp(cstk(*value),"r") != 0)&&
-       (strcmp(cstk(*value),"i") != 0)) { 
+       (strcmp(cstk(*value),"i") != 0)) {
       strcpy(error_message,"tics must be 'v' or 'r' or 'i'");return -1;
     }
 
@@ -2391,7 +2395,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     {
       pAXES_FEATURE (pobj)->subint= (int) *stk(*value);
     }
-    else if (sciGetEntityType (pobj) == SCI_SUBWIN) 
+    else if (sciGetEntityType (pobj) == SCI_SUBWIN)
     {
       sciSubWindow * ppSubWin = pSUBWIN_FEATURE (pobj) ;
       if ((*numcol != 3 )&& (*numcol != 2))
@@ -2410,12 +2414,12 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  /* 	  sciprint("Subtics number can not be set while using logarithmic scaling\n"); */
 	  continue;
 	}
-        
+
         nbTicks = (int) *stk(*value+i);
 	if( nbTicks >= 0 )
         {
 	  ppSubWin->axes.nbsubtics[i] = nbTicks + 1 ;
-        } 
+        }
 	else
         {
 	  ppSubWin->axes.nbsubtics[i] = 1 ;
@@ -2431,9 +2435,9 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
   }
   else if (strcmp(marker,"format_n") == 0)
     {
-      strncpy(pAXES_FEATURE (pobj)->format,cstk(*value),1);   
+      strncpy(pAXES_FEATURE (pobj)->format,cstk(*value),1);
     }
-  else if (strcmp(marker,"tics_segment") == 0) 
+  else if (strcmp(marker,"tics_segment") == 0)
     {
       if (strcmp(cstk(*value),"on")==0 )
 	pAXES_FEATURE (pobj)->seg=1;
@@ -2461,14 +2465,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       sciSetFontForeground(pobj,(int)*stk(*value));} /* F.Leray 08.04.04 */
     else
       {strcpy(error_message,"labels_font_color property does not exist for this handle");return -1;}
-  }	
+  }
   else if (strcmp(marker,"labels_font_style") == 0)	{ /* Adding F.Leray 09.04.04 : For the moment sciAxes have no style property*/
     if (sciGetEntityType (pobj) == SCI_SUBWIN || sciGetEntityType (pobj) == SCI_FIGURE)
       sciSetFontStyle(pobj,(int)*stk(*value));
     else
       {strcpy(error_message,"labels_font_style property does not exist for this handle");return -1;}
-  }	
-  else if (strcmp(marker,"tics_labels") == 0) 
+  }
+  else if (strcmp(marker,"tics_labels") == 0)
     {
       if (*numrow != 1)
 	{strcpy(error_message,"Second argument must be a vector"); return -1;}
@@ -2481,7 +2485,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  else
 	    {
 	      if(pAXES_FEATURE(pobj)->str != NULL)
-		for(i=0;i<pAXES_FEATURE(pobj)->nb_tics_labels;i++) 
+		for(i=0;i<pAXES_FEATURE(pobj)->nb_tics_labels;i++)
 		  { FREE(pAXES_FEATURE(pobj)->str[i]); pAXES_FEATURE(pobj)->str[i] = NULL;}
 	      FREE(pAXES_FEATURE(pobj)->str);
 	      pAXES_FEATURE(pobj)->str =ptr;
@@ -2489,8 +2493,8 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    }
 	}
     }
-  else if (strcmp(marker,"xtics_coord") == 0) 
-    { 
+  else if (strcmp(marker,"xtics_coord") == 0)
+    {
       if (*numrow != 1)
 	{strcpy(error_message,"Second argument must be a row vector");return -1;}
       else if (( pAXES_FEATURE(pobj)->nx == 1) &&(*numcol!=1))
@@ -2513,13 +2517,13 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 	  pAXES_FEATURE(pobj)->nx= *numcol;
 	  for (i = 0; i < *numcol;i++)
-	    pAXES_FEATURE(pobj)->vx[i]=*stk(*value+i); 
+	    pAXES_FEATURE(pobj)->vx[i]=*stk(*value+i);
 
 	  ComputeXIntervals(pobj,pAXES_FEATURE (pobj)->tics,&vector,&N,0);
 	  ComputeC_format(pobj,c_format);
 
 	  if(pAXES_FEATURE(pobj)->str != NULL)
-	    for(i=0;i<pAXES_FEATURE(pobj)->nb_tics_labels;i++) 
+	    for(i=0;i<pAXES_FEATURE(pobj)->nb_tics_labels;i++)
 	      { FREE(pAXES_FEATURE(pobj)->str[i]); pAXES_FEATURE(pobj)->str[i] = NULL;}
 
 	  FREE(pAXES_FEATURE(pobj)->str); pAXES_FEATURE (pobj)->str = NULL;
@@ -2549,7 +2553,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 	}
     }
-  else if (strcmp(marker,"ytics_coord") == 0) 
+  else if (strcmp(marker,"ytics_coord") == 0)
     {
       if (*numrow != 1)
 	{strcpy(error_message,"Second argument must be a row vector");return -1;}
@@ -2558,7 +2562,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       else if (( pAXES_FEATURE(pobj)->ny !=1) && (*numcol == 1))
 	{strcpy(error_message,"Second argument must be a vector");return -1;}
       else
-	{                       
+	{
 	  int N = 0;
 	  double *vector = NULL;
 	  char c_format[5];
@@ -2570,15 +2574,15 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 	  if ((pAXES_FEATURE(pobj)->vy = MALLOC (*numcol * sizeof (double))) == NULL)
 	    return 0;
-	  pAXES_FEATURE(pobj)->ny= *numcol; 
+	  pAXES_FEATURE(pobj)->ny= *numcol;
 	  for (i = 0; i < *numcol;i++)
-	    pAXES_FEATURE(pobj)->vy[i]=*stk(*value+i);  
+	    pAXES_FEATURE(pobj)->vy[i]=*stk(*value+i);
 
 	  ComputeXIntervals(pobj,pAXES_FEATURE (pobj)->tics,&vector,&N,0);
 	  ComputeC_format(pobj,c_format);
 
 	  if(pAXES_FEATURE(pobj)->str != NULL)
-	    for(i=0;i<pAXES_FEATURE(pobj)->nb_tics_labels;i++) 
+	    for(i=0;i<pAXES_FEATURE(pobj)->nb_tics_labels;i++)
 	      { FREE(pAXES_FEATURE(pobj)->str[i]); pAXES_FEATURE(pobj)->str[i] = NULL;}
 
 	  FREE(pAXES_FEATURE(pobj)->str); pAXES_FEATURE (pobj)->str = NULL;
@@ -2604,12 +2608,12 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  pAXES_FEATURE(pobj)->str=foo;
 
 	}
-    } 
-  else if  (strcmp(marker,"box") == 0) 
+    }
+  else if  (strcmp(marker,"box") == 0)
     {
       if ((strcmp(cstk(*value),"on") == 0))
 	sciSetIsBoxed(pobj,TRUE);
-      else if ((strcmp(cstk(*value),"off") == 0))  
+      else if ((strcmp(cstk(*value),"off") == 0))
 	sciSetIsBoxed(pobj,FALSE);
       else
 	{strcpy(error_message,"Second argument must be 'on' or 'off'");return -1;}
@@ -2621,15 +2625,15 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  {strcpy(error_message,"Argument must be -1 (no grid)  or number of color");return -1;}
 	else
 	  {pSUBWIN_FEATURE (pobj)->grid[i]=(int) stk(*value)[i];}
-      }   
+      }
   }
-  else if  (strcmp(marker,"axes_visible") == 0) 
+  else if  (strcmp(marker,"axes_visible") == 0)
     {
       if(*numcol == 1){
 
 	ptr= *(char ***)value;
 
-	if ((strcmp(ptr[0],"off") == 0)) 
+	if ((strcmp(ptr[0],"off") == 0))
 	  {
 	    pSUBWIN_FEATURE (pobj)->axes.axes_visible[0]=FALSE;
 	    pSUBWIN_FEATURE (pobj)->axes.axes_visible[1]=FALSE;
@@ -2662,7 +2666,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    }
 	    else
 	      {strcpy(error_message,"Second argument must be 'on' or 'off'");return -1;}
-	  }	
+	  }
       }
       else
 	{strcpy(error_message,"Number of the second argument must be taken between 1 to 3");return -1;}
@@ -2678,12 +2682,12 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
     }
   /**DJ.Abdemouche 2003**/
-  else if  (strcmp(marker,"isoview") == 0) 
+  else if  (strcmp(marker,"isoview") == 0)
     {  /* DJ.A 2003 */
       if (sciGetEntityType (pobj) == SCI_SUBWIN) {
-	if ((strcmp(cstk(*value),"on") == 0)) 
-	  pSUBWIN_FEATURE (pobj)->isoview= TRUE; 
-	else if ((strcmp(cstk(*value),"off") == 0))  
+	if ((strcmp(cstk(*value),"on") == 0))
+	  pSUBWIN_FEATURE (pobj)->isoview= TRUE;
+	else if ((strcmp(cstk(*value),"off") == 0))
 	  pSUBWIN_FEATURE (pobj)->isoview= FALSE;
 	else
 	  {strcpy(error_message,"Value must be 'on' or 'off'");return -1;}
@@ -2693,13 +2697,13 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
     }  /**/
   else if  (strcmp(marker,"cube_scaling") == 0)  /* F.Leray 22.04.04 */
-    {  
+    {
       if (sciGetEntityType (pobj) == SCI_SUBWIN) {
 	if(pSUBWIN_FEATURE (pobj)->is3d == FALSE)
 	  sciprint("Warning: cube_scaling property is only used in 3D mode\n");
 
-	if ((strcmp(cstk(*value),"on") == 0)) 
-	  pSUBWIN_FEATURE (pobj)->cube_scaling= TRUE; 
+	if ((strcmp(cstk(*value),"on") == 0))
+	  pSUBWIN_FEATURE (pobj)->cube_scaling= TRUE;
 	else if ((strcmp(cstk(*value),"off") == 0))
 	  pSUBWIN_FEATURE (pobj)->cube_scaling= FALSE;
 	else
@@ -2714,14 +2718,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       char *flags;
       flags=cstk(*value);
       if (sciGetEntityType (pobj) == SCI_SUBWIN) {
-	if (((*numrow * *numcol == 2) || (*numrow * *numcol == 3)) && 
+	if (((*numrow * *numcol == 2) || (*numrow * *numcol == 3)) &&
 	    (flags[0]=='n'||flags[0]=='l')&&
 	    (flags[1]=='n'||flags[1]=='l')) {
 
 	  /* Update the data_bounds values ?? NO we will see if data_bounds contains
 	     negative boundaries and send an error message to the user */
 
-	  if( (pSUBWIN_FEATURE (pobj)->SRect[0] <= 0. || pSUBWIN_FEATURE (pobj)->SRect[1] <= 0.) 
+	  if( (pSUBWIN_FEATURE (pobj)->SRect[0] <= 0. || pSUBWIN_FEATURE (pobj)->SRect[1] <= 0.)
 	      && flags[0] == 'l') {
 	    strcpy(error_message,
 		   "Error: data_bounds on x axis must be strictly positive to switch to logarithmic mode");
@@ -2730,25 +2734,25 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  else
 	    {
 	      pSUBWIN_FEATURE (pobj)->axes.u_xlabels = ReBuildUserTicks( pSUBWIN_FEATURE (pobj)->logflags[0], flags[0],
-									 pSUBWIN_FEATURE (pobj)->axes.u_xgrads, 
-									 &pSUBWIN_FEATURE (pobj)->axes.u_nxgrads, 
+									 pSUBWIN_FEATURE (pobj)->axes.u_xgrads,
+									 &pSUBWIN_FEATURE (pobj)->axes.u_nxgrads,
 									 pSUBWIN_FEATURE (pobj)->axes.u_xlabels);
 
 	      /*  ReBuildUserTicks( pobj, pSUBWIN_FEATURE (pobj)->logflags[0], flags[0],'x'); */
 	      pSUBWIN_FEATURE (pobj)->logflags[0]=flags[0];
 	    }
 
-	  if((pSUBWIN_FEATURE (pobj)->SRect[2] <= 0. || pSUBWIN_FEATURE (pobj)->SRect[3] <= 0.) 
-	     && flags[1] == 'l'){ 
+	  if((pSUBWIN_FEATURE (pobj)->SRect[2] <= 0. || pSUBWIN_FEATURE (pobj)->SRect[3] <= 0.)
+	     && flags[1] == 'l'){
 	    strcpy(error_message,
 		   "Error: data_bounds on y axis must be strictly positive to switch to logarithmic mode");
 	    return -1;
 	  }
 	  else
 	    {
-	      pSUBWIN_FEATURE (pobj)->axes.u_ylabels = ReBuildUserTicks( pSUBWIN_FEATURE (pobj)->logflags[1], flags[1],  
-									 pSUBWIN_FEATURE (pobj)->axes.u_ygrads, 
-									 &pSUBWIN_FEATURE (pobj)->axes.u_nygrads, 
+	      pSUBWIN_FEATURE (pobj)->axes.u_ylabels = ReBuildUserTicks( pSUBWIN_FEATURE (pobj)->logflags[1], flags[1],
+									 pSUBWIN_FEATURE (pobj)->axes.u_ygrads,
+									 &pSUBWIN_FEATURE (pobj)->axes.u_nygrads,
 									 pSUBWIN_FEATURE (pobj)->axes.u_ylabels);
 
 	      /* 	      ReBuildUserTicks( pobj, pSUBWIN_FEATURE (pobj)->logflags[1], flags[1],'y'); */
@@ -2758,14 +2762,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  /* third new case (for z) F.Leray 03.11.04 */
 	  if((*numrow * *numcol == 3) &&
 	     (flags[2]=='n'||flags[2]=='l')){
-	    if( (pSUBWIN_FEATURE (pobj)->SRect[4] <= 0. || pSUBWIN_FEATURE (pobj)->SRect[5] <= 0.) 
+	    if( (pSUBWIN_FEATURE (pobj)->SRect[4] <= 0. || pSUBWIN_FEATURE (pobj)->SRect[5] <= 0.)
 		&& flags[2] == 'l')
 	      {strcpy(error_message,"Error: data_bounds on z axis must be strictly positive to switch to logarithmic mode");return -1;}
 	    else
 	      {
-		pSUBWIN_FEATURE (pobj)->axes.u_zlabels = ReBuildUserTicks( pSUBWIN_FEATURE (pobj)->logflags[2], flags[2],  
-									   pSUBWIN_FEATURE (pobj)->axes.u_zgrads, 
-									   &pSUBWIN_FEATURE (pobj)->axes.u_nzgrads, 
+		pSUBWIN_FEATURE (pobj)->axes.u_zlabels = ReBuildUserTicks( pSUBWIN_FEATURE (pobj)->logflags[2], flags[2],
+									   pSUBWIN_FEATURE (pobj)->axes.u_zgrads,
+									   &pSUBWIN_FEATURE (pobj)->axes.u_nzgrads,
 									   pSUBWIN_FEATURE (pobj)->axes.u_zlabels);
 
 		/*  ReBuildUserTicks( pobj, pSUBWIN_FEATURE (pobj)->logflags[0], flags[0],'x'); */
@@ -2777,7 +2781,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
 
 	}
-	else 
+	else
 	  {strcpy(error_message,"incorrect log_flags value");return -1;}
       }
       else
@@ -2785,28 +2789,28 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     }
   else if (strcmp(marker,"arrow_size") == 0) {
     if(sciGetEntityType (pobj) == SCI_SEGS)
-      pSEGS_FEATURE (pobj)->arrowsize = *stk(*value);      
+      pSEGS_FEATURE (pobj)->arrowsize = *stk(*value);
     else
       {strcpy(error_message,"arrow_size property does not exist for this handle");return -1;}
-  }  
-  else if ((strcmp(marker,"segs_color") == 0) && (sciGetEntityType (pobj) == SCI_SEGS)){  
+  }
+  else if ((strcmp(marker,"segs_color") == 0) && (sciGetEntityType (pobj) == SCI_SEGS)){
     if (pSEGS_FEATURE (pobj)->ptype == 0){
       if ((*numrow)* (*numcol)==1) {
 	pSEGS_FEATURE (pobj)->iflag=0;
 	for (i = 0; i < (pSEGS_FEATURE (pobj)->Nbr1)/2 ;i++)
 	  pSEGS_FEATURE (pobj)->pstyle[i]=(int)*stk(*value);
-      } 
+      }
       else if (((*numrow)* (*numcol)== (pSEGS_FEATURE (pobj)->Nbr1)/2)) {
 	pSEGS_FEATURE (pobj)->iflag=1;
 	for (i = 0; i < (pSEGS_FEATURE (pobj)->Nbr1)/2 ;i++)
 	  pSEGS_FEATURE (pobj)->pstyle[i]=(integer) *stk(*value+i);
       }
       else
-	{ 
+	{
 	  sprintf(error_message,"segs color has a wrong size (%d), expecting 1 or (%d )",((*numrow)* (*numcol)) ,(pSEGS_FEATURE (pobj)->Nbr1)/2 );
 	  return -1;
 	}
-    } 
+    }
     else
       {strcpy(error_message,"segs_color property does not exist for this handle");return -1;}
   }
@@ -2814,7 +2818,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     if (pSEGS_FEATURE (pobj)->ptype != 0){
       if ((strcmp(cstk(*value),"on") == 0))
 	pSEGS_FEATURE (pobj)->typeofchamp = 1;
-      else if ((strcmp(cstk(*value),"off") == 0))  
+      else if ((strcmp(cstk(*value),"off") == 0))
 	pSEGS_FEATURE (pobj)->typeofchamp = 0;
       else
 	{strcpy(error_message,"Value must be 'on' or 'off'");return -1;}
@@ -2825,14 +2829,14 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
   /**************** Matplot Grayplot *********************/
   else if (strcmp(marker,"data_mapping") == 0) {
     if (sciGetEntityType (pobj) == SCI_GRAYPLOT) {
-      if ((strcmp(cstk(*value),"scaled") == 0)||(strcmp(cstk(*value),"direct") == 0)) 
+      if ((strcmp(cstk(*value),"scaled") == 0)||(strcmp(cstk(*value),"direct") == 0))
 	strncpy(pGRAYPLOT_FEATURE (pobj)->datamapping,cstk(*value),6);
       else
 	{strcpy(error_message,"Value must be 'direct' or 'scaled'");return -1;}
     }
     else
       {strcpy(error_message,"data_mapping property does not exist for this handle");return -1;}
-  } 
+  }
   /**************** Surface *******************************/
   else if (strcmp(marker,"rotation_angles") == 0) {
     /* DJ.A 2003 */
@@ -2844,7 +2848,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       {strcpy(error_message,"rotation_angles property does not exist for this handle");return -1;}
   }
   /*DJ.A merge*/
-  else if (strcmp(marker,"color_mode") == 0) {    
+  else if (strcmp(marker,"color_mode") == 0) {
     if (sciGetEntityType (pobj) == SCI_SURFACE) {
       /*    int m3n,n3n,nc,j; */
       int flagcolor;
@@ -2854,7 +2858,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 
       psurf->flag[0]= (integer) stk(*value)[0];
 
-      if(flagcolor != 0 && flagcolor !=1){ 
+      if(flagcolor != 0 && flagcolor !=1){
 	if(psurf->m3n * psurf->n3n == 0) {/* There is no color matrix/vect. in input : update the fake color one */
 	  int j,nc=0;
 
@@ -2872,7 +2876,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    psurf->zcol[j]= psurf->flag[0];
 
 
-	  if(flagcolor != 0 && flagcolor !=1){ 
+	  if(flagcolor != 0 && flagcolor !=1){
 	    /* We need to rebuild ...->color matrix */
 	    if(psurf->cdatamapping == 0){ /* scaled */
 	      FREE(psurf->color);
@@ -2914,7 +2918,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  {strcpy(error_message,"Second argument must be equal to 0 or 1");return -1;}
 	pSURFACE_FEATURE (pobj)->flagcolor= (int)stk(*value)[0];
       }
-      else if (pSURFACE_FEATURE (pobj)->typeof3d==SCI_FAC3D) 
+      else if (pSURFACE_FEATURE (pobj)->typeof3d==SCI_FAC3D)
 	{
 	  int m3n,n3n,nc,j,ii,flagcolor=(int)stk(*value)[0];
 	  /*int *zcol;*/
@@ -2960,7 +2964,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		  {
 		    /* We have just enough information to fill the psurf->zcol array*/
 		    for (j = 0;j < nc; j++)  /* nc value is dimzx*dimzy == m3n * n3n */
-		      psurf->zcol[j]= psurf->inputCMoV[j];                 	
+		      psurf->zcol[j]= psurf->inputCMoV[j];
 		  }
 		else if (!( m3n==1 || n3n ==1))
 		  {
@@ -3006,7 +3010,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		    for(i = 0; i< psurf->dimzy; i++){
 		      for (j = 0;j < psurf->dimzx; j++)  /* nc value is dimzx*dimzy == m3n * n3n */
 			psurf->zcol[(psurf->dimzx)*i+j]= psurf->inputCMoV[i];
-		    }               	
+		    }
 		  }
 		else if (!( m3n==1 || n3n ==1)) /* COLOR MATRIX */
 		  {
@@ -3020,7 +3024,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		for(i = 0; i<  psurf->dimzy; i++){
 		  for (j = 0;j <  psurf->dimzx; j++)  /* nc value is dimzx*dimzy == m3n * n3n */
 		    psurf->zcol[( psurf->dimzx)*i+j]= psurf->flag[0];
-		}  
+		}
 	      }
 	    }
 	  /* New : case == 4 introduced on the 10.03.05 (F.Leray) to support faceted (flat) Matlab case */
@@ -3043,7 +3047,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		  {
 		    /* We have just enough information to fill the psurf->zcol array*/
 		    for (j = 0;j < nc; j++)  /* nc value is dimzx*dimzy == m3n * n3n */
-		      psurf->zcol[j]= psurf->inputCMoV[j];                 	
+		      psurf->zcol[j]= psurf->inputCMoV[j];
 		  }
 		else if (!( m3n==1 || n3n ==1))
 		  {
@@ -3059,7 +3063,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	      }
 	    }
 
-	  if(flagcolor != 0 && flagcolor !=1){ 
+	  if(flagcolor != 0 && flagcolor !=1){
 	    /* We need to rebuild ...->color matrix */
 	    if(psurf->cdatamapping == 0){ /* scaled */
 	      FREE(psurf->color);
@@ -3095,7 +3099,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    LinearScaling2Colormap(pobj);
 	    pSURFACE_FEATURE (pobj)->cdatamapping = 0;
 	  }
-	} 
+	}
 	else if ((strcmp(cstk(*value),"direct") == 0)){
 	  if(pSURFACE_FEATURE (pobj)->cdatamapping != 1){ /* not already direct */
 	    int nc = pSURFACE_FEATURE (pobj)->nc;
@@ -3128,12 +3132,12 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
   }
 
   else if (strcmp(marker,"surface_color") == 0) {
-    if (sciGetEntityType (pobj) == SCI_SURFACE) { 
+    if (sciGetEntityType (pobj) == SCI_SURFACE) {
       if (pSURFACE_FEATURE (pobj)->typeof3d == SCI_PARAM3D1)  {
-	if (pSURFACE_FEATURE (pobj)->dimzy != *numrow * *numcol) 
+	if (pSURFACE_FEATURE (pobj)->dimzy != *numrow * *numcol)
 	  {sprintf(error_message,"Second argument must have %d elements ",
 		   pSURFACE_FEATURE (pobj)->dimzy);return -1;}
-	for (i=0;i<pSURFACE_FEATURE (pobj)->dimzy;i++) 
+	for (i=0;i<pSURFACE_FEATURE (pobj)->dimzy;i++)
 	  pSURFACE_FEATURE (pobj)->zcol[i]= (integer)stk(*value)[i];
       }
       else if (pSURFACE_FEATURE (pobj)->typeof3d == SCI_PLOT3D)  {
@@ -3144,7 +3148,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	if (pSURFACE_FEATURE (pobj)->flagcolor<2){
 	  strcpy(error_message,"surface_color cannot be set in this case");
 	  return -1;
-	} 
+	}
 	else {
 	  int N;
 	  if (pSURFACE_FEATURE (pobj)->flagcolor==2)
@@ -3153,7 +3157,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	    N=pSURFACE_FEATURE (pobj)->dimzy * pSURFACE_FEATURE (pobj)->dimzx;
 	  if (*numrow * *numcol != N)
 	    {sprintf(error_message,"Second argument must have %d elements ",N);return -1;}
-	  for (i=0;i<N;i++) 
+	  for (i=0;i<N;i++)
 	    pSURFACE_FEATURE (pobj)->zcol[i]= (integer)stk(*value)[i];
 	}
       }
@@ -3161,10 +3165,10 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
     else {
       strcpy(error_message,"surface_color property does not exist for this handle");
       return -1;
-    } 
+    }
   }
   else if (strcmp(marker,"triangles") == 0) {
-    if (sciGetEntityType (pobj) == SCI_FEC) { 
+    if (sciGetEntityType (pobj) == SCI_FEC) {
       double *pnoeud;
       if (*numcol != 5)
 	{strcpy(error_message,"Second argument must have 5 columns ");return -1;}
@@ -3176,18 +3180,18 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 	  return -1;
 	}
       }
-      for (i=0;i<*numrow*5;i++) 
+      for (i=0;i<*numrow*5;i++)
 	pFEC_FEATURE (pobj)->pnoeud[i]=stk(*value)[i];
     }
     else
       {strcpy(error_message,"triangles property does not exist for this handle");return -1;}
   }
   else if (strcmp(marker,"z_bounds") == 0) {
-    if (sciGetEntityType (pobj) == SCI_FEC) { 
+    if (sciGetEntityType (pobj) == SCI_FEC) {
       if (*numcol *  *numrow!= 2)
 	{strcpy(error_message,"Second argument must have 2 elements ");return -1;}
 
-      for (i=0;i<2;i++) 
+      for (i=0;i<2;i++)
 	pFEC_FEATURE (pobj)->zminmax[i]=stk(*value)[i];
     }
     else
@@ -3197,9 +3201,9 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
   {
 	if (sciGetEntityType (pobj) == SCI_UIMENU)
 	{
-		if ((strcmp(cstk(*value),"on") == 0)) 
+		if ((strcmp(cstk(*value),"on") == 0))
 			pUIMENU_FEATURE(pobj)->handle_visible=TRUE;
-		else if ((strcmp(cstk(*value),"off") == 0))  
+		else if ((strcmp(cstk(*value),"off") == 0))
 			pUIMENU_FEATURE(pobj)->handle_visible=FALSE;
 		else
 		{
@@ -3258,7 +3262,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 			  {
 				  pUIMENU_FEATURE(pobj)->Enable=TRUE;
 			  }
-			  
+
 		  }
 		  else
 		  if ((strcmp(cstk(*value),"off") == 0))
@@ -3280,7 +3284,7 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
 		  return -1;
 	  }
   }
-  else 
+  else
     {
 		sprintf(error_message,"Unknown  property %s",marker);
 		return -1;
@@ -3325,7 +3329,7 @@ int LinearScaling2Colormap(sciPointObj* pobj)
   if(min != max)
     {
       /* linear interpolation */
-      double A = (indexmin-indexmax)/(min-max); 
+      double A = (indexmin-indexmax)/(min-max);
       double B = (min*indexmax-indexmin*max)/(min-max);
       for(i=0;i<nc;i++)
 	psurf->color[i] = A*psurf->zcol[i] + B + 0.1;
@@ -3377,7 +3381,7 @@ char ** CaseLogflagN2L(int * u_nxgrads, double *u_xgrads, char ** u_xlabels)
   int cmpteur = 0, cmpteur2 = 0, offset = 0;
 
 
-  for(i=0;i<nbtics;i++) 
+  for(i=0;i<nbtics;i++)
     {
       if(u_xgrads[i]<=0){
 	sciprint("Warning: graduation number %d is ignored : when switching to logarithmic scale, we must have strictly positive graduations!\n",i);
@@ -3426,7 +3430,7 @@ int CheckAndUpdate_x_shift(sciPointObj * pobj, int numrow)
 
   if(sciGetEntityType(pobj) != SCI_POLYLINE)
     return 0;
-  
+
   ppolyline = pPOLYLINE_FEATURE(pobj);
 
 
@@ -3440,43 +3444,43 @@ int CheckAndUpdate_x_shift(sciPointObj * pobj, int numrow)
       else if(size_x_old > numrow)
 	{
 	  double * new_bar = NULL;
-	  
+
 	  if((new_bar = (double *) MALLOC(numrow*sizeof(double))) == NULL)
 	    {
 	      strcpy(error_message,"No more place to allocate new_bar");
 	      return -1;
 	    }
-	  
+
 	  for(i=0;i<numrow;i++)
 	    new_bar[i] = ppolyline->x_shift[i];
-	  
+
 	  FREE(ppolyline->x_shift);
-	  
+
 	  ppolyline->x_shift = new_bar;
-	  
+
 	}
       else /* case where size_x_old < numrow */
 	{
 	  double * new_bar = NULL;
-	  
+
 	  if((new_bar = (double *) MALLOC(numrow*sizeof(double))) == NULL)
 	    {
 	      strcpy(error_message,"No more place to allocate new_bar");
 	      return -1;
 	    }
-	  
+
 	  for(i=0;i<size_x_old;i++)
 	    new_bar[i] = ppolyline->x_shift[i];
-	  
+
 	  for(i=size_x_old;i<numrow;i++)
 	    new_bar[i] = 0.;
-	  
+
 	  FREE(ppolyline->x_shift);
-	  
+
 	  ppolyline->x_shift = new_bar;
 	}
     }
-  
+
   return 0;
 }
 
@@ -3487,7 +3491,7 @@ int CheckAndUpdate_y_shift(sciPointObj * pobj, int numrow)
 
   if(sciGetEntityType(pobj) != SCI_POLYLINE)
     return 0;
-  
+
   ppolyline = pPOLYLINE_FEATURE(pobj);
 
 
@@ -3501,43 +3505,43 @@ int CheckAndUpdate_y_shift(sciPointObj * pobj, int numrow)
       else if(size_x_old > numrow)
 	{
 	  double * new_bar = NULL;
-	  
+
 	  if((new_bar = (double *) MALLOC(numrow*sizeof(double))) == NULL)
 	    {
 	      strcpy(error_message,"No more place to allocate new_bar");
 	      return -1;
 	    }
-	  
+
 	  for(i=0;i<numrow;i++)
 	    new_bar[i] = ppolyline->y_shift[i];
-	  
+
 	  FREE(ppolyline->y_shift);
-	  
+
 	  ppolyline->y_shift = new_bar;
-	  
+
 	}
       else /* case where size_x_old < numrow */
 	{
 	  double * new_bar = NULL;
-	  
+
 	  if((new_bar = (double *) MALLOC(numrow*sizeof(double))) == NULL)
 	    {
 	      strcpy(error_message,"No more place to allocate new_bar");
 	      return -1;
 	    }
-	  
+
 	  for(i=0;i<size_x_old;i++)
 	    new_bar[i] = ppolyline->y_shift[i];
-	  
+
 	  for(i=size_x_old;i<numrow;i++)
 	    new_bar[i] = 0.;
-	  
+
 	  FREE(ppolyline->y_shift);
-	  
+
 	  ppolyline->x_shift = new_bar;
 	}
     }
-  
+
   return 0;
 }
 
@@ -3548,7 +3552,7 @@ int CheckAndUpdate_z_shift(sciPointObj * pobj, int numrow)
 
   if(sciGetEntityType(pobj) != SCI_POLYLINE)
     return 0;
-  
+
   ppolyline = pPOLYLINE_FEATURE(pobj);
 
 
@@ -3562,44 +3566,43 @@ int CheckAndUpdate_z_shift(sciPointObj * pobj, int numrow)
       else if(size_x_old > numrow)
 	{
 	  double * new_bar = NULL;
-	  
+
 	  if((new_bar = (double *) MALLOC(numrow*sizeof(double))) == NULL)
 	    {
 	      strcpy(error_message,"No more place to allocate new_bar");
 	      return -1;
 	    }
-	  
+
 	  for(i=0;i<numrow;i++)
 	    new_bar[i] = ppolyline->z_shift[i];
-	  
+
 	  FREE(ppolyline->z_shift);
-	  
+
 	  ppolyline->z_shift = new_bar;
-	  
+
 	}
       else /* case where size_x_old < numrow */
 	{
 	  double * new_bar = NULL;
-	  
+
 	  if((new_bar = (double *) MALLOC(numrow*sizeof(double))) == NULL)
 	    {
 	      strcpy(error_message,"No more place to allocate new_bar");
 	      return -1;
 	    }
-	  
+
 	  for(i=0;i<size_x_old;i++)
 	    new_bar[i] = ppolyline->z_shift[i];
-	  
+
 	  for(i=size_x_old;i<numrow;i++)
 	    new_bar[i] = 0.;
-	  
+
 	  FREE(ppolyline->z_shift);
-	  
+
 	  ppolyline->x_shift = new_bar;
 	}
     }
-  
+
   return 0;
 }
 /*-----------------------------------------------------------------------------------*/
-
