@@ -1,5 +1,5 @@
 *DECK DBESJ0
-      DOUBLE PRECISION FUNCTION DBESJ0 (X)
+      DOUBLE PRECISION FUNCTION DBESJ0SCI (X)
 C***BEGIN PROLOGUE  DBESJ0
 C***PURPOSE  Compute the Bessel function of the first kind of order
 C            zero.
@@ -62,12 +62,12 @@ C
       Y = ABS(X)
       IF (Y.GT.4.0D0) GO TO 20
 C
-      DBESJ0 = 1.0D0
-      IF (Y.GT.XSML) DBESJ0 = DCSEVL (.125D0*Y*Y-1.D0, BJ0CS, NTJ0)
+      DBESJ0SCI = 1.0D0
+      IF (Y.GT.XSML) DBESJ0SCI = DCSEVL (.125D0*Y*Y-1.D0, BJ0CS, NTJ0)
       RETURN
 C
  20   CALL D9B0MP (Y, AMPL, THETA)
-      DBESJ0 = AMPL * COS(THETA)
+      DBESJ0SCI = AMPL * COS(THETA)
 C
       RETURN
       END
