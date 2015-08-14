@@ -11,6 +11,11 @@
 #include <sys/utsname.h>
 #endif
 
+#ifdef __STDC__
+#include <stdlib.h>
+#include <unistd.h>
+#endif
+
 #include <stdio.h>
 #include <string.h>
 #include "../machine.h"

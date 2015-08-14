@@ -10,7 +10,7 @@
  **********************************************************************/
 #include "../machine.h" 
 
-static char Sci_Prompt[10];
+// static char Sci_Prompt[10];
 
 #ifdef WITH_GTK
 #ifdef WITH_READLINE 
