@@ -818,10 +818,10 @@ FORMATFILE=formatbug.o
 if test X"$enable_wall" != Xno; then
    ENABLE_DEBUG=" Wall "
    if test X"$GCC" = Xyes ; then
-      CC_OPTIONS="${CC_OPTIONS} -Wall"
+      CC_OPTIONS="${CC_OPTIONS} -Wall  -Wno-unused-but-set-variable -Wno-unused-result"
    fi
    if test X"$G77" = Xyes ; then
-      FC_OPTIONS="${FC_OPTIONS} -Wall -Wno-unused -Wno-uninitialized"
+      FC_OPTIONS="${FC_OPTIONS} -Wall \$(FCPLUS) -Wno-unused -Wno-uninitialized"
    fi
 else
    ENABLE_DEBUG=
@@ -842,7 +842,8 @@ fi
 # gfortran 4.8 ?
 
 if test "$F77" = "gfortran" ; then
-  FC_OPTIONS="${FC_OPTIONS} -fno-range-check" 
+  FC_OPTIONS="${FC_OPTIONS} -fno-range-check -fno-strict-aliasing" 
+  CC_OPTIONS="${CC_OPTIONS} -fno-strict-aliasing" 
 fi
 
 #------------------------------------------

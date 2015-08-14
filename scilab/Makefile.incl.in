@@ -36,6 +36,7 @@ CXX_CPP =  @CXXCPP@
 # and for linking: $(CC) -o $(PROGRAM) $(OBJS) $(CC_LDFLAGS)
 ###########
 CC = @CC@
+CCPLUS =  -Wno-unused-but-set-variable
 CC_OPTIONS = @CC_OPTIONS@ @GTKCFLAGS@ 
 CC_LDFLAGS = @CC_LDFLAGS@ 
 CC_PICFLAGS = @CC_PICFLAGS@
@@ -46,6 +47,7 @@ CC_PICFLAGS = @CC_PICFLAGS@
 # and for linking: $(FC) -o $(PROGRAM) $(OBJS) $(FC_LDFLAGS)
 ##################
 FC = @FC@
+FCPLUS = -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -fno-range-check -fno-strict-aliasing -Wno-unused-but-set-variable
 FC_OPTIONS = @FC_OPTIONS@
 FC_LDFLAGS = @FC_LDFLAGS@
 FC_PICFLAGS = @FC_PICFLAGS@
@@ -107,4 +109,17 @@ LINKEROPT= $(LD_LDFLAGS)
 # Ressource compiler
 RC = @RC@
 RCVARS = -O coff
+
+.c.o:
+	@echo "compiling $<  Wall "
+	@$(CC)  $(CFLAGS)  -c $<
+
+.f.o:
+	@echo "compiling $<  Wall "
+	@$(FC)  $(FFLAGS) -c $<
+
+.cpp.o:
+	@echo "compiling $<  Wall "
+	@$(CXX) $(CXXFLAGS) -c $<
+
 
