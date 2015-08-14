@@ -974,7 +974,6 @@ static void scig_menu_print(int winid)
   prtdlg(&flag,printer,&colored,&orientation,file,&ok);
   if (ok==1) 
     {
-      int rep;
       if ( ( p1 = getenv("TMPDIR"))  == (char *) 0 )
 	{
 	  sciprint("Cannot find environment variable TMPDIR\r\n");
@@ -985,7 +984,7 @@ static void scig_menu_print(int winid)
       sprintf(bufname,"$SCI/bin/scilab -%s %s/scilab-%d %s",
 	      (orientation == 1) ? "print_l" : "print_p",
 	      p1,(int)winid,printer);
-      rep = system(bufname);
+      /* rep =*/ system(bufname);
   }
 }
 
@@ -1028,10 +1027,9 @@ static void scig_menu_saveps(int winid)
 	}
       if ( strcmp(printer,"Postscript No Preamble") != 0)
 	{
-	  int rep;
 	  sprintf(bufname,"$SCI/bin/scilab -%s %s %s",
 		  ( orientation == 1) ? "save_l" : "save_p",file,printer);
-	  rep = system(bufname);
+	  /* rep =*/ system(bufname);
 	}
   }
 }
@@ -1267,17 +1265,17 @@ static int getNbSubMenus(int winid, char *menu_name )
 {
   int count=0;
   menu_entry *loc, *entries;
-  GtkItemFactory  *item_factory;
+  // GtkItemFactory  *item_factory;
   if ( winid == -1 ) 
     {
-      item_factory = main_item_factory; 
+      // item_factory = main_item_factory; 
       entries =main_menu_entries;
     }
   else 
     {
       BCG *dd = GetWindowXgcNumber(winid);
       if ( dd == NULL || dd->item_factory == NULL) return 0;
-      item_factory = dd->item_factory;
+      // item_factory = dd->item_factory;
       entries = dd->menu_entries;
     }
   loc = entries ;
