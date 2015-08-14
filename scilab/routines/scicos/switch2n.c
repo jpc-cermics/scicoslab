@@ -58,13 +58,13 @@ void  switch2_SCSREAL_COP(scicos_block *block,int flag)
   int _ng=GetNg(block);
   double *_g=GetGPtrs(block);
   int *_mode=GetModePtrs(block);
-  int phase=GetSimulationPhase(block);
+  // int phase=GetSimulationPhase(block);
   int i=0,j,k,l;
   int ipar,mu,nu,so,mu2,nu2;
   int *iparptrs;
   double *rpar;
   double *u2;
-  char *y,*yc,*u;
+  char *y,*yc=NULL,*u;
   iparptrs=GetIparPtrs(block);
   ipar=*iparptrs;
   rpar=GetRparPtrs(block);
@@ -77,7 +77,7 @@ void  switch2_SCSREAL_COP(scicos_block *block,int flag)
   so=GetSizeOfOut(block,1);
 
   if (flag == 1) {
-    if (GetInType(block,1) == SCSCOMPLEX_N)   yc=GetImagOutPortPtrs(block,1); 
+    if (GetInType(block,1) == SCSCOMPLEX_N)   yc=(char *) GetImagOutPortPtrs(block,1); 
     if (mu2*nu2==1) so=so*mu*nu; /* scalar control input */
     k=0;
     for (j=0;j<mu2*nu2;j++) {
@@ -102,7 +102,7 @@ void  switch2_SCSREAL_COP(scicos_block *block,int flag)
 	y[k+l]=u[k+l];
       }
       if (GetInType(block,1) == SCSCOMPLEX_N) {
-        u=GetImagInPortPtrs(block,i);
+        u=(char *) GetImagInPortPtrs(block,i);
 	for (l=0;l<so;l++){
 	  yc[k+l]=u[k+l];
 	}		

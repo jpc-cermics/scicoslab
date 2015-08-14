@@ -27,8 +27,8 @@ void tcslti4(scicos_block *block,int flag)
   double* xd=GetDerState(block);
   double* rpar=GetRparPtrs(block);
   double* y=GetRealOutPortPtrs(block,1);
-  double* u1;
-  double* u2;
+  double* u1=NULL;
+  double* u2=NULL;
   int noutsz=GetOutPortRows(block,1);
   int ninsz;
 

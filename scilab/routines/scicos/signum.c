@@ -8,7 +8,7 @@ void  signum(scicos_block *block,int flag)
   int *_mode=GetModePtrs(block);
   double *_u1=GetRealInPortPtrs(block,1);
   double *_y1=GetRealOutPortPtrs(block,1);
-  int phase= GetSimulationPhase(block);
+  // int phase= GetSimulationPhase(block);
 
   int i,j;
   if (flag==1){

@@ -7,7 +7,7 @@ void  switch2_m(scicos_block *block,int flag)
   int _ng=GetNg(block);
   double *_g=GetGPtrs(block);
   int *_mode=GetModePtrs(block);
-  int phase=GetSimulationPhase(block);
+  // int phase=GetSimulationPhase(block);
   int i=0;
   int ipar,mu,nu,so;
   int *iparptrs;

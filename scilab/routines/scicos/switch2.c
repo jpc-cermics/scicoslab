@@ -12,7 +12,7 @@ void  switch2(scicos_block *block,int flag)
   double *_u2=GetRealInPortPtrs(block,2);
   double *uytmp;
   int i,j;
-  int phase=GetSimulationPhase(block);
+  // int phase=GetSimulationPhase(block);
 
   i=0;
   if (flag == 1) {

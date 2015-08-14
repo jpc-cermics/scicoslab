@@ -1,4 +1,6 @@
+#include <string.h>
 #include "scicos_block4.h"
+
 
 void dollar4_m(scicos_block *block,int flag)
 {
