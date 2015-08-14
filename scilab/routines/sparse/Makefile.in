@@ -59,5 +59,6 @@ rdmps1.o: ../stack.h
 # according to compiler, do not optimize the following files
 
 intreadmps.o: intreadmps.f
-	$(FC) @FC_OPTIONS1@ -c intreadmps.f -o intreadmps.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c intreadmps.f -o intreadmps.o
 
