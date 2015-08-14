@@ -184,7 +184,7 @@ c     | External Subroutines |
 c     %----------------------%
 c
       external   zaxpy, zcopy, zgemv, zscal, zlacpy, zlartg, 
-     &           zvout, zlaset, dlabad, zmout, second, ivout
+     &           zvout, zlaset, dlabad, zmout, secondsci, ivout
 c
 c     %--------------------%
 c     | External Functions |
@@ -240,7 +240,7 @@ c     | Initialize timing statistics  |
 c     | & message level for debugging |
 c     %-------------------------------%
 c
-      call second (t0)
+      call secondsci (t0)
       msglvl = mcapps
 c 
       kplusp = kev + np 
@@ -495,7 +495,7 @@ c
       end if
 c
  9000 continue
-      call second (t1)
+      call secondsci (t1)
       tcapps = tcapps + (t1 - t0)
 c 
       return

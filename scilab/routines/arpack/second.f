@@ -1,4 +1,4 @@
-      SUBROUTINE SECOND( T )
+      SUBROUTINE SECONDSCI( T )
 *
       REAL       T
 *

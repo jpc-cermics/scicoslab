@@ -144,7 +144,8 @@ c     %----------------------%
 c     | External Subroutines |
 c     %----------------------%
 c
-      external   dcopy, dlacpy, dlaqrb, dtrevc, dvout, second
+      external   dcopy, dlacpy, dlaqrb, dtrevc, dvout, 
+     &  secondsci
 c
 c     %--------------------%
 c     | External Functions |
@@ -170,7 +171,7 @@ c     | Initialize timing statistics  |
 c     | & message level for debugging |
 c     %-------------------------------%
 c
-      call second (t0)
+      call secondsci (t0)
       msglvl = mneigh
 c 
       if (msglvl .gt. 2) then
@@ -301,7 +302,7 @@ c
      &              '_neigh: Ritz estimates for the eigenvalues of H')
       end if
 c
-      call second (t1)
+      call secondsci (t1)
       tneigh = tneigh + (t1 - t0)
 c
  9000 continue

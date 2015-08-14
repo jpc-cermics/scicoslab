@@ -429,7 +429,7 @@ c     %----------------------%
 c     | External Subroutines |
 c     %----------------------%
 c
-      external   znaup2, zvout, ivout, second, zstatn
+      external   znaup2, zvout, ivout, secondsci, zstatn
 c
 c     %--------------------%
 c     | External Functions |
@@ -451,7 +451,7 @@ c        | & message level for debugging |
 c        %-------------------------------%
 c
          call zstatn
-         call second (t0)
+         call secondsci (t0)
          msglvl = mcaupd
 c
 c        %----------------%
@@ -611,7 +611,7 @@ c
      &               '_naupd: Associated Ritz estimates')
       end if
 c
-      call second (t1)
+      call secondsci (t1)
       tcaupd = t1 - t0
 c
       if (msglvl .gt. 0) then

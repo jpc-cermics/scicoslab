@@ -126,7 +126,7 @@ c     %----------------------%
 c     | External Subroutines |
 c     %----------------------%
 c
-      external   zvout,  zsortc, second
+      external   zvout,  zsortc, secondsci
 c
 c     %-----------------------%
 c     | Executable Statements |
@@ -137,7 +137,7 @@ c     | Initialize timing statistics  |
 c     | & message level for debugging |
 c     %-------------------------------%
 c 
-      call second (t0)
+      call secondsci (t0)
       msglvl = mcgets
 c 
       call zsortc (which, .true., kev+np, ritz, bounds)
@@ -157,7 +157,7 @@ c
 c
       end if
 c     
-      call second (t1)
+      call secondsci (t1)
       tcgets = tcgets + (t1 - t0)
 c
       if (msglvl .gt. 0) then

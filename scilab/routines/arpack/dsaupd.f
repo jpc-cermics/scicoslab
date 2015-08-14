@@ -456,7 +456,7 @@ c     %----------------------%
 c     | External Subroutines |
 c     %----------------------%
 c
-      external   dsaup2 ,  dvout , ivout, second, dstats 
+      external   dsaup2 ,  dvout , ivout, secondsci, dstats 
 c
 c     %--------------------%
 c     | External Functions |
@@ -489,7 +489,7 @@ c
         mseigt = 0
         mseupd = 0
         call dstats 
-        call second (t0)
+        call secondsci (t0)
         msglvl = msaupd
 c
          ierr   = 0
@@ -650,7 +650,7 @@ c
      &               '_saupd: corresponding error bounds')
       end if 
 c
-      call second (t1)
+      call secondsci (t1)
       tsaupd = t1 - t0
 c 
       if (msglvl .gt. 0) then
