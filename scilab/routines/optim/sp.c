@@ -272,7 +272,7 @@ int sp(m,L,F,blck_szs,c,x,Z,ul,nu,abstol,reltol,tv,iters,work,
         nrmx, nrmz, nrmmax, rcond; 
  int int2=2, int1=1;  
  double dbl1=1.0, dbl0=0.0, sqrt2=sqrt(2.0);
- char str[100];
+ char str[256];
  double dbl_epsilon;
 
  if (m < 1){
@@ -331,8 +331,7 @@ int sp(m,L,F,blck_szs,c,x,Z,ul,nu,abstol,reltol,tv,iters,work,
  nrmc = F2C(dnrm2)(&m, c, &int1);
  for (i=0; i<m; i++) 
  if (fabs(inprd(F+(i+1)*sz, Z, L, blck_szs) - c[i]) > nrmc*TOLC){
-     sprintf(str, "Z0 does not satisfy equality conditions\
- for dual feasibility.\n");
+     sprintf(str, "Z0 does not satisfy equality conditions for dual feasibility.\n");
      Scistring(str);
     *info = -7;
     return 1;
@@ -544,7 +543,7 @@ int sp(m,L,F,blck_szs,c,x,Z,ul,nu,abstol,reltol,tv,iters,work,
           *info = -18; return 1;
        }
        if (rcond < MINRCOND) {
-          sprintf(str,"The matrices F_i, i=1,...,m are linearly\
+	 sprintf(str,"The matrices F_i, i=1,...,m are linearly\
  dependent (or the initial points are very badly conditioned).\n");
 	  Scistring(str);
           *info = -3; return 1;
