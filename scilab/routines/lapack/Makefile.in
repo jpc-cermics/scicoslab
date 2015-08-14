@@ -64,7 +64,9 @@ FFLAGS = $(FC_OPTIONS)
 include ../Make.lib
 
 dlamch.o: dlamch.f
-	$(FC) @FC_OPTIONS1@ -c dlamch.f -o dlamch.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c dlamch.f -o dlamch.o
 
 slamch.o: slamch.f
-	$(FC) @FC_OPTIONS1@ -c slamch.f -o slamch.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c slamch.f -o slamch.o

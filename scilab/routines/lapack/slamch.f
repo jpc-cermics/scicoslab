@@ -251,7 +251,7 @@
          QTR = ONE / 4
          SAVEC = C
          C = SLAMC3( C, -A )
-         LBETA = C + QTR
+         LBETA = int( C + QTR)
 *
 *        Now determine whether rounding or chopping occurs,  by adding a
 *        bit  less  than  beta/2  and a  bit  more  than  beta/2  to  a.
