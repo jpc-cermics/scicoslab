@@ -17,10 +17,8 @@ if ~isequalbitwise([],[]) then pause,end
 if isequalbitwise([],b) then pause,end
 
 if ~isequalbitwise(%nan,%nan) then pause,end
-//2 different nan's
-if isequalbitwise(%nan,%nan-%nan) then pause,end 
-
-
+//2 different nan's which are in fact equal bitwise
+if ~isequalbitwise(%nan,%nan-%nan) then pause,end
 
 //matrices of strings
 if ~isequalbitwise('123','123') then pause,end
@@ -72,63 +70,63 @@ if ~isequalbitwise(a,a) then pause,end
 if ~isequalbitwise(autolib,autolib) then pause,end
 if isequalbitwise(elemlib,autolib) then pause,end
 
-//Fonctions 
+//Fonctions
 deff('[x,y]=foo()',['x=1;y=2'],'n')
-if ~isequalbitwise(foo,foo)   then pause,end     
+if ~isequalbitwise(foo,foo)   then pause,end
 deff('[x,y]=foo1()',['x=1;y=21'],'n')
-if isequalbitwise(foo,foo1)   then pause,end     
+if isequalbitwise(foo,foo1)   then pause,end
 
 //sparse matrices
 a=sprand(200,100,0.01);
-if ~isequalbitwise(a,a)   then pause,end    
-if ~isequalbitwise(a+%i*a,a+%i*a)   then pause,end    
+if ~isequalbitwise(a,a)   then pause,end
+if ~isequalbitwise(a+%i*a,a+%i*a)   then pause,end
 k=find(a<>0,1);
 b=a;b(k)=1;
-if isequalbitwise(a,b)   then pause,end 
+if isequalbitwise(a,b)   then pause,end
 b=a;b(k)=%i;
-if isequalbitwise(a,b)   then pause,end 
+if isequalbitwise(a,b)   then pause,end
 
 k=find(a==0,1);
 b=a;b(k)=1;
-if isequalbitwise(a,b)   then pause,end 
+if isequalbitwise(a,b)   then pause,end
 b=a;b(k)=%i;
-if isequalbitwise(a,b)   then pause,end 
+if isequalbitwise(a,b)   then pause,end
 
 a=sparse(zeros(10,3));
-if ~isequalbitwise(a,a)   then pause,end    
+if ~isequalbitwise(a,a)   then pause,end
 
 
 //Matlab sparse matrices
 a=sprand(200,100,0.01);
-if ~isequalbitwise(mtlb_sparse(a),mtlb_sparse(a))   then pause,end    
+if ~isequalbitwise(mtlb_sparse(a),mtlb_sparse(a))   then pause,end
 k=find(a<>0,1);
 b=a;b(k)=1;
-if isequalbitwise(mtlb_sparse(a),mtlb_sparse(b))   then pause,end 
+if isequalbitwise(mtlb_sparse(a),mtlb_sparse(b))   then pause,end
 
 k=find(a==0,1);
 b=a;b(k)=1;
-if isequalbitwise(mtlb_sparse(a),mtlb_sparse(b))   then pause,end 
+if isequalbitwise(mtlb_sparse(a),mtlb_sparse(b))   then pause,end
 
 //boolean sparse matrices
 a=sprand(200,100,0.01);
 a=a<>0;
-if ~isequalbitwise(a,a)   then pause,end    
+if ~isequalbitwise(a,a)   then pause,end
 k=find(a,1);
 b=a;b(k)=%f;
-if isequalbitwise(a,b)   then pause,end 
+if isequalbitwise(a,b)   then pause,end
 
 k=find(a==%f,1);
 b=a;b(k)=%t;
-if isequalbitwise(a,b)   then pause,end 
+if isequalbitwise(a,b)   then pause,end
 
 // integer
 a=int32(2);
-if ~isequalbitwise(a,a)   then pause,end    
-if isequalbitwise(a,uint32(2))   then pause,end    
-if isequalbitwise(a,int32(1))   then pause,end    
+if ~isequalbitwise(a,a)   then pause,end
+if isequalbitwise(a,uint32(2))   then pause,end
+if isequalbitwise(a,int32(1))   then pause,end
 
 a=uint8(1:10);
-if ~isequalbitwise(a,a)   then pause,end    
+if ~isequalbitwise(a,a)   then pause,end
 
 //overloaded type
 ftn=['      subroutine changetype'
@@ -159,16 +157,16 @@ function r=%tst_isequalbitw(x,y)
    r=isequalbitwise(changetype(x,1),changetype(y,1))
 endfunction
 
-if ~isequalbitwise(a,a) then pause,end 
+if ~isequalbitwise(a,a) then pause,end
 b=changetype(1:2,777)
 
-if isequalbitwise(a,b) then pause,end 
+if isequalbitwise(a,b) then pause,end
 
 l=list(1,list(a,2),3);
-if ~isequalbitwise(l,l) then pause,end 
+if ~isequalbitwise(l,l) then pause,end
 l1=list(1,list(a,2),2);
-if isequalbitwise(l,l1) then pause,end 
+if isequalbitwise(l,l1) then pause,end
 l1=l;l1(1)=2;
-if isequalbitwise(l,l1) then pause,end 
+if isequalbitwise(l,l1) then pause,end
 l1=l;l1(2)(2)=4;
-if isequalbitwise(l,l1) then pause,end 
+if isequalbitwise(l,l1) then pause,end

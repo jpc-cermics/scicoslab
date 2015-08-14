@@ -854,14 +854,14 @@ static int IsEqualDoubleArrayBinary(int n, double *d1, double *d2)
   unsigned int dl = sizeof(double);
   int i;
   unsigned char *l1 = (unsigned char *)d1;
-  unsigned char *l2 = (unsigned char *)d1;
+  unsigned char *l2 = (unsigned char *)d2;
   /*DEBUG_BASE("binary comparison of %d doubles \n",n);*/
   if (n == 0) return 1;
   for (i = 0; i<n; i++)
     {
       int j;
       for (j=0 ; j < dl ; j++)
-	if (l1[i+dl*j] != l2[i+dl*j]) goto DIFFER;
+	if (l1[j+ i*dl] != l2[j+i*dl]) goto DIFFER;
     }
   // fprintf(stderr,"IsEqualDoubleArrayBinary are equals %f %f\n",d1[0],d2[0]);
   return 1;
