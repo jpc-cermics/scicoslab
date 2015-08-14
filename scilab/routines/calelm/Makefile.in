@@ -56,10 +56,12 @@ include ../Make.lib
 # according to compiler, do not optimize the following files
 
 icopy.o: icopy.f
-	$(FC) @FC_OPTIONS1@ -c icopy.f -o icopy.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c icopy.f -o icopy.o
 
 @UNSFDCOPY@.o: @UNSFDCOPY@.f
-	$(FC) @FC_OPTIONS1@ -c @UNSFDCOPY@.f -o @UNSFDCOPY@.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c @UNSFDCOPY@.f -o @UNSFDCOPY@.o
 
 watan.o: ../stack.h
 
