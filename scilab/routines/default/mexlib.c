@@ -1690,9 +1690,8 @@ bool mexIsGlobal(const mxArray *ptr)
 {
   int pointed;
   int ret_val;
-  int *header;int *rheader;
-  header=(int *) Header(ptr);
-  rheader=(int *) RawHeader(ptr);
+  int *header= (int *) Header(ptr);
+  /* int *rheader = (int *) RawHeader(ptr); */
   pointed = arr2numcst(ptr);
   /*  A FINIR si interface par reference OK  
       printf("POINTED %i Infstk(pointed) %i\n", pointed, *Infstk(pointed));
@@ -2542,7 +2541,7 @@ mxLOGICAL *mxGetLogicals(mxArray *array_ptr)
 
 int C2F(initmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
 {
-  int *header;int *header1;
+  int *header;
   static int output, k, RhsVar;
   static int m, commonlength, line;
   if (Rhs==-1) Rhs++;
@@ -2579,7 +2578,7 @@ int C2F(initmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
 	/*   scilab sparse  should be matlabified  */
 	return 0;
       case MLIST:
-	header1 = (int *) listentry(header,2);
+	/* header1 = (int *) listentry(header,2); */
 	/* m = header1[1]*header1[2]; */
 	/* C2F(entier)(&m, (double *) &header1[4], &header1[4]); */
 	break;
@@ -2979,7 +2978,7 @@ static int C2F(createpointer)(int *lw, int *lr,int *  it,int * m,int * n)
 
 mxArray *mxCreatePointer(int m,int n,double *p,mxPointerID it)
 {
-  int new,lr;
+  int new,lr=0;
   int it1=it;
   Nbvars++;
   new=Nbvars;
