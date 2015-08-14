@@ -24,10 +24,10 @@ c
       integer job, menusflag
       integer lrecl,eol,slash,dot,blank,tab
       integer retu(6)
-      integer r,quit(4),lnblnk, ncont
+      integer r,quit(4),lnblnksci, ncont
       logical isinstring,eof,continued,incomment
       character*20 tmp
-      external isinstring,lnblnk, getfastcode
+      external isinstring,lnblnksci, getfastcode
       integer getfastcode
 
       data eol/99/,dot/51/,blank/40/,tab/-40/
@@ -67,7 +67,7 @@ c     next line to preserve end-of-line marks (eol)
       if(pt.gt.0) r=rstk(pt)
       l0=0
       if(job.lt.0) then
-         n=lnblnk(buf(1:lrecl))
+         n=lnblnksci(buf(1:lrecl))
          goto 12
       endif
       if(r.eq.503) goto 11
@@ -92,12 +92,12 @@ c     .     interrupted line acquisition (callback)
 c     .     end of file encountered
             goto 50
          endif
-         n=lnblnk(buf(1:lrecl))
+         n=lnblnksci(buf(1:lrecl))
       else
          call readnextline(rio,buf,bsiz,n,nr,info)
          if(info.eq.-1) goto 50
          n=n-1
-         n=lnblnk(buf(1:n))
+         n=lnblnksci(buf(1:n))
       endif
 
       eof=.false.
@@ -335,8 +335,8 @@ c     .        end of string
       character*(*) string
       character*(bsiz) temp
       character*10 prpt
-      integer l,strl,lnblnk
-      external lnblnk
+      integer l,strl,lnblnksci
+      external lnblnksci
       prpt=' '
       if(paus.eq.0) then
          prpt='-->'
@@ -349,7 +349,7 @@ c     .        end of string
       else
          prpt='-*->'
       endif
-      l=lnblnk(prpt)
+      l=lnblnksci(prpt)
       temp = prpt(1:l)//string(1:strl)
 c     display command line with prompt as output     
       call basout(io,lunit,temp(1:l+strl))
