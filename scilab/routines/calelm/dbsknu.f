@@ -69,7 +69,7 @@ C***SEE ALSO  DBESK
 C***REFERENCES  N. M. Temme, On the numerical evaluation of the modified
 C                 Bessel function of the third kind, Journal of
 C                 Computational Physics 19, (1975), pp. 324-337.
-C***ROUTINES CALLED  D1MACH, DGAMMA, I1MACH, XERMSG
+C***ROUTINES CALLED  D1MACH, DGAMMASCI, I1MACH, XERMSG
 C***REVISION HISTORY  (YYMMDD)
 C   790201  DATE WRITTEN
 C   890531  Changed all specific intrinsics to generic.  (WRB)
@@ -91,8 +91,8 @@ C
      2 PT, P1, P2, Q, RTHPI, RX, S, SMU, SQK, ST, S1, S2, TM, TOL, T1,
      3 T2, X, X1, X2, Y
       DIMENSION A(160), B(160), Y(*), CC(8)
-      DOUBLE PRECISION DGAMMA, D1MACH
-      EXTERNAL DGAMMA
+      DOUBLE PRECISION DGAMMASCI, D1MACH
+      EXTERNAL DGAMMASCI
       SAVE X1, X2, PI, RTHPI, CC
       DATA X1, X2 / 2.0D0, 17.0D0 /
       DATA PI,RTHPI        / 3.14159265358979D+00, 1.25331413731550D+00/
@@ -126,8 +126,8 @@ C     SERIES FOR X.LE.X1
 C
       A1 = 1.0D0 - DNU
       A2 = 1.0D0 + DNU
-      T1 = 1.0D0/DGAMMA(A1)
-      T2 = 1.0D0/DGAMMA(A2)
+      T1 = 1.0D0/DGAMMASCI(A1)
+      T2 = 1.0D0/DGAMMASCI(A2)
       IF (ABS(DNU).GT.0.1D0) GO TO 40
 C     SERIES FOR F0 TO RESOLVE INDETERMINACY FOR SMALL ABS(DNU)
       S = CC(1)
