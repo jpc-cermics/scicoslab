@@ -559,7 +559,8 @@ C
       XP = PX
       YP = PY
       IF (N .LT. 10  .OR.  NR .LT. 1  .OR.  DX .LE. 0.  .OR.
-     .    DY .LE. 0.  .OR.  RMAX .LT. 0.) RETURN
+     .    DY .LE. 0.  .OR.  RMAX .LT. 0.) GOTO 6
+      
 C
 C Set IMIN, IMAX, JMIN, and JMAX to cell indexes defining
 C   the range of the search for nodes whose radii include
