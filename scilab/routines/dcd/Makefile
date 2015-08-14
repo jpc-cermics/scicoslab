@@ -39,3 +39,12 @@ DcdInterf.o: DcdInterf.c ../../routines/stack-c.h \
 	../../routines/interf/stack1.h ../../routines/interf/stack2.h \
 	../../routines/interf/stack3.h
 ipmpar1.o: ipmpar1.c ../sparse/spConfig.h ../machine.h
+
+
+erf.o: erf.f
+	@echo "zzcompiling $<  Wall "
+	@$(CC)  -c $<
+
+gamma.o: gamma.f
+	@echo "compiling $<  Wall "
+	@$(CC)  -c $<
