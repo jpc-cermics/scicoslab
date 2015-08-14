@@ -1723,6 +1723,7 @@ c
 
       subroutine intfadj2sp(id)
       include '../stack.h'
+      integer id(nsiz)
 c**********************************************************
       logical getrhsvar, createvar, putlhsvar
 c
@@ -1781,6 +1782,7 @@ c
 c**********************************************************
       logical getrhsvar, createvar, putlhsvar
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -1839,6 +1841,7 @@ c SCILAB function ordmmd
 c**********************************************************
       logical getrhsvar, createvar, putlhsvar
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -1913,6 +1916,7 @@ c SCILAB function blkfc1i
       subroutine intblkfc1i(id)
       logical getrhsvar, createvar, putlhsvar      
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -1986,6 +1990,7 @@ c SCILAB function blkslvi
       subroutine intblkslvi(id)
       logical getrhsvar, createvar, putlhsvar            
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -2047,6 +2052,7 @@ c SCILAB function inpnvi
       subroutine intinpnvi(id)
       logical getrhsvar, createvar, putlhsvar      
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -2115,6 +2121,7 @@ c SCILAB function sfinit
       subroutine intsfinit(id)
       logical getrhsvar, createvar, putlhsvar
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -2195,6 +2202,7 @@ c SCILAB function symfcti
       subroutine intsymfcti(id)
       logical getrhsvar, createvar, putlhsvar
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
@@ -2274,6 +2282,7 @@ c SCILAB function bfinit
       subroutine intbfinit(id)
       logical getrhsvar, createvar, putlhsvar
       include '../stack.h'
+      integer id(nsiz)
 c
        nbvars=0
 c*****************************************************
