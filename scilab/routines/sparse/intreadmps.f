@@ -2,6 +2,7 @@ c SCILAB function : readmps, fin = 1
       subroutine intreadmps(id)
 c     
       include '../stack.h'
+      integer id(nsiz)
 c     
       integer iadr, sadr, cadr
       integer topk,rhsk,topl, topf,mode(2)
@@ -16,6 +17,7 @@ c
       character*8 namec,nameb,namran,nambnd,nammps
       character*2 typrow
       character*8 fname
+      integer nl(1)
 c     
       cadr(l)=l+l+l+l-3
       iadr(l)=l+l-1
@@ -49,9 +51,9 @@ c     checking variable bnd (number 2)
 c     . checking variable max (number 3)
          if(.not.getvect(fname,top,top-rhs+3,it3,m3,n3,lr3,lc3)) return
          if(.not.checkval(fname,n3*m3,3)) return
-         maxm=stk(lr3)
-         maxn=stk(lr3+1)
-         maxnza=stk(lr3+2)
+         maxm= int(stk(lr3))
+         maxn= int(stk(lr3+1))
+         maxnza= int(stk(lr3+2))
       else
          mode(1)=-1
          mode(2)=0
