@@ -20,7 +20,7 @@ clean ::
 	@$(RM) foo* test.wav one_man.tst test_macro_exec asave results *.bin
 	@$(RM) -r .libs libintertest.o libintertest.s* libintertest.la 
 	@$(RM) -r *.so *.la libintertest.lo addinter.o addinter.lo
-	@$(RM) externals.o
+	@$(RM) -f externals.o
 
 distclean:: clean 
 
@@ -38,3 +38,9 @@ externals.o: externals.f
 	$(SCIDIR)/bin/scilab -nwni -nb -e "scitest('$<',%f,%t);quit"
 
 
+.tst.vl :
+	@echo -n "valgrind $*: "
+	@setenv G_DEBUG gc-friendly; setenv G_SLICE always-malloc;valgrind \
+		--suppressions=valgrind.supp --leak-check=full \
+		../bin/scilex -nw -e "exec('$*.tst');quit" >& $*.vl
+	@echo  " $*.vl"
