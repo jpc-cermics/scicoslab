@@ -39,7 +39,8 @@ static void getBoundsheets(int * fd,char ***Sheetnames, int** Abspos, int *nshee
 static void getSST(int *fd,short Len,int BIFF,int *ns,char ***sst,int *err);
 static void getBOF(int *fd ,int* Data, int *err);
 static void getString(int *fd,short *count, short *Len, int flag,char **str,int *err);
-static int get_oleheader(int *fd);
+/* static int get_oleheader(int *fd); */
+
 /*------------------------------------------------------------------*/
 /*------------------------------------------------------------------*/
 
@@ -751,6 +752,8 @@ static void getBoundsheets(int * fd,char ***Sheetnames, int** Abspos, int *nshee
    else
      *err=4; /* read problem */
 }
+
+#if 0 
 static int get_oleheader(int *fd)
 {
   unsigned char MAGIC[8] = { 0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1 };
@@ -762,3 +765,5 @@ static int get_oleheader(int *fd)
   if (memcmp (header, MAGIC, sizeof (MAGIC)) != 0) return 1;
   return 0;
 }
+#endif 
+
