@@ -139,7 +139,7 @@ OBJSC=  scicos.o intcscicos.o intcutilcos.o import.o realtime.o \
 	sciblk2.o sciblk2i.o sciblk4.o str2sci.o scicos_malloc.o \
 	scicos_free.o tree.o \
 	scoGetProperty.o scoSetProperty.o scoMisc.o \
-	scoMemoryScope.o scoWindowScope.o ezxml.o absolute_valuei.o switch2n.o $(BLOCKSC) $(SUNDIALS)  
+	scoMemoryScope.o scoWindowScope.o absolute_valuei.o switch2n.o $(BLOCKSC) $(SUNDIALS) ezxml.o
 
 BLOCKSALLC=$(BLOCKSC) $(BLOCKS_MULTIC)
 
@@ -493,34 +493,50 @@ fromws_c.o: fromws_c.c scicos_block4.h
 mathermit_m.o: mathermit_m.c scicos_block4.h ../machine.h
 
 sundials/dopri5m.o: sundials/dopri5m.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/kinsol.o: sundials/kinsol.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/kinsol_dense.o: sundials/kinsol_dense.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/kinsol_io.o: sundials/kinsol_io.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/cvode.o: sundials/cvode.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/cvode_io.o: sundials/cvode_io.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/cvode_dense.o: sundials/cvode_dense.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/nvector_serial.o: sundials/nvector_serial.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/ida.o: sundials/ida.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/ida_dense.o: sundials/ida_dense.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/ida_io.o: sundials/ida_io.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/ida_ic.o: sundials/ida_ic.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/sundials_nvector.o: sundials/sundials_nvector.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/sundials_math.o: sundials/sundials_math.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/sundials_dense.o: sundials/sundials_dense.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
 sundials/sundials_smalldense.o: sundials/sundials_smalldense.c
-	$(CC) $(CFLAGS) -o $@ -c $<
+	@echo "compiling $<  Wall (no optimize)"
+	@$(CC) $(CFLAGS) -o $@ -c $<
