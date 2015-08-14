@@ -5,6 +5,7 @@ c
       double precision h(nm,n),wr(n),wi(n),z(nm,n)
       double precision p,q,r,s,t,w,x,y,zz,norm,tst1,tst2,machep,dlamch
       logical notlas
+      double precision cres, ra, z3, sa, z3r, vr,z3i,vi
 c
 c     this subroutine is a translation of the algol procedure hqr2,
 c     num. math. 16, 181-204(1970) by peters and wilkinson.
