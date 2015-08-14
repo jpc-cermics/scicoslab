@@ -44,7 +44,9 @@ function [scs_m,atomicflg]=xml2cos(xmlfilename,typ)
 	 indx2=length(t)-4;
 	 tttyp=strsplit(t,[indx1,indx2]);
 	 //tttyp=tokens(typ(3),'''')
-	 execstr('scs_m.props.'+ttyp(2)+'='+tttyp(2))
+	 if ttyp(2)<>'params' then 
+	   execstr('scs_m.props.'+ttyp(2)+'='+tttyp(2));
+	 end
        end
        //t=readc_(unit);
        t=read_new_line(txt);
@@ -65,7 +67,9 @@ function [scs_m,atomicflg]=xml2cos(xmlfilename,typ)
        indx1=strindex(t,'value=''');indx1=indx1+6;
        indx2=length(t)-4;
        tttyp=strsplit(t,[indx1,indx2]);
-       execstr('scs_m.codegen.'+ttyp(2)+'='+tttyp(2))
+       if ttyp(2)<>'pcodegen_target' then 
+	 execstr('scs_m.codegen.'+ttyp(2)+'='+tttyp(2))
+       end
        //t=readc_(unit);
        t=read_new_line(txt);
        typ=tokens(t);
@@ -92,7 +96,9 @@ function [scs_m,atomicflg]=xml2cos(xmlfilename,typ)
 	 indx2=length(t)-4;
 	 tttyp=strsplit(t,[indx1,indx2]);
          //tttyp=tokens(typ(3),'''')
-         execstr('scs_m.objs('+numb+').'+ttyp(2)+'='+tttyp(2));
+	 if ttyp(2)<>'mlist' then 
+	   execstr('scs_m.objs('+numb+').'+ttyp(2)+'='+tttyp(2));
+	 end
 	 //t=readc_(unit);
 	 t=read_new_line(txt);
          typ=tokens(t);
@@ -146,17 +152,23 @@ function scs_m=load_par(symbol,id1,id2)
       //disp(ttyp(2));
       if ttyp(2)=='rpar' & size(typ,'*')==2 then  // is kept for compatibility
 	if symbol=='</Block>' then
-	  scs_m1=xml2cos(xmlfilename,typ)
-	  execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+sci2exp(scs_m1,0));
+	  scs_m1=xml2cos(xmlfilename,typ);
+	  if ttyp(2)<> 'mlist' then
+	    execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+sci2exp(scs_m1,0));
+	  end
 	else
 	  //t=readc_(unit);
 	  t=read_new_line(txt);
-	  execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+cos_subst(t));
+	  if ttyp(2)<> 'mlist' then
+	    execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+cos_subst(t));
+	  end
 	end
       elseif ttyp(2)=='gr_i' then
 	//t=readc_(unit);
 	t=read_new_line(txt);
-	execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+cos_subst(t));
+	if ttyp(2)<> 'mlist' then
+	  execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+cos_subst(t));
+	end
       elseif ttyp(2)=='exprs' then
 	exprstxt=[];
 	t=read_new_line(txt);
@@ -173,7 +185,9 @@ function scs_m=load_par(symbol,id1,id2)
 	  file('close',unit);
 	  execstr('exec(""'+strsubst(TMPDIR,'''','''''')+'/exprstxt.sce"",-1);');
 	else
-	  execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+exprstxt);
+	  if ttyp(2)<> 'mlist' then
+	    execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+exprstxt);
+	  end
 	end 
       else
 	indx1=strindex(t,'value=''');indx1=indx1+6;
@@ -181,7 +195,11 @@ function scs_m=load_par(symbol,id1,id2)
 	tttyp=strsplit(t,[indx1,indx2]);
 	//tttyp=tokens(typ(3),'''')
 	//disp(tttyp(2));
-	execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+cos_subst(tttyp(2)))
+	if ttyp(2)<>'tlist' & ttyp(2)<> 'mlist' & ttyp(2)<>'type' & ttyp(2)<> 'Action' & ...
+	      ttyp(2)<> 'Grid' & ttyp(2)<> 'Snap' & ttyp(2)<>'D3' & ttyp(2) ...
+	      <> 'Wgrid' then
+	  execstr('scs_m.'+id2+'.'+id1+'('''+ttyp(2)+''')='+cos_subst(tttyp(2)))
+	end
       end
       //t=readc_(unit);
       t=read_new_line(txt);
@@ -236,7 +254,9 @@ function scs_m=treat_blocks(symbol,typ)
      indx2=length(t)-4;
      tttyp=strsplit(t,[indx1,indx2]);
      //tttyp=tokens(typ(3),'''')
-     execstr('scs_m.objs('+numb+').'+ttyp(2)+'='+cos_subst(tttyp(2)))
+     if ttyp(2)<>'mlist' then 
+       execstr('scs_m.objs('+numb+').'+ttyp(2)+'='+cos_subst(tttyp(2)))
+     end
    end
    //t=readc_(unit);
    t=read_new_line(txt);
