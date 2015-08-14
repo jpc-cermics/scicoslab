@@ -32,8 +32,14 @@ function ilib_gen_gateway(name,tables)
     if nt==2 then col= "csci"; table = [table, col(ones(mt,1))];nt = 3 ; end 
     if nt<>3 then error('second argument has wrong size ');end 
     [gate,names]=new_names(table); 
+    dg=grep('direct',table(:,3));
+    if isempty(dg) then 
+      dgs=''
+    else
+      dgs='static int direct_gateway(char *fname,void F(void)) { F();return 0;};';
+    end
     t=[ '#include <mex.h> ';
-	'static int direct_gateway(char *fname,void F(void)) { F();return 0;};'
+	dgs
 	'extern Gatefunc ' + names(:) + ';';
 	'static GenericTable Tab[]={';
 	'  {'+ gate(:)+','+ names(:)+',""'+table(:,1)+'""},';
