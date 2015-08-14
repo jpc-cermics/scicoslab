@@ -11,9 +11,11 @@ C---------------------------------------------------------------------
       integer nok,nbad
       dimension neq(*), y(*), rtol(*), atol(*), rwork(lrw), iwork(liw)
       integer iero
+      integer neq1
       common/ierode/iero
       iero=0
-      call odeint(y,neq,t,tout,atol(1),1.0d-4,0.0d0,nok,nbad,f,rkqc)
+      neq1=neq(1)
+      call odeint(y,neq1,t,tout,atol(1),1.0d-4,0.0d0,nok,nbad,f,rkqc)
       t=tout
       if (iero.gt.0) istate=-1
       return
@@ -22,7 +24,7 @@ C---------
 C     subroutine de Num Recipies modifiee pour avoir le meme test 
 C     d'arret que lsode
       subroutine odeint(ystart,nvar,x1,x2,eps,h1,hmin,nok,nbad,derivs,rk
-     *qc)
+     *     qc)
 C      implicit undefined (a-z)
       external derivs,rkqc
       integer maxstp,nmax,kmax,kount,nvar,i,nok,nbad,nstp

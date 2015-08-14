@@ -1409,6 +1409,9 @@ C
       DIMENSION RTOL(*),ATOL(*)
       DIMENSION RPAR(*),IPAR(*)
       CHARACTER MSG*80
+      INTEGER JROOT
+      DIMENSION JROOT(*)
+
       EXTERNAL  RES, JAC, PSOL, RT, DDASID, DDASIK, DNEDD, DNEDK
 C
 C     Set pointers into IWORK.
@@ -2584,6 +2587,7 @@ C     Pointers into RWORK:
      *     RWORK, RPAR
       DIMENSION Y(*), YP(*), PHI(NEQ,*), PSI(*),
      *          R0(*), R1(*), RX(*), JROOT(*), RWORK(*), IWORK(*)
+      DIMENSION RPAR(*),IPAR(*)
       INTEGER I, JFLAG, LMASK
       DOUBLE PRECISION H
       DOUBLE PRECISION HMINR, T1, TEMP1, TEMP2, X, ZERO

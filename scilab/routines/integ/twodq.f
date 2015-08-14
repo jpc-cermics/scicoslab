@@ -217,6 +217,7 @@ C***END PROLOGUE  TWODQ
       logical full
       double precision a,r,e,u(3),v(3),node(9),node1(9),node2(9),
      *  epsabs,EMACH,DLAMCH,ATOT,fadd,newres,newerr
+      LOGICAL GREATR
       external f,GREATR
       common/iertwo/iero
       save ATOT
@@ -996,7 +997,7 @@ C
       END
 
       subroutine tridv(node,node1,node2,coef,rank)
-      double precision node(10),node1(10),node2(10),coef
+      double precision node(9),node1(9),node2(9),coef
       integer rank
       double precision s(3),coef1,temp
       integer t(3)
