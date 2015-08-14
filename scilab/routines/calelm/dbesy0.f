@@ -1,5 +1,5 @@
 *DECK DBESY0
-      DOUBLE PRECISION FUNCTION DBESY0 (X)
+      DOUBLE PRECISION FUNCTION DBESY0SCI (X)
 C***BEGIN PROLOGUE  DBESY0
 C***PURPOSE  Compute the Bessel function of the second kind of order
 C            zero.
@@ -67,12 +67,12 @@ C
 C
       Y = 0.D0
       IF (X.GT.XSML) Y = X*X
-      DBESY0 = TWODPI*LOG(0.5D0*X)*DBESJ0(X) + .375D0 + DCSEVL (
+      DBESY0SCI = TWODPI*LOG(0.5D0*X)*DBESJ0(X) + .375D0 + DCSEVL (
      1  .125D0*Y-1.D0, BY0CS, NTY0)
       RETURN
 C
  20   CALL D9B0MP (X, AMPL, THETA)
-      DBESY0 = AMPL * SIN(THETA)
+      DBESY0SCI = AMPL * SIN(THETA)
       RETURN
 C
       END
