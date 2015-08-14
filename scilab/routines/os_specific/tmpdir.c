@@ -90,7 +90,13 @@ void C2F(settmpdir)(void)
 #else 
   sprintf(tmp_dir,"/tmp/SD_%d_",(int) getpid());
   sprintf(buf,"umask 000;if test ! -d %s; then mkdir %s; fi ",tmp_dir,tmp_dir);
-  system(buf);
+  {
+    int ret =  system(buf);
+    if ( ret == - 1) 
+      {
+	
+      }
+  }
 #endif 
   sprintf(buf,"TMPDIR=%s",tmp_dir);
   putenv(buf);
@@ -193,9 +199,15 @@ void C2F(tmpdirc)(void)
   hppa_sci_unlink_shared();
 #endif
   sprintf(buf,"rm -f -r %s >/dev/null  2>/dev/null",tmp_dir);
-  system(buf);
+  {
+    int ret =   system(buf);
+    if ( ret == -1 ) {};
+  }
   sprintf(buf,"rm -f -r /tmp/%d.metanet.* > /dev/null  2>/dev/null",
 	  (int) getpid());
-  system(buf);
+  {
+    int ret =   system(buf);
+    if ( ret == -1 ) {};
+  }
 #endif 
 }
