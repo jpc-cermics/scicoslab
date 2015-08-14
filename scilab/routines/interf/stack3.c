@@ -29,9 +29,8 @@ int C2F(readmat)(namex, m, n, scimat, name_len)
      double *scimat;
      unsigned long name_len;
 {
-    int j;
-    j = C2F(creadmat)(namex, m, n, scimat, name_len);
-    return 0;
+  C2F(creadmat)(namex, m, n, scimat, name_len);
+  return 0;
 }
 
 /*----------------------------------------------------------------
@@ -244,9 +243,8 @@ int C2F(readchain)(namex, itslen, chai, name_len, chai_len)
      char *chai;
      unsigned long name_len, chai_len;
 {
-    int j;
-    j = C2F(creadchain)(namex, itslen, chai, name_len, chai_len);
-    return 0;
+  C2F(creadchain)(namex, itslen, chai, name_len, chai_len);
+  return 0;
 } 
 
 /*------------------------------------------------------
@@ -420,9 +418,8 @@ int C2F(matptr)(namex, m, n, lp, name_len)
      integer *m, *n, *lp;
      unsigned long name_len;
 {
-    int ix;
-    ix = C2F(cmatptr)(namex, m, n, lp, name_len);
-    return 0;
+  C2F(cmatptr)(namex, m, n, lp, name_len);
+  return 0;
 } 
 
 /*----------------------------------------------------------------

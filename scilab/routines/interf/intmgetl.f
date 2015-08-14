@@ -25,7 +25,7 @@ c     opening file
 c     
       if(rhs.eq.2) then
          if (.not.getscalar('mgetl',top,top,lr)) return
-         m=stk(lr)
+         m=int(stk(lr))
          top=top-1
       else
          m=-1

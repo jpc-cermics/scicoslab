@@ -265,8 +265,7 @@ int sciplot2d(char *fname,unsigned long fname_len)
 
   /* F.Leray 18.05.04 : log. case test*/
   int size_x,size_y;
-  double xd[2];
-  double *x1;
+  // double xd[2];
   char dataflag;
 
   static rhs_opts opts[]= { {-1,"axesflag","?",0,0,0},
@@ -440,15 +439,18 @@ int sciplot2d(char *fname,unsigned long fname_len)
 
       switch ( dataflag ) {
       case 'e' : 
-	xd[0] = 1.0; xd[1] = (double)m1;
-	x1 = xd;size_x = (m1 != 0) ? 2 : 0 ;
+	// xd[0] = 1.0; xd[1] = (double)m1;
+	//x1 = xd;
+	size_x = (m1 != 0) ? 2 : 0 ;
 	break; 
       case 'o' : 
-	x1 = stk(l1);size_x = m1;
+	//x1 = stk(l1);
+	size_x = m1;
 	break;
       case 'g' : 
       default  : 
-	x1 = stk(l1);size_x = (n1*m1) ;
+	//x1 = stk(l1);
+	size_x = (n1*m1) ;
 	break; 
       }
 
@@ -4038,8 +4040,8 @@ int scixbascsubwin(char *fname,unsigned long fname_len)
 /*-----------------------------------------------------------------------------------*/
 int intmeta(char *fname,unsigned long fname_len)
 {
-  static int d_iwdim[2]={1000,1000},d_ewdim[2]={600,600};
-  int *iwdim = d_iwdim, *ewdim = d_ewdim, window=0;
+  // static int d_iwdim[2]={1000,1000},d_ewdim[2]={600,600};
+  // int *iwdim = d_iwdim; // *ewdim = d_ewdim; // window=0;
   static rhs_opts opts[]= { 
     {-1,"gmode","c",0,0,0},
     {-1,"graph","c",0,0,0},
@@ -4049,9 +4051,8 @@ int intmeta(char *fname,unsigned long fname_len)
     {-1,NULL,NULL,0,0}
   };
   int minrhs = -1,maxrhs = 0,minlhs=0,maxlhs=1,nopt;
-  static char d_mode[]="rep";
-  char *mode = d_mode;
-  char *graph = NULL;
+  // static char d_mode[]="rep";
+  // char *mode = d_mode;
 
   nopt = NumOpt();
   CheckRhs(minrhs,maxrhs+nopt) ;
@@ -4060,29 +4061,29 @@ int intmeta(char *fname,unsigned long fname_len)
   if ( get_optionals(fname,opts) == 0) return 0;
   if ( opts[0].position != -1 ) 
     { 
-      mode = cstk(opts[0].l);
+      // mode = cstk(opts[0].l);
     } 
   if ( opts[1].position != -1 ) 
     { 
-      graph = cstk(opts[1].l);
+      // graph = cstk(opts[1].l);
     }
 
   if ( opts[2].position != -1 ) 
     {
       CheckLength(opts[2].position,opts[2].m*opts[2].n,2);
-      iwdim= istk(opts[2].l);
+      // iwdim= istk(opts[2].l);
     }
 
   if ( opts[3].position != -1 ) 
     { 
       CheckScalar(opts[3].position,opts[3].m,opts[3].n);
-      window = *istk(opts[3].l);
+      // window = *istk(opts[3].l);
     }
 
   if ( opts[4].position != -1 ) 
     { 
       CheckLength(opts[4].position,opts[4].m*opts[4].n,2);
-      ewdim= istk(opts[4].l);
+      // ewdim= istk(opts[4].l);
     }
 
   /* Mymetane(graph,iwdim,ewdim,window,mode,0); */

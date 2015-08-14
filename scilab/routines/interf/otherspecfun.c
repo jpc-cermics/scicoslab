@@ -288,7 +288,7 @@ int intbesselk(char *fname,unsigned long fname_len)
 /* Author Serge Steer, Copyright INRIA 2005 */
 {
   int m1,n1,l1,m2,n2,it2,l2,l2r,l2i,mr,nr,itr,lr,li,lwi,lwr;
-  int r1,r2,na,nx,kode,lpos;
+  int r2,na,nx,kode,lpos;
   int ispos ,i;
   int un=1,nl2,ierr;
   double zero=0.0;
@@ -304,7 +304,7 @@ int intbesselk(char *fname,unsigned long fname_len)
   }
 
   GetRhsVar(1,"d",&m1,&n1,&l1); /* get alpha */
-  r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
+  // r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
 
   GetRhsCVar(2,"d",&it2,&m2,&n2,&l2,&l2i); /* get x */
   r2=l2>Lstk[Bot];/* true if the variable has been passed by reference */
@@ -448,7 +448,7 @@ int intbesseli(char *fname,unsigned long fname_len)
      
 {
   int m1,n1,l1,m2,n2,it2,l2,l2r,l2i,mr,nr,itr,lr,li,lwi,lwr;
-  int r1,r2,na,nx,kode,lpos;
+  int r2,na,nx,kode,lpos;
   int isint, ispos ,i,t;
   int un=1,nl2,ierr;
   double zero=0.0;
@@ -464,7 +464,7 @@ int intbesseli(char *fname,unsigned long fname_len)
   }
 
   GetRhsVar(1,"d",&m1,&n1,&l1); /* get alpha */
-  r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
+  // r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
 
   GetRhsCVar(2,"d",&it2,&m2,&n2,&l2,&l2i); /* get x */
   r2=l2>Lstk[Bot];/* true if the variable has been passed by reference */
@@ -615,7 +615,7 @@ int intbesselj(char *fname,unsigned long fname_len)
 /* Author Serge Steer, Copyright INRIA 2005 */
 {
   int m1,n1,l1,m2,n2,it2,l2,l2r,l2i,mr,nr,itr,lr,li,lwi,lwr;
-  int r1,r2,na,nx,kode,lpos;
+  int r2,na,nx,kode,lpos;
   int isint, ispos ,i,t;
   int un=1,nl2,ierr;
   double zero=0.0;
@@ -630,7 +630,7 @@ int intbesselj(char *fname,unsigned long fname_len)
   }
 
   GetRhsVar(1,"d",&m1,&n1,&l1); /* get alpha */
-  r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
+  // r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
 
   GetRhsCVar(2,"d",&it2,&m2,&n2,&l2,&l2i); /* get x */
   r2=l2>Lstk[Bot];/* true if the variable has been passed by reference */
@@ -781,7 +781,7 @@ int intbessely(char *fname,unsigned long fname_len)
 /* Author Serge Steer, Copyright INRIA 2005 */
 {
   int m1,n1,l1,m2,n2,it2,l2,l2r,l2i,mr,nr,itr,lr,li,lwi,lwr;
-  int r1,r2,na,nx,kode,lpos;
+  int r2,na,nx,kode,lpos;
   int ispos ,i;
   int un=1,nl2,ierr;
   double zero=0.0;
@@ -798,7 +798,7 @@ int intbessely(char *fname,unsigned long fname_len)
 
 
   GetRhsVar(1,"d",&m1,&n1,&l1); /* get alpha */
-  r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
+  // r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
 
   GetRhsCVar(2,"d",&it2,&m2,&n2,&l2,&l2i); /* get x */
   r2=l2>Lstk[Bot];/* true if the variable has been passed by reference */
@@ -943,13 +943,10 @@ int intbesselh(char *fname,unsigned long fname_len)
 /* Author Serge Steer, Copyright INRIA 2005 */
 {
   int m1,n1,l1,m2,n2,it2,l2,/*l2r,*/l2i,mr,nr,itr,lr,li,lwi,lwr,rhs1;
-  int r1,r2,na,nx,kode,lpos;
+  int na,nx,kode,lpos;
   int un=1,ierr;
   int K;
-
-  static int *Lstk    = C2F(vstk).lstk-1;
-
- 
+  // static int *Lstk    = C2F(vstk).lstk-1;
   CheckRhs(2,4);
   kode = 1;
   rhs1 = Rhs;
@@ -965,10 +962,10 @@ int intbesselh(char *fname,unsigned long fname_len)
   }
 
   GetRhsVar(1,"d",&m1,&n1,&l1); /* get alpha */
-  r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
+  // r1=l1>Lstk[Bot]; /* true if the variable has been passed by reference */
 
   GetRhsCVar(rhs1,"d",&it2,&m2,&n2,&l2,&l2i); /* get x */
-  r2=l2>Lstk[Bot];/* true if the variable has been passed by reference */
+  // r2=l2>Lstk[Bot];/* true if the variable has been passed by reference */
   
   if (m1*n1 == 0) { /*besselh([],x) */
     LhsVar(1)=1;

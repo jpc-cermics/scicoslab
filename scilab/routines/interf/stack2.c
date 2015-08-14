@@ -2036,7 +2036,7 @@ int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs
 int C2F(scistring)(integer *ifirst, char *thestring,integer * mlhs,integer * mrhs,unsigned long  thestring_len)
 {
   int ret = FALSE_;
-  integer ifin, ifun, tops, moutputs, id[nsiz], lf, op, ile, ils, nnn, ninputs;
+  integer ifin, ifun, tops,  id[nsiz], lf, op,   nnn; // ninputs;
   nnn =  thestring_len;
   op = 0;
   if (nnn <= 2) {
@@ -2056,10 +2056,10 @@ int C2F(scistring)(integer *ifirst, char *thestring,integer * mlhs,integer * mrh
     }
     if (C2F(com).fun <= 0) {
       lf = *Lstk(C2F(com).fin);
-      ils = iadr(lf) + 1;
-      moutputs = *istk(ils);
-      ile = ils + moutputs * nsiz + 1;
-      ninputs = *istk(ile);
+      // ils = iadr(lf) + 1;
+      // moutputs = *istk(ils);
+      // ile = ils + moutputs * nsiz + 1;
+      // ninputs = *istk(ile);
       /*  
        *   ninputs=actual number of inputs, moutputs=actual number of outputs
        *   of thestring: checking mlhs=ninputs and mrhs=moutputs not done. 
@@ -2593,7 +2593,7 @@ int C2F(putlhsvar)(void)
 static int C2F(mvfromto)(integer *itopl,integer * ix)
 {
   integer ix1, m,n,it,lcs,lrs,l,size,pointed;
-  unsigned long int ilp;
+  unsigned long int ilp=0;
   unsigned char Type ;
   double wsave;
 

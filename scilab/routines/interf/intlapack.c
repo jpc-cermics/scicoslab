@@ -31,7 +31,7 @@ int C2F(intqr)(char *fname,unsigned long fname_len)
      
 {
   int *header1;int *header2;
-  int Cmplx;int ret; double *snd; double tol;
+  int Cmplx; double *snd; double tol;
 
   extern int C2F(intdgeqpf3) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgeqpf3) __PARAMS((char *fname, unsigned long fname_len));
@@ -59,10 +59,10 @@ int C2F(intqr)(char *fname,unsigned long fname_len)
     }
     switch (Cmplx) {
     case REAL :
-       ret = C2F(doldqr)(&tol,"qr",2L);
+       C2F(doldqr)(&tol,"qr",2L);
        break;
     case COMPLEX :
-      ret = C2F(zoldqr)(&tol,"qr",2L); 
+      C2F(zoldqr)(&tol,"qr",2L); 
       break;
     default :
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -74,10 +74,10 @@ int C2F(intqr)(char *fname,unsigned long fname_len)
   case 1:   /*   qr(A)   */
     switch (Cmplx) {
     case REAL :
-      ret = C2F(intdgeqpf3)("qr",2L);
+      C2F(intdgeqpf3)("qr",2L);
       break;
     case COMPLEX :
-      ret = C2F(intzgeqpf3)("qr",2L);
+      C2F(intzgeqpf3)("qr",2L);
       break;
     default :
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -91,10 +91,10 @@ int C2F(intqr)(char *fname,unsigned long fname_len)
       /* Economy size:  ...=qr(A,"e")  */
       switch (Cmplx) {
       case REAL :
-	ret = C2F(intdgeqpf4)("qr",2L);
+	 C2F(intdgeqpf4)("qr",2L);
 	break;
       case COMPLEX :
-	ret = C2F(intzgeqpf4)("qr",2L);  
+	 C2F(intzgeqpf4)("qr",2L);  
 	break;
       default :
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -117,7 +117,7 @@ int C2F(intqr)(char *fname,unsigned long fname_len)
 int C2F(intsvd)(char *fname,unsigned long fname_len)
 {
   int *header1;int *header2;
-  int Cmplx;int ret;double tol;
+  int Cmplx; double tol;
 
   extern int C2F(intdgesvd1) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgesvd1) __PARAMS((char *fname, unsigned long fname_len));
@@ -137,18 +137,18 @@ int C2F(intsvd)(char *fname,unsigned long fname_len)
     switch (Lhs) {
     case 1: case 2: case 3:
       if (Cmplx==0) {
-	ret = C2F(intdgesvd1)("svd",3L);
+	 C2F(intdgesvd1)("svd",3L);
 	return 0; }
       if (Cmplx==1) {
-	ret = C2F(intzgesvd1)("svd",3L);
+	 C2F(intzgesvd1)("svd",3L);
 	return 0; } 
       break;
     case 4:
       if (Cmplx==0) {
-	ret = C2F(intdoldsvd)((tol=0,&tol),"svd",3L);  
+	 C2F(intdoldsvd)((tol=0,&tol),"svd",3L);  
 	return 0;}
       if (Cmplx==1) {
-	ret = C2F(intzoldsvd)((tol=0,&tol),"svd",3L);  
+	 C2F(intzoldsvd)((tol=0,&tol),"svd",3L);  
 	return 0;} 
       break;
     }
@@ -161,30 +161,30 @@ int C2F(intsvd)(char *fname,unsigned long fname_len)
 	/*   ret = C2F(intsvdold)("svd",2L);  */
 	if (Cmplx==0) {
 	  tol = ((double *) header2)[2];
-	  ret = C2F(intdoldsvd)(&tol,"svd",3L);  
+	   C2F(intdoldsvd)(&tol,"svd",3L);  
 	  return 0;}
 	if (Cmplx==1) {
 	  tol = ((double *) header2)[2];
-	  ret = C2F(intzoldsvd)(&tol,"svd",3L);  
+	   C2F(intzoldsvd)(&tol,"svd",3L);  
 	  return 0;} 
       }
       else {
 	/* old Economy size:  [U,S,V]=svd(A,0)  */
 	if (Cmplx==0) {
-	  ret = C2F(intdgesvd2)("svd",3L);  
+	   C2F(intdgesvd2)("svd",3L);  
 	  return 0;}
 	if (Cmplx==1) {
-	  ret = C2F(intzgesvd2)("svd",3L);  
+	   C2F(intzgesvd2)("svd",3L);  
 	  return 0;} 
       }
       break;
     case STRING  :
       /* Economy size:  [U,S,V]=svd(A,"e")  */
       if (Cmplx==0) {
-	ret = C2F(intdgesvd2)("svd",3L);  
+	 C2F(intdgesvd2)("svd",3L);  
 	return 0;}
       if (Cmplx==1) {
-	ret = C2F(intzgesvd2)("svd",3L);  
+	 C2F(intzgesvd2)("svd",3L);  
 	return 0;} 
       break;
     }
@@ -200,7 +200,7 @@ int C2F(intsvd)(char *fname,unsigned long fname_len)
 int C2F(intlsq)(char *fname,unsigned long fname_len)
 {
   int *header1;int *header2;
-  int CmplxA;int Cmplxb;int ret;int I2;
+  int CmplxA;int Cmplxb;int I2;
 
   extern int C2F(intdgelsy) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgelsy) __PARAMS((char *fname, unsigned long fname_len));
@@ -221,12 +221,12 @@ int C2F(intlsq)(char *fname,unsigned long fname_len)
     switch (Cmplxb) {
     case REAL :
       /* A real, b real */
-      ret = C2F(intdgelsy)("lsq",3L);
+      C2F(intdgelsy)("lsq",3L);
       break;
     case COMPLEX :
       /* A real, b complex */
       C2F(complexify)((I2=1,&I2));
-      ret = C2F(intzgelsy)("lsq",3L);
+      C2F(intzgelsy)("lsq",3L);
       break;
     default:
       break;
@@ -237,11 +237,11 @@ int C2F(intlsq)(char *fname,unsigned long fname_len)
     case REAL :
       /* A complex, b real */
       C2F(complexify)((I2=2,&I2));
-      ret = C2F(intzgelsy)("lsq",3L);
+       C2F(intzgelsy)("lsq",3L);
       break;
     case COMPLEX :
       /* A complex, b complex */
-      ret = C2F(intzgelsy)("lsq",3L);
+       C2F(intzgelsy)("lsq",3L);
       break;
     default:
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -260,7 +260,7 @@ int C2F(inteig)(char *fname,unsigned long fname_len)
 {
   int *header1, *header2;
   int CmplxA, CmplxB;
-  int ret;int Symmetric;int X;
+  int Symmetric;int X;
 
   extern int C2F(intdgeev) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intdsyev) __PARAMS((char *fname, unsigned long fname_len));
@@ -283,20 +283,20 @@ int C2F(inteig)(char *fname,unsigned long fname_len)
     case REAL:
       switch (Symmetric) {
       case NO :
-	ret = C2F(intdgeev)("spec",4L);
+	 C2F(intdgeev)("spec",4L);
 	break;
       case YES :
-	ret = C2F(intdsyev)("spec",4L);
+	 C2F(intdsyev)("spec",4L);
 	break;
       }
       break;
     case COMPLEX:
       switch (Symmetric) {
       case NO :
-	ret = C2F(intzgeev)("spec",4L);
+	 C2F(intzgeev)("spec",4L);
 	break;
       case YES: 
-	ret = C2F(intzheev)("spec",4L);
+	 C2F(intzheev)("spec",4L);
 	break;
       }
       break;
@@ -323,12 +323,12 @@ int C2F(inteig)(char *fname,unsigned long fname_len)
       switch (CmplxB) {
       case REAL :
 	/* A real, Breal */
-	ret = C2F(intdggev)("gspec",5L);
+	C2F(intdggev)("gspec",5L);
 	break;
       case COMPLEX :
 	/* A real, B complex : complexify A */
 	C2F(complexify)((X=1,&X));
-	ret = C2F(intzggev)("gspec",5L);
+	 C2F(intzggev)("gspec",5L);
 	break;
       default:
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -340,11 +340,11 @@ int C2F(inteig)(char *fname,unsigned long fname_len)
       case REAL :
 	/* A complex, B real : complexify B */
 	C2F(complexify)((X=2,&X));
-	ret = C2F(intzggev)("gspec",5L);
+	C2F(intzggev)("gspec",5L);
 	break;
       case COMPLEX :
 	/* A complex, B complex */
-	ret = C2F(intzggev)("gspec",5L);
+	C2F(intzggev)("gspec",5L);
 	break;
       default:
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -364,7 +364,7 @@ int C2F(intinv)(char *fname,unsigned long fname_len)
 
 {
   int *header1;
-  int CmplxA;int ret;
+  int CmplxA;
 
   extern int C2F(intdgetri) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgetri) __PARAMS((char *fname, unsigned long fname_len));
@@ -378,11 +378,11 @@ int C2F(intinv)(char *fname,unsigned long fname_len)
   CmplxA=header1[3];   
   switch (CmplxA) {
   case REAL:   
-    ret = C2F(intdgetri)("inv",3L);
+     C2F(intdgetri)("inv",3L);
     return 0;
     break;
   case COMPLEX:
-    ret = C2F(intzgetri)("inv",3L);
+     C2F(intzgetri)("inv",3L);
     return 0;
     break;
   default:
@@ -395,7 +395,7 @@ int C2F(intinv)(char *fname,unsigned long fname_len)
 int C2F(intrcond)(char *fname,unsigned long fname_len)
 {
   int *header1;
-  int CmplxA;int ret;
+  int CmplxA;
 
 
   extern int C2F(intdgecon) __PARAMS((char *fname, unsigned long fname_len));
@@ -410,11 +410,11 @@ int C2F(intrcond)(char *fname,unsigned long fname_len)
   CmplxA=header1[3];   
   switch (CmplxA) {
   case REAL:   
-    ret = C2F(intdgecon)("rcond",5L);
+     C2F(intdgecon)("rcond",5L);
     return 0;
     break;
   case COMPLEX:
-    ret = C2F(intzgecon)("rcond",5L);
+     C2F(intzgecon)("rcond",5L);
     return 0;
     break;
   default:
@@ -428,7 +428,7 @@ int C2F(intchol)(char *fname,unsigned long fname_len)
 
 {
   int *header1;
-  int CmplxA;int ret;
+  int CmplxA;
 
   extern int C2F(intdpotrf) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzpotrf) __PARAMS((char *fname, unsigned long fname_len));
@@ -442,11 +442,11 @@ int C2F(intchol)(char *fname,unsigned long fname_len)
   CmplxA=header1[3];   
   switch (CmplxA) {
   case REAL:   
-    ret = C2F(intdpotrf)("chol",4L);
+     C2F(intdpotrf)("chol",4L);
     return 0;
     break;
   case COMPLEX:
-    ret = C2F(intzpotrf)("chol",4L);
+    C2F(intzpotrf)("chol",4L);
     return 0;
     break;
   default:
@@ -460,7 +460,7 @@ int C2F(inthess)(char *fname,unsigned long fname_len)
 
 {
   int *header1;
-  int CmplxA;int ret;
+  int CmplxA;
 
   extern int C2F(intdgehrd) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgehrd) __PARAMS((char *fname, unsigned long fname_len));
@@ -474,11 +474,11 @@ int C2F(inthess)(char *fname,unsigned long fname_len)
   CmplxA=header1[3];   
   switch (CmplxA) {
   case REAL:   
-    ret = C2F(intdgehrd)("hess",4L);
+     C2F(intdgehrd)("hess",4L);
     return 0;
     break;
   case COMPLEX:
-    ret = C2F(intzgehrd)("hess",4L);
+     C2F(intzgehrd)("hess",4L);
     return 0;
     break;
   default:
@@ -491,7 +491,7 @@ int C2F(inthess)(char *fname,unsigned long fname_len)
 int C2F(intlu)(char *fname,unsigned long fname_len)
 {
   int *header1;
-  int CmplxA;int ret;
+  int CmplxA;
 
   extern int C2F(intdgetrf) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgetrf) __PARAMS((char *fname, unsigned long fname_len));
@@ -505,11 +505,11 @@ int C2F(intlu)(char *fname,unsigned long fname_len)
   CmplxA=header1[3];   
   switch (CmplxA) {
   case REAL:   
-    ret = C2F(intdgetrf)("lu",2L);
+     C2F(intdgetrf)("lu",2L);
     return 0;
     break;
   case COMPLEX:
-    ret = C2F(intzgetrf)("lu",2L);
+     C2F(intzgetrf)("lu",2L);
     return 0;
     break;
   default:
@@ -521,7 +521,7 @@ int C2F(intlu)(char *fname,unsigned long fname_len)
 int C2F(intdet)(char *fname,unsigned long fname_len)
 {
   int *header1;
-  int CmplxA;int ret;
+  int CmplxA;
 
   extern int C2F(intddet) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzdet) __PARAMS((char *fname, unsigned long fname_len));
@@ -536,11 +536,11 @@ int C2F(intdet)(char *fname,unsigned long fname_len)
   CmplxA=header1[3];   
   switch (CmplxA) {
   case REAL:   
-    ret = C2F(intddet)("det",3L);
+     C2F(intddet)("det",3L);
     return 0;
     break;
   case COMPLEX:
-    ret = C2F(intzdet)("det",3L);
+     C2F(intzdet)("det",3L);
     return 0;
     break;
   default:
@@ -553,7 +553,7 @@ int C2F(intdet)(char *fname,unsigned long fname_len)
 int C2F(intslash)(char *fname,unsigned long fname_len)
 {
   int *header1;int *header2;
-  int CmplxA;int CmplxB;int ret;int X;
+  int CmplxA;int CmplxB;int X;
 
   extern int C2F(intdgesv4) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgesv4) __PARAMS((char *fname, unsigned long fname_len));
@@ -571,12 +571,12 @@ int C2F(intslash)(char *fname,unsigned long fname_len)
     switch (CmplxB) {
     case REAL :
       /* A real, Breal */
-      ret = C2F(intdgesv4)("slash",5L);
+       C2F(intdgesv4)("slash",5L);
       break;
     case COMPLEX :
       /* A real, B complex : complexify A */
       C2F(complexify)((X=1,&X));
-      ret = C2F(intzgesv4)("slash",5L);
+       C2F(intzgesv4)("slash",5L);
       break;
     default:
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -588,11 +588,11 @@ int C2F(intslash)(char *fname,unsigned long fname_len)
     case REAL :
       /* A complex, B real : complexify B */
       C2F(complexify)((X=2,&X));
-      ret = C2F(intzgesv4)("slash",5L);
+       C2F(intzgesv4)("slash",5L);
       break;
     case COMPLEX :
       /* A complex, B complex */
-      ret = C2F(intzgesv4)("slash",5L);
+      C2F(intzgesv4)("slash",5L);
       break;
     default:
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -610,7 +610,7 @@ int C2F(intslash)(char *fname,unsigned long fname_len)
 int C2F(intbackslash)(char *fname,unsigned long fname_len)
 {
   int *header1;int *header2;
-  int CmplxA;int CmplxB;int ret;int X;
+  int CmplxA;int CmplxB;int  X;
 
   extern int C2F(intdgesv3) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgesv3) __PARAMS((char *fname, unsigned long fname_len));
@@ -628,12 +628,12 @@ int C2F(intbackslash)(char *fname,unsigned long fname_len)
     switch (CmplxB) {
     case REAL :
       /* A real, B real */
-      ret = C2F(intdgesv3)("lsq",3L);
+      C2F(intdgesv3)("lsq",3L);
       break;
     case COMPLEX :
       /* A real, B complex : complexify A */
       C2F(complexify)((X=1,&X));
-      ret = C2F(intzgesv3)("lsq",3L);
+      C2F(intzgesv3)("lsq",3L);
       break;
     default:
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -645,11 +645,11 @@ int C2F(intbackslash)(char *fname,unsigned long fname_len)
     case REAL :
       /* A complex, B real : complexify B */
       C2F(complexify)((X=2,&X));
-      ret = C2F(intzgesv3)("lsq",3L);
+      C2F(intzgesv3)("lsq",3L);
       break;
     case COMPLEX :
       /* A complex, B complex */
-      ret = C2F(intzgesv3)("lsq",3L);
+      C2F(intzgesv3)("lsq",3L);
       break;
     default:
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -667,7 +667,7 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
 {
   int *header1;int *header2;int *header3; 
   int Cmplx, CmplxA, CmplxB;
-  int ret, something, X;
+  int  something, X;
   int which = 1; int longueur;
 
   extern int C2F(intdgees0) __PARAMS((char *fname, unsigned long fname_len));
@@ -696,10 +696,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
   case 1:   /* schur(A)   */
     switch (CmplxA) {
     case REAL :
-      ret = C2F(intdgees0)("schur",5L);
+       C2F(intdgees0)("schur",5L);
       break;
     case COMPLEX :
-      ret = C2F(intzgees0)("schur",5L);
+      C2F(intzgees0)("schur",5L);
       break;
     default :
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -712,10 +712,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
     case FUNCTION :
       switch (CmplxA) {
       case REAL :
-	ret = C2F(intoschur)("schur",5L);
+	C2F(intoschur)("schur",5L);
 	break;
       case COMPLEX :
-	ret = C2F(intzschur)("schur",5L);
+	C2F(intzschur)("schur",5L);
 	break;
       default :
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -729,7 +729,7 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
       case STRINGREAL:
 	switch (CmplxA) {
 	case REAL:
-	  ret = C2F(intdgees1)("schur",5L);
+	  C2F(intdgees1)("schur",5L);
 	  break;
 	case COMPLEX:
 	  Scierror(999,"%s: Invalid call! \r\n",fname);
@@ -739,10 +739,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
       case STRINGCOMPLEX:
 	switch (CmplxA) {
 	case REAL:
-	  ret = C2F(intdgees1)("schur",5L);
+	  C2F(intdgees1)("schur",5L);
 	  break;
 	case COMPLEX:
-	  ret = C2F(intzgees1)("schur",5L);
+	  C2F(intzgees1)("schur",5L);
 	  break;
 	}
 	break;
@@ -750,10 +750,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
 	/*   String is an external function  */
 	switch (CmplxA) {
 	case REAL:
-	  ret = C2F(intfschur)("schur",5L);
+	  C2F(intfschur)("schur",5L);
 	  break;
 	case COMPLEX:
-	  ret = C2F(intzfschur)("schur",5L);
+	  C2F(intzfschur)("schur",5L);
 	  break;
 	}
       }
@@ -775,10 +775,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
 
       switch (Cmplx) {
       case REAL :
-	ret = C2F(intdgges)("schur",6L);
+	C2F(intdgges)("schur",6L);
 	break;
       case COMPLEX :
-	ret = C2F(intzgges)("schur",6L);
+	C2F(intzgges)("schur",6L);
 	break;
       default :
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -808,10 +808,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
     case FUNCTION :
       switch (Cmplx) {
       case REAL :
-	ret = C2F(intogschur)("schur",6L);
+	C2F(intogschur)("schur",6L);
 	break;
       case COMPLEX :
-	ret = C2F(intozgschur)("schur",6L);
+	C2F(intozgschur)("schur",6L);
 	break;
       default :
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -821,10 +821,10 @@ int C2F(intschur)(char *fname,unsigned long fname_len)
     case STRING  :
       switch (Cmplx) {
       case REAL:
-	ret = C2F(intgschur)("schur",6L);
+	C2F(intgschur)("schur",6L);
 	break;
       case COMPLEX:
-	ret = C2F(intzgschur)("schur",6L);
+	C2F(intzgschur)("schur",6L);
 	break;
       default :
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -846,7 +846,7 @@ int C2F(intbalanc)(char *fname,unsigned long fname_len)
 {
   int *header1, *header2;
   int CmplxA, CmplxB;
-  int ret;int X;
+  int X;
 
   extern int C2F(intdgebal) __PARAMS((char *fname, unsigned long fname_len));
   extern int C2F(intzgebal) __PARAMS((char *fname, unsigned long fname_len));
@@ -863,10 +863,10 @@ int C2F(intbalanc)(char *fname,unsigned long fname_len)
     CmplxA=header1[3];
     switch (CmplxA) {
     case REAL:
-      ret = C2F(intdgebal)("balanc",6L);
+      C2F(intdgebal)("balanc",6L);
       break;
     case COMPLEX:
-      ret = C2F(intzgebal)("balanc",6L);
+      C2F(intzgebal)("balanc",6L);
       break;
     default:
       Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -891,12 +891,12 @@ int C2F(intbalanc)(char *fname,unsigned long fname_len)
       switch (CmplxB) {
       case REAL :
 	/* A real, Breal */
-	ret = C2F(intdggbal)("balanc",6L);
+	C2F(intdggbal)("balanc",6L);
 	break;
       case COMPLEX :
 	/* A real, B complex : complexify A */
 	C2F(complexify)((X=1,&X));
-	ret = C2F(intzggbal)("balanc",6L);
+	C2F(intzggbal)("balanc",6L);
 	break;
       default:
 	Scierror(999,"%s: Invalid input! \r\n",fname);
@@ -908,11 +908,11 @@ int C2F(intbalanc)(char *fname,unsigned long fname_len)
       case REAL :
 	/* A complex, B real : complexify B */
 	C2F(complexify)((X=2,&X));
-	ret = C2F(intzggbal)("balanc",6L);
+	C2F(intzggbal)("balanc",6L);
 	break;
       case COMPLEX :
 	/* A complex, B complex */
-	ret = C2F(intzggbal)("balanc",6L);
+	C2F(intzggbal)("balanc",6L);
 	return 0;
 	break;
       default:

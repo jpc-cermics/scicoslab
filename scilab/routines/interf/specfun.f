@@ -477,7 +477,8 @@ c
       integer iadr, sadr
       integer topk,rhsk,topl
       logical checkrhs,checklhs,getmat,getscalar,cremat
-      double precision dlgama
+      double precision dlgamasci
+      external dlgamasci
 c
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
@@ -507,7 +508,7 @@ c$$$         return
 c$$$      endif
 *** end bruno s' modif      
       do 10 i=0,n1*m1-1
-         stk(lr1+i)=dlgama(stk(lr1+i))
+         stk(lr1+i)=dlgamasci(stk(lr1+i))
  10   continue
 c     
       return

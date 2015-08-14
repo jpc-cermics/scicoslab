@@ -600,7 +600,7 @@ static int intsplin2d(char *fname,unsigned long fname_len)
   int mx, nx, lx, my, ny, ly, mz, nz, lz, ns, mc, nc, lc, lp, lq, lr;
   int spline_type, *str_spline_type/*, i*/;
   int one = 1;
-  double *x, *y, *C;
+  double *x, *y;
 
   CheckRhs(minrhs,maxrhs);
   CheckLhs(minlhs,maxlhs);
@@ -640,7 +640,7 @@ static int intsplin2d(char *fname,unsigned long fname_len)
   /* memory for the big C array */
   mc = 16*(nx-1)*(ny-1); nc = 1;
   CreateVar( Rhs+1, "d", &mc,  &nc, &lc);
-  C = stk(lc);
+  // C = stk(lc);
   /* memory for work arrays  */
   CreateVar( Rhs+2, "d", &nx, &ny, &lp);
   CreateVar( Rhs+3, "d", &nx, &ny, &lq);
@@ -1178,7 +1178,7 @@ static int intbsplin3val(char *fname,unsigned long fname_len)
   int lxyzminmax, nsix;
   int i, mder,nder,lder, ox, oy, oz;
   double *fp, *xp, *yp, *zp, *der;
-  double *xyzminmax, xmin, xmax, ymin, ymax, zmin, zmax;
+  // double *xyzminmax;
   SciIntMat Order; int *order;
   char **Str;
 
@@ -1210,10 +1210,10 @@ static int intbsplin3val(char *fname,unsigned long fname_len)
   GetListRhsVar(4, 5, "I", &m  , &n,  (int *)&Order);
   GetListRhsVar(4, 6, "d", &nxyz,&n,  &lbcoef);
   GetListRhsVar(4, 7, "d", &nsix,&n,  &lxyzminmax);
-  xyzminmax = stk(lxyzminmax);
-  xmin = xyzminmax[0];  xmax = xyzminmax[1]; 
-  ymin = xyzminmax[2];  ymax = xyzminmax[3]; 
-  zmin = xyzminmax[4];  zmax = xyzminmax[5]; 
+  // xyzminmax = stk(lxyzminmax);
+  //xmin = xyzminmax[0];  xmax = xyzminmax[1]; 
+  // ymin = xyzminmax[2];  // ymax = xyzminmax[3]; 
+  // zmin = xyzminmax[4];  // zmax = xyzminmax[5]; 
 
   GetRhsVar(5,"d", &mder, &nder, &lder);
   der = stk(lder);

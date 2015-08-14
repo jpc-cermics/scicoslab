@@ -45,12 +45,20 @@ include ../Make.lib
 # without opimize 
 
 intmgetl.o: intmgetl.f ../stack.h
-	$(FC) @FC_OPTIONS1@ -c $*.f -o $*.o 
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) @FC_OPTIONS1@ -c $*.f -o $*.o 
 
 # bug with gfortran 4.8 if optimize is used 
 
 formatops.o: formatops.f ../stack.h
-	$(FC) -g  -Wall -Wno-unused -Wno-uninitialized -c $*.f -o  $*.o
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) -g  -Wall -Wno-unused -Wno-uninitialized -c $*.f -o  $*.o
+
+# warning a corriger ? 
+
+matsys.o: matsys.f ../stack.h
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) -g -Wall -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -fno-range-check -fno-strict-aliasing -Wno-unused-but-set-variable -c $*.f -o  $*.o
 
 bva.o: ../stack.h
 comm.o: ../stack.h

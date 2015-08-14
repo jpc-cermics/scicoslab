@@ -36,7 +36,7 @@ extern sciPointObj *pfiguremdl;
 extern sciPointObj *paxesmdl;
 extern int versionflag;
 /*-----------------------------------------------------------------------------------*/
-static char error_message[70];
+static char error_message[256];
 /*-----------------------------------------------------------------------------------*/
 int sciGet(sciPointObj *pobj,char *marker);
 int getgrayplotdata(sciPointObj *pobj);
@@ -110,13 +110,13 @@ int gget(char *fname,unsigned long fname_len)
 	      if (version_flag() == 0)
 		{
 		  /* Test debug F.Leray 13.04.04 */
-		  sciPointObj * ppobj;
+		  // sciPointObj * ppobj;
 		  if ((strcmp(cstk(l2),"children") != 0) &&  
 		      (strcmp(cstk(l2),"zoom_") !=0) && 
 		      (strcmp(cstk(l2),"clip_box") !=0) && 
 		      (strcmp(cstk(l2),"auto_") !=0)) 
 		    {
-		      ppobj = sciGetCurrentObj();
+		      // ppobj = sciGetCurrentObj();
 		      hdl = (unsigned long ) sciGetHandle(sciGetCurrentObj ());}
 		  else  
 		    hdl = (unsigned long ) sciGetHandle(sciGetSelectedSubWin (sciGetCurrentFigure ()));/* on recupere le pointeur d'objet par le handle */
@@ -199,21 +199,22 @@ int gget(char *fname,unsigned long fname_len)
 /* Sets the value to the object */
 int sciGet(sciPointObj *pobj,char *marker)
 {
-  int numrow, numcol, outindex, i,j,k;
+  int numrow, numcol, outindex, i,j;
   integer x[2], itmp = 0, na ;
   sciSons *toto;
   double *tab;
   char **str;
-  sciPointObj *psubwin;
-  int Etype,ids,iflag=0;
+  // sciPointObj *psubwin;
+  int ids,iflag=0;
 
   if (pobj != (sciPointObj *)NULL && pobj  != pfiguremdl  && pobj  != paxesmdl
       && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_title
       && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_x_label
       && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_y_label
       && pobj != pSUBWIN_FEATURE(paxesmdl)->mon_z_label ){ /* Addings F.Leray 10.06.04 */
-    psubwin = sciGetSelectedSubWin (sciGetCurrentFigure ());
-    Etype=sciGetEntityType (pobj);}
+    /* psubwin =*/ sciGetSelectedSubWin (sciGetCurrentFigure ());
+    /* Etype=sciGetEntityType (pobj);*/
+  }
 
   if ((pobj == (sciPointObj *)NULL) && 
       (strcmp(marker,"old_style") !=0 ) && 
@@ -731,9 +732,13 @@ int sciGet(sciPointObj *pobj,char *marker)
     }
   else if (strcmp(marker,"surface_mode") == 0)
     {
-      if((sciGetEntityType(pobj) == SCI_PLOT3D) ||
-	 (sciGetEntityType(pobj) == SCI_FAC3D)  ||
-	 (sciGetEntityType(pobj) == SCI_SURFACE)){
+      int tag = FALSE;
+      if ( sciGetEntityType(pobj) == SCI_SURFACE)
+	{
+	  tag = pSURFACE_FEATURE (pobj)->typeof3d==SCI_PLOT3D
+	    ||  pSURFACE_FEATURE (pobj)->typeof3d==SCI_FAC3D;
+	}
+      if ( sciGetEntityType(pobj) == SCI_SURFACE && tag ){
 	if (sciGetIsLine((sciPointObj *)pobj) == 1) {
 	  numrow   = 1;
 	  numcol   = 2;
@@ -1101,7 +1106,7 @@ int sciGet(sciPointObj *pobj,char *marker)
 
       /*  if(sciGetEntityType (pobj) != SCI_SURFACE){ */
       CreateVar(Rhs+1,"d",&numrow,&numcol,&outindex);
-      k=0;
+
       for (j=0;j < numcol*numrow;j++)
       {
 	stk(outindex)[j] = tab[j];
@@ -1470,9 +1475,11 @@ int sciGet(sciPointObj *pobj,char *marker)
     if (sciGetEntityType (pobj) == SCI_SUBWIN) {
       numrow   = 1;numcol   = 4;
       CreateVar(Rhs+1,"d",&numrow,&numcol,&outindex);
-      for (i=0;i<4;i++) {
-	stk(outindex)[i] = pSUBWIN_FEATURE (pobj)->WRect[i];
-      }
+      for (i=0;i<4;i++) 
+	{
+	  double *dest = stk(outindex);
+	  dest[i] = (pSUBWIN_FEATURE (pobj))->WRect[i];
+	}
     }
     else
       {strcpy(error_message,"axes_bounds property does not exist for this handle");return -1;}

@@ -702,22 +702,16 @@ static integer C2F(strord)(r1, l1, r2, l2)
      integer *r1, *l1, *r2, *l2;
 {
     /* Initialized data */
-
     static integer blank = 40;
-
-    
     integer ret_val, ix1;
-
-    
-    integer iord, ix, c1, c2, ll;
-
+    integer ix, c1, c2;
     /* Parameter adjustments */
     --r2;
     --r1;
 
     /* Function Body */
 
-    iord = 0;
+    // iord = 0;
     if (*l1 == 0) {
 	if (*l2 > 0) {
 	    ret_val = -1;
@@ -732,7 +726,7 @@ static integer C2F(strord)(r1, l1, r2, l2)
 	    return ret_val;
 	}
     }
-    ll = Min(*l1,*l2);
+    // ll = Min(*l1,*l2);
     ix1 = Max(*l1,*l2);
     for (ix = 1; ix <= ix1; ++ix) {
 	if (ix <= *l1) {
@@ -775,7 +769,7 @@ static int intsort(char* fname,int len)
   integer l1, l2;
   integer il, mn, ls, lw;
   integer id1, il1;
-  integer idi, inc, sel, ilr, vol, lsz, id1r;
+  integer idi, inc, sel, ilr, vol, lsz; 
 
   Scierror(999,"sort to be done \r\n");
     /* Function Body */
@@ -819,7 +813,7 @@ static int intsort(char* fname,int len)
     l1 = id1 + mn + 1;
     vol = *istk(id1 + mn ) - 1;
 
-    id1r = id1;
+    // id1r = id1;
     ls = iadr(*Lstk(Top +1));
     lsz = ls + vol;
     lind = lsz + mn;
@@ -994,7 +988,7 @@ static int intmacrostring(void)
   static integer eol = 99;
   /*integer ix1;*/
   integer ltxt, l, n;
-  integer il, nl, lw, nch, ilm, ilt, ilp;
+  integer il, nl, lw,  ilm, ilt, ilp;
   /*     argument on top */
   il = iadr(*Lstk(Top ));
   if (*istk(il ) < 0) {
@@ -1027,7 +1021,7 @@ static int intmacrostring(void)
   *istk(ilt + 3 +1) = 1;
   ilp = ilt + 4;
   /*     compute number of lines of the macro */
-  nch = *istk(il );
+  // nch = *istk(il );
   nl = 0;
   ++il;
   l = il - 1;

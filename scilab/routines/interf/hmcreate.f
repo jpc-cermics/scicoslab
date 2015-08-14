@@ -14,6 +14,7 @@ c     iflag = 0 or 1 (real or complex)
 c
       integer iadr,sadr
 c
+      integer n1(1)
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
 c
@@ -47,10 +48,10 @@ c     create the mlist header
 c
 c     set mlist type entry
       call hmtyp(n1,'size')
-      istk(il+3)=istk(il+2)+n1
+      istk(il+3)=istk(il+2)+n1(1)
       l=sadr(il+6)
       call hmtyp(istk(iadr(l)),'set')
-      l=l+n1
+      l=l+n1(1)
 c     set the size field 
       ilsz=iadr(l)
       istk(ilsz)=8
@@ -192,6 +193,7 @@ c     sz = dimensions
       integer nv
       integer typv
       integer iadr,sadr
+      integer n1(1)
 c
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
@@ -202,7 +204,7 @@ c     mlist header size
 
 c     first field size
       call hmtyp(n1,'size')
-      l=l+n1
+      l=l+n1(1)
 
 c     set the size field 
       ilsz=iadr(l)

@@ -2270,7 +2270,7 @@ int C2F(crewmat)(fname, lw, m, lr, fname_len)
      integer *lw, *m, *lr;
      unsigned long fname_len;
 {
-  integer il,ix1; 
+  integer il;// ix1; 
   if (*lw + 1 >= Bot) {
     Scierror(18,"%s: too many names\r\n",get_fname(fname,fname_len));
     return FALSE_;
@@ -2281,7 +2281,7 @@ int C2F(crewmat)(fname, lw, m, lr, fname_len)
   *istk(il + 1) = 1;
   *istk(il + 2) = *m;
   *istk(il + 3) = 0;
-  ix1 = il + 4;
+  // ix1 = il + 4;
   *lr = sadr(il+4);
   *Lstk(*lw +1) = sadr(il+4) + *m;
   return TRUE_;
@@ -3488,7 +3488,7 @@ int Scierror(va_alist) va_dcl
 #endif 
 	{
 	int retval;
-	integer lstr;
+	// integer lstr;
 	va_list ap;
 	char s_buf[bsiz];
 #ifdef __STDC__
@@ -3510,7 +3510,7 @@ int Scierror(va_alist) va_dcl
 	 s_buf[bsiz-1]='\0';
  }
 
-	lstr=strlen(s_buf);
+ // lstr=strlen(s_buf);
 	va_end(ap);
 	Scierror_internal(&iv,s_buf);
 	return retval;

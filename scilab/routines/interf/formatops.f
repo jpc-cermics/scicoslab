@@ -2551,7 +2551,7 @@ c     floating point used to avoid integer overflow
       endif
 
       if (e1r .gt. 0.0d0) then
-         err=e1r
+         err=int(e1r)
          call error(17)
          return
       endif
