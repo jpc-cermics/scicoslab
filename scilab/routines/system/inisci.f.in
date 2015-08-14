@@ -51,6 +51,8 @@ c     ippty: interfaces properties
       logical ifptr
 c     
       double precision  iov(2)
+      integer irep(1)
+      double precision rv(1), iv(1)
       character*(nlgh) vname 
 c     character set
 c     0       10       20       30       40       50
@@ -71,7 +73,7 @@ c
      $     'a','b','c','d','e','f','g','h','i','j',
      $     'k','l','m','n','o','p','q','r','s','t',
      $     'u','v','w','x','y','z','_','#','!','$',
-     $     ' ','(',')',';',':','+','-','*','/','\\',
+     $     ' ','(',')',';',':','+','-','*','/','\',
      $     '=','.',',','''','[',']','%','|','&','<','>','~',
      $     '^'/
 c     
@@ -220,7 +222,7 @@ c
 c     . initial values for number of local and global variables
       isiz=isizt-768
       
-      ifptr= @INIFPTR@
+      ifptr= (@INIFPTR@ == 1)
 
       if (ifptr) then 
 c     .  memory allocation
@@ -336,35 +338,50 @@ c     .  $    : formal index
       lstk(k+1)=lw+2
       k=k+1
 c     .  %t   : True boolean
-      call crebmatvar(true,k,1,1,1)
+      irep(1)=1
+      call crebmatvar(true,k,1,1,irep)
       k=k+1
 c     .  %f   : False boolean
-      call crebmatvar(false,k,1,1,0)
+      irep(1)=0
+      call crebmatvar(false,k,1,1,irep)
       k=k+1
 c     .  %eps : machine precision 
-      call crematvar(eps,k,0,1,1,dlamch('p'),0.0d0)
+      rv(1)=dlamch('p')
+      iv(1)=0.0
+      call crematvar(eps,k,0,1,1,rv(1),iv(1))
       leps=sadr( iadr(lstk(k)) +4)
       k=k+1
 c     . %test 
 c      call cvname(idloc,"%test",0)
-c      call crematvar(idloc,k,0,1,1,dlamch('p'),0.0d0)
+      rv(1)=dlamch('p')
+      iv(1)=0.0
+c      call crematvar(idloc,k,0,1,1,rv(1),iv(1))
 c      k=k+1
 c     .  %io : standard input&output
       iov(1)=dble(rte)
       iov(2)=dble(wte)
-      call crematvar(io,k,0,1,2,iov,0.0d0)
+      iv(1)=0.0
+      call crematvar(io,k,0,1,2,iov,iv(1))
       k=k+1
 c     .  %i : sqrt(-1)
-      call crematvar(im,k,1,1,1,0.0d0,1.0d0)
+      rv(1)=0.0
+      iv(1)=1.0
+      call crematvar(im,k,1,1,1,rv(1),iv(1))
       k=k+1
 c     .  %e : exp(1)
-      call crematvar(exp,k,0,1,1,2.71828182845904530d+0,0.0d0)
+      rv(1)=2.71828182845904530d+0
+      iv(1)=0.0
+      call crematvar(exp,k,0,1,1,rv(1),iv(1))
       k=k+1
 c     .  %pi 
-      call crematvar(pi,k,0,1,1,3.14159265358979320d+0,0.0d0)
+      rv(1)=3.14159265358979320d+0
+      iv(1)=0.0
+      call crematvar(pi,k,0,1,1,rv(1),iv(1))
       k=k+1
 c     .  blanc 
-      call crematvar(bl,k,0,1,1,0.0d0,0.0d0)
+      rv(1)=0.0
+      iv(1)=0.0
+      call crematvar(bl,k,0,1,1,rv(1),iv(1))
       k=k+1
 c     
 c
