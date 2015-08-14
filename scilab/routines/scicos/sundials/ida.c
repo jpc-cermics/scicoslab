@@ -2813,6 +2813,7 @@ realtype IDAWrmsNorm(IDAMem IDA_mem, N_Vector x, N_Vector w,
  *   INITROOT    (>0) if a close pair of zeros was found, and
  *   IDA_SUCCESS (=0) otherwise.
  */
+#if 0
 static int IDARcheck1_orig(IDAMem IDA_mem)
 {
   int i, retval;
@@ -2854,6 +2855,7 @@ static int IDARcheck1_orig(IDAMem IDA_mem)
   return(IDA_SUCCESS);
 
 }
+#endif 
 
 static int IDARcheck1(IDAMem IDA_mem)
 {
@@ -2900,6 +2902,7 @@ static int IDARcheck1(IDAMem IDA_mem)
  *     RTFOUND     (>0) if a new zero of g was found near tlo, or
  *     IDA_SUCCESS (=0) otherwise.
  */
+#if 0
 static int IDARcheck2_orig(IDAMem IDA_mem)
 {
   int i, retval;
@@ -2949,6 +2952,7 @@ static int IDARcheck2_orig(IDAMem IDA_mem)
   return(IDA_SUCCESS);
 
 }
+#endif 
 
 
 static int IDARcheck2(IDAMem IDA_mem)
@@ -2982,7 +2986,7 @@ static int IDARcheck2(IDAMem IDA_mem)
  *     RTFOUND     (>0) if a root of g was found, or
  *     IDA_SUCCESS (=0) otherwise.
  */
-
+#if 0
 static int IDARcheck3_origin(IDAMem IDA_mem)
 {
   int i, ier, retval;
@@ -3015,6 +3019,7 @@ static int IDARcheck3_origin(IDAMem IDA_mem)
   return(RTFOUND);
 
 }
+#endif 
 
 static int IDARcheck3(IDAMem IDA_mem)
 {
@@ -3112,7 +3117,7 @@ static int IDARcheck3(IDAMem IDA_mem)
  *      IDA_SUCCESS = 0 otherwise.
  *
  */
-
+#if 0
 static int IDARootfind_origin(IDAMem IDA_mem)
 {
   realtype alph, tmid, gfrac, maxfrac, fracint, fracsub;
@@ -3254,6 +3259,7 @@ static int IDARootfind_origin(IDAMem IDA_mem)
   }
   return(RTFOUND);
 }
+#endif 
 
 /*-------------------*/
 

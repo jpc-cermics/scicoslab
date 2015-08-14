@@ -3585,6 +3585,7 @@ static int CVsldet(CVodeMem cv_mem)
  * Root finding   
  * =================================================================
  */
+#if 0
 static int CVRcheck1_orig(CVodeMem cv_mem)
 {
   int i, retval;
@@ -3626,6 +3627,7 @@ static int CVRcheck1_orig(CVodeMem cv_mem)
   return(CV_SUCCESS);
 
 } 
+#endif 
 
 /*
  * CVRcheck2
@@ -3647,6 +3649,7 @@ static int CVRcheck1_orig(CVodeMem cv_mem)
  *      CV_SUCCESS    =  0 otherwise.
  */
 
+#if 0
 static int CVRcheck2_orig(CVodeMem cv_mem)
 {
   int i, retval;
@@ -3696,6 +3699,7 @@ static int CVRcheck2_orig(CVodeMem cv_mem)
   return(CV_SUCCESS);
 
 }
+#endif 
 
 /*
  * CVRcheck3
@@ -3708,7 +3712,7 @@ static int CVRcheck2_orig(CVodeMem cv_mem)
  *      RTFOUND =  1 if a root of g was found, or
  *      CV_SUCCESS    =  0 otherwise.
  */
-
+#if 0
 static int CVRcheck3_orig(CVodeMem cv_mem)
 {
   int i, retval, ier;
@@ -3746,6 +3750,7 @@ static int CVRcheck3_orig(CVodeMem cv_mem)
   return(RTFOUND);
 
 }
+#endif 
 
 /*
  * CVRootFind
@@ -3806,6 +3811,7 @@ static int CVRcheck3_orig(CVodeMem cv_mem)
  *      CV_SUCCESS    =  0 otherwise.
  */
 
+#if 0
 static int CVRootfind_orig(CVodeMem cv_mem)
 {
   realtype alpha, tmid, gfrac, maxfrac, fracint, fracsub;
@@ -3947,6 +3953,7 @@ static int CVRootfind_orig(CVodeMem cv_mem)
   }
   return(RTFOUND);
 }
+#endif 
 
 /*-----------------------------------------------------------------*/
 
