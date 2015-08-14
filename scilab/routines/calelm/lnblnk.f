@@ -1,15 +1,15 @@
-      integer function lnblnk(str)
+      integer function lnblnksci(str)
 c     Copyright INRIA
       character*(*) str
       n=len(str)+1
  10   continue
       n=n-1
       if (n.eq.0) then
-         lnblnk=0
+         lnblnksci=0
          return
       else
          if (str(n:n).ne.' ') then
-            lnblnk=n
+            lnblnksci=n
             return
          endif
       endif
