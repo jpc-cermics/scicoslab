@@ -119,7 +119,13 @@ int *ma;
   name[*lname] = '\0';
   
   if (!strcmp(path," ")) {
-    getwd(dir);
+    char *res = getwd(dir);
+    if ( res == NULL) 
+      {
+	cerro("unable to get current directory");
+	return; 
+      }
+
     strcpy(nname,name);
   }
   else {
@@ -143,7 +149,15 @@ int *ma;
 #endif 
     else {
       strcpy(nname,StripGraph(my_basename(path)));
-      if (dirname(path) == NULL) getwd(dir);
+      if (dirname(path) == NULL) 
+	{
+	  char *res = getwd(dir);
+	  if ( res == NULL) 
+	    {
+	      cerro("unable to get current directory");
+	      return; 
+	    }
+	}
       else strcpy(dir,dirname(path));     
     }
   }

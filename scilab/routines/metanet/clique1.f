@@ -6,7 +6,7 @@ c     problem", Operations Research, Vol. 19, No. 5 (1992), pp. 363-375.
 c--------------------------------------------------------------------------
       subroutine clique1(n,m,m2,np1,nwk,kat,hat,wcl,wk,x)
       integer hat,kat,wk,wcl
-      logical x                                                         
+      logical x                                  
       dimension hat(m2),kat(np1),x(n),wk(nwk),wcl(n)
       nprocs=1
       do 1,i=1,nwk
