@@ -2,24 +2,23 @@
 /***********************************************************************
  * zzledt.c - line editing routine
  * Initial Version : Copyright (c) Mitchell and Gauthier assoc, inc 1993
- * Modified by Jean Philippe Chancelier (ENPC) and Serge Steer (INRIA) 
- *  - Console (xterm) and Scilab window mode handled, 
+ * Modified by Jean Philippe Chancelier (ENPC) and Serge Steer (INRIA)
+ *  - Console (xterm) and Scilab window mode handled,
  *    used in Console mode for GTK
  *  - Interruption for Scilab menu execution
  *  - History functions changed to use linked lists
  **********************************************************************/
-#include "../machine.h" 
-
-// static char Sci_Prompt[10];
+#include "../machine.h"
 
 #ifdef WITH_GTK
-#ifdef WITH_READLINE 
-/* this file is unused */ 
+#ifdef WITH_READLINE
+/* this file is unused */
 #define WITHOUT_STD_ZZLEDT
-#endif 
-#endif 
+#endif
+#endif
 
-#ifndef WITHOUT_STD_ZZLEDT /* the gtk readline version is in gtk */ 
+#ifndef WITHOUT_STD_ZZLEDT /* the gtk readline version is in gtk */
+static char Sci_Prompt[10];
 #ifndef WIN32 /** The win32 version is defined in the wsci directory **/
 #include <string.h>
 #include <signal.h> /* for SIGINT */
@@ -78,7 +77,7 @@
 #endif
 
 #ifdef B42UNIX
-#define KEYPAD 
+#define KEYPAD
 #include <sys/file.h>
 #include <sgtty.h>
 static short save_sg_flags;
@@ -87,7 +86,7 @@ static struct tchars arg1;
 #endif
 
 #ifdef ATTUNIX
-#define KEYPAD 
+#define KEYPAD
 #include <termio.h>
 static struct termio save_term;
 static struct termio arg;
@@ -182,13 +181,13 @@ extern void XHomeFunction(void);
 extern int XClearScreenConsole(char *fname);
 
 /*history functions*/
-#include "history.h" 
+#include "history.h"
 
 /*end history functions*/
 
 #ifndef WITH_GTK
-extern int  XEvorgetchar(int interrupt);  
-extern void Xputchar(int c);  
+extern int  XEvorgetchar(int interrupt);
+extern void Xputchar(int c);
 #endif
 extern int  Xorgetchar(int interrupt);
 /* --- End extern functions ---  */
@@ -203,7 +202,7 @@ static int interrupted=0;
 static int sendprompt=1;
 /*static char Sci_Prompt[10];*/
 
-extern int groundtable[]; /* character table */ 
+extern int groundtable[]; /* character table */
 
 /*-------------- Declarations  specific for console mode    -----------------  */
 static int init_flag = TRUE;
@@ -259,7 +258,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
       init_io();
       init_flag = FALSE;
     }
-    
+
     if(!tty) { /* if not an interactive terminal */
       /* read a line into the buffer, but not too
        * big */
@@ -284,7 +283,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
     wk_buf[0] = NUL; /* initialize empty  buffer */
 
   if(!modeX) {
-#ifdef KEYPAD 
+#ifdef KEYPAD
     set_cbreak();
     enable_keypad_mode();
 #endif
@@ -296,8 +295,8 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 
   sendprompt=1;
   set_is_reading(TRUE); /* did not exist in old gtk version */
-        
-                    
+
+
   while(1) {  /* main loop to read keyboard input */
     /* get next keystroke (no echo) returns -1 if interrupted */
     keystroke = gchar_no_echo(*menusflag);
@@ -331,11 +330,11 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	  if (history != NULL) {
 	    if (cur_entry == NULL) {
 	      cur_entry = history;
-	      CopyCurrentHist(wk_buf,&cursor, &cursor_max); 
+	      CopyCurrentHist(wk_buf,&cursor, &cursor_max);
 	    }
 	    else if (cur_entry->prev != NULL) {
 	      cur_entry = cur_entry->prev;
-	      CopyCurrentHist(wk_buf,&cursor, &cursor_max); 
+	      CopyCurrentHist(wk_buf,&cursor, &cursor_max);
 	    }
 	  }
 	  break;
@@ -351,7 +350,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	    cursor = cursor_max = 0;
 
 	    if (cur_entry != NULL) {
-	      CopyCurrentHist(wk_buf,&cursor, &cursor_max); 
+	      CopyCurrentHist(wk_buf,&cursor, &cursor_max);
 	    }
 	  }
 	  break;
@@ -389,14 +388,14 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	case INS: /* toggle insert/overwrite flag */
 	  insert_flag = !insert_flag;
 	  break;
-		    
+
 	case CTRL_C: /** we never get there CTRL_C is explored above **/
 	  {
 	    int j = SIGINT;
 	    C2F(sigbas)(&j);
 	  };
 	  break;
-	   
+
 	case CTRL_D: /* delete next character*/
 	  if(cursor == cursor_max) {
 	    /* reminder that backing up over edge */
@@ -433,7 +432,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	  backspace(cursor_max - cursor);
 	  break;
 
-	case CTRL_K: /* delete to end of line */ 
+	case CTRL_K: /* delete to end of line */
 	  if(cursor == cursor_max) {
 	    /* reminder that backing up over edge */
 	    PutChar(BEL);
@@ -510,7 +509,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	    }
 	    else {
 	      research_knot_last=cur_entry;
-	      CopyCurrentHist(wk_buf,&cursor, &cursor_max); 
+	      CopyCurrentHist(wk_buf,&cursor, &cursor_max);
 	      AddHistory(wk_buf);
 	      cur_entry=NULL;
 
@@ -536,7 +535,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	    }
 	    else {
 	      research_knot_last=cur_entry;
-	      CopyCurrentHist(wk_buf,&cursor, &cursor_max); 
+	      CopyCurrentHist(wk_buf,&cursor, &cursor_max);
 	    }
 	  }
 	  break;
@@ -553,7 +552,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	    }
 	    else {
 	      research_knot_last=cur_entry;
-	      CopyCurrentHist(wk_buf,&cursor, &cursor_max); 
+	      CopyCurrentHist(wk_buf,&cursor, &cursor_max);
 	    }}
 	  break;
 
@@ -562,7 +561,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	  break;
 
 	}
-      } 
+      }
     else {
       /* alpha/numeric keystroke.
        * substitute blank fill for tab char */
@@ -604,8 +603,8 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 	    display_string(&wk_buf[cursor]);
 	    cursor++;
 	    backspace(cursor_max - cursor);
-               
-	  } 
+
+	  }
 	  else {
 	    /* overstrike mode */
 	    if(cursor == WK_BUF_SIZE) {
@@ -629,7 +628,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 
  exit:
   /* copy to return buffer */
-  if(get_echo_mode()==0)  
+  if(get_echo_mode()==0)
     {
       *len_line=cursor;
       strncpy(buffer,wk_buf,*buf_size);
@@ -640,7 +639,7 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
     *len_line = strlen(wk_buf);
     strncpy(buffer, wk_buf,*buf_size);
     PutChar('\r');  PutChar('\n');
-    
+
   }
 #ifdef KEYPAD
   if(!modeX) {
@@ -650,20 +649,20 @@ extern void C2F(zzledt)(char *buffer,int *buf_size,int *len_line,int * eof,
 #endif
   *eof = FALSE;
   set_is_reading(FALSE);
-  
+
   /* see savehistory */
   NumberOfCommands++;
   if ( ( GetSaveHistoryAfterNcommands() == NumberOfCommands ) && ( GetSaveHistoryAfterNcommands() > 0) )
   {
 	  char *filenamehistory=NULL;
-	
+
 	  filenamehistory=getfilenamehistory();
 	  write_history( filenamehistory );
 	  free(filenamehistory);
 
 	  NumberOfCommands=0;
   }
-  
+
   return;
 
 }
@@ -826,9 +825,9 @@ static int translate(int ichar)
  * Copy the history current line to the screen
  **********************************************************************/
 
-static int CopyCurrentHist(char *wk_buf,int *cursor,int *cursor_max) 
+static int CopyCurrentHist(char *wk_buf,int *cursor,int *cursor_max)
 {
-  if (cur_entry != NULL) 
+  if (cur_entry != NULL)
     {
       strcpy (wk_buf,cur_entry->line); /* copy history to buffer*/
       backspace(*cursor);/* backspace to beginning of line */
@@ -883,7 +882,7 @@ int get_one_char(char *prompt) {
   int buf_size=2, len_line, eof;
   int menusflag=0,modex=0;
   strcpy(lp,Sci_Prompt);
-  strcpy(Sci_Prompt,prompt); 
+  strcpy(Sci_Prompt,prompt);
   C2F(zzledt)(buffer,&buf_size,&len_line,&eof,&menusflag,&modex,2);
   strcpy(Sci_Prompt,lp);
   return buffer[0];
@@ -905,7 +904,7 @@ void sci_get_screen_size (int *rows,int *cols)
 }
 
 #endif
- 
+
 /************************************************************************
  * set CBREAK mode and switch off echo and disable CR action!
  ***********************************************************************/
@@ -915,7 +914,7 @@ static void set_cbreak()
    * line buffer */
 #ifdef B42UNIX
   arg.sg_flags |= CBREAK;
-  arg.sg_flags &= ~ECHO; 
+  arg.sg_flags &= ~ECHO;
   /* arg.sg_flags &= ~CRMOD; */
   ioctl(fd, TIOCSETN, &arg);
 #endif
@@ -934,7 +933,7 @@ static void set_cbreak()
 }
 
 /************************************************************************
- * reset to original mode 
+ * reset to original mode
  ***********************************************************************/
 
 static void set_crmod()
@@ -1012,8 +1011,8 @@ static void init_io()
  * To make known that this zzledt code does not use readline
  ***********************************************************************/
 
-int using_readline() 
-{ 
+int using_readline()
+{
   return 0;
 }
 
@@ -1039,7 +1038,7 @@ static void disable_keypad_mode()
   if(KE && *KE)
     fputs(KE, stdout);
 }
-#else 
+#else
 /************************************************************************
  *wee need references to thoses function if using KEYPAD but not Having TERMCAP
  ***********************************************************************/
@@ -1050,7 +1049,7 @@ static void disable_keypad_mode(){}
 
 int XSaveNative _PARAMS((char *fname, unsigned long fname_len))
 {
-	Scierror(999,"\nNot yet implemented. \n");	
+	Scierror(999,"\nNot yet implemented. \n");
 	return 0;
 }
 
@@ -1067,7 +1066,7 @@ int ClearScreenConsole _PARAMS((char *fname, unsigned long fname_len))
 
 int ShowWindowFunction _PARAMS((char *fname, unsigned long fname_len))
 {
-  Scierror(999,"\nNot yet implemented. \n");	
+  Scierror(999,"\nNot yet implemented. \n");
   return 0;
 }
 
@@ -1081,7 +1080,7 @@ int ShowWindowFunction _PARAMS((char *fname, unsigned long fname_len))
 
 void C2F(setprlev)( int *pause)
 {
-  if ( *pause == 0 ) 
+  if ( *pause == 0 )
     sprintf(Sci_Prompt,"-->");
   else if ( *pause > 0 )
     sprintf(Sci_Prompt,"-%d->",*pause);
@@ -1097,4 +1096,4 @@ void GetCurrentPrompt(char *CurrentPrompt)
 	}
 }
 
-#endif /* the gtk readline version is in gtk */ 
+#endif /* the gtk readline version is in gtk */
