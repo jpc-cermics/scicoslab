@@ -270,7 +270,7 @@ LOCAL char *inlist_names[] = {
 
 LOCAL char **io_fields;
 
-#define zork(n,t) n, sizeof(n)/sizeof(char *) - 1, t
+#define zork(n,t) {n, sizeof(n)/sizeof(char *) - 1, t}
 
 LOCAL io_setup io_stuff[] = {
 	zork(cilist_names, TYCILIST),	/* external read/write */

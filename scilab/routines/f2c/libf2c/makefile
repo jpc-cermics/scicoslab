@@ -24,7 +24,7 @@ MISC =	F77_aloc.o Version.o  s_rnge.o abort_.o getarg_.o iargc_.o \
 	getenv_.o signal_.o s_stop.o s_paus.o system_.o cabs.o\
 	derf_.o derfc_.o erf_.o  sig_die.o exit.o
 
-# not on windows 
+# not on windows
 
 MISC1 = erfc_.o
 
@@ -50,18 +50,16 @@ F90BIT = lbitbits.o lbitshft.o
 OBJSC = $(ENT) $(OBJI) $(MISC) $(POW) $(CX) $(DCX) $(REAL) $(DBL) $(INT) \
 		$(HALF) $(CMP) $(EFL) $(CHAR) $(F90BIT)
 
-OBJSF = 
+OBJSF =
 
-all:: main.o ../../../libs/main.o 
+all:: main.o ../../../libs/main.o
 
-../../../libs/main.o : main.o 
+../../../libs/main.o : main.o
 	cp main.o ../../../libs/main.o
 
 include ../../../Makefile.incl
 
-CFLAGS = $(CC_OPTIONS) -D_POSIX_SOURCE  -DSkip_f2c_Undefs -DMSDOS
+NOWARNINGS= -Wno-parentheses -Wno-return-type -Wno-implicit-int -Wno-unused-variable
+CFLAGS = $(CC_OPTIONS) -D_POSIX_SOURCE  -DSkip_f2c_Undefs -DMSDOS $(NOWARNINGS)
 
 include ../../Make.lib
-
-
-

@@ -1391,7 +1391,7 @@ to_upper(register char *s)
 	struct Vardesc {
 		char *name;
 		char *addr;
-		ftnlen *dims;	/* laid out as struct dimensions below *//*
+		ftnlen *dims;	/ * laid out as struct dimensions below * /
 		int  type;
 		};
 	typedef struct Vardesc Vardesc;

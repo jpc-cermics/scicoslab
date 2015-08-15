@@ -45,7 +45,7 @@ lbit_cshift(integer a, integer b, integer len)
 			}
 		b = -b;
 		b %= LONGBITS;
-		return (integer)((x << LONGBITS) - b | (x >> b));
+		return (integer)( x << (LONGBITS - b) | (x >> b));
 		}
 	y = z = (unsigned long)-1;
 	y <<= len;

@@ -21,11 +21,13 @@ extern int getpid(void), isatty(int), pause(void);
 
 extern VOID f_exit(Void);
 
+#if 0
  static VOID
 waitpause(Int n)
 {	n = n; /* shut up compiler warning */
 	return;
 	}
+#endif
 
  static VOID
 #ifdef KR_headers

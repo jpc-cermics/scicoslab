@@ -1,22 +1,27 @@
 # Makefile for f2c, a Fortran 77 to C converter
-SCIDIR=../../..
+SHELL = /bin/sh
 
+SCIDIR=../../..
 include $(SCIDIR)/Makefile.incl
 
-CFLAGS = $(CC_OPTIONS)
-SHELL = /bin/sh
+NOWARNINGS= -Wno-parentheses -Wno-return-type -Wno-implicit-int \
+	 -Wno-unused-variable -Wno-char-subscripts -Wno-trigraphs -Wno-format
+CFLAGS = $(CC_OPTIONS) $(NOWARNINGS) -trigraphs
 
 OBJECTSd = main.o init.o gram.o lex.o proc.o equiv.o data.o format.o \
 	  expr.o exec.o intr.o io.o misc.o error.o mem.o names.o \
 	  output.o p1output.o pread.o put.o putpcc.o vax.o formatdata.o \
 	  parse_args.o niceprintf.o cds.o sysdep.o version.o
-OBJECTS = $(OBJECTSd) 
-#OBJECTS = $(OBJECTSd) malloc.o
+
+OBJECTS = $(OBJECTSd)
 
 all::  $(SCIDIR)/bin/f2c$(EXEEXT)
 
 $(SCIDIR)/bin/f2c$(EXEEXT): $(OBJECTS)
-	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) -o $(SCIDIR)/bin/f2c$(EXEEXT)
+	@echo linking $(SCIDIR)/bin/f2c$(EXEEXT)
+	@$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) -o $(SCIDIR)/bin/f2c$(EXEEXT)
+
+include ../../Make.lib
 
 $(OBJECTSd): defs.h ftypes.h defines.h machdefs.h sysdep.h
 
@@ -55,9 +60,9 @@ f2c.t: f2c.1t
 #	nroff -man f2c.1t | col -b | uniq >f2c.1
 
 clean::
-	rm -f  *.o f2c tokdefs.h f2c.t *.obj 
+	rm -f  *.o f2c tokdefs.h f2c.t *.obj
 
-distclean :: clean 
+distclean :: clean
 
 b = Notice README cds.c data.c defines.h defs.h equiv.c error.c \
 	exec.c expr.c f2c.1 f2c.1t f2c.h format.c format.h formatdata.c \
