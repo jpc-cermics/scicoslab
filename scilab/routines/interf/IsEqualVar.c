@@ -860,14 +860,14 @@ static int IsEqualDoubleArrayBinary(int n, double *d1, double *d2)
   if (n == 0) return 1;
   for (i = 0; i<n; i++)
     {
-#if 1 
-      if ( ISNAN(d1[i]) ) 
+#if 1
+      if ( ISNAN(d1[i]) )
 	{
 	  if ( ! ISNAN(d2[i])) goto DIFFER;
 	}
       else
 	{
-	  if ISNAN(d2[i]) goto DIFFER;
+	  if (ISNAN(d2[i])) goto DIFFER;
 	  if ( d2[i]!= d1[i]) goto DIFFER;
 	}
 #else
