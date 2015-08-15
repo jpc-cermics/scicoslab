@@ -32,11 +32,9 @@ if isequalbitwise([],b) then bugmes();quit;end
  
 if ~isequalbitwise(%nan,%nan) then bugmes();quit;end
  
-//2 different nan's
+//2 different nan's which are in fact equal bitwise
  
-if isequalbitwise(%nan,%nan-%nan) then bugmes();quit;end
- 
- 
+if ~isequalbitwise(%nan,%nan-%nan) then bugmes();quit;end
  
  
 //matrices of strings
