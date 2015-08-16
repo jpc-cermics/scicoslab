@@ -63,7 +63,6 @@ SHELL		=	/bin/sh
 PVMDIR		=	../..
 SDIR		=	$(PVMDIR)/src
 LIBDIR		=	$(PVMDIR)/lib/$(PVM_ARCH)
-CFLOPTS		=	-O
 #CFLOPTS	=	-g
 #OPTIONS	=	-DCLUMP_ALLOC
 #OPTIONS	=	-DSTATISTICS
@@ -348,7 +347,7 @@ clean:	tidy
 	@rm -rf $(REGEXDIR)
 
 tidy:
-	@echo cleaning 
+	@echo cleaning
 	@rm -f $(DOBJ) $(SOCKDOBJ) $(SHMEMDOBJ) $(MPPDOBJ) \
 		$(LOBJ) $(LPVMSOCK) $(SOCKLOBJ) $(LPVMSHMEM) $(SHMEMLOBJ) \
 		$(LPVMMIMD) $(MPPLOBJ) $(REGEXDIR)/*.o \
@@ -499,24 +498,24 @@ global.o:	$(SDIR)/global.c
 	@echo compiling global.c
 	@$(CC) $(CFLAGS) -c $(SDIR)/global.c
 
-deathapi.o:	$(SDIR)/$(PVM_ARCH)/src/deathapi.c 
-	@echo compiling $(PVM_ARCH)/src/deathapi.c 
-	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/deathapi.c 
-stdlog.o:	$(SDIR)/$(PVM_ARCH)/src/stdlog.c 
-	@echo compiling $(PVM_ARCH)/src/stdlog.c 
-	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/stdlog.c 
-sthoster.o:	$(SDIR)/$(PVM_ARCH)/src/sthoster.c 
-	@echo compiling $(PVM_ARCH)/src/sthoster.c 
-	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/sthoster.c 
-rexec.o:	$(SDIR)/$(PVM_ARCH)/src/rexec.c 
-	@echo compiling $(PVM_ARCH)/src/rexec.c 
-	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/rexec.c 
-ruserpas.o:	$(SDIR)/$(PVM_ARCH)/src/ruserpas.c 
-	@echo compiling $(PVM_ARCH)/src/ruserpas.c 
-	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/ruserpas.c 
-os2spawn.o:	$(SDIR)/$(PVM_ARCH)/src/os2spawn.c 
-	@echo compiling $(PVM_ARCH)/src/os2spawn.c 
-	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/os2spawn.c 
+deathapi.o:	$(SDIR)/$(PVM_ARCH)/src/deathapi.c
+	@echo compiling $(PVM_ARCH)/src/deathapi.c
+	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/deathapi.c
+stdlog.o:	$(SDIR)/$(PVM_ARCH)/src/stdlog.c
+	@echo compiling $(PVM_ARCH)/src/stdlog.c
+	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/stdlog.c
+sthoster.o:	$(SDIR)/$(PVM_ARCH)/src/sthoster.c
+	@echo compiling $(PVM_ARCH)/src/sthoster.c
+	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/sthoster.c
+rexec.o:	$(SDIR)/$(PVM_ARCH)/src/rexec.c
+	@echo compiling $(PVM_ARCH)/src/rexec.c
+	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/rexec.c
+ruserpas.o:	$(SDIR)/$(PVM_ARCH)/src/ruserpas.c
+	@echo compiling $(PVM_ARCH)/src/ruserpas.c
+	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/ruserpas.c
+os2spawn.o:	$(SDIR)/$(PVM_ARCH)/src/os2spawn.c
+	@echo compiling $(PVM_ARCH)/src/os2spawn.c
+	@$(CC) $(CFLAGS) -c $(SDIR)/$(PVM_ARCH)/src/os2spawn.c
 
 pvmregex.o:	$(REGEXDIR)/pvmregex.o
 	cp $(REGEXDIR)/pvmregex.o .
@@ -528,7 +527,7 @@ $(REGEXDIR)/pvmregex.o:	$(REGEXCP)
 $(REGEXDIR)/regex.o:	$(REGEXCP)
 	cd $(REGEXDIR) ; $(MAKE) $(REGEXOPTS) regex.o
 
-regexconfig:	$(REGEXDIR) $(REGEXCP) $(REGEXDIR)/Makefile 
+regexconfig:	$(REGEXDIR) $(REGEXCP) $(REGEXDIR)/Makefile
 	@ touch regexconfig
 
 regexconfig-os2:	$(REGEXDIR) $(REGEXCP)
@@ -547,4 +546,3 @@ $(REGEXDIR):
 #
 
 include $(PVMDEPPATH)$(SDIR)/pvmdep
-

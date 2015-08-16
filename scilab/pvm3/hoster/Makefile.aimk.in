@@ -20,7 +20,7 @@ SDIR		=	$(PVMDIR)/hoster
 BDIR		=	$(PVMDIR)/bin
 XDIR		=	$(BDIR)/$(PVM_ARCH)
 
-CFLOPTS		=	-O
+#CFLOPTS	=	-O
 CFLAGS		=	$(CFLOPTS) -I$(PVMIDIR) -I$(PVMSDIR) -DIMA_$(PVM_ARCH) \
 				$(ARCHCFLAGS)
 LIBS		=	-L$(PVMLDIR) -l$(PVMLIB) $(ARCHLIB)
@@ -44,11 +44,10 @@ $(XDIR)/hoster$(EXESFX):  $(XDIR) hoster$(EXESFX)
 hoster$(EXESFX):  $(SDIR)/hoster.c $(HEADERS) $(PVMLIBDEP) $(REXECOBJ)
 	$(CC) $(CFLAGS) -o $@ $(SDIR)/hoster.c $(REXECOBJ) $(LIBS)
 
-rexec.o:  $(PVMDIR)/src/$(PVM_ARCH)/src/rexec.c 
-	$(CC) $(CFLAGS) -c $(PVMDIR)/src/$(PVM_ARCH)/src/rexec.c 
-ruserpas.o:  $(PVMDIR)/src/$(PVM_ARCH)/src/ruserpas.c 
-	$(CC) $(CFLAGS) -c $(PVMDIR)/src/$(PVM_ARCH)/src/ruserpas.c 
+rexec.o:  $(PVMDIR)/src/$(PVM_ARCH)/src/rexec.c
+	$(CC) $(CFLAGS) -c $(PVMDIR)/src/$(PVM_ARCH)/src/rexec.c
+ruserpas.o:  $(PVMDIR)/src/$(PVM_ARCH)/src/ruserpas.c
+	$(CC) $(CFLAGS) -c $(PVMDIR)/src/$(PVM_ARCH)/src/ruserpas.c
 
 clean:
 	rm -f *.o hoster$(EXESFX)
-

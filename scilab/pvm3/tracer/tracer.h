@@ -48,8 +48,6 @@
 #endif
 #ifndef IMA_MACOSX
 #include <malloc.h>
-#else 
-#include <stdlib.h>
 #endif
 #include <signal.h>
 #include <ctype.h>

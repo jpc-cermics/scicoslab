@@ -15,15 +15,10 @@ SHELL		=	/bin/sh
 
 PVMVERSION	=
 #PVMVERSION	=	-DUSE_PVM_33
-
-CFLOPTS		=	-O
 #CFLOPTS	=	-g
-
-#CC			=	cc
-#CC			=	gcc
-
+#CC		=	cc
+#CC		=	gcc
 CFLAGS		=	$(CFLOPTS) $(PVMVERSION) -DIMA_$(PVM_ARCH) $(ARCHCFLAGS)
-
 
 #
 # Source Directory
@@ -94,8 +89,8 @@ TRCHEADERS	=	$(TRCDIR)/trclib.h $(TRCDIR)/trctype.h \
 				$(TRCDIR)/trcproto.h \
 				$(TRCDIR)/trccompat.h $(TRCDIR)/trccompatrev.h \
 				$(PVMDIR)/include/pvm3.h $(PVMDIR)/include/pvmtev.h
-# XXXXX 
-# Attention pas de trcsort sur win32 
+# XXXXX
+# Attention pas de trcsort sur win32
 PROGS		=	$(PVMXDIR)/tracer$(EXESFX) $(PVMXDIR)/trcsort$(EXESFX)
 PROGS		=
 
@@ -108,7 +103,7 @@ default:  local
 
 # $(PVMXDIR) $(PVMLDIR) $(PROGS)
 
-install:  local 
+install:  local
 
 $(PVMXDIR)/tracer$(EXESFX):  tracer$(EXESFX)
 	@ cp tracer$(EXESFX) $(PVMXDIR)
@@ -209,4 +204,3 @@ trcutil.o:  $(TRCDIR)/trcutil.c $(TRCHEADERS)
 trclib.o:  $(TRCDIR)/trclib.c $(TRCHEADERS)
 	@ touch trclib.o
 	@$(CC) $(CFLAGS) -c $(INCL) $(TRCDIR)/trclib.c
-

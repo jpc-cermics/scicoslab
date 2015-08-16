@@ -26,7 +26,7 @@ CFLAGS		=	$(CFLOPTS) -DIMA_$(PVM_ARCH) -I$(PVMIDIR) -I$(TRCIDIR) \
 				-I$(PVMSDIR) $(ARCHCFLAGS)
 LIBS		=	$(LOPT) -L$(TRCLDIR) -L$(PVMLDIR) \
 				-l$(TRCLIB) -l$(PVMLIB) $(ARCHLIB)
-OBJ			=	cons.o cmds.o job.o trc.o
+OBJ		=	cons.o cmds.o job.o trc.o
 
 default:	pvm$(EXESFX)
 
@@ -64,4 +64,3 @@ clean:
 #
 
 include $(PVMDEPPATH)$(SDIR)/pvmdep
-

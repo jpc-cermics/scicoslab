@@ -1,5 +1,5 @@
 #
-# Id: win32watcom.def,v 1.2 2008-05-31 06:27:38 jpc Exp $
+# $Id: win32watcom.def,v 1.2 2008-05-31 06:27:38 jpc Exp $
 #
 
 cc			=	wcc386 -wcd=301 -wcd=202
