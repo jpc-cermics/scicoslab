@@ -3,30 +3,60 @@
 // INRIA 2005
 //-----------------------------------------------------------------------------
 function MSCompiler=findmsvccompiler()
-  
   MSCompiler='unknown'; // unknown
-  
+
   if MSDOS then
     ierr=-1;
+    if %f then 
+      // Work in progress XXX
+      
+      ierr=execstr("MSVS120express=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VCExpress\12.0\Setup\VS'',''ProductDir'');","errcatch");
+      if (ierr == 0) then 
+	MSCompiler='msvc120express'; // Microsoft Visual 
+	return;
+      else
+	lasterror(%T); // The error message is cleared
+      end
+    
+      ierr=execstr("MSVS120Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\12.0\Setup\VS'',''ProductDir'');","errcatch");
+      if (ierr == 0) then 
+	MSCompiler='msvc120pro'; // Microsoft Visual 
+	return;
+      else
+	lasterror(%T); // The error message is cleared
+      end 
+      ierr=execstr("MSVS110express=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VCExpress\11.0\Setup\VS'',''ProductDir'');","errcatch");
+      if (ierr == 0) then 
+	MSCompiler='msvc110express'; // Microsoft Visual 
+	return;
+      else
+	lasterror(%T); // The error message is cleared
+      end
 
-
-
+      ierr=execstr("MSVS110Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\11.0\Setup\VS'',''ProductDir'');","errcatch");
+      if (ierr == 0) then 
+	MSCompiler='msvc110pro'; // Microsoft Visual 
+	return;
+      else
+	lasterror(%T); // The error message is cleared
+      end 
+    end
+        
     ierr=execstr("MSVS100express=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VCExpress\10.0\Setup\VS'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
       MSCompiler='msvc100express'; // Microsoft Visual 2010 express
       return;
     else
       lasterror(%T); // The error message is cleared
-  end
+    end
 
-  ierr=execstr("MSVS100Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\10.0\Setup\VS'',''ProductDir'');","errcatch");
+    ierr=execstr("MSVS100Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\10.0\Setup\VS'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
       MSCompiler='msvc100pro'; // Microsoft Visual 2010 Studio Professional
       return;
     else
       lasterror(%T); // The error message is cleared
-  end 
-
+    end 
 
     ierr=execstr("MSVS90express=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VCExpress\9.0\Setup\VS'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
@@ -34,33 +64,32 @@ function MSCompiler=findmsvccompiler()
       return;
     else
       lasterror(%T); // The error message is cleared
-  end
-
-
-  ierr=execstr("MSVS90std=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\9.0\Setup\VS\Std'',''ProductDir'');","errcatch");
+    end
+    
+    ierr=execstr("MSVS90std=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\9.0\Setup\VS\Std'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
       MSCompiler='msvc90std'; // Microsoft Visual 2008 Studio
       return;
     else
       lasterror(%T); // The error message is cleared
-  end
+    end
 
-  ierr=execstr("MSVS90Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\9.0\Setup\VS\Pro'',''ProductDir'');","errcatch");
+    ierr=execstr("MSVS90Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\9.0\Setup\VS\Pro'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
       MSCompiler='msvc90pro'; // Microsoft Visual 2008 Studio Professional
       return;
     else
       lasterror(%T); // The error message is cleared
-  end 
+    end 
 
 
-  ierr=execstr("MSVS90Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\9.0\Setup\VS\Pro'',''ProductDir'');","errcatch");
+    ierr=execstr("MSVS90Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\9.0\Setup\VS\Pro'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
       MSCompiler='msvc90pro'; // Microsoft Visual 2008 Studio Professional
       return;
     else
       lasterror(%T); // The error message is cleared
-  end 
+    end 
 
     ierr=execstr("MSVS80Pro=winqueryreg(''HKEY_LOCAL_MACHINE'',''Software\Microsoft\VisualStudio\8.0\Setup\VS\Pro'',''ProductDir'');","errcatch");
     if (ierr == 0) then 
@@ -85,7 +114,7 @@ function MSCompiler=findmsvccompiler()
     else
       lasterror(%T); // The error message is cleared
     end
-   
+    
     ierr=execstr("MSVS70=winqueryreg(''HKEY_LOCAL_MACHINE'',''SOFTWARE\Microsoft\VisualStudio\7.0\Setup\VC'',''ProductDir'');","errcatch");
     if (ierr == 0) then
       MSCompiler='msvc70';  // Microsoft Visual Studio .NET 2002
@@ -126,7 +155,7 @@ function MSCompiler=findmsvccompiler()
       end
     else
       lasterror(%T); // The error message is cleared
-		end      
+    end      
     
     ierr=execstr("MSVS60=winqueryreg(''HKEY_LOCAL_MACHINE'',''SOFTWARE\Microsoft\DevStudio\6.0\Products\Microsoft Visual C++'',''ProductDir'');","errcatch");
     if (ierr == 0) then
