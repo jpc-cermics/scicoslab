@@ -7,7 +7,7 @@ function MSCompiler=findmsvccompiler()
   MSCompiler='unknown'; // default value
   if MSDOS then
     // 2015 community
-    name = 'Software\Microsoft\VCExpress\14.0\Setup\VS'; // vs
+    name = 'Software\Microsoft\VisualStudio\14.0\Setup\VS'; // vs
     MSCompiler=check_msvc_product('msvc140',name);
     if ~isempty(MSCompiler); return;end
 
@@ -61,7 +61,7 @@ function MSCompiler=findmsvccompiler()
     if ~isempty(MSCompiler); return;end
 
     // Microsoft Visual 2005 Studio Standard
-    name 'Software\Microsoft\VisualStudio\8.0\Setup\VS\Std';
+    name = 'Software\Microsoft\VisualStudio\8.0\Setup\VS\Std';
     MSCompiler=check_msvc_product('msvc80std',name);
     if ~isempty(MSCompiler); return;end
 
@@ -75,9 +75,9 @@ function MSCompiler=findmsvccompiler()
     MSCompiler=check_msvc_product('msvc70',name);
     if ~isempty(MSCompiler); return;end
 
-        // Microsoft Visual C++ Express 9.0
+    // Microsoft Visual C++ Express 9.0
     name = 'Software\Microsoft\VCExpress\9.0\Setup\VS';
-    MSCompiler=check_msvc_product('msvc90express',,name);
+    MSCompiler=check_msvc_product('msvc90express',name);
     if ~isempty(MSCompiler) then
       name = 'Software\Microsoft\MicrosoftSDK\InstalledSDKs\D2FF9F89-8AA2-4373-8A31-C838BF4DBBE1';
       ierr1=execstr("rep=winqueryreg(''HKEY_LOCAL_MACHINE'',name,''Install Dir'');","errcatch");
@@ -137,7 +137,7 @@ function MSCompiler=findmsvccompiler()
 endfunction
 
 function [msvc_compiler]=check_msvc_product(rep,name)
-  ierr=execstr("rep=winqueryreg(''HKEY_LOCAL_MACHINE'',name,''ProductDir'');","errcatch");
+  ierr=execstr("rep1=winqueryreg(''HKEY_LOCAL_MACHINE'',name,''ProductDir'');","errcatch");
   if (ierr == 0) then
     msvc_compiler=rep;
   else
