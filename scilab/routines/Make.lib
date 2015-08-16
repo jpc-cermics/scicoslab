@@ -1,6 +1,6 @@
-# CFLAGS IS CHANGED LOCALLY FOR EACH SUBDIR 
-# CFLAGS = $(CC_OPTIONS) 
-# or 
+# CFLAGS IS CHANGED LOCALLY FOR EACH SUBDIR
+# CFLAGS = $(CC_OPTIONS)
+# or
 # CFLAGS = $(CC_OPTIONS) $(XFLAGS)
 
 # FFLAGS IS CHANGED LOCALLY FOR EACH SUBDIR
@@ -34,3 +34,19 @@ f2cclean	:
 
 distclean::
 	$(RM) *.o $(LIBRARY)
+
+.c.o:
+	@echo "compiling $<"
+	@$(CC) $(CFLAGS)  -c $<
+
+.cc.o:
+	@echo "compiling $<"
+	@$(CXX) $(CXXFLAGS) -c $<
+
+.cpp.o:
+	@echo "compiling $<"
+	@$(CXX) $(CXXFLAGS) -c $<
+
+.f.o:
+	@echo "compiling $<"
+	@$(FC) $(FFLAGS) -c $<
