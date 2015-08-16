@@ -19,20 +19,20 @@ OBJSC2 =readwin.o wtloop.o misc.o \
 	FigureToFile.o ExportBox.o CriticalSectionGraphicWindow.o
 
 OBJSC = $(OBJSC1) $(OBJSC2)
-OBJSF = 
+OBJSF =
 
 include ../../Makefile.incl
 
-CFLAGS = $(CC_OPTIONS) 
+CFLAGS = $(CC_OPTIONS)
 FFLAGS = $(FC_OPTIONS)
 
 include ../Make.lib
 
 RESOURCES= Rscilab.o
 
-all	:: $(RESOURCES) 
+all	:: $(RESOURCES)
 
-all	:: cscilex.o wscilex.o 
+all	:: cscilex.o wscilex.o
 
 Rscilab.o: Rscilab-ming.rc wresource.h
 	$(RC) Rscilab-ming.rc Rscilab.o
@@ -42,10 +42,10 @@ Rscilab.o: Rscilab-ming.rc wresource.h
 all:: ../../bin/lpr.exe
 
 ../../bin/lpr.exe 	: lpr.o
-	@echo Creation of $*.exe 
-	$(CC) -mconsole -o $@  lpr.o  $(RESOURCES) 
+	@echo Creation of $*.exe
+	$(CC) -mconsole -o $@  lpr.o  $(RESOURCES)
 
-lpr.o : gvwprn.c 
+lpr.o : gvwprn.c
 
 #==================== dumpext =========================
 
@@ -60,7 +60,7 @@ all:: ../../bin/wevu.exe
 
 ../../bin/wevu.exe 	:  ./evu/evpr.o ./evu/evpp.o ./evu/evpa.o ./evu/wevu.o
 	@echo Creation of $@
-	$(CC) -mconsole -o $@  ./evu/evpr.o ./evu/evpp.o ./evu/evpa.o ./evu/wevu.o
+	$(CC) -mconsole -o $@  evpr.o evpp.o evpa.o wevu.o
 
 Rscilab-ming.rc : icons/3DROT.ico \
 	icons/ARROW.ico \
@@ -103,7 +103,7 @@ Rscilab-ming.rc : icons/3DROT.ico \
 	icons/VIDE.ICO \
 	icons/ZOOM.ico
 
-#==================== dependencies generated via gcc -MMD 
+#==================== dependencies generated via gcc -MMD
 
 AboutBox.o: AboutBox.c AboutBox.h wgnuplib.h resource.h Messages.h \
  Warnings.h Errors.h ../version.h ../config.h \
@@ -744,5 +744,3 @@ x_zzledt.o: x_zzledt.c ../os_specific/win_mem_alloc.h wcommon.h \
  ../graphics/bcg.h ../graphics/ObjectStructure.h \
  ../graphics/../wsci/wgnuplib.h ../graphics/Math.h wtext.h wresource.h \
  resource.h ../version.h ../config.h
-
-

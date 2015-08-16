@@ -1,24 +1,24 @@
 /*******************************************
  * Original source : GNUPLOT - win/wmenu.c
- * modified for Scilab 
+ * modified for Scilab
  *******************************************
  * Copyright (C) 1992   Maurice Castro, Russell Lang
  *
  * Permission to use, copy, and distribute this software and its
- * documentation for any purpose with or without fee is hereby granted, 
- * provided that the above copyright notice appear in all copies and 
- * that both that copyright notice and this permission notice appear 
+ * documentation for any purpose with or without fee is hereby granted,
+ * provided that the above copyright notice appear in all copies and
+ * that both that copyright notice and this permission notice appear
  * in supporting documentation.
  *
  * Permission to modify the software is granted, but not the right to
- * distribute the modified code.  Modifications are to be distributed 
+ * distribute the modified code.  Modifications are to be distributed
  * as patches to released version.
- *  
+ *
  * This software is provided "as is" without express or implied warranty.
  * AUTHORS
  *   Maurice Castro
  *   Russell Lang
- *   Modified for Scilab (1997) : Jean-Philippe Chancelier 
+ *   Modified for Scilab (1997) : Jean-Philippe Chancelier
  *   Modified for Scilab (2003-2004) : Allan CORNET
  */
 #if !defined(__MINGW32__)
@@ -74,7 +74,7 @@ static void Countm ();
 static void SendCountSet ();
 static void SendCountRaise ();
 static void SendCountDelete ();
-#endif 
+#endif
 /*-----------------------------------------------------------------------------------*/
 void Callback_NEWSCILAB(void)
 {
@@ -82,7 +82,7 @@ void Callback_NEWSCILAB(void)
   SECURITY_ATTRIBUTES sec_attrs;
   PROCESS_INFORMATION child;
   char ScilexName[MAX_PATH];
-	    		
+
   GetModuleFileName (NULL,ScilexName, MAX_PATH);
 
   memset (&start, 0, sizeof (start));
@@ -102,12 +102,12 @@ void Callback_NEWSCILAB(void)
       VarEnvironmnt=(char*)MALLOC((strlen("SCILAB_CREATOR=")+strlen(ScilexWindowName)+1)*sizeof(char));
       wsprintf(VarEnvironmnt,"SCILAB_CREATOR=%s",ScilexWindowName);
       putenv(VarEnvironmnt);
-      if (VarEnvironmnt) 
+      if (VarEnvironmnt)
 	{
 	  FREE(VarEnvironmnt);
 	  VarEnvironmnt=NULL;
 	}
-		
+
       if (CreateProcess (ScilexName,"",&sec_attrs, NULL, FALSE, CREATE_NEW_CONSOLE,NULL, NULL, &start, &child))
 	{
 	  CloseHandle (child.hThread);
@@ -153,7 +153,7 @@ void Callback_OPEN(void)
     {
       extern BOOL PutLineInBuffer;
       char CommandBis[512];
-      
+
       GetShortPathName(File,ShortFile,MAX_PATH);
       for(i=0;i<strlen(ShortFile);i++) {
         if (ShortFile[i]=='\'') NQuote++;
@@ -196,11 +196,11 @@ void Callback_EXEC(void)
 	StoreCommand1 (command,1);
       }
   }
-  _except (EXCEPTION_EXECUTE_HANDLER) 
+  _except (EXCEPTION_EXECUTE_HANDLER)
   {
 
   }
-#else 
+#else
   if ( OpenSaveSCIFile(lptw->hWndParent,"Exec",TRUE,
 		       "Files *.sce;*.sci\0*.sci;*.sce\0Files *.sci\0*.sci\0Files *.sce\0*.sce\0All *.*\0*.*\0",Fichier) == TRUE)
     {
@@ -232,9 +232,9 @@ void Callback_GETF(void)
   char command[MAX_PATH];
   char *NouveauFichier=NULL;
   int  i,j=0,NQuote=0;
-	
+
   LPTW lptw=GetTextWinScilab();
-	    			
+
   if ( OpenSaveSCIFile(lptw->hWndParent,"Getf",TRUE,"Files *.sci\0*.sci\0All *.*\0*.*\0",Fichier) == TRUE)
     {
       SendCTRLandAKey(CTRLU);
@@ -263,9 +263,9 @@ void Callback_LOAD(void)
   char command[MAX_PATH];
   char *NouveauFichier=NULL;
   int  i,j=0,NQuote=0;
-	    			
+
   LPTW lptw=GetTextWinScilab();
-	    			
+
   if ( OpenSaveSCIFile(lptw->hWndParent,"Load",TRUE,"Files *.sav;*.bin\0*.sav;*.bin\0Files *.sav\0*.sav\0Files *.bin\0*.bin\0All *.*\0*.*\0",Fichier) == TRUE)
     {
       SendCTRLandAKey(CTRLU);
@@ -294,9 +294,9 @@ void Callback_SAVE(void)
   char command[MAX_PATH];
   char *NouveauFichier=NULL;
   int  i,j=0,NQuote=0;
-	
+
   LPTW lptw=GetTextWinScilab();
-	    			
+
   if (OpenSaveSCIFile(lptw->hWndParent,"Save",FALSE,"Files *.sav\0*.sav\0Files *.bin\0*.bin\0All *.*\0*.*\0",Fichier) == TRUE)
     {
       SendCTRLandAKey(CTRLU);
@@ -325,21 +325,21 @@ void Callback_CHDIR(void)
   BROWSEINFO InfoBrowserDirectory;
   char Path[MAX_PATH];
   char PathToDisplay[MAX_PATH*2];
-  char command[MAX_PATH]; 
+  char command[MAX_PATH];
   char TextPath[MAX_PATH*2];
   char *NouveauPath=NULL;
   int  i,j=0,NQuote=0;
-	
-  LPITEMIDLIST pidl; 
-			
+
+  LPITEMIDLIST pidl;
+
   LPTW lptw=GetTextWinScilab();
-		
+
   GetCurrentDirectory(MAX_PATH,Path);
-  CutLineForDisplay(PathToDisplay,Path,NumberCharByLineInChdirBox);		
-  InfoBrowserDirectory.hwndOwner = lptw->hWndParent; 
-  InfoBrowserDirectory.pidlRoot = NULL; 
+  CutLineForDisplay(PathToDisplay,Path,NumberCharByLineInChdirBox);
+  InfoBrowserDirectory.hwndOwner = lptw->hWndParent;
+  InfoBrowserDirectory.pidlRoot = NULL;
   switch (lptw->lpmw->CodeLanguage)
-    { 
+    {
     case 1:
       if (lstrlen(Path) < NumberCharByLineInChdirBox)
 	{
@@ -355,7 +355,7 @@ void Callback_CHDIR(void)
 	    wsprintf(TextPath,"%s\n%s",MSG_SCIMSG38,PathToDisplay);
 	}
       break;
-				
+
     case 0:default:
       if (lstrlen(Path)<NumberCharByLineInChdirBox)
 	{
@@ -374,15 +374,15 @@ void Callback_CHDIR(void)
     }
 
   InfoBrowserDirectory.lpszTitle=TextPath;
-  InfoBrowserDirectory.pszDisplayName=Path; 
-  InfoBrowserDirectory.ulFlags = BIF_STATUSTEXT|BIF_RETURNONLYFSDIRS; 
+  InfoBrowserDirectory.pszDisplayName=Path;
+  InfoBrowserDirectory.ulFlags = BIF_STATUSTEXT|BIF_RETURNONLYFSDIRS;
   InfoBrowserDirectory.lpfn =NULL;
 
 
   pidl=SHBrowseForFolder(&InfoBrowserDirectory);
   if (pidl!=NULL)
     {
-      SHGetPathFromIDList(pidl, Path); 
+      SHGetPathFromIDList(pidl, Path);
       SendCTRLandAKey(CTRLU);
       for(i=0;i<strlen(Path);i++) {
         if (Path[i]=='\'') NQuote++;
@@ -424,15 +424,15 @@ void Callback_GETCWD(void)
 
   StoreCommand (command);
   if (command) { FREE(command);command=NULL; }
-	    		
+
 }
 /*-----------------------------------------------------------------------------------*/
 void Callback_MCOPY(void)
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   if ( HasAZoneTextSelected(lptw) == TRUE )TextCopyClip (lptw);
-  else 
+  else
     {
       if (lptw->lpmw->CodeLanguage == 0)
 	{
@@ -448,9 +448,9 @@ void Callback_MCOPY(void)
 void Callback_PASTE(void)
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   if ( !IsEmptyClipboard(lptw) ) PasteFunction(lptw,FALSE);
-  else 
+  else
     {
       if (lptw->lpmw->CodeLanguage == 0)
 	{
@@ -489,7 +489,7 @@ void Callback_PRINT(void)
 void Callback_TOOLBAR(void)
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   if (lptw->lpmw->LockToolBar == FALSE)
     {
       lptw->lpmw->ShowToolBar=!lptw->lpmw->ShowToolBar;
@@ -500,7 +500,7 @@ void Callback_TOOLBAR(void)
 void Callback_FRENCH(void)
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   if (lptw->lpmw->CodeLanguage!=1)
     {
       StoreCommand1 ("setlanguage('fr');",0);
@@ -510,7 +510,7 @@ void Callback_FRENCH(void)
 void Callback_ENGLISH(void)
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   if (lptw->lpmw->CodeLanguage!=0)
     {
       StoreCommand1 ("setlanguage('eng');",0);
@@ -617,7 +617,7 @@ void Callback_RESUME(void)
 {
   SendCTRLandAKey(CTRLU);
   StoreCommand1("resume;",1);
-	
+
 }
 /*-----------------------------------------------------------------------------------*/
 void Callback_CONSOLE(void)
@@ -679,7 +679,7 @@ void Callback_EMAIL(void)
 {
   char Message[MAX_PATH];
   int error;
-	    		
+
   wsprintf(Message,"mailto:%s?Subject=%s&CC=%s&body=%s",MAILTO, SUBJECT,CCMAILTO,"Message to Doctor Scilab");
   error =(int)ShellExecute(NULL, "open",Message,NULL,NULL,SW_SHOWNORMAL);
   if (error<= 32) MessageBox(NULL,MSG_WARNING25,MSG_WARNING22,MB_ICONWARNING);
@@ -721,7 +721,7 @@ void Callback_CLEARHISTORY(void)
 
   reset_history();
 
-  GetCommentDateSession(Commentline,TRUE);		
+  GetCommentDateSession(Commentline,TRUE);
   AddHistory (Commentline);
 
 }
@@ -740,14 +740,14 @@ void Callback_EMPTYCLIPBOARD(void)
 }
 /*-----------------------------------------------------------------------------------*/
 /*********************************
- * Send a macro to the text window 
- * lptw : text window 
- * m    : macro reference in the text 
+ * Send a macro to the text window
+ * lptw : text window
+ * m    : macro reference in the text
  *        window menu ( lptw->lpmw )
- * s = lpmw->macro[m]; is the macro code 
- *   the macro code is parsed in this routine 
- *   to detect special values which implies special 
- *   routine calling to get the string ( ex OPEN ) 
+ * s = lpmw->macro[m]; is the macro code
+ *   the macro code is parsed in this routine
+ *   to detect special values which implies special
+ *   routine calling to get the string ( ex OPEN )
  *********************************/
 void SendMacro (LPTW lptw, UINT m)
 {
@@ -756,7 +756,7 @@ void SendMacro (LPTW lptw, UINT m)
   char *d;
   char *buf;
   BOOL flag = TRUE;
- 
+
   LPMW lpmw = lptw->lpmw;
 
   if ((buf = LocalAlloc (LPTR, MAXSTR + 1)) == (char *) NULL) return;
@@ -793,7 +793,7 @@ void SendMacro (LPTW lptw, UINT m)
 	    case LOAD:
 	      Callback_LOAD();
 	      return;
-	      break;	
+	      break;
 	    case SAVE:
 	      Callback_SAVE();
 	      return;
@@ -821,7 +821,7 @@ void SendMacro (LPTW lptw, UINT m)
 	    case PASTE:
 	      Callback_PASTE();
 	      return;
-	      break; 
+	      break;
 	    case EMPTYCLIPBOARD:
 	      Callback_EMPTYCLIPBOARD();
 	      return;
@@ -875,7 +875,7 @@ void SendMacro (LPTW lptw, UINT m)
 	      return;
 	      break;
 	    case RESUME:
-	      Callback_RESUME();	    		
+	      Callback_RESUME();
 	      return;
 	      break;
 	    case CONSOLE:
@@ -936,14 +936,14 @@ void SendMacro (LPTW lptw, UINT m)
 	      }
 	      return;
 	      break;
-	    	
+
 	    case M_CTRL_U:
 	      {
 		SendCTRLandAKey(CTRLU);
 	      }
 	      return;
 	      break;
-	    	
+
 	    case M_CTRL_P:
 	      {
 		SendCTRLandAKey(CTRLP);
@@ -955,70 +955,70 @@ void SendMacro (LPTW lptw, UINT m)
 		SendCTRLandAKey(CTRLB);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_F:
 	      {
 		SendCTRLandAKey(CTRLF);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_A:
 	      {
 		SendCTRLandAKey(CTRLA);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_E:
 	      {
 		SendCTRLandAKey(CTRLE);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_H:
 	      {
 		SendCTRLandAKey(CTRLH);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_D:
 	      {
 		SendCTRLandAKey(CTRLD);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_W:
 	      {
 		SendCTRLandAKey(CTRLW);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_K:
 	      {
 		SendCTRLandAKey(CTRLK);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case M_CTRL_L:
 	      {
 		SendCTRLandAKey(CTRLL);
 	      }
 	      return;
-	      break;	
+	      break;
 	    case CLEARCOMMANDWINDOW:
 	      {
 		Callback_CLEARCOMMANDWINDOW();
 	      }
 	      return;
-	      break;	
-		
+	      break;
+
 	      return;
-	      break;	
+	      break;
 	    case EOS:		/* [EOS] - End Of String - do nothing */
 	    default:
 	      s++;
 	      break;
-   	
-	    
+
+
 	    }
 	  if (!flag)
 	    {			/* abort */
@@ -1038,16 +1038,16 @@ void SendMacro (LPTW lptw, UINT m)
 }
 /*-----------------------------------------------------------------------------------*/
 /******************************
- * change the menu associated to the current 
- * graphic window 
+ * change the menu associated to the current
+ * graphic window
  ******************************/
 void MenuFixCurrentWin (int ivalue)
 {
-#if 0 
+#if 0
   static char gwin_name1[128];
   static int  top = -1;
 #endif
-  static char gwin_name[128]; 
+  static char gwin_name[128];
   static int firstentry = 0;
   int i;
   if (firstentry == 0)
@@ -1065,14 +1065,14 @@ void MenuFixCurrentWin (int ivalue)
 	  strcpy (gwin_name1, gwin_name);
 	  sprintf (gwin_name, "&Graphic Window %d", (int) ivalue);
 	  C2F (chmenu) (&top, gwin_name1, gwin_name);
-#endif 
+#endif
 	}
     }
 }
 /*-----------------------------------------------------------------------------------*/
 /****************************************
  * Actions for buttons of the graphic window
- * menu 
+ * menu
  ****************************************/
 #if 0
 static void Countp ()
@@ -1100,11 +1100,11 @@ static void SendCountDelete ()
 {
   DeleteSGWin (lab_count);
 }
-#endif 
+#endif
 
 /*-----------------------------------------------------------------------------------*/
 /*********************************
- * File handling : for menu file 
+ * File handling : for menu file
  *********************************/
 GFILE * Gfopen (LPSTR lpszFileName, int fnOpenMode)
 {
@@ -1218,6 +1218,7 @@ void TranslateMacro (char *string)
  **************************************************/
 void LoadMacros (LPTW lptw)
 {
+  HFONT font;
   GFILE *menufile;
   BYTE *macroptr;
   char *buf;
@@ -1396,11 +1397,11 @@ void LoadMacros (LPTW lptw)
     }
 
   if (!lpmw->nButton)  goto cleanup;		/* no buttons */
- 
+
   /* calculate size of buttons */
   hdc = (HDC)TryToGetDC (lptw->hWndParent);
-  
-  SelectFont (hdc, GetStockFont (SYSTEM_FIXED_FONT));
+
+  font = SelectFont (hdc, GetStockFont (SYSTEM_FIXED_FONT));
   GetTextMetrics (hdc, &tm);
   ButtonX = 10 * tm.tmAveCharWidth;
   //ButtonY = 6 * (tm.tmHeight + tm.tmExternalLeading) / 4;
@@ -1415,7 +1416,7 @@ void LoadMacros (LPTW lptw)
 		SWP_NOZORDER | SWP_NOACTIVATE);
 
   /* create the buttons */
-  lpmw->lpfnMenuButtonProc = (WNDPROC) MyGetProcAddress ("MenuButtonProc", 
+  lpmw->lpfnMenuButtonProc = (WNDPROC) MyGetProcAddress ("MenuButtonProc",
 							 MenuButtonProc);
   for (i = 0; i < lpmw->nButton; i++)
     {
@@ -1460,17 +1461,17 @@ void LoadMacros (LPTW lptw)
   return;
 }
 
-void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index, 
+void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 		  int ButtonSizeX, int ButtonSizeY)
 {
   LPMW lpmw;
   lpmw = lptw->lpmw;
-        
+
   if (strcmp(ButtonText[index],"--")==0)
     {
       lpmw->IsAIcon[index]=TRUE;
       GetXPosButton(lptw,index, 24,ButtonSizeY);
-        	
+
     }
   else
     if ( ButtonText[index][0]=='|')
@@ -1484,10 +1485,10 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 	strcpy(LineTmp,ButtonText[index]);
 	Token=strtok(LineTmp,"|");
 	strcpy(NameButton,Token);
-                
+
 	Token=strtok(NULL,"|");
 	strcpy(PathIconButton,Token);
-		
+
 	if ( ( IsAFile(PathIconButton)==TRUE)                ||
 	     ( strcmp(PathIconButton,"METANET_ICON")==0)     ||
 	     ( strcmp(PathIconButton,"SCICOS_ICON")==0)      ||
@@ -1503,22 +1504,22 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 	     ( strcmp(PathIconButton,"OPEN_ICON")==0)       ||
 	     ( strcmp(PathIconButton,"SCILAB_ICON")==0)  )
 	  {
-                        
+
 	    if ( IsAFile(PathIconButton) == TRUE )
 	      {
 		IconButton=(HICON)LoadImage(  GetModuleHandle(NULL), PathIconButton,IMAGE_ICON,24,24, LR_DEFAULTCOLOR|LR_LOADFROMFILE);
 	      }
-	    else                      
+	    else
 	      if ( strcmp(PathIconButton,"SCICOS_ICON")==0 )
 		{
 		  IconButton=(HICON)LoadImage( hdllInstance, (LPCSTR)IDI_SCICOS24,IMAGE_ICON,24,24, LR_DEFAULTCOLOR);
-                          
+
 		}
 	      else
 		if ( strcmp(PathIconButton,"METANET_ICON")==0 )
 		  {
 		    IconButton=(HICON)LoadImage( hdllInstance, (LPCSTR)IDI_METANET24,IMAGE_ICON,24,24, LR_DEFAULTCOLOR);
-                          
+
 		  }
 	    if ( strcmp(PathIconButton,"PRINT_ICON")==0 )
 	      {
@@ -1583,15 +1584,15 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 						lptw->hInstance, lptw);
 
 	    /* Associe une infobulle */
-	    CreateMyTooltip (lpmw->hButton[index], NameButton);     
-               
-                
+	    CreateMyTooltip (lpmw->hButton[index], NameButton);
+
+
 	    lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWL_WNDPROC);
 	    SetWindowLong(lpmw->hButton[index], GWL_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
-        
+
 	    /*Associe icone */
 	    SendMessage(lpmw->hButton[index],BM_SETIMAGE, IMAGE_ICON, (LPARAM)IconButton);
-			
+
 	  }
 	else
 	  {
@@ -1599,29 +1600,29 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 	    wsprintf(MsgErr,MSG_ERROR47,ButtonText[index]);
 	    MessageBox(NULL,MsgErr,MSG_ERROR48,MB_ICONEXCLAMATION);
 	    exit(1);
-	  }     
+	  }
       }
     else
       {
-	lpmw->IsAIcon[index]=FALSE;                        	
+	lpmw->IsAIcon[index]=FALSE;
 	lpmw->hButton[index] = CreateWindow ("button",ButtonText[index],WS_CHILD|WS_VISIBLE,
 					     GetXPosButton(lptw,index,ButtonSizeX,ButtonSizeY), 0,
 					     ButtonSizeX, ButtonSizeY,
 					     lptw->hWndParent, (HMENU) index,
 					     lptw->hInstance, lptw);
 	/* Associe une infobulle */
-	CreateMyTooltip (lpmw->hButton[index], ButtonText[index]);    
+	CreateMyTooltip (lpmw->hButton[index], ButtonText[index]);
 	lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWL_WNDPROC);
 	SetWindowLong (lpmw->hButton[index], GWL_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
-             
+
       }
-}      
-      
+}
+
 
 int GetXPosButton(LPTW lptw,int index,int SizeXButtonText,int SizeXButtonIcon)
 {
   LPMW lpmw = lptw->lpmw;
-  
+
   if (index==0) lpmw->PositionX[index]=0;
   else
     {
@@ -1647,7 +1648,7 @@ EXPORT LRESULT CALLBACK MenuButtonProc (HWND hwnd, UINT message, WPARAM wParam, 
   LPTW lptw;
   LPMW lpmw;
   LONG n = GetWindowLong (hwnd, GWL_ID);
-  
+
   lptw = (LPTW) GetWindowLong (GetParent (hwnd), 0);
   lpmw = lptw->lpmw;
 
@@ -1655,7 +1656,7 @@ EXPORT LRESULT CALLBACK MenuButtonProc (HWND hwnd, UINT message, WPARAM wParam, 
 
   switch (message)
     {
-    	
+
     case WM_LBUTTONUP:
       {
 	RECT rect;
@@ -1666,16 +1667,16 @@ EXPORT LRESULT CALLBACK MenuButtonProc (HWND hwnd, UINT message, WPARAM wParam, 
 	SetFocus (lptw->hWndText);
       }
       break;
-     
+
       break;
-      
+
     }
   return CallWindowProc ((lpmw->lpfnButtonProc[n]), hwnd, message, wParam, lParam);
 }
 
 
 /*
- * Cleaning everything : used 
+ * Cleaning everything : used
  * when exiting Scilab  XXXXXX
  */
 
@@ -1684,7 +1685,7 @@ void CloseMacros (LPTW lptw)
   int i;
   HGLOBAL hglobal;
   LPMW lpmw =  lptw->lpmw;
-    
+
   if (lpmw->macro != (BYTE **) NULL)
     {
       hglobal = GlobalHandle (lpmw->macro);
@@ -1714,7 +1715,7 @@ void CloseMacros (LPTW lptw)
 }
 
 /*
- * InputBoxDlgProc() -  Message handling routine for Input dialog box   
+ * InputBoxDlgProc() -  Message handling routine for Input dialog box
  */
 
 EXPORT BOOL CALLBACK InputBoxDlgProc (HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
@@ -1759,7 +1760,7 @@ BOOL OpenSaveSCIFile(HWND hWndParent,char *titre,BOOL read,char *FileExt,char *f
   BOOL Retour=FALSE;
   char szBuffer[MAX_PATH] = "";
   OPENFILENAME OFN;
-		
+
   /* Initialize OPENFILENAME */
   ZeroMemory(&OFN, sizeof(OPENFILENAME));
   OFN.lStructSize = sizeof(OPENFILENAME);
@@ -1772,7 +1773,7 @@ BOOL OpenSaveSCIFile(HWND hWndParent,char *titre,BOOL read,char *FileExt,char *f
   OFN.lpstrFile = szBuffer;
   OFN.nMaxFile = MAX_PATH;
   OFN.lpstrTitle = titre;
- 
+
   if (read == TRUE)
     {
       /* Lecture */
@@ -1820,11 +1821,11 @@ void ReplaceSlash(char *pathout,char *pathin)
 }
 
 /*
- * Get a filename from system menu 
+ * Get a filename from system menu
  * menu title and suffixes are read from s
- * the filename is stored in d 
- * d and s are both incremented 
- * flag == FALSE : in case of cancel 
+ * the filename is stored in d
+ * d and s are both incremented
+ * flag == FALSE : in case of cancel
  */
 
 BOOL SciOpenSave (HWND hWndParent, BYTE ** s,BOOL save, char **d, int *ierr)
@@ -1907,7 +1908,7 @@ BOOL SciOpenSave (HWND hWndParent, BYTE ** s,BOOL save, char **d, int *ierr)
 	  (*d)++;
 	}
     }
-  
+
   FREE (szTitle);
   FREE (szFilter);
   FREE (szFile);
@@ -1923,7 +1924,7 @@ void SendCTRLandAKey(int code)
   extern TW textwin;
   char command[MAX_PATH];
   char *d;
-	
+
   wsprintf(command,"%c",(char)code);
   if ( IsToThePrompt ()  && (command[0] != '\0') )
     {
@@ -1939,11 +1940,11 @@ void SendCTRLandAKey(int code)
 
 void ReLoadMenus(LPTW lptw)
 {
-  int i=0;	      		
-  LPMW lpmw;      		
+  int i=0;
+  LPMW lpmw;
 
   lpmw = lptw->lpmw;
-	
+
   /* Destruction des menus */
   CloseMacros (lptw);
   /* Destruction des boutons ToolBar*/
@@ -1964,14 +1965,14 @@ void UpdateFileNameMenu(LPTW lptw)
 #define FILEMENUENGLISH "wscilabE.mnu"
 
   char ScilabDirectory[MAX_PATH];
-  
+
   LPMW lpmw= lptw->lpmw;
-	
+
   GetScilabDirectory(ScilabDirectory,FALSE);
-  
+
   if (lpmw->szMenuName!=NULL) FREE(lpmw->szMenuName);
   lpmw->szMenuName = (LPSTR) MALLOC (strlen (ScilabDirectory) +strlen("\\bin\\") +strlen (FILEMENUENGLISH) + 1);
-  
+
   switch (lpmw->CodeLanguage)
     {
     case 1:
@@ -1995,7 +1996,7 @@ void SwitchLanguage(LPTW lptw)
     case 1:
       StoreCommand1 ("LANGUAGE=\"fr\";", 0);
       break;
-		
+
     default: case 0:
       StoreCommand1 ("LANGUAGE=\"eng\";", 0);
       break;
@@ -2004,7 +2005,7 @@ void SwitchLanguage(LPTW lptw)
 
   strcpy(commandline,"global LANGUAGE;%helps=initial_help_chapters(LANGUAGE);");
   StoreCommand1 (commandline, 0);
-    
+
   ReLoadMenus(lptw);
   ToolBarOnOff(lptw);
   OnRightClickMenu(lptw);
@@ -2015,7 +2016,7 @@ void ResetMenu(void)
 {
   LPTW lptw=GetTextWinScilab();
   ReLoadMenus(lptw);
-}   
+}
 
 void ConfigureScilabStar(int LangCode)
 {
@@ -2025,12 +2026,12 @@ void ConfigureScilabStar(int LangCode)
   char scilabstartmpfullpath[MAX_PATH];
   char *WSCIPath=NULL;
   char wscitmp[MAX_PATH+1];
-	
+
   int CodeRetour=-2;
 
   WSCIPath=getenv("SCI");
   ConvertPathUnixToWindowsFormat(WSCIPath,wscitmp);
-	
+
   if (WSCIPath)
     {
       strcpy(scilabstarfullpath,wscitmp);
@@ -2069,7 +2070,7 @@ int ModifyFile(char *fichier,char *motclef,char *chaine)
   FILE *fileR,*fileW;
   char Ligne[MAX_PATH];
   char cmpchaine[MAX_PATH];
-		
+
   fileR=NULL;
   fileW=NULL;
 
@@ -2083,7 +2084,7 @@ int ModifyFile(char *fichier,char *motclef,char *chaine)
   if ( (fileR) && (fileW) )
     {
       while( fgets(Ligne, MAX_PATH, fileR) != NULL)
-	{ 
+	{
 	  strncpy(cmpchaine,Ligne,strlen(motclef));
 	  cmpchaine[strlen(motclef)]='\0';
 	  if (strcmp(cmpchaine,motclef)==0)
@@ -2097,7 +2098,7 @@ int ModifyFile(char *fichier,char *motclef,char *chaine)
 	    }
 	  strcpy(Ligne,"\0");
 	}
-			
+
       fclose(fileR);
       fclose(fileW);
     }
@@ -2172,7 +2173,7 @@ int GetLanguageCodeInScilabDotStar(void)
 		  char LanguageTemp[MAX_PATH];
 
 		  strcpy(LanguageTemp,"\0");
-					
+
 		  for (i=(int)strlen(MOTCLEF)+1;i<(int)strlen(Ligne)-2;i++)
 		    {
 		      LanguageTemp[j]=Ligne[i];
@@ -2186,7 +2187,7 @@ int GetLanguageCodeInScilabDotStar(void)
 		  fclose(fileR);
 		  return ReturnLanguageCode;
 		}
-				
+
 	      strcpy(Ligne,"\0");
 	    }
 	}
@@ -2194,4 +2195,3 @@ int GetLanguageCodeInScilabDotStar(void)
     }
   return ReturnLanguageCode;
 }
-

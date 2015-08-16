@@ -338,8 +338,9 @@ void PrintFile(char *filename)
 /*-----------------------------------------------------------------------------------*/
 void PrintSelection(LPTW lptw,char *Entete)
 {
-	HDC hdc;
-	HGLOBAL hGMem;
+  HDC hdc;
+  HGLOBAL hGMem;
+  HFONT font;
 
 	TEXTMETRIC tm;
 	UINT type;
@@ -348,7 +349,7 @@ void PrintSelection(LPTW lptw,char *Entete)
 
 	/*Récupere ce qu'il y a dans le presse papier*/
 	hdc = (HDC)TryToGetDC (lptw->hWndText);
-	SelectFont (hdc, lptw->hfont);
+	font = SelectFont (hdc, lptw->hfont);
 	GetTextMetrics (hdc, (TEXTMETRIC *) & tm);
 	if (tm.tmCharSet == OEM_CHARSET) type = CF_OEMTEXT;
 	else type = CF_TEXT;
@@ -358,7 +359,7 @@ void PrintSelection(LPTW lptw,char *Entete)
 	hGMem = GetClipboardData (type);
 	if (hGMem)
 	{
-		
+
 		int l=0;
 
 		lpMem= GlobalLock (hGMem);
@@ -376,8 +377,8 @@ void PrintSelection(LPTW lptw,char *Entete)
 /*-----------------------------------------------------------------------------------*/
 void Footer(HDC hdc,int number)
 {
-	HPEN hPen, hPenOld; 
-	LOGBRUSH lb; 
+	HPEN hPen, hPenOld;
+	LOGBRUSH lb;
 	/* int NombredeLignesOccupeesparEntete=0; */
 	int NombredeCaracteresparLignes=0;
 	TEXTMETRIC tm;
@@ -387,8 +388,8 @@ void Footer(HDC hdc,int number)
 	/* int CxSize=GetDeviceCaps(hdc,HORZRES); */
 	int CySize=GetDeviceCaps(hdc,VERTRES);
 	// Initialize the pen's brush.
-	lb.lbStyle = BS_SOLID; 
-	lb.lbColor = RGB(0,0,0); 
+	lb.lbStyle = BS_SOLID;
+	lb.lbColor = RGB(0,0,0);
 	lb.lbHatch = 0;
 
 	GetTextMetrics (hdc, (TEXTMETRIC *) & tm);
@@ -396,24 +397,24 @@ void Footer(HDC hdc,int number)
 	yChar = tm.tmHeight + tm.tmExternalLeading ;
 	ptrLine=(char*)MALLOC( (NombredeCaracteresparLignes + 1)* sizeof(char));
 
-	hPen = ExtCreatePen(PS_SOLID, 1, &lb, 0, NULL); 
+	hPen = ExtCreatePen(PS_SOLID, 1, &lb, 0, NULL);
 	hPenOld = SelectObject(hdc, hPen);
 
 	MoveToEx(hdc,(tm.tmMaxCharWidth+10),CySize-(yChar*3)-10,NULL);
 	LineTo(hdc,GetDeviceCaps(hdc,HORZRES)-(tm.tmMaxCharWidth+10),CySize-(yChar*3)-10);
 
-	SelectObject(hdc, hPenOld); 
-	DeleteObject(hPen); 
+	SelectObject(hdc, hPenOld);
+	DeleteObject(hPen);
 
 	wsprintf(ptrLine,"Page : %d",number);
 	TextOut(hdc,(tm.tmMaxCharWidth+10),CySize-(yChar*3),ptrLine,strlen(ptrLine));
-	FREE(ptrLine); 
+	FREE(ptrLine);
 }
 /*-----------------------------------------------------------------------------------*/
 void PageHeader(HDC hdc,LPSTR Entete)
 {
-	HPEN hPen, hPenOld; 
-	LOGBRUSH lb; 
+	HPEN hPen, hPenOld;
+	LOGBRUSH lb;
 
 	TEXTMETRIC tm;
 	int NbLigneParPage = 0;
@@ -426,8 +427,8 @@ void PageHeader(HDC hdc,LPSTR Entete)
 	char *ptrLine=NULL;
 
 	// Initialize the pen's brush.
-	lb.lbStyle = BS_SOLID; 
-	lb.lbColor = RGB(0,0,0); 
+	lb.lbStyle = BS_SOLID;
+	lb.lbColor = RGB(0,0,0);
 	lb.lbHatch = 0;
 
 	_strdate( dbuffer );
@@ -443,19 +444,19 @@ void PageHeader(HDC hdc,LPSTR Entete)
 	ptrLine=(char*)MALLOC( (NombredeCaracteresparLignes + 1)* sizeof(char));
 	wsprintf(ptrLine,"%s %s %s",dbuffer,tbuffer,Entete);
 
-	TextOut(hdc,(tm.tmMaxCharWidth+10),NombredeLignesOccupeesparEntete*HauteurCaractere,ptrLine,strlen(ptrLine));		
+	TextOut(hdc,(tm.tmMaxCharWidth+10),NombredeLignesOccupeesparEntete*HauteurCaractere,ptrLine,strlen(ptrLine));
 	NombredeLignesOccupeesparEntete++;
 
-	hPen = ExtCreatePen(PS_SOLID, 1, &lb, 0, NULL); 
+	hPen = ExtCreatePen(PS_SOLID, 1, &lb, 0, NULL);
 	hPenOld = SelectObject(hdc, hPen);
 
 	MoveToEx(hdc,(tm.tmMaxCharWidth+10),NombredeLignesOccupeesparEntete*HauteurCaractere,NULL);
 	LineTo(hdc,GetDeviceCaps(hdc,HORZRES)-(tm.tmMaxCharWidth+10),NombredeLignesOccupeesparEntete*HauteurCaractere);
 
-	SelectObject(hdc, hPenOld); 
-	DeleteObject(hPen); 
+	SelectObject(hdc, hPenOld);
+	DeleteObject(hPen);
 
-	FREE(ptrLine);     
+	FREE(ptrLine);
 
 }
 /*-----------------------------------------------------------------------------------*/
@@ -564,15 +565,15 @@ HDC GetPrinterDC(void)
 		LPDEVMODE lpDevMode=NULL;
 		LPCTSTR lpszDevice=NULL;
 
-		int   failed = 0;       
+		int   failed = 0;
 
-		// Reset printdlg struct 
-		memset( &pd, 0, sizeof(PRINTDLG) ); 
-		pd.Flags = PD_RETURNDEFAULT | PD_RETURNDC; 
-		pd.lStructSize = sizeof( PRINTDLG ); 
+		// Reset printdlg struct
+		memset( &pd, 0, sizeof(PRINTDLG) );
+		pd.Flags = PD_RETURNDEFAULT | PD_RETURNDC;
+		pd.lStructSize = sizeof( PRINTDLG );
 
 
-		failed = ( ! PrintDlg( &pd ) ); 
+		failed = ( ! PrintDlg( &pd ) );
 		if (failed)
 		{
 			ConfigurePrinterDialogBox();

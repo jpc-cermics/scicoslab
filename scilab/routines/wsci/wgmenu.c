@@ -29,7 +29,7 @@ extern LPTW GetTextWinScilab(void);
 void ModifyEntityPickerToolbar(struct BCG * ScilabGC,BOOL Pressed);
 /*-----------------------------------------------------------------------------------*/
 /*********************************
- * Send a macro to the text window 
+ * Send a macro to the text window
  *********************************/
 
 void SendGraphMacro (struct BCG *ScilabGC, UINT m)
@@ -51,7 +51,7 @@ void SendGraphMacro (struct BCG *ScilabGC, UINT m)
       if (*s >= CMDMIN && *s <= CMDMAX)
 	{
 	  int ierr = 0;
-	  
+
 	  /** Special cases **/
 	  switch (*s)
 	    {
@@ -70,17 +70,17 @@ void SendGraphMacro (struct BCG *ScilabGC, UINT m)
 	      break;
 	    case ZOOM:
 	      scig_2dzoom (ScilabGC->CurWindow);
-		  
+
 	      s++;
 	      break;
 	    case UNZOOM:
 	      scig_unzoom (ScilabGC->CurWindow);
-		  
+
 	      s++;
 	      break;
 	    case ROT3D:
 	      scig_3drot (ScilabGC->CurWindow);
-		  
+
 	      s++;
 	      break;
 		case PRINTSETUP:
@@ -164,8 +164,8 @@ void SendGraphMacro (struct BCG *ScilabGC, UINT m)
 	      s++;
 	      break;
 	    }
-	  /** all the special commands are directly performed 
-	      in the previous switch : we don't want to send any 
+	  /** all the special commands are directly performed
+	      in the previous switch : we don't want to send any
 	      other string to scilab **/
 	  d = buf;
 	  s = (BYTE *) "";
@@ -176,9 +176,9 @@ void SendGraphMacro (struct BCG *ScilabGC, UINT m)
 	}
     }
   *d = '\0';
-  /** Now the result is a string in buf 
+  /** Now the result is a string in buf
       we can send the result to the textwindow **/
-  /** we check if the string is coming from a dynamically 
+  /** we check if the string is coming from a dynamically
       added menu **/
   ScilabMenuAction (buf);
   LocalFree (buf);
@@ -186,10 +186,10 @@ void SendGraphMacro (struct BCG *ScilabGC, UINT m)
 }
 /*-----------------------------------------------------------------------------------*/
 /******************************
- * The following function 
- * for standard buf : stores expression in a Queue via the StoreCommand 
+ * The following function
+ * for standard buf : stores expression in a Queue via the StoreCommand
  * special buf expression ( i.e begining with '@' )
- *    are parsed 
+ *    are parsed
  ******************************/
 void ScilabMenuAction (char *buf)
 {
@@ -226,7 +226,7 @@ void ScilabMenuAction (char *buf)
 				{
 					char *tmpbis=NULL;
 					sscanf (tmp, "(%d)", &entry);
-					
+
 					if ( ( tmpbis = strchr (LocalBuf, '(') ) != NULL )
 					{
 						strncpy(FunctionName,LocalBuf,strlen(LocalBuf)-strlen(tmpbis));
@@ -247,12 +247,12 @@ void ScilabMenuAction (char *buf)
 			if (LocalBuf) {FREE(LocalBuf);LocalBuf=NULL;}
 		}
 	}
-	else 
+	else
 	{
 		if (buf[0] != '\0')
 		{
 			/** standard string that we send to scilab **/
-			if (strlen (buf) == 1 && buf[0] <= 31 && buf[0] >= 1) 
+			if (strlen (buf) == 1 && buf[0] <= 31 && buf[0] >= 1)
 			{
 				StoreCommand1 (buf, 0);
 			}
@@ -266,13 +266,13 @@ void ScilabMenuAction (char *buf)
 /*-----------------------------------------------------------------------------------*/
 /************************************
  * Send a string to scilab interaction window
- * as if it was typed by the user 
+ * as if it was typed by the user
  ************************************/
 void write_scilab (char *buf)
 {
   if ( IsWindowInterface() ) Write_Scilab_Window(buf);
   else Write_Scilab_Console(buf);
-  
+
 }
 /*-----------------------------------------------------------------------------------*/
 void CallTranslateMacroGraphicWindow(char *string)
@@ -281,7 +281,7 @@ void CallTranslateMacroGraphicWindow(char *string)
 }
 /*-----------------------------------------------------------------------------------*/
 /************************************
- * Translate string to tokenized macro 
+ * Translate string to tokenized macro
  ************************************/
 static void TranslateMacro (char *string)
 {
@@ -456,7 +456,7 @@ void LoadGraphMacros (struct BCG *ScilabGC)
 }
 /*-----------------------------------------------------------------------------------*/
 /************************************
- * Find a FREE position for storing 
+ * Find a FREE position for storing
  * a new menu data
  ************************************/
 int WGFindMenuPos (BYTE ** macros)
@@ -471,8 +471,8 @@ int WGFindMenuPos (BYTE ** macros)
 }
 /*-----------------------------------------------------------------------------------*/
 /************************************
- * Cleaning everything : used 
- * A Rajouter quand on d'etruit une fenetre graphique XXXXX 
+ * Cleaning everything : used
+ * A Rajouter quand on d'etruit une fenetre graphique XXXXX
  ************************************/
 void CloseGraphMacros (struct BCG *ScilabGC)
 {
@@ -497,9 +497,9 @@ void CloseGraphMacros (struct BCG *ScilabGC)
 }
 /*-----------------------------------------------------------------------------------*/
 /***********************************
- * functions to change the menu state 
+ * functions to change the menu state
  ***********************************/
-
+#if 0
 static void ExploreMenu (HMENU hmen, BYTE ** hmacro)
 {
   int i, is, id, Nums = GetMenuItemCount (hmen);
@@ -522,8 +522,7 @@ static void ExploreMenu (HMENU hmen, BYTE ** hmacro)
 	}
     }
 }
-/*-----------------------------------------------------------------------------------*/
-
+#endif
 
 /***********************************
  * activate or deactivate a menu (scilab interface)
@@ -601,9 +600,9 @@ static void SciSetMenu (HMENU hmen, char *name, int num, int flag)
 }
 /*-----------------------------------------------------------------------------------*/
 /***********************************
- * change a name in a top level menu 
- * used for keeping track of the graphic window 
- * number 
+ * change a name in a top level menu
+ * used for keeping track of the graphic window
+ * number
  ***********************************/
 
 int C2F (chmenu) (integer * win_num, char *old_name, char *new_name)
@@ -688,8 +687,8 @@ static void SciDelMenu (LPMW lpmw, char *name)
 		  /** menu item without a macro : id < 0 **/
 		  if (id < 0 || is == 0)
 		    continue;
-		  /** XXXX : we accept to delete predefined menus  
-		      if ( id < lpmw->nCountMenu ) 
+		  /** XXXX : we accept to delete predefined menus
+		      if ( id < lpmw->nCountMenu )
 		      {
 		      sciprint("Warning : Can't delete predefined menus\r\n");
 		      continue;
@@ -708,8 +707,8 @@ static void SciDelMenu (LPMW lpmw, char *name)
 	      /** menu item without a macro : id < 0 **/
 	      if (id < 0 || is == 0)
 		continue;
-	      /** XXXX : we accept to delete predefined menus  
-		  if ( id < lpmw->nCountMenu ) 
+	      /** XXXX : we accept to delete predefined menus
+		  if ( id < lpmw->nCountMenu )
 		  {
 		  sciprint("Warning : Can't delete predefined menus\r\n");
 		  continue;
@@ -736,7 +735,7 @@ static void SciDelMenu (LPMW lpmw, char *name)
    typ         : Action mode
                  typ==0 : interpreted (execution of scilab instruction
                  typ!=0 : hard coded a routine is called
-   fname;      : name of the action function  
+   fname;      : name of the action function
 *****************************************************/
 
 void AddMenu (integer * win_num, char *button_name, char **entries,
@@ -782,12 +781,12 @@ void AddMenu (integer * win_num, char *button_name, char **entries,
     if ((macroptr = LocalAlloc (LPTR, lstrlen ("@%dexecstr(%s_%d(%d))")+ lstrlen (fname) + 1)) != (BYTE *) NULL)
 		{
 			if (*win_num < 0)
-				if (*typ==0) 
+				if (*typ==0)
 					sprintf ((char *) macroptr, "@%dexecstr(%s(%d))", *typ, fname, 1);
-				else 
+				else
 					if (*typ==2) sprintf ((char *) macroptr, "@0%s(%d,%d)",fname, 1,*win_num);
 					else sprintf ((char *) macroptr, "@%dexecstr(%s(%d))", *typ,fname, 1);
-			else 
+			else
 				if (*typ==0) sprintf ((char *) macroptr, "@0execstr(%s_%d(%d))",fname, *win_num, 1);
 				else
 					if (*typ==2) sprintf ((char *) macroptr, "@0%s(%d,%d)",fname, 1,*win_num);
@@ -807,12 +806,12 @@ void AddMenu (integer * win_num, char *button_name, char **entries,
 		int j=0;
     HMENU hMenu;
     hMenu = CreateMenu ();
-		
+
 
     AppendMenu (lpmw->hMenu, MF_STRING | MF_POPUP, (UINT) hMenu, button_name);
     for (i = 0; i < *ne; i++)
 		{
-			
+
 			nCountMenu = WGFindMenuPos (lpmw->macro);
 			if (nCountMenu >= NUMMENU)
 	    {
@@ -829,7 +828,7 @@ void AddMenu (integer * win_num, char *button_name, char **entries,
 				if ((macroptr = LocalAlloc (LPTR, lstrlen ("@%dexecstr(%s_%d(%d))")+ lstrlen (fname) + 1)) != (BYTE *) NULL)
 				{
 					if (*win_num < 0)
-						if (*typ==0) 
+						if (*typ==0)
 							sprintf ((char *) macroptr, "@%dexecstr(%s(%d))", *typ, fname, j + 1);
 						else
 							if (*typ==2) sprintf ((char *) macroptr, "@0%s(%d)",fname, j + 1);
@@ -853,7 +852,7 @@ void AddMenu (integer * win_num, char *button_name, char **entries,
   DrawMenuBar (hwnd);
 }
 /*-----------------------------------------------------------------------------------*/
-/* Scilab interface for the AddMenu function 
+/* Scilab interface for the AddMenu function
    Add a menu in  window  number win_num or in Main window
 
    win_num     : graphic window number or -1 for main scilab window
@@ -864,7 +863,7 @@ void AddMenu (integer * win_num, char *button_name, char **entries,
    typ         : Action mode
    typ==0 : interpreted (execution of scilab instruction
    typ!=0 : hard coded a routine is called
-   fname;      : name of the action function  
+   fname;      : name of the action function
 */
 
 int C2F (addmen) (integer * win_num, char *button_name, integer * entries,
@@ -884,7 +883,7 @@ int C2F (addmen) (integer * win_num, char *button_name, integer * entries,
   /* Réinitialisation Menu Console Principale */
   if ( (strcmp(button_name,"RESETMENU")==0) && (*win_num==-1) )
     {
-      ResetMenu();	
+      ResetMenu();
     }
   else AddMenu (win_num, button_name, menu_entries, ne, typ, fname, ierr);
   return (0);
@@ -941,10 +940,10 @@ void UpdateFileGraphNameMenu(struct BCG *ScilabGC)
   ScilabGC->lpmw.CodeLanguage=LangCode;
 
   GetScilabDirectory(ScilabDirectory,FALSE);
-	
+
   if (ScilabGC->lpgw->szMenuName!=NULL) FREE(ScilabGC->lpgw->szMenuName);
   ScilabGC->lpgw->szMenuName = (LPSTR) MALLOC (strlen (ScilabDirectory) +strlen("\\bin\\")+ strlen (FILEGRAPHMENUENGLISH) + 1);
-	
+
   switch (LangCode)
   {
     case 1:
@@ -959,16 +958,16 @@ void UpdateFileGraphNameMenu(struct BCG *ScilabGC)
 /*-----------------------------------------------------------------------------------*/
 void NewFigure(struct BCG * ScilabGC)
 {
-	
+
   char Command[MAX_PATH];
   int FreeWindow=0;
 
   FreeWindow=FindFreeGraphicWindow(ScilabGC);
   wsprintf(Command,"xset(\"window\",%d);",FreeWindow);
   StoreCommand1(Command,0);
-	
+
 }
-	
+
 /*-----------------------------------------------------------------------------------*/
 /* Retourne un numéro valide de fenetre graphique libre */
 int FindFreeGraphicWindow(struct BCG * ScilabGC)
@@ -996,29 +995,29 @@ int FindFreeGraphicWindow(struct BCG * ScilabGC)
       int sizetab=0;
       int i=0;
 
-      iflag = 0; 
+      iflag = 0;
       C2F(getwins)(&num,&ids ,&iflag);
       sizetab=num;
 
       tab=(integer*)MALLOC(sizeof(integer)*sizetab);
       for(i=0;i<sizetab;i++) tab[i]=0;
 
-      iflag = 1; 
+      iflag = 1;
       C2F(getwins)(&num,tab,&iflag);
 
       for(i=0;i<sizetab;i++)
 	{
-	  if(FreeNumber<tab[i]) FreeNumber=tab[i];	
+	  if(FreeNumber<tab[i]) FreeNumber=tab[i];
 	}
       FreeNumber=FreeNumber+1;
       FREE(tab);
-    } 
+    }
   return FreeNumber;
 }
 /*-----------------------------------------------------------------------------------*/
 void RefreshMenus(struct BCG * ScilabGC)
 {
-	//if (ScilabGC->graphicsversion!=0) 
+	//if (ScilabGC->graphicsversion!=0)
 	//{
 	//	BOOL LockToolBar=ScilabGC->lpmw.LockToolBar;
 	//	int nButton=ScilabGC->lpmw.nButton;
@@ -1105,7 +1104,7 @@ void CreateGedMenus(struct BCG * ScilabGC)
 		ScilabXgc->hMenuRoot=CreateMenu();
 		ScilabXgc->IDM_Count=1;
 
-		SetMenu(ScilabXgc->hWndParent,ScilabXgc->hMenuRoot); 
+		SetMenu(ScilabXgc->hWndParent,ScilabXgc->hMenuRoot);
 		*/
 	#ifdef WITH_TK
 		integer ne=9, menutyp=2, ierr;
@@ -1138,7 +1137,7 @@ BOOL SendMacroEntityPicker(struct BCG * ScilabGC,int id)
 {
 	BOOL bOK=FALSE;
 	char command[1024];
-	
+
 	if (IsEntityPickerMenu(ScilabGC,id))
 	{
 		if (id == 19)
@@ -1157,7 +1156,7 @@ BOOL SendMacroEntityPicker(struct BCG * ScilabGC,int id)
 			bOK=TRUE;
 		}
 	}
-	
+
 	return bOK;
 }
 /*-----------------------------------------------------------------------------------*/

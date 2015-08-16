@@ -74,10 +74,10 @@ BOOL ON_WND_TEXT_WM_SETCURSOR(HWND hwnd, HWND hwndCursor, UINT codeHitTest, UINT
 /*-----------------------------------------------------------------------------------*/
 #if ((_MSC_VER >= 1200) && (_MSC_VER < 1300)) || defined(__MINGW32__) /* Visual Studio 6 */
 
-#ifndef HANDLE_WM_MOUSEWHEEL   
+#ifndef HANDLE_WM_MOUSEWHEEL
 #define HANDLE_WM_MOUSEWHEEL(hwnd, wParam, lParam, fn)			\
   ((fn)((hwnd), (int)(short)LOWORD(lParam), (int)(short)HIWORD(lParam), (int)(short)HIWORD(wParam), (UINT)(short)LOWORD(wParam)), 0L)
-#endif  
+#endif
 
 #endif
 /*-----------------------------------------------------------------------------------*/
@@ -108,7 +108,7 @@ EXPORT LRESULT CALLBACK WndTextProc (HWND hwnd, UINT message, WPARAM wParam, LPA
 		HANDLE_MSG(hwnd,WM_CLOSE,ON_WND_TEXT_WM_CLOSE);
 		HANDLE_MSG(hwnd,WM_CHAR,ON_WND_TEXT_WM_CHAR);
 	}
-    
+
 	return DefWindowProc (hwnd, message, wParam, lParam);
 }
 /*-----------------------------------------------------------------------------------*/
@@ -127,6 +127,7 @@ BOOL ON_WND_TEXT_WM_DESTROY(HWND hwnd)
 /*-----------------------------------------------------------------------------------*/
 BOOL ON_WND_TEXT_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 {
+  HFONT font;
 	TEXTMETRIC tm;
 	HDC hdc;
 	LPTW lptw = lpCreateStruct->lpCreateParams;
@@ -135,7 +136,7 @@ BOOL ON_WND_TEXT_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 	lptw->hWndText = hwnd;
 	TextMakeFont (lptw);
 	hdc = (HDC)TryToGetDC (hwnd);
-	SelectFont (hdc, lptw->hfont);
+	font = SelectFont (hdc, lptw->hfont);
 	GetTextMetrics (hdc, (LPTEXTMETRIC) & tm);
 	lptw->CharSize.y = tm.tmHeight;
 	lptw->CharSize.x = tm.tmAveCharWidth;
@@ -147,6 +148,7 @@ BOOL ON_WND_TEXT_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 /*-----------------------------------------------------------------------------------*/
 BOOL ON_WND_TEXT_WM_PAINT(HWND hwnd)
 {
+  HFONT font;
 	HDC hdc;
 	PAINTSTRUCT ps;
 	RECT rect;
@@ -162,7 +164,7 @@ BOOL ON_WND_TEXT_WM_PAINT(HWND hwnd)
 	FillRect (hdc, &rect, lptw->hbrBackground);
 	if (ps.fErase)  FillRect (hdc, &ps.rcPaint, lptw->hbrBackground);
 
-	SelectFont (hdc, lptw->hfont);
+	font = SelectFont (hdc, lptw->hfont);
 	SetMapMode (hdc, MM_TEXT);
 	SetBkMode (hdc, OPAQUE);
 	GetClientRect (hwnd, &rect);
@@ -294,7 +296,7 @@ BOOL ON_WND_TEXT_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify)
 				WriteRegistryTxt (lptw);
 			}
 		break;
-		
+
 		case M_ABOUT:
 			{
 				AboutBox (hwnd);
@@ -341,7 +343,7 @@ BOOL ON_WND_TEXT_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify)
 			}
 		break;
 
-		case M_SELECT_ALL: 
+		case M_SELECT_ALL:
 			{
 				SelectAll(lptw,TRUE);
 			}
@@ -360,7 +362,7 @@ void ON_WND_TEXT_WM_CHAR(HWND hwnd, TCHAR ch, int cRepeat)
 
 	if (count < 0) count = count+ lptw->KeyBufSize;
 
-	if (count < (long)lptw->KeyBufSize-2) 
+	if (count < (long)lptw->KeyBufSize-2)
 	{
 		if (ch==10) ch=13;
 		*lptw->KeyBufIn++ = ch;
@@ -371,7 +373,7 @@ void ON_WND_TEXT_WM_CHAR(HWND hwnd, TCHAR ch, int cRepeat)
 /*-----------------------------------------------------------------------------------*/
 void ON_WND_TEXT_WM_SETTEXT(HWND hwnd, LPCTSTR lpszText)
 {
-	CreateThreadPaste((char*)lpszText); 
+	CreateThreadPaste((char*)lpszText);
 }
 /*-----------------------------------------------------------------------------------*/
 void ON_WND_TEXT_WM_MOUSEMOVE(HWND hwnd, int x, int y, UINT keyFlags)
@@ -522,7 +524,7 @@ void ON_WND_TEXT_WM_RBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, UINT
 
 	ClientToScreen (hwnd, &pt);
 
-	if ( IsEmptyClipboard(lptw) ) 
+	if ( IsEmptyClipboard(lptw) )
 	{
 		EnableMenuItem(lptw->hPopMenu,M_PASTE,MF_GRAYED);
 		EnableMenuItem(lptw->hPopMenu,M_SPECIALPASTE,MF_GRAYED);
@@ -561,14 +563,14 @@ void ON_WND_TEXT_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 				{
 				}
 			break;
-		
+
 			case VK_INSERT:
 			/* Modification Allan CORNET 09/07/03 */
 			/* Touches Shift-Insert effectue un "coller" du presse papier */
 			{
 				SendMessage (hwnd, WM_COMMAND,M_PASTE, (LPARAM) 0);
 			}
-			break;	
+			break;
 		}
 	}
 	else
@@ -609,7 +611,7 @@ void ON_WND_TEXT_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 				}
 				break;
 				/* Touches Control-Insert Control-C effectue un "copier" dans presse papier */
-				case VK_INSERT : 
+				case VK_INSERT :
 				{
 					LPTW lptw=GetTextWinScilab();
 					if ( HasAZoneTextSelected(lptw) == TRUE ) TextCopyClip (lptw);
@@ -665,7 +667,7 @@ void ON_WND_TEXT_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 				}
 				break;
 
-				/* Appel l'aide */	      
+				/* Appel l'aide */
 				case VK_F1:
 				{
 					StoreCommand1 ("help()", 0);
@@ -697,7 +699,7 @@ void ON_WND_TEXT_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 				{
 					ResetMenu();
 				}
-				break;        
+				break;
 
 				/* Affiche ou cache la fenetre Scilex */
 				case VK_F12:
@@ -705,7 +707,7 @@ void ON_WND_TEXT_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 					SwitchConsole();
 					SetActiveWindow(hwnd);
 				}
-				break;        
+				break;
 			}
 		}
 	}
@@ -815,7 +817,7 @@ void ON_WND_TEXT_WM_HSCROLL(HWND hwnd, HWND hwndCtl, UINT code, int pos)
 		ScrollWindow (hwnd, -nXinc, 0, NULL, NULL);
 		SetScrollPos (hwnd, SB_HORZ, lptw->ScrollPos.x, TRUE);
 		UpdateWindow (hwnd);
-	}	
+	}
 
 }
 /*-----------------------------------------------------------------------------------*/
@@ -824,13 +826,13 @@ void ON_WND_TEXT_WM_MOUSEWHEEL(HWND hwnd, int xPos, int yPos, int zDelta, UINT f
 	if (zDelta!=0)
 	{
 		int steps=yPos/zDelta;
-	
-		if( steps > 0 ) 
+
+		if( steps > 0 )
 		{
 			SendMessage (hwnd, WM_VSCROLL, SB_LINEUP, (LPARAM) 0);
 		}
 
-		if( steps < 0 ) 
+		if( steps < 0 )
 		{
 			SendMessage (hwnd, WM_VSCROLL, SB_LINEDOWN, (LPARAM) 0);
 		}
@@ -841,7 +843,7 @@ void ON_WND_TEXT_WM_SIZE(HWND hwnd, UINT state, int cx, int cy)
 {
 	int nl=0, nc=0;
 	LPTW lptw=GetTextWinScilab();
-	
+
 	lptw->ClientSize.y = cy;
 	lptw->ClientSize.x = cx;
 	nc = lptw->ClientSize.x / lptw->CharSize.x;
@@ -852,7 +854,7 @@ void ON_WND_TEXT_WM_SIZE(HWND hwnd, UINT state, int cx, int cy)
 	lptw->ScrollMax.y = max (0, lptw->CharSize.y * lptw->ScreenSize.y - lptw->ClientSize.y);
 	lptw->ScrollPos.y = min (lptw->ScrollPos.y, lptw->ScrollMax.y);
 
-	SetScrollRange (hwnd, SB_VERT, 0, lptw->ScrollMax.y, FALSE);    
+	SetScrollRange (hwnd, SB_VERT, 0, lptw->ScrollMax.y, FALSE);
 	SetScrollPos (hwnd, SB_VERT, lptw->ScrollPos.y, TRUE);
 
 	lptw->ScrollMax.x = max (0, lptw->CharSize.x * lptw->ScreenSize.x - lptw->ClientSize.x);

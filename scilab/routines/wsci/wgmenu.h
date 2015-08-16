@@ -1,8 +1,8 @@
 /* Copyright (C) 1998-2002 Chancelier Jean-Philippe */
-/* Scilab wgmenu.c 
+/* Scilab wgmenu.c
 
- *  Menus for graphic window  
- *  Jean-Philippe Chancelier 
+ *  Menus for graphic window
+ *  Jean-Philippe Chancelier
  *	Allan CORNET 2004
  */
 
@@ -101,8 +101,7 @@ static BYTE keyeq[] =
   25, 26, 28, 29, 30, 31,
   0 /* NULL */ };
 
-
-static void ExploreMenu (HMENU hmen, BYTE ** macro);
+/* static void ExploreMenu (HMENU hmen, BYTE ** macro); */
 static void SciDelMenu (LPMW lpmw, char *name);
 static void SciChMenu (LPMW lpmw, char *name, char *new_name);
 static void SciSetMenu (HMENU hmen, char *name, int num, int flag);
@@ -110,7 +109,6 @@ static void SciChMenu (LPMW lpmw, char *name, char *new_name);
 static void SciDelMenu (LPMW lpmw, char *name);
 
 static void TranslateMacro (char *string);
-static void ExploreMenu (HMENU hmen, BYTE ** hmacro);
 static void scig_command_scilabgc (int number, void f (struct BCG *));
 
 void SendGraphMacro (struct BCG *ScilabGC, UINT m);

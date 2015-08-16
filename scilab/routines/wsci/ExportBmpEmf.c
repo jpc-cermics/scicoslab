@@ -96,7 +96,7 @@ void CopyToClipboardEMF (struct BCG *ScilabGC)
       ReleaseDC(hwnd,hDCtmp);
 
       scig_replay_hdc ('C', ScilabGC->CurWindow, hdcEMF, ScilabGC->CWindowWidth,ScilabGC->CWindowHeight, 1);
-      hmf = CloseEnhMetaFile (hdcEMF);  
+      hmf = CloseEnhMetaFile (hdcEMF);
       ReleaseDC(hwnd,hdcEMF);
 
 
@@ -112,15 +112,15 @@ void CopyToClipboardEMF (struct BCG *ScilabGC)
 }
 /*-----------------------------------------------------------------------------------*/
 /****************************************
- * copy graph window to clipboard 
- * copy a CF_BITMAP to the clipboard 
+ * copy graph window to clipboard
+ * copy a CF_BITMAP to the clipboard
  ****************************************/
 void CopyToClipboardBitmap (struct BCG *ScilabGC)
 {
   LPGW lpgw;
   HDC hmemDC;
   HBITMAP hBitmap;
-	
+
   HWND hwnd;
   HDC hdc=NULL;
   integer SaveCurrentWindow=0;
@@ -154,7 +154,8 @@ void CopyToClipboardBitmap (struct BCG *ScilabGC)
 
       if (hBitmap)
 	{
-	  SelectBitmap (hmemDC, hBitmap);
+	  HBITMAP bitmap;
+	  bitmap = SelectBitmap (hmemDC, hBitmap);
 	  scig_replay_hdc ('C', ScilabGC->CurWindow, hmemDC,ScilabGC->CWindowWidth,ScilabGC->CWindowHeight, 1);
 
 	  OpenClipboard (hwnd);
@@ -357,8 +358,8 @@ void ExportBMP(struct BCG *ScilabGC,char *pszflname)
   BringWindowToTop (hwnd);
   UpdateWindow (hwnd);
 
-  SetActiveWindow(ScilabGC->hWndParent);      
-	
+  SetActiveWindow(ScilabGC->hWndParent);
+
   /* get the context */
   hdc = TryToGetDC (hwnd);
 
@@ -375,7 +376,8 @@ void ExportBMP(struct BCG *ScilabGC,char *pszflname)
       if (hBitmap)
 	{
 	  POINT DCSize;
-	  SelectBitmap (hmemDC, hBitmap);
+	  HBITMAP bitmap;
+	  bitmap = SelectBitmap (hmemDC, hBitmap);
 	  scig_replay_hdc ('C', ScilabGC->CurWindow, hmemDC,ScilabGC->CWindowWidth,ScilabGC->CWindowHeight, 1);
 	  DCSize.x=ScilabGC->CWindowWidth;
 	  DCSize.y=ScilabGC->CWindowHeight;
@@ -398,14 +400,14 @@ void ExportBMP(struct BCG *ScilabGC,char *pszflname)
 }
 /*-----------------------------------------------------------------------------------*/
 void ExportEMF(struct BCG *ScilabGC,char *pszflname)
-{    
+{
   RECT rect;
   HWND hwnd;
   HDC hdc;
   HDC hdcTmp;
   HENHMETAFILE metafile;
 
-  integer SaveCurrentFigure=0; 
+  integer SaveCurrentFigure=0;
 
   Setscig_buzyState(TRUE);
 
@@ -426,12 +428,12 @@ void ExportEMF(struct BCG *ScilabGC,char *pszflname)
   GetClientRect (hwnd, &rect);
   SetMapMode (hdc, MM_TEXT);
   SetTextAlign (hdc, TA_LEFT | TA_BOTTOM);
-	
+
   SetWindowExtEx (hdc,ScilabGC->CWindowWidth,ScilabGC->CWindowHeight, (LPSIZE) NULL);
   Rectangle (hdc, 0, 0,ScilabGC->CWindowWidth,ScilabGC->CWindowHeight);
 
   /** fix hdc in the scilab driver **/
-	
+
   scig_replay_hdc ('C', ScilabGC->CurWindow,hdcTmp,ScilabGC->CWindowWidth,ScilabGC->CWindowHeight, 1);
   ReleaseDC(hwnd,hdcTmp);
 
@@ -447,4 +449,3 @@ void ExportEMF(struct BCG *ScilabGC,char *pszflname)
   return;
 }
 /*-----------------------------------------------------------------------------------*/
-

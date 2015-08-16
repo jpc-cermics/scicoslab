@@ -1,43 +1,43 @@
 /*******************************************
- * Original source : GNUPLOT - win/wtext.c 
- * modified for Scilab 
+ * Original source : GNUPLOT - win/wtext.c
+ * modified for Scilab
  *******************************************
  * Copyright (C) 1992   Russell Lang
  *
  * Permission to use, copy, and distribute this software and its
- * documentation for any purpose with or without fee is hereby granted, 
- * provided that the above copyright notice appear in all copies and 
- * that both that copyright notice and this permission notice appear 
+ * documentation for any purpose with or without fee is hereby granted,
+ * provided that the above copyright notice appear in all copies and
+ * that both that copyright notice and this permission notice appear
  * in supporting documentation.
  *
  * Permission to modify the software is granted, but not the right to
- * distribute the modified code.  Modifications are to be distributed 
+ * distribute the modified code.  Modifications are to be distributed
  * as patches to released version.
- *  
+ *
  * This software is provided "as is" without express or implied warranty.
  * AUTHORS
  *   Russell Lang
- * 
- * Modifed for Scilab 1997    : Jean-Philippe Chancelier 
+ *
+ * Modifed for Scilab 1997    : Jean-Philippe Chancelier
  * Modified for Scilab (2003) : Allan CORNET
  */
 
-/* WARNING: Do not write to stdout/stderr with functions not listed 
+/* WARNING: Do not write to stdout/stderr with functions not listed
    in win/wtext.h */
-   
-#ifndef STRICT    
+
+#ifndef STRICT
 #define STRICT
 #endif
 
 /*-----------------------------------------------------------------------------------*/
-#include "wtext.h"   
+#include "wtext.h"
 #include "wmcopydata.h"
 #include "WinConsole.h"
 
 #include "Messages.h"
 #include "Warnings.h"
 #include "Errors.h"
-#include "../stack-c.h" 
+#include "../stack-c.h"
 #include "../os_specific/win_mem_alloc.h" /* MALLOC */
 
 static BOOL ConsoleIsMinimized=FALSE;
@@ -87,7 +87,7 @@ LPSTR szParentClass = "wscilab_parent";
 LPSTR szTextClass = "wscilab_text";
 
 /*********************************************
- * message Loop 
+ * message Loop
  *********************************************/
 
 EXPORT void WINAPI TextMessage (void)
@@ -111,12 +111,12 @@ static BOOL RegisterParentWindowClass (LPTW lptw)
   Parentwndclass.hbrBackground =
     (HBRUSH) CreateSolidBrush (GetIhmTextBackgroundColor()) ;
   Parentwndclass.lpszMenuName = NULL;
-  
+
   if (!RegisterClass(&Parentwndclass))
     {
       DWORD dwLastError = GetLastError();
       char buff1[1000], buff2[1000];
-      FormatMessage(FORMAT_MESSAGE_FROM_SYSTEM, NULL, 
+      FormatMessage(FORMAT_MESSAGE_FROM_SYSTEM, NULL,
 		    dwLastError, 0, buff1, sizeof (buff1), NULL);
       sprintf(buff2, MSG_ERROR53, dwLastError);
       MessageBox(NULL, buff1, buff2, MB_ICONERROR);
@@ -156,7 +156,7 @@ static BOOL RegisterTextWindowClass (LPTW lptw)
 
       bOK=FALSE;
     }
-  else 
+  else
     {
       lptw->hbrBackground =(HBRUSH) CreateSolidBrush (GetIhmTextBackgroundColor());
       bOK=TRUE;
@@ -167,17 +167,17 @@ static BOOL RegisterTextWindowClass (LPTW lptw)
 }
 
 /*********************************************
- * text window class 
+ * text window class
  *********************************************/
 
 static void CreateTextClass (LPTW lptw)
-{	
+{
   if (!RegisterParentWindowClass (lptw)) exit(1);
   if (!RegisterTextWindowClass (lptw)) exit(1);
 }
 
 /*********************************************
- * make text window 
+ * make text window
  *********************************************/
 
 EXPORT int WINAPI TextInit (LPTW lptw)
@@ -185,14 +185,14 @@ EXPORT int WINAPI TextInit (LPTW lptw)
   RECT rect;
   HMENU sysmenu;
   HGLOBAL hglobal;
-  
+
   lptw->hWndParent=NULL;
   lptw->hWndText=NULL;
 
   ReadRegistryTxt (lptw);
   if (lptw->bSysColors) InitIhmDefaultColor();
-  
-  if (! lptw->hPrevInstance ) 
+
+  if (! lptw->hPrevInstance )
     {
       CreateTextClass (lptw);
     }
@@ -230,21 +230,21 @@ EXPORT int WINAPI TextInit (LPTW lptw)
       return (1);
     }
   _fmemset (lptw->AttrBuffer, NOTEXT, lptw->ScreenSize.x * lptw->ScreenSize.y);
-  
+
   hglobal = GlobalAlloc (GHND, lptw->KeyBufSize);
   /* hglobal = GlobalAlloc (LHND, lptw->KeyBufSize); */
   /* Modification Allan CORNET LHND pour LocalAlloc et non pour GlobalAlloc*/
   lptw->KeyBuf = (BYTE FAR *) GlobalLock (hglobal);
-  
+
   if (lptw->KeyBuf == (BYTE FAR *) NULL)
     {
       MessageBox ((HWND) NULL, szNoMemory, (LPSTR) NULL, MB_ICONHAND | MB_SYSTEMMODAL);
       return (1);
     }
-  _fmemset (lptw->KeyBuf, ' ', lptw->KeyBufSize);  
+  _fmemset (lptw->KeyBuf, ' ', lptw->KeyBufSize);
   lptw->KeyBufIn = lptw->KeyBufOut = lptw->KeyBuf;
-  
-  
+
+
   lptw->hWndParent = CreateWindow (szParentClass, lptw->Title,
 				   WS_OVERLAPPEDWINDOW,
 				   lptw->Origin.x, lptw->Origin.y,
@@ -264,16 +264,16 @@ EXPORT int WINAPI TextInit (LPTW lptw)
 				 0, lptw->ButtonHeight,
 				 rect.right, rect.bottom - lptw->ButtonHeight,
 				 lptw->hWndParent, NULL, lptw->hInstance, lptw);
-			     
+
   if (lptw->hWndText == (HWND) NULL)
     {
-      MessageBox ((HWND) NULL, MSG_ERROR55, (LPSTR) NULL, 
+      MessageBox ((HWND) NULL, MSG_ERROR55, (LPSTR) NULL,
 		  MB_ICONHAND | MB_SYSTEMMODAL);
       return (1);
     }
-    
-  OnRightClickMenu(lptw) ; 
- 
+
+  OnRightClickMenu(lptw) ;
+
   sysmenu = GetSystemMenu (lptw->hWndParent, 0);	/* get the sysmenu */
   AppendMenu (sysmenu, MF_SEPARATOR, 0, NULL);
   AppendMenu (sysmenu, MF_STRING, M_CONSOLE, MSG_SCIMSG56);
@@ -293,7 +293,7 @@ EXPORT int WINAPI TextInit (LPTW lptw)
   BringWindowToTop (lptw->hWndText);
   SetFocus (lptw->hWndText);
   TextMessage ();
-  
+
   return (0);
 }
 
@@ -381,7 +381,7 @@ void NewLine (LPTW lptw)
     UpdateWindow(lptw->hWndText);
   }
   if (lptw->CursorFlag) TextToCursor(lptw);
-	
+
 }
 
 /* Update count characters in window at cursor position */
@@ -389,6 +389,7 @@ void NewLine (LPTW lptw)
 
 void UpdateText (LPTW lptw, int count)
 {
+  HFONT font;
   HDC hdc;
   int xpos, ypos;
   xpos = lptw->CursorPos.x * lptw->CharSize.x - lptw->ScrollPos.x;
@@ -398,7 +399,7 @@ void UpdateText (LPTW lptw, int count)
   SetTextColor (hdc, GetIhmTextColor());
   SetBkColor (hdc, GetIhmTextBackgroundColor());
 
-  SelectFont (hdc, lptw->hfont);
+  font = SelectFont (hdc, lptw->hfont);
   TextOut (hdc, xpos, ypos,(LPSTR) (lptw->ScreenBuffer + lptw->CursorPos.y * lptw->ScreenSize.x +  lptw->CursorPos.x), count);
   ReleaseDC (lptw->hWndText, hdc);
   lptw->CursorPos.x += count;
@@ -454,7 +455,7 @@ EXPORT int WINAPI TextPutCh (LPTW lptw, BYTE ch)
 	lptw->CursorPos.y = 0;
       break;
     default:
-	
+
       pos = lptw->CursorPos.y * lptw->ScreenSize.x + lptw->CursorPos.x;
       lptw->ScreenBuffer[pos] = ch;
       lptw->AttrBuffer[pos] = lptw->Attr;
@@ -600,7 +601,7 @@ void DoLine(LPTW lptw, HDC hdc, int xpos, int ypos, int offset, int count)
 
       SetTextColor(hdc, GetIhmTextColor());
       SetBkColor(hdc, GetIhmTextBackgroundColor());
-	
+
       TextOut(hdc,xpos,ypos, (LPSTR)(lptw->ScreenBuffer + offset + idx),
 	      count-num-idx);
       xpos += lptw->CharSize.x * (count-num-idx);
@@ -610,13 +611,14 @@ void DoLine(LPTW lptw, HDC hdc, int xpos, int ypos, int offset, int count)
 
 void DoMark (LPTW lptw, POINT pt, POINT end, BOOL mark)
 {
+  HFONT font;
   int xpos, ypos;
   HDC hdc;
   int count;
   int offset;
   offset = lptw->ScreenSize.x * pt.y + pt.x;
   hdc = GetDC (lptw->hWndText);
-  SelectFont (hdc, lptw->hfont);
+  font = SelectFont (hdc, lptw->hfont);
 
   SetTextColor (hdc, GetSysColor (COLOR_HIGHLIGHTTEXT));
   SetBkColor (hdc, GetSysColor (COLOR_HIGHLIGHT));
@@ -706,6 +708,7 @@ void UpdateMark (LPTW lptw, POINT pt)
 
 void TextMakeFont (LPTW lptw)
 {
+  HFONT font;
   LOGFONT lf;
   TEXTMETRIC tm;
   LPSTR p;
@@ -730,7 +733,7 @@ void TextMakeFont (LPTW lptw)
   if (lptw->hfont != 0)DeleteFont (lptw->hfont);
   lptw->hfont = CreateFontIndirect ((LOGFONT FAR *) & lf);
   /* get text size */
-  SelectFont (hdc, lptw->hfont);
+  font = SelectFont (hdc, lptw->hfont);
   GetTextMetrics (hdc, (TEXTMETRIC FAR *) & tm);
   lptw->CharSize.y = tm.tmHeight;
   lptw->CharSize.x = tm.tmAveCharWidth;
@@ -794,7 +797,7 @@ void TextSelectFont (LPTW lptw)
 }
 
 /*
- * replacement stdio routines 
+ * replacement stdio routines
  */
 
 /* TRUE if key hit, FALSE if no key */
@@ -814,11 +817,11 @@ EXPORT int WINAPI TextKBHit (LPTW lptw)
 EXPORT int WINAPI TextGetCh (LPTW lptw)
 {
   int ch;
-  
+
   lptw->bGetCh = TRUE;
-  
+
   TextToCursor (lptw);
-  
+
   if (lptw->bFocus)
     {
       SetCaretPos (lptw->CursorPos.x * lptw->CharSize.x - lptw->ScrollPos.x,
@@ -827,44 +830,44 @@ EXPORT int WINAPI TextGetCh (LPTW lptw)
       ShowCaret (lptw->hWndText);
     }
 
-  /** 
-      Here we must wait for caracters while 
-      taking into account events. 
-      TextMessage cannot be called directly in order not to use 
-      99% of the cpu time doing nothing. 
-      we can use TextMessage with a Sleep or TextMessage2 
-      without a sleep but the second option does not work 
-      properly. 
+  /**
+      Here we must wait for caracters while
+      taking into account events.
+      TextMessage cannot be called directly in order not to use
+      99% of the cpu time doing nothing.
+      we can use TextMessage with a Sleep or TextMessage2
+      without a sleep but the second option does not work
+      properly.
   **/
 
-  do 
+  do
     {
-      if ( (!GetThreadPasteRunning()) && (!WriteInKeyBuf) ) Sleep(1); 
+      if ( (!GetThreadPasteRunning()) && (!WriteInKeyBuf) ) Sleep(1);
       TextMessage();
     } while (!TextKBHit(lptw));
-  
+
   ch = *lptw->KeyBufOut++;
-  
-  
+
+
   /* Interception de Ctrl+C */
-  if (ch == (char)3) 
+  if (ch == (char)3)
     {
       if ( HasAZoneTextSelected(lptw) )
 	{
 	  TextCopyClip(lptw);
 	  SendCTRLandAKey(CTRLE);
 	  return 1;
-	  	
+
 	}
     }
-  
+
   if (lptw->KeyBufOut - lptw->KeyBuf >= (int) lptw->KeyBufSize)   lptw->KeyBufOut = lptw->KeyBuf;	/* wrap around */
 
   if (lptw->bFocus)  HideCaret (lptw->hWndText);
-  
+
   lptw->bGetCh = FALSE;
   return ch;
-  
+
 }
 
 /*** checks if a CtrlC was typed on th keyboard **/
@@ -876,7 +879,7 @@ EXPORT int WINAPI TextGetCh (LPTW lptw)
 int CtrlCHit (LPTW lptw)
 {
   int ch;
-  
+
   if (TextKBHit (lptw))
     {
       ch = *lptw->KeyBufOut++;
@@ -884,7 +887,7 @@ int CtrlCHit (LPTW lptw)
 	lptw->KeyBufOut = lptw->KeyBuf;		/* wrap around */
       if (ch == 3)
 	{
-	
+
 	  if ( HasAZoneTextSelected(lptw) )
 	    {
 	      TextCopyClip(lptw);
@@ -893,8 +896,8 @@ int CtrlCHit (LPTW lptw)
 	    {
 	      SignalCtrC ();
 	    }
-	  
-	  
+
+
 	  return (1);
 	}
     }
@@ -914,7 +917,7 @@ EXPORT int WINAPI TextGetChE (LPTW lptw)
 EXPORT LPSTR WINAPI TextGetS (LPTW lptw, LPSTR str, unsigned int size)
 {
   LPSTR next = str;
-  
+
   while (--size > 0)
     {
       switch (*next = TextGetChE (lptw))
@@ -947,7 +950,7 @@ EXPORT int WINAPI TextPutS (LPTW lptw, LPSTR str)
 }
 
 /****************************************
- * routines added for elvis 
+ * routines added for elvis
  ****************************************/
 EXPORT void WINAPI TextGotoXY (LPTW lptw, int x, int y)
 {
@@ -990,10 +993,10 @@ EXPORT void WINAPI TextClearEOL (LPTW lptw)
 
   SetTextColor(hdc, GetIhmTextColor());
   SetBkColor(hdc, GetIhmTextBackgroundColor());
-	
+
   SelectObject(hdc, (lptw->hfont));
   TextOut(hdc,xpos,ypos,
-	  (LPSTR)(lptw->ScreenBuffer + lptw->CursorPos.y*lptw->ScreenSize.x + 
+	  (LPSTR)(lptw->ScreenBuffer + lptw->CursorPos.y*lptw->ScreenSize.x +
 		  lptw->CursorPos.x), lptw->ScreenSize.x-lptw->CursorPos.x);
   (void)ReleaseDC(lptw->hWndText,hdc);
 }
@@ -1086,25 +1089,26 @@ EXPORT void WINAPI TextAttr (LPTW lptw, BYTE attr)
 void HelpOn(LPTW lptw)
 /* Affiche l'aide concernant la zone de texte selectionnée */
 {
+  HFONT font;
   HDC hdc;
   HGLOBAL hGMem;
-	
+
   TEXTMETRIC tm;
   UINT type;
   LPSTR lpMem; /* Pointeur sur la chaine du clipboard */
   char *MessagePaste=NULL;
   char Command[MAX_PATH];
-		
+
   strcpy(Command,"");
-	
+
   /* Copie dans le presse papier */
   /* La zone sélectionnée */
   TextCopyClip (lptw);
-		
+
   /*Récupere ce qu'il y a dans le presse papier*/
-	
+
   hdc = GetDC (lptw->hWndText);
-  SelectFont (hdc, lptw->hfont);
+  font = SelectFont (hdc, lptw->hfont);
   GetTextMetrics (hdc, (TEXTMETRIC *) & tm);
   if (tm.tmCharSet == OEM_CHARSET) type = CF_OEMTEXT;
   else type = CF_TEXT;
@@ -1116,17 +1120,17 @@ void HelpOn(LPTW lptw)
     {
       int i=0;
       int l=0;
-		
+
       lpMem= GlobalLock (hGMem);
       l=strlen(lpMem);
       MessagePaste=(char*)MALLOC( (l+1)*sizeof(char));
       strcpy(MessagePaste,lpMem);
       MessagePaste[l]='\0';
       GlobalUnlock (hGMem);
-		
+
       /* On enleve les prompts */
       /*CleanPromptFromText(MessagePaste);*/
-		
+
       /* On enleve  : et retour chariot */
       l=strlen(MessagePaste);
       for (i=0;i<l;i++)
@@ -1134,14 +1138,14 @@ void HelpOn(LPTW lptw)
 	  if (MessagePaste[i]==':') MessagePaste[i]=' ';
 	  if (MessagePaste[i]=='\n') MessagePaste[i]=' ';
 	  if (MessagePaste[i]=='\r') MessagePaste[i]=' ';
-	}	
+	}
 
     }
   CloseClipboard ();
-	
+
   if (MessagePaste)
     {
-		
+
       int minlen=strlen("help \"\"");
 
       if ( strlen(MessagePaste)+minlen > MAX_PATH)
@@ -1154,11 +1158,11 @@ void HelpOn(LPTW lptw)
 	{
 	  wsprintf(Command,"help \"%s\"",MessagePaste);
 	}
-		
+
       if (strcmp (Command,"help \"\"")!=0 ) StoreCommand1 (Command,0);
       FREE(MessagePaste);
     }
-	
+
 }
 
 /* A faire ulterieurement */
@@ -1171,9 +1175,9 @@ void OnRightClickMenu(LPTW lptw)
 /* Cree le menu contextuel */
 {
   /* Modification Allan CORNET */
-  if (lptw->hPopMenu) DestroyMenu(lptw->hPopMenu);    	
+  if (lptw->hPopMenu) DestroyMenu(lptw->hPopMenu);
   lptw->hPopMenu = CreatePopupMenu ();
-  
+
   switch (lptw->lpmw->CodeLanguage)
     {
     case 1: /* French */
@@ -1208,29 +1212,30 @@ void OnRightClickMenu(LPTW lptw)
       }
       break;
     }
-  SendMessage (lptw->hWndText, WM_LBUTTONUP,0, 0);  
- 	
+  SendMessage (lptw->hWndText, WM_LBUTTONUP,0, 0);
+
 }
 
 void EvaluateSelection(LPTW lptw)
 {
+  HFONT font;
   HDC hdc;
   HGLOBAL hGMem;
-	
+
   TEXTMETRIC tm;
   UINT type;
   LPSTR lpMem; /* Pointeur sur la chaine du clipboard */
   char *MessagePaste=NULL;
-	
-	
+
+
   /* Copie dans le presse papier */
   /* La zone sélectionnée */
   TextCopyClip (lptw);
-		
+
   /*Récupere ce qu'il y a dans le presse papier*/
-	
+
   hdc = GetDC (lptw->hWndText);
-  SelectFont (hdc, lptw->hfont);
+  font = SelectFont (hdc, lptw->hfont);
   GetTextMetrics (hdc, (TEXTMETRIC *) & tm);
   if (tm.tmCharSet == OEM_CHARSET) type = CF_OEMTEXT;
   else type = CF_TEXT;
@@ -1241,7 +1246,7 @@ void EvaluateSelection(LPTW lptw)
   if (hGMem)
     {
       int l=0;
-		
+
       lpMem= GlobalLock (hGMem);
       l=strlen(lpMem);
       MessagePaste=(char*)MALLOC(l*sizeof(char));
@@ -1250,34 +1255,33 @@ void EvaluateSelection(LPTW lptw)
     }
   CloseClipboard ();
   strcat(MessagePaste,"\n");
-  write_scilab_synchro(MessagePaste);	
-	
+  write_scilab_synchro(MessagePaste);
+
 }
 
 void OpenSelection(LPTW lptw)
 /* Ouvre un fichier nommé par la zone de texte selectionnée */
 {
+  HFONT font;
   HDC hdc;
   HGLOBAL hGMem;
-	
+
   TEXTMETRIC tm;
   UINT type;
   LPSTR lpMem; /* Pointeur sur la chaine du clipboard */
   char *MessagePaste=NULL;
   char FileName[MAX_PATH];
-  char FileNameSCE[MAX_PATH];	
-  char FileNameSCI[MAX_PATH];	
+  char FileNameSCE[MAX_PATH];
+  char FileNameSCI[MAX_PATH];
   char Command[MAX_PATH];
-	
-	
+
   /* Copie dans le presse papier */
   /* La zone sélectionnée */
   TextCopyClip (lptw);
-		
+
   /*Récupere ce qu'il y a dans le presse papier*/
-	
   hdc = GetDC (lptw->hWndText);
-  SelectFont (hdc, lptw->hfont);
+  font = SelectFont (hdc, lptw->hfont);
   GetTextMetrics (hdc, (TEXTMETRIC *) & tm);
   if (tm.tmCharSet == OEM_CHARSET) type = CF_OEMTEXT;
   else type = CF_TEXT;
@@ -1289,47 +1293,38 @@ void OpenSelection(LPTW lptw)
     {
       int i=0;
       int l=0;
-		
       lpMem= GlobalLock (hGMem);
       l=strlen(lpMem);
       MessagePaste=(char*)MALLOC(l*sizeof(char));
       strcpy(MessagePaste,lpMem);
       GlobalUnlock (hGMem);
-		
-
-		
-		
       /* On enleve et retour chariot */
       l=strlen(MessagePaste);
       for (i=0;i<l;i++)
 	{
 	  if (MessagePaste[i]=='\n') MessagePaste[i]='\0';
 	  if (MessagePaste[i]=='\r') MessagePaste[i]='\0';
-	}	
+	}
     }
   CloseClipboard ();
-	
-  strcpy(FileName,MessagePaste);	
-	
+
+  strcpy(FileName,MessagePaste);
   strcpy(FileNameSCI,MessagePaste);
   strcat(FileNameSCI,".sci");
-	
   strcpy(FileNameSCE,MessagePaste);
   strcat(FileNameSCE,".sce");
-	
   //MessageBox(NULL,FileName,FileName,MB_OK);
-	
   if ( IsAFile(FileNameSCI) )
     {
       char Fichier[MAX_PATH];
       GetShortPathName(FileNameSCI,Fichier,MAX_PATH);
       ReplaceSlash(FileNameSCI,Fichier);
       wsprintf(Command,"scipad('%s')",FileNameSCI);
-		
+
       StoreCommand1 (Command, 0);
-      return ;			
+      return ;
     }
-	
+
   if ( IsAFile(FileNameSCE) )
     {
       char Fichier[MAX_PATH];
@@ -1337,9 +1332,9 @@ void OpenSelection(LPTW lptw)
       ReplaceSlash(FileNameSCE,Fichier);
       wsprintf(Command,"scipad('%s')",FileNameSCE);
       StoreCommand1 (Command, 0);
-      return ;			
+      return ;
     }
-	
+
   if ( IsAFile(FileName) )
     {
       char Fichier[MAX_PATH];
@@ -1348,19 +1343,19 @@ void OpenSelection(LPTW lptw)
       //MessageBox(NULL,FileName,Fichier,MB_OK);
       wsprintf(Command,"scipad('%s')",FileName);
       StoreCommand1 (Command, 0);
-      return ;			
+      return ;
     }
   else
     {
       /*cree un fichier avec l'extension SCI */
       char Message[MAX_PATH];
-		
+
       wsprintf(Message,MSG_SCIMSG81,FileNameSCI);
       if ( MessageBox(lptw->hWndText,Message,MSG_SCIMSG82,MB_YESNO|MB_ICONWARNING)== IDYES )
 	{
 	  FILE *fp;
 	  char Fichier[MAX_PATH];
-			
+
 	  fp=fopen(FileNameSCI,"wt");
 	  if ( fp )
 	    {
@@ -1368,28 +1363,25 @@ void OpenSelection(LPTW lptw)
 	      GetShortPathName(FileNameSCI,Fichier,MAX_PATH);
 	      ReplaceSlash(FileNameSCI,Fichier);
 	      wsprintf(Command,"scipad('%s')",FileNameSCI);
-	      StoreCommand1 (Command, 0);			
+	      StoreCommand1 (Command, 0);
 	    }
 	  else
 	    {
-	      sciprint(MSG_ERROR57);	
+	      sciprint(MSG_ERROR57);
 	      SendCTRLandAKey(CTRLL);
 	    }
-			
 	}
     }
-	
-	
 }
 
 BOOL HasAZoneTextSelected(LPTW lptw)
 {
   BOOL ValRetour=FALSE;
-	
+
   if  ( (lptw->ScreenSize.x * lptw->MarkBegin.y + lptw->MarkBegin.x) -
-	(lptw->ScreenSize.x * lptw->MarkEnd.y + lptw->MarkEnd.x) != 0) 
+	(lptw->ScreenSize.x * lptw->MarkEnd.y + lptw->MarkEnd.x) != 0)
     {ValRetour=TRUE;}
-	
+
   return ValRetour;
 }
 
@@ -1404,7 +1396,7 @@ int ClearScreenConsole _PARAMS((char *fname, unsigned long fname_len))
 	}
       else
 	{
-	  system("cls");	
+	  system("cls");
 	}
     }
   else /* on remonte le curseur en effacant du nombre de lignes indiqué */
@@ -1413,17 +1405,17 @@ int ClearScreenConsole _PARAMS((char *fname, unsigned long fname_len))
 	{
 	  static int l1, m1, n1;
 	  int NbrLineToRemove=0;
-					
+
 	  CheckRhs(1,1);
 	  CheckLhs(1,1);
 	  GetRhsVar(1,"i",&m1,&n1,&l1);
 	  NbrLineToRemove=*istk(l1)+2;
 	  LhsVar(1)=0;
-	
+
 	  if (NbrLineToRemove>0)
 	    {
 	      ClearLinesScreenConsole(NbrLineToRemove);
-	    }	
+	    }
 	  else
 	    {
 	      sciprint(MSG_ERROR58,NbrLineToRemove);
@@ -1434,7 +1426,7 @@ int ClearScreenConsole _PARAMS((char *fname, unsigned long fname_len))
 	  sciprint(MSG_WARNING29);
 	}
     }
-  return 0;	
+  return 0;
 }
 
 void ClearLinesScreenConsole(int NbrOfLines)
@@ -1481,10 +1473,10 @@ void ClearCommandWindow(LPTW lptw,BOOL Clearfirstline)
     }
   if (Clearfirstline) SendCTRLandAKey(CTRLU); /*On efface la ligne courante */
   InitScreenBuffer(lptw);
-	
+
   /* Initialisation su buffer Ecran */
   _fmemset (lptw->ScreenBuffer, ' ', lptw->ScreenSize.x * lptw->ScreenSize.y);
-	
+
   /* Repositionnement de la ligne de commande */
   TextGotoXY (lptw, 0, 0);
   /* Remise à zero des scrollbars */
@@ -1500,7 +1492,7 @@ void ClearCommandWindow(LPTW lptw,BOOL Clearfirstline)
 void InitScreenBuffer(LPTW lptw)
 {
   HGLOBAL hglobal;
-	
+
   /* Destruction du Screenbuffer */
   hglobal = GlobalHandle (lptw->ScreenBuffer);
   if (hglobal)
@@ -1508,22 +1500,22 @@ void InitScreenBuffer(LPTW lptw)
       GlobalUnlock (hglobal);
       GlobalFree (hglobal);
     }
-   	
+
   hglobal = GlobalHandle (lptw->AttrBuffer);
   if (hglobal)
     {
       GlobalUnlock (hglobal);
       GlobalFree (hglobal);
     }
-	
+
   /* Réinitialisation des dimensions */
   /*lptw->ScreenSize.x = ScrollSize.x; / * 80 par défaut*/
   /*lptw->ScreenSize.y = ScrollSize.y; / * 360 par défaut*/
-	
+
   lptw->ScrollMax.y = max (0, lptw->CharSize.y * lptw->ScreenSize.y - lptw->ClientSize.y);
   lptw->ScrollPos.y = min (lptw->ScrollPos.y, lptw->ScrollMax.y);
 
-  /* Allocation Memoire ScreenBuffer */	
+  /* Allocation Memoire ScreenBuffer */
   hglobal = GlobalAlloc (GHND, lptw->ScreenSize.x * lptw->ScreenSize.y);
 
   lptw->ScreenBuffer = (BYTE FAR *) GlobalLock (hglobal);
@@ -1533,7 +1525,7 @@ void InitScreenBuffer(LPTW lptw)
       exit(1);
     }
   _fmemset (lptw->ScreenBuffer, ' ', lptw->ScreenSize.x * lptw->ScreenSize.y);
-		
+
   hglobal = GlobalAlloc (GHND, lptw->ScreenSize.x * lptw->ScreenSize.y);
   lptw->AttrBuffer = (BYTE FAR *) GlobalLock (hglobal);
   if (lptw->AttrBuffer == (BYTE FAR *) NULL)
@@ -1542,7 +1534,7 @@ void InitScreenBuffer(LPTW lptw)
       exit(1);
     }
   _fmemset (lptw->AttrBuffer, NOTEXT, lptw->ScreenSize.x * lptw->ScreenSize.y);
-   	
+
   SetScrollRange (lptw->hWndText, SB_VERT, 0, lptw->ScrollMax.y, FALSE);
   SetScrollPos (lptw->hWndText, SB_VERT, lptw->ScrollPos.y, TRUE);
   UpdateWindow (lptw->hWndText);
@@ -1551,7 +1543,7 @@ void InitScreenBuffer(LPTW lptw)
 void ForceToActiveWindowParent(void)
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   while (GetForegroundWindow()!= lptw->hWndParent)
     {
       SetForegroundWindow(lptw->hWndParent);
@@ -1570,22 +1562,22 @@ void ForceToActiveWindowParent(void)
 void CleanPromptFromText(char *Text)
 {
   char *CleanText=NULL;
-	
+
   char prompt[6];
 
   int LenText=0;
   int i=0;
-	
+
   LenText=strlen(Text)+1;
   CleanText=(char*)MALLOC(LenText*sizeof(char));
   strcpy(CleanText,Text);
-	
+
   strcpy(prompt,"-->");
   ReplacePrompt(CleanText,prompt);
-	
+
   strcpy(prompt,">>");
   ReplacePrompt(CleanText,prompt);
-	
+
 
   for (i=1;i<127;i++)
     {
@@ -1594,9 +1586,9 @@ void CleanPromptFromText(char *Text)
       ReplacePrompt(CleanText,TmpPrompt);
       strcpy(TmpPrompt," ");
     }
-	
+
   strcpy(Text,CleanText);
-	
+
   FREE(CleanText);
 }
 
@@ -1608,15 +1600,15 @@ int ReplacePrompt(char *Text,char *prompt)
   int l=0;
   char *TextTMP=NULL;
   char *LocalPrompt=NULL;
-	
+
   char *OccurenceDebutPrompt=NULL;
-	
+
   LocalPrompt=(char*)MALLOC((strlen(prompt)+1)*sizeof(char));
   TextTMP=(char*)MALLOC((strlen(Text)+1)*sizeof(char));
-	
+
   strcpy(TextTMP,Text);
   strcpy(LocalPrompt,prompt);
-	
+
   l=strlen(LocalPrompt);
 
   while ((OccurenceDebutPrompt = strstr(TextTMP,LocalPrompt) ))
@@ -1624,44 +1616,44 @@ int ReplacePrompt(char *Text,char *prompt)
       int j=0;
       if (OccurenceDebutPrompt)
 	{
-	  for(j=0;j< (signed)(  strlen(OccurenceDebutPrompt)- strlen(LocalPrompt) );j++)		
+	  for(j=0;j< (signed)(  strlen(OccurenceDebutPrompt)- strlen(LocalPrompt) );j++)
 	    {
 	      OccurenceDebutPrompt[j]=OccurenceDebutPrompt[j+strlen(LocalPrompt)];
 	    }
 	  OccurenceDebutPrompt[j]='\0';
-	  Retour=TRUE;	
-	}	
+	  Retour=TRUE;
+	}
 
     }
-	
-  strcpy(Text,TextTMP);		
-	
+
+  strcpy(Text,TextTMP);
+
   FREE(TextTMP);
   FREE(LocalPrompt);
   return Retour;
-	
+
 }
 
 void HomeFunction _PARAMS((char *fname, unsigned long fname_len))
 {
   LPTW lptw=GetTextWinScilab();
-	
+
   if ( IsWindowInterface() )
     {
       int nYinc = 0;
       int cy= 0;
-  	  		
+
       cy = lptw->CursorPos.y * lptw->CharSize.y;
       nYinc =  cy  - lptw->ScrollPos.y;
-		
+
       lptw->ScrollPos.y += nYinc;
       ScrollWindow (lptw->hWndText, 0, -nYinc, NULL, NULL);
-      	      		
-      UpdateWindow (lptw->hWndText);	
+
+      UpdateWindow (lptw->hWndText);
       //InvalidateRect (lptw->hWndText, NULL, TRUE);
-      		
+
     }
-  else sciprint(MSG_WARNING31); 
+  else sciprint(MSG_WARNING31);
 }
 
 /* Redimensionnement dynamique du Screenbuffer */
@@ -1670,9 +1662,9 @@ void ResizeScreenBuffer(LPTW lptw)
 {
   /* Valeur pour compatibilité avec W9x */
 #define ScreenBufferSizeMaxY 25200
-	
-	
-  /* Limitation de la taille du buffer d'ecran */	
+
+
+  /* Limitation de la taille du buffer d'ecran */
   if (lptw->ScreenSize.y < ScreenBufferSizeMaxY )
     {
       /* On agrandit le buffer écran */
@@ -1684,28 +1676,28 @@ void ResizeScreenBuffer(LPTW lptw)
       ReorganizeScreenBuffer(lptw);
 
     }
-	
+
   /* Mise à jour Scrollbar*/
   SetScrollRange (lptw->hWndText, SB_VERT, 0, lptw->ScrollMax.y, FALSE);
-	
+
   SetScrollPos (lptw->hWndText, SB_VERT, lptw->ScrollPos.y, TRUE);
 
   SetScrollPos (lptw->hWndText, SB_HORZ, lptw->ScrollPos.x, TRUE);
 
 
-	
+
 }
 
 void ReAllocScreenBuffer(LPTW lptw)
 {
 #define AddLines 360 /* Ajout de l'equivalent d'une page initiale */
-	
+
   HGLOBAL hglobal;
   int NombredeCaracteres=0;
   BYTE *CopyOfScreenBuffer=NULL;
   BYTE *CopyOfAttribBuffer=NULL;
   int NewScreenSizeY=0;
-		
+
   /* Nombre de caracteres réellement utilisé */
   NombredeCaracteres=lptw->CursorPos.y * lptw->ScreenSize.x + lptw->CursorPos.x;
   CopyOfScreenBuffer=(BYTE *)MALLOC( (NombredeCaracteres+1)* sizeof(char));
@@ -1715,20 +1707,20 @@ void ReAllocScreenBuffer(LPTW lptw)
       return;
     }
   /* Copie des caracteres dans un buffer intermédiaire */
-  strncpy(CopyOfScreenBuffer,(LPSTR)lptw->ScreenBuffer,NombredeCaracteres);
-	
+  strncpy((char *) CopyOfScreenBuffer,(LPSTR)lptw->ScreenBuffer,NombredeCaracteres);
+
 
   /* Allocation du nouveau buffer */
   NewScreenSizeY=lptw->ScreenSize.y+AddLines;
-	
-	
+
+
   hglobal = GlobalHandle (lptw->ScreenBuffer);
   if (hglobal)
     {
       GlobalUnlock (hglobal);
       GlobalFree (hglobal);
     }
-		
+
   hglobal = GlobalAlloc (GHND, lptw->ScreenSize.x * NewScreenSizeY);
 
   lptw->ScreenBuffer = (BYTE FAR *) GlobalLock (hglobal);
@@ -1743,15 +1735,15 @@ void ReAllocScreenBuffer(LPTW lptw)
   memcpy(lptw->ScreenBuffer,CopyOfScreenBuffer,NombredeCaracteres);
   /* Libération du buffer intermédiaire */
   FREE(CopyOfScreenBuffer);
-	
-  /* Idem à ci-dessus pour le buffer des couleurs des caracteres */		
+
+  /* Idem à ci-dessus pour le buffer des couleurs des caracteres */
   CopyOfAttribBuffer=(BYTE *)MALLOC( (NombredeCaracteres+1)* sizeof(char));
   if (CopyOfAttribBuffer == NULL)
     {
       MessageBox ((HWND) NULL, szNoMemory, (LPSTR) NULL, MB_ICONHAND | MB_SYSTEMMODAL);
       exit(1);
     }
-  strncpy(CopyOfAttribBuffer,(LPSTR)lptw->AttrBuffer,NombredeCaracteres);
+  strncpy((char *) CopyOfAttribBuffer,(LPSTR)lptw->AttrBuffer,NombredeCaracteres);
   hglobal = GlobalHandle (lptw->AttrBuffer);
   if (hglobal)
     {
@@ -1769,10 +1761,10 @@ void ReAllocScreenBuffer(LPTW lptw)
   _fmemset (lptw->AttrBuffer, NOTEXT, lptw->ScreenSize.x * NewScreenSizeY);
   memcpy(lptw->AttrBuffer,CopyOfAttribBuffer,NombredeCaracteres);
   FREE(CopyOfAttribBuffer);
-	
+
   /* Nouveau Max. de la scrollbar verticale */
   lptw->ScrollMax.y=lptw->ScrollMax.y+(lptw->CharSize.y*AddLines);
-	
+
   lptw->ScreenSize.y=NewScreenSizeY;
 }
 
@@ -1781,31 +1773,31 @@ void ReorganizeScreenBuffer(LPTW lptw)
 #define RemoveLines 120
   int DecalageY=0;
   int NombredeCaracteres=0;
-	
+
   BYTE *CopyOfScreenBuffer=NULL;
   BYTE *CopyOfAttribBuffer=NULL;
-      	
-     	      			
+
+
   NombredeCaracteres=lptw->CursorPos.y * lptw->ScreenSize.x + lptw->CursorPos.x;
-     	
+
   DecalageY=lptw->ScreenSize.x*RemoveLines;
 
-      	
+
   CopyOfScreenBuffer=(BYTE *)MALLOC( (NombredeCaracteres+1)* sizeof(char));
-			
-  strncpy(CopyOfScreenBuffer,(LPSTR)(lptw->ScreenBuffer+DecalageY),NombredeCaracteres-DecalageY);
+
+  strncpy((LPSTR) CopyOfScreenBuffer,(LPSTR)(lptw->ScreenBuffer+DecalageY),NombredeCaracteres-DecalageY);
   _fmemset (lptw->ScreenBuffer, ' ', lptw->ScreenSize.x * lptw->ScreenSize.y);
-  strncpy((LPSTR)lptw->ScreenBuffer,CopyOfScreenBuffer,NombredeCaracteres-DecalageY);
+  strncpy((LPSTR)lptw->ScreenBuffer, (LPSTR) CopyOfScreenBuffer,NombredeCaracteres-DecalageY);
   FREE(CopyOfScreenBuffer);
-      			
-      			
+
+
   CopyOfAttribBuffer=(BYTE*)MALLOC( (NombredeCaracteres+1)* sizeof(char));
-  strncpy(CopyOfAttribBuffer,(LPSTR)(lptw->AttrBuffer+DecalageY),NombredeCaracteres-DecalageY);
+  strncpy((LPSTR) CopyOfAttribBuffer,(LPSTR)(lptw->AttrBuffer+DecalageY),NombredeCaracteres-DecalageY);
   _fmemset (lptw->AttrBuffer, NOTEXT, lptw->ScreenSize.x * lptw->ScreenSize.y);
-  strncpy((LPSTR)lptw->AttrBuffer,CopyOfAttribBuffer,NombredeCaracteres-DecalageY);
+  strncpy((LPSTR)lptw->AttrBuffer,(LPSTR) CopyOfAttribBuffer,NombredeCaracteres-DecalageY);
   FREE(CopyOfAttribBuffer);
-      	
-      	
+
+
   lptw->CursorPos.y=lptw->CursorPos.y-RemoveLines;
   lptw->ScrollPos.y=lptw->ScrollPos.y-(RemoveLines*lptw->CharSize.y);
 }
@@ -1819,7 +1811,7 @@ void ExitWindow(void)
   if ( (get_is_reading()==FALSE) || (GetThreadPasteRunning()) )
     {
       if (GetThreadPasteRunning())SuspendThread(GetHandleThreadPaste());
-    
+
       switch (lptw->lpmw->CodeLanguage)
 	{
     	case 1:
@@ -1830,8 +1822,8 @@ void ExitWindow(void)
 	  strcpy(Message,MSG_SCIMSG85);
 	  strcpy(Title,MSG_SCIMSG86);
 	  break;
-	}   
-    
+	}
+
       if (MessageBox(lptw->hWndParent,Message,Title,MB_SYSTEMMODAL|MB_YESNO|MB_ICONWARNING)==IDYES)
 	{
 	  /* Stop la thread Coller si en cours*/
@@ -1875,7 +1867,7 @@ void ExitWindow(void)
 	      strcpy(Message,MSG_SCIMSG85);
 	      strcpy(Title,MSG_SCIMSG86);
 	      break;
-	    }   
+	    }
 
 	  if (MessageBox(lptw->hWndParent,Message,Title,MB_SYSTEMMODAL|MB_YESNO|MB_ICONWARNING)==IDYES)
 	    {
@@ -1894,11 +1886,11 @@ void write_scilab_synchro(char *line)
 /* une ligne c a d sans retour chariot ou un seul */
 {
   DWORD IdThreadWrite;
-		
+
   InitializeCriticalSection(&Sync);
   hThreadWrite=CreateThread(NULL,0,(LPTHREAD_START_ROUTINE)WriteTextThread,line,0,(LPDWORD)&IdThreadWrite);
   CloseHandle(hThreadWrite);
-	
+
 }
 
 DWORD WINAPI WriteTextThread(LPVOID lpParam)
@@ -1908,12 +1900,12 @@ DWORD WINAPI WriteTextThread(LPVOID lpParam)
   LPTW lptw=GetTextWinScilab();
 
   line=(char *)lpParam;
-	
+
   EnterCriticalSection(&Sync);
   while ( C2F (ismenu) () == 1 ) {Sleep(TEMPOTOUCHE);}
   /* Il n'y a plus rien dans la queue des commandes */
   while ( lptw->bGetCh == FALSE ) {Sleep(TEMPOTOUCHE);}
-		
+
   /* Nous sommes au prompt */
   write_scilab(line);
   LeaveCriticalSection(&Sync);
@@ -1923,7 +1915,7 @@ DWORD WINAPI WriteTextThread(LPVOID lpParam)
 
 int ShowWindowFunction _PARAMS((char *fname,unsigned long fname_len))
 {
-  static int l1, m1, n1;	
+  static int l1, m1, n1;
   if (IsWindowInterface())
     {
       if (Rhs == 0)
@@ -1946,15 +1938,15 @@ int ShowWindowFunction _PARAMS((char *fname,unsigned long fname_len))
 		{
 		  ShowWindow(lptw->hWndParent,SW_RESTORE);
 		  ConsoleIsMinimized=FALSE;
-				
-	
+
+
 		}
 	      else
 		{
 		  ShowWindow(lptw->hWndParent,SW_MINIMIZE);
 		  ConsoleIsMinimized=TRUE;
-		} 
-			
+		}
+
 
 	    }
 	  else if (ScilabGC != (struct BCG *) 0)
@@ -1968,12 +1960,12 @@ int ShowWindowFunction _PARAMS((char *fname,unsigned long fname_len))
 		  ShowWindow(ScilabGC->hWndParent,SW_MINIMIZE);
 		  ForceToActiveWindowParent();
 		}
-			
-			
+
+
 	    }
-  		
+
  	}
-    }		
+    }
   else
     {
       sciprint(MSG_WARNING29);
@@ -1981,7 +1973,7 @@ int ShowWindowFunction _PARAMS((char *fname,unsigned long fname_len))
   return 0;
 }
 
-void InvalidateCursor( void ) 
+void InvalidateCursor( void )
 {
   POINT pt; // Screen coordinates!
   GetCursorPos( &pt );
@@ -2004,13 +1996,13 @@ void SelectAll(LPTW lptw,BOOL DoAMark)
 
   SendMessage (lptw->hWndText, WM_HSCROLL,SB_LEFT, (LPARAM) 0);
   SendMessage (lptw->hWndText, WM_VSCROLL, SB_TOP, (LPARAM) 0);
-		  
+
 
   if (DoAMark)
     {
       DoMark (lptw, lptw->MarkBegin,lptw->MarkEnd, TRUE);
-	
-	
+
+
       if ((lptw->ScreenSize.x * lptw->MarkBegin.y + lptw->MarkBegin.x) >
 	  (lptw->ScreenSize.x * lptw->MarkEnd.y + lptw->MarkEnd.x))
 	{
@@ -2032,7 +2024,7 @@ void SelectAll(LPTW lptw,BOOL DoAMark)
       EnableMenuItem(lptw->hPopMenu,M_OPENSELECTION,MF_ENABLED);
       EnableMenuItem(lptw->hPopMenu,M_EVALSELECTION,MF_ENABLED);
       /* EnableMenuItem(lptw->hPopMenu,M_CUT,MF_ENABLED); */
-	    	
+
     }
 
 }
@@ -2052,7 +2044,7 @@ void UnSelect(LPTW lptw)
       EnableMenuItem(lptw->hPopMenu,M_OPENSELECTION,MF_GRAYED);
       EnableMenuItem(lptw->hPopMenu,M_EVALSELECTION,MF_GRAYED);
       /* EnableMenuItem(lptw->hPopMenu,M_CUT,MF_ENABLED); */
-	    	
+
     }
 }
 
@@ -2063,7 +2055,7 @@ void UnSelect(LPTW lptw)
 BOOL WriteIntoScilab(LPTW lptw,char *StringCommand)
 {
   BOOL retour=FALSE;
-	
+
   if  (( ( C2F (ismenu) () == 1 ) || ( lptw->bGetCh == FALSE ) ) && (!get_is_reading()) )
     {
       StoreCommand(StringCommand);
@@ -2072,7 +2064,7 @@ BOOL WriteIntoScilab(LPTW lptw,char *StringCommand)
     {
       int lg=0;
       char *CommandLine=NULL;
-		
+
       lg=strlen(StringCommand)+1+1;
       CommandLine=(char*)MALLOC( (lg)*sizeof(char) );
 
@@ -2099,16 +2091,16 @@ void WriteIntoKeyBuffer(LPTW lptw,char *StringCommand)
     {
       long count;
       count = lptw->KeyBufIn - lptw->KeyBufOut;
-			
+
       if (count < 0) count = count+lptw->KeyBufSize;
-      if (count < (long) (lptw->KeyBufSize-1)) 
+      if (count < (long) (lptw->KeyBufSize-1))
 	{
 	  if (StringCommand[i] == '\t') *lptw->KeyBufIn++ = ' ';
 	  else *lptw->KeyBufIn++ = StringCommand[i];
 	  if (lptw->KeyBufIn - lptw->KeyBuf >= (signed)lptw->KeyBufSize)
 	    lptw->KeyBufIn = lptw->KeyBuf;	/* wrap around */
 	}
-      i++;	
+      i++;
     }
   WriteInKeyBuf=FALSE;
 }
@@ -2132,7 +2124,7 @@ void EnableNMenus(LPTW lptw,int numbermenus)
     {
       EnableMenuItem (lptw->lpmw->hMenu, i, MF_ENABLED| MF_BYPOSITION);
     }
-  DrawMenuBar(lptw->hWndParent); 	
+  DrawMenuBar(lptw->hWndParent);
 }
 
 void EnableMenus(LPTW lptw)
@@ -2150,7 +2142,7 @@ static void DisableMenus(LPTW lptw)
     {
       EnableMenuItem (lptw->lpmw->hMenu, i, MF_GRAYED| MF_BYPOSITION);
     }
-  DrawMenuBar(lptw->hWndParent); 
+  DrawMenuBar(lptw->hWndParent);
 }
 
 int GetCurrentLanguage(void)
@@ -2168,7 +2160,6 @@ int GetCurrentLanguage(void)
       int SCILanguague=GetLanguageCodeInScilabDotStar();
       ReturnLanguage=SCILanguague;
     }
-	
+
   return ReturnLanguage;
 }
-

@@ -4,7 +4,7 @@
 #include "Messages.h"
 #include "Warnings.h"
 #include "Errors.h"
-#include "../stack-c.h" 
+#include "../stack-c.h"
 #include "../os_specific/win_mem_alloc.h" /* MALLOC */
 
 extern HINSTANCE hdllInstance;
@@ -12,14 +12,14 @@ extern TW textwin;
 extern GW graphwin;
 extern void SetGHdc(HDC lhdc, int width, int height);
 extern void sci_pixmapclear(HDC hdc_c, struct BCG *ScilabGC );
-extern void sci_pixmapclear_rect(HDC hdc_c, struct BCG *ScilabGC,int w,int h); 
+extern void sci_pixmapclear_rect(HDC hdc_c, struct BCG *ScilabGC,int w,int h);
 extern void sci_pixmap_resize(struct BCG * ScilabGC, int x, int y) ;
 extern void   set_no_delete_win_mode() ;
 extern void DebugGW (char *fmt,...);
 extern void DebugGW1 (char *fmt,...);
 extern int check_pointer_win(int *x1,int *y1,int *win);
 extern void delete_sgwin_entities(int win_num,int v_flag);
-extern int C2F(cluni0) (char *name, char *nams, integer *ln, long int name_len,long int nams_len);  
+extern int C2F(cluni0) (char *name, char *nams, integer *ln, long int name_len,long int nams_len);
 extern Scig_deletegwin_handler set_scig_deletegwin_handler (Scig_deletegwin_handler f);
 extern EXPORT LRESULT CALLBACK WndGraphProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
 extern EXPORT LRESULT CALLBACK WndParentGraphProc (HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);
@@ -27,14 +27,14 @@ extern void ExportBMP(struct BCG *ScilabGC,char *pszflname);
 extern void Setscig_buzyState(BOOL state);
 extern int sci_exists_winid(int Num);
 
-/* if thid flag is set to one then a pixmap is used 
+/* if thid flag is set to one then a pixmap is used
  * when painting for windows with CurPixmapStatus==0.
- */ 
+ */
 static int emulate_backing_store = 1; /* to use  ScilabPaintWithBitmap*/
 
 static void ScilabPaintWithBitmap(HWND hwnd,HDC hdc , struct BCG *ScilabGC);
 static void sci_extra_margin(HDC hdc_c , struct BCG *ScilabGC);
-static void ScilabNoPaint (HWND hwnd, struct BCG *ScilabGC);
+/* static void ScilabNoPaint (HWND hwnd, struct BCG *ScilabGC); */
 
 int C2F (deletewin) (integer * number)
 {
@@ -42,28 +42,28 @@ int C2F (deletewin) (integer * number)
   if (sci_exists_winid(num) != TRUE ) return 0;
   /* destroying recorded graphic commands */
   scig_erase (num);
-  if (version_flag()==0) 
+  if (version_flag()==0)
     {
-      DeleteObjs(num); 
+      DeleteObjs(num);
       v_flag = 0;
     }
   /* delete the windows and resources */
   scig_deletegwin_handler (num);
-  /* destroy ScilabXgc (set to NULL) if it is the last window in the list 
+  /* destroy ScilabXgc (set to NULL) if it is the last window in the list
    * or reset ScilabXgc to the next one.
    */
   DeleteSGWin (num);
-  /* That's why we can not use version_flag below because this function uses 
-   * ScilabXgc->graphicsversion that could have been possibly previously 
-   * deleted 
-   * So, we use another flag named v_flag 
+  /* That's why we can not use version_flag below because this function uses
+   * ScilabXgc->graphicsversion that could have been possibly previously
+   * deleted
+   * So, we use another flag named v_flag
    */
   delete_sgwin_entities(num,v_flag);
   return (0);
 }
 
 /****************************************************
- * Debug Function 
+ * Debug Function
  ****************************************************/
 
 extern void DebugGW (char *fmt,...)
@@ -93,12 +93,12 @@ extern void DebugGW1 (char *fmt,...)
 }
 /*-----------------------------------------------------------------------------------*/
 /**SciViewportMove
- *@description: used to move the panner and the viewport interactively 
+ *@description: used to move the panner and the viewport interactively
  *              through scilab command.
  *
- *@input: struct BCG *ScilabGC : structure associated to a Scilab 
+ *@input: struct BCG *ScilabGC : structure associated to a Scilab
 Graphic window
- *        int x,y : the x,y point of the graphic window to be moved at 
+ *        int x,y : the x,y point of the graphic window to be moved at
  *        the up-left position of the viewport
  *
  *@output: NONE
@@ -130,9 +130,9 @@ void SciViewportMove (struct BCG *ScilabGC,int x, int y)
 /**SciViewportGet
  *@description: used to get panner position through scilab command.
  *
- *@input: struct BCG *ScilabGC : structure associated to a Scilab 
+ *@input: struct BCG *ScilabGC : structure associated to a Scilab
 Graphic window
- *        int x,y : the x,y point of the graphic window to be moved at 
+ *        int x,y : the x,y point of the graphic window to be moved at
  *        the up-left position of the viewport
  *
  *@output: NONE
@@ -175,7 +175,7 @@ void GPopupResize (struct BCG * ScilabXgc,int * width,int * height)
     /* initialisation des variables SCROLLINFO*/
     sciGetScrollInfo(ScilabXgc, SB_VERT, &vertsi);
     sciGetScrollInfo(ScilabXgc, SB_HORZ, &horzsi);
-    
+
     ScilabXgc->CWindowWidth = Max((int) *x,50);
     ScilabXgc->CWindowHeight =Max((int) *y,50);
     if ( sciGetwresize() == 1 ) {
@@ -215,38 +215,38 @@ void GPopupResize (struct BCG * ScilabXgc,int * width,int * height)
     vertsi.nMax   = ScilabXgc->CWindowHeight;
     vertsi.nPage  = ScilabXgc->CWindowHeightView;
     horzsi.nMax   = ScilabXgc->CWindowWidth;
-    horzsi.nPage  = ScilabXgc->CWindowWidthView;  
+    horzsi.nPage  = ScilabXgc->CWindowWidthView;
     sciSetScrollInfo(ScilabXgc,SB_VERT, &(vertsi), TRUE);
     sciSetScrollInfo(ScilabXgc,SB_HORZ, &(horzsi), TRUE);
-    if ( sciGetwresize() == 0 ) 
+    if ( sciGetwresize() == 0 )
       {
 	/* need to force a rdraw in that case */
-	if ( ScilabXgc->horzsi.nPos + ScilabXgc->CWindowWidthView < 
-	     ScilabXgc->CWindowWidth 
-	     &&  ScilabXgc->vertsi.nPos + ScilabXgc->CWindowHeightView < 
-	     ScilabXgc->CWindowHeight) 
+	if ( ScilabXgc->horzsi.nPos + ScilabXgc->CWindowWidthView <
+	     ScilabXgc->CWindowWidth
+	     &&  ScilabXgc->vertsi.nPos + ScilabXgc->CWindowHeightView <
+	     ScilabXgc->CWindowHeight)
 	  InvalidateRect(ScilabXgc->CWindow,NULL,FALSE);
 	  }
   }
- 
+
 }
 /*-----------------------------------------------------------------------------------*/
 /****************************************************
- * Drawing graphic window 
+ * Drawing graphic window
  ****************************************************/
 /* utility for backing store simulation */
-/* A améliorer pour que le bitmap ne soit pas plus grand que nécessaire 
- * ou au moins qu'il utilise rcpaint comme clipregion. 
+/* A améliorer pour que le bitmap ne soit pas plus grand que nécessaire
+ * ou au moins qu'il utilise rcpaint comme clipregion.
  */
 static void ScilabPaintWithBitmap(HWND hwnd,HDC hdc , struct BCG *ScilabGC)
 {
-  static HDC hdc_compat = NULL; 
-  static HBITMAP hbmTemp = NULL; 
+  static HDC hdc_compat = NULL;
+  static HBITMAP hbmTemp = NULL;
   static int hbm_width=0, hbm_height = 0;
   int win_w,win_h;
   HBITMAP hbmSave;
 
-  if ( hdc_compat == NULL) 
+  if ( hdc_compat == NULL)
     {
       if (( hdc_compat = CreateCompatibleDC (hdc)) == NULL)
 	{
@@ -256,11 +256,11 @@ static void ScilabPaintWithBitmap(HWND hwnd,HDC hdc , struct BCG *ScilabGC)
       SetMapMode(hdc_compat, MM_TEXT);
       SetBkMode(hdc_compat,TRANSPARENT);
       SetTextAlign(hdc_compat, TA_LEFT|TA_BOTTOM);
-    } 
+    }
   /* be sure that a previous clip does not remain */
   win_w= Max(ScilabGC->CWindowWidth,ScilabGC->CWindowWidthView);
   win_h= Max(ScilabGC->CWindowHeight,ScilabGC->CWindowHeightView);
-  if ( hbmTemp != NULL ) 
+  if ( hbmTemp != NULL )
     {
       if ( hbm_width < win_w || hbm_height < win_h )
 	{
@@ -275,48 +275,48 @@ static void ScilabPaintWithBitmap(HWND hwnd,HDC hdc , struct BCG *ScilabGC)
       hbm_height = win_h;
       hbmTemp =CreateCompatibleBitmap (hdc,hbm_width,hbm_height);
     }
-  
+
   if (!hbmTemp)
     {
       sciprint(MSG_WARNING18);
-      return ; 
+      return ;
     }
   hbmSave = SelectObject ( hdc_compat, hbmTemp);
   if ( hbmSave != NULL) DeleteObject ( hbmSave ); hbmSave = NULL;
 
   SelectClipRgn(hdc_compat,NULL);
-  sci_pixmapclear(hdc_compat,ScilabGC); 
+  sci_pixmapclear(hdc_compat,ScilabGC);
   scig_replay_hdc('W',ScilabGC->CurWindow,hdc_compat,ScilabGC->CWindowWidth,
 		  ScilabGC->CWindowHeight,1);
   SelectClipRgn(hdc_compat,NULL);
-  /* painting extra space in gray if necessary */ 
+  /* painting extra space in gray if necessary */
   sci_extra_margin(hdc_compat ,ScilabGC);
 
-  /* be sure that there's no active clip set by graphics */ 
+  /* be sure that there's no active clip set by graphics */
   if ( ScilabGC->ClipRegionSet == 1 )  SelectClipRgn(hdc,NULL);
   /* the grahics */
   BitBlt(hdc,ScilabGC->horzsi.nPos,ScilabGC->vertsi.nPos,
 	 ScilabGC->CWindowWidthView, ScilabGC->CWindowHeightView,
 	 hdc_compat,ScilabGC->horzsi.nPos,ScilabGC->vertsi.nPos,
-	 SRCCOPY); 
+	 SRCCOPY);
 }
 /*-----------------------------------------------------------------------------------*/
 static void sci_extra_margin(HDC hdc_c , struct BCG *ScilabGC)
 {
-  if (  ScilabGC->CWindowWidth-ScilabGC->vertsi.nPos < ScilabGC->CWindowWidthView) 
+  if (  ScilabGC->CWindowWidth-ScilabGC->vertsi.nPos < ScilabGC->CWindowWidthView)
     {
       RECT rect;
-      HBRUSH hBrush =  GetStockBrush(GRAY_BRUSH); 
+      HBRUSH hBrush =  GetStockBrush(GRAY_BRUSH);
       rect.left   = ScilabGC->CWindowWidth;
       rect.top    = ScilabGC->vertsi.nPos ;
       rect.right  = ScilabGC->horzsi.nPos + ScilabGC->CWindowWidthView;
       rect.bottom = ScilabGC->vertsi.nPos + ScilabGC->CWindowHeightView;
       FillRect( hdc_c , &rect,hBrush );
     }
-  if (  ScilabGC->CWindowHeight-ScilabGC->vertsi.nPos < ScilabGC->CWindowHeightView) 
+  if (  ScilabGC->CWindowHeight-ScilabGC->vertsi.nPos < ScilabGC->CWindowHeightView)
     {
       RECT rect;
-      HBRUSH hBrush =  GetStockBrush(GRAY_BRUSH); 
+      HBRUSH hBrush =  GetStockBrush(GRAY_BRUSH);
       rect.left   = ScilabGC->horzsi.nPos ;
       rect.top    = ScilabGC->CWindowHeight;
       rect.right  = ScilabGC->horzsi.nPos + ScilabGC->CWindowWidthView;
@@ -331,13 +331,13 @@ void ScilabPaint (HWND hwnd, struct BCG *ScilabGC)
 {
   HDC hdc;
   PAINTSTRUCT ps;
-  
+
   Setscig_buzyState(TRUE);
-  hdc = BeginPaint(hwnd, &ps);  
-  
+  hdc = BeginPaint(hwnd, &ps);
+
   if (ScilabGC->Inside_init == 1) goto paint_end;
   if (ScilabGC->in_sizemove == 1) goto paint_end;
-  
+
   SetMapMode (hdc, MM_TEXT);
   SetBkMode (hdc, TRANSPARENT);
   /* GetClientRect (hwnd, &rect);
@@ -346,7 +346,7 @@ void ScilabPaint (HWND hwnd, struct BCG *ScilabGC)
   /* MAJ D.ABDEMOUCHE*/
   if (ScilabGC->CurResizeStatus == 0)
     {
-      /* xViewport = xWindow  + xViewOrg 
+      /* xViewport = xWindow  + xViewOrg
        * the viewport = [ScilabGC->horzsi.nPos,ScilabGC->vertsi.nPos,
        *                 ScilabGC->CWindowWidthView,ScilabGC->CWindowHeightView]
        */
@@ -354,7 +354,7 @@ void ScilabPaint (HWND hwnd, struct BCG *ScilabGC)
     }
   if (  ScilabGC->CurPixmapStatus == 1 )
     {
-      /* pixmap status is on we use it for redrawing */ 
+      /* pixmap status is on we use it for redrawing */
       if (ScilabGC->CurResizeStatus == 1)/* MAJ D.ABDEMOUCHE*/
 	{
 	  SelectClipRgn(ScilabGC->hdcCompat,NULL);
@@ -362,47 +362,49 @@ void ScilabPaint (HWND hwnd, struct BCG *ScilabGC)
 			  ScilabGC->CWindowWidth, ScilabGC->CWindowHeight,
 			  1);
 	}
-      /* be sure that there's no active clip set by graphics */ 
+      /* be sure that there's no active clip set by graphics */
       if ( ScilabGC->ClipRegionSet == 1 ) SelectClipRgn(hdc,NULL);
       BitBlt(hdc,ScilabGC->horzsi.nPos,ScilabGC->vertsi.nPos,
 	     ScilabGC->CWindowWidthView,ScilabGC->CWindowHeightView,
 	     ScilabGC->hdcCompat,ScilabGC->horzsi.nPos,ScilabGC->vertsi.nPos,
-	     SRCCOPY); 
+	     SRCCOPY);
       sci_extra_margin(hdc, ScilabGC);
     }
-  else 
+  else
     {
       /* no backing store thus we must redraw */
-      if (  emulate_backing_store == 1 ) 
+      if (  emulate_backing_store == 1 )
 	{
 	  ScilabPaintWithBitmap (hwnd,hdc,ScilabGC);
 	}
-      else 
+      else
 	{
 	  if ( ScilabGC->ClipRegionSet == 1 )  SelectClipRgn(hdc,NULL);
 	  scig_replay_hdc('W',ScilabGC->CurWindow,hdc,
 			  ScilabGC->CWindowWidth, ScilabGC->CWindowHeight,
 			  1);
 	  if ( ScilabGC->ClipRegionSet == 1 )  SelectClipRgn(hdc,NULL);
-	  /* painting extra space in gray if necessary */ 
+	  /* painting extra space in gray if necessary */
 	  sci_extra_margin(hdc ,ScilabGC);
 	}
     }
- paint_end : 
+ paint_end :
   EndPaint(hwnd, &ps);
   Setscig_buzyState(FALSE);
 }
 
+#if 0
 static void ScilabNoPaint (HWND hwnd, struct BCG *ScilabGC)
 {
   HDC hdc;
   PAINTSTRUCT ps;
-  hdc = BeginPaint(hwnd, &ps);  
+  hdc = BeginPaint(hwnd, &ps);
   EndPaint(hwnd, &ps);
 }
+#endif
 
 /****************************************************
- * Resize 
+ * Resize
  ****************************************************/
 
 int ScilabGResize (HWND hwnd, struct BCG *ScilabGC, WPARAM wParam)
@@ -428,8 +430,8 @@ int ScilabGResize (HWND hwnd, struct BCG *ScilabGC, WPARAM wParam)
 	DeleteObject (ScilabGC->hbmCompat);
       ScilabGC->hbmCompat = hbmTemp;
       if ( ScilabGC->ClipRegionSet == 1 )  SelectClipRgn(ScilabGC->hdcCompat,NULL);
-      sci_pixmapclear(ScilabGC->hdcCompat,ScilabGC); 
-      
+      sci_pixmapclear(ScilabGC->hdcCompat,ScilabGC);
+
       return TRUE;
     }
   return FALSE;
@@ -437,12 +439,12 @@ int ScilabGResize (HWND hwnd, struct BCG *ScilabGC, WPARAM wParam)
 
 
 /********************************************************
- * A special Replay for win95 
- * we want to replay with a specific hdc 
- * and reset the hdc to its current value when leaving 
- * we must also protect the alufunction current value 
- *  ( for application like gr_menu or scicos : where 
- *    a redraw can occurs while we are using a alufunction 
+ * A special Replay for win95
+ * we want to replay with a specific hdc
+ * and reset the hdc to its current value when leaving
+ * we must also protect the alufunction current value
+ *  ( for application like gr_menu or scicos : where
+ *    a redraw can occurs while we are using a alufunction
  *    in a graphic mode without xtape )
  ********************************************************/
 
@@ -455,7 +457,7 @@ void scig_replay_hdc (char c, integer win_num, HDC hdc, int width,int height,  i
   /** Warning : We use a driver which does not touch to hdc **/
   C2F (SetDriver) ("Int",PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
   C2F (dr) ("xget", "window", &verb, &cur, &na,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
-  if ( cur != win_num) 
+  if ( cur != win_num)
     C2F (dr) ("xset", "window", &win_num,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
   C2F (dr) ("xget", "alufunction",&verbose,&alu,&narg,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
   SetGHdc (hdc, width, height);
@@ -476,7 +478,7 @@ void scig_replay_hdc (char c, integer win_num, HDC hdc, int width,int height,  i
       C2F (dr) ("xreplay", "v",&win_num,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0, 0L, 0L);
     }
   C2F (dr1) ("xset", "alufunction", &alu,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0, 0L, 0L);
-  if ( cur != win_num) 
+  if ( cur != win_num)
     C2F (dr) ("xset", "window", &cur,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0, 0L, 0L);
   C2F (SetDriver) (name,PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
   SetGHdc ((HDC) 0, 600, 400);
@@ -549,7 +551,7 @@ int GetScreenDPI(int *ixres, int *iyres)
 
   *ixres = GetDeviceCaps(hdc, LOGPIXELSX);
   *iyres = GetDeviceCaps(hdc, LOGPIXELSY);
-  
+
   ReleaseDC (NULL, hdc);
   return 0;
 }
@@ -582,7 +584,7 @@ int XSaveNative _PARAMS((char *fname, unsigned long fname_len))
 
 	case 1:
 		{
-			if ( GetType(1) == 1 ) 
+			if ( GetType(1) == 1 )
 			{
 				GetRhsVar(1,"i",&m1,&n1,&l1);
 				NumBMP=*istk(l1);
@@ -621,22 +623,22 @@ int XSaveNative _PARAMS((char *fname, unsigned long fname_len))
 		sciGetIdFigure (&ids,&num,&iflag);
 		iflag = 1;
 		ArrayWGraph=(int*)MALLOC(sizeof(int)*num);
-		sciGetIdFigure (ArrayWGraph,&num,&iflag);	
+		sciGetIdFigure (ArrayWGraph,&num,&iflag);
 	}
 	else
 	{
 		C2F(getwins)(&num,&ids ,&iflag);
-		iflag = 1; 
+		iflag = 1;
 		ArrayWGraph=(int*)MALLOC(sizeof(int)*num);
 		C2F(getwins)(&num,ArrayWGraph,&iflag);
-	} 
-			
+	}
+
 	for (i=0;i<num;i++)
 	{
 		struct BCG *ScilabGC=NULL;
-			
+
 		wsprintf(FilenameBMP,"%s%d.bmp",DefaultFilenameTests,NumBMP);
-				
+
 		ScilabGC = GetWindowXgcNumber (ArrayWGraph[i]);
 
 		if (ScilabGC != (struct BCG *) 0)

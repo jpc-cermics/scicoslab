@@ -34,7 +34,7 @@ EXPORT LRESULT CALLBACK WndParentGraphProc (HWND hwnd, UINT message, WPARAM wPar
     case WM_ENTERSIZEMOVE : ON_WND_PARENTGRAPH_WM_ENTERSIZEMOVE(hwnd);  break;
     case WM_EXITSIZEMOVE  : ON_WND_PARENTGRAPH_WM_EXITSIZEMOVE(hwnd);  break;
     case WM_SYSCOMMAND    : ON_WND_PARENTGRAPH_WM_SYSCOMMAND(hwnd,wParam,lParam); break;
-      
+
       HANDLE_MSG(hwnd,WM_SIZE,ON_WND_PARENTGRAPH_WM_SIZE);
       HANDLE_MSG(hwnd,WM_COMMAND,ON_WND_PARENTGRAPH_WM_COMMAND);
       HANDLE_MSG(hwnd,WM_DROPFILES,ON_WND_PARENTGRAPH_WM_DROPFILES);
@@ -79,7 +79,7 @@ static BOOL ON_WND_PARENTGRAPH_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct
 static BOOL ON_WND_PARENTGRAPH_WM_PAINT(HWND hwnd)
 {
   PAINTSTRUCT ps;
-  HDC hdc = BeginPaint (hwnd, &ps);
+  /* HDC hdc =*/ BeginPaint (hwnd, &ps);
   EndPaint (hwnd, &ps);
   return TRUE;
 }
@@ -155,7 +155,7 @@ static void ON_WND_PARENTGRAPH_WM_EXITSIZEMOVE(HWND hwnd)
 static void ON_WND_PARENTGRAPH_WM_ENTERSIZEMOVE(HWND hwnd)
 {
   struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
-  /* set  ScilabGC->in_sizemove to zero if you want graphics 
+  /* set  ScilabGC->in_sizemove to zero if you want graphics
    * redraw during resizing or to one to prevent redraw while sizing.
    */
   ScilabGC->in_sizemove=0;
@@ -180,11 +180,11 @@ static void ON_WND_PARENTGRAPH_WM_CHAR(HWND hwnd, TCHAR ch, int cRepeat)
 static void ON_WND_PARENTGRAPH_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 {
   struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
-  if ( fDown) 
-    SendMessage (ScilabGC->CWindow, WM_KEYDOWN,(WPARAM)(UINT)(vk), 
+  if ( fDown)
+    SendMessage (ScilabGC->CWindow, WM_KEYDOWN,(WPARAM)(UINT)(vk),
 		 MAKELPARAM((cRepeat), (flags)));
-  else 
-    SendMessage (ScilabGC->CWindow, WM_KEYUP,(WPARAM)(UINT)(vk), 
+  else
+    SendMessage (ScilabGC->CWindow, WM_KEYUP,(WPARAM)(UINT)(vk),
 		 MAKELPARAM((cRepeat), (flags)));
 }
 
@@ -228,4 +228,3 @@ static BOOL ON_WND_PARENTGRAPH_WM_MOVE(HWND hwnd, int x, int y)
 #endif
   return FALSE;
 }
-

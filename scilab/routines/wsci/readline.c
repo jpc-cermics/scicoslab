@@ -1,22 +1,22 @@
 /*******************************************
- * Original source : GNUPLOT - readline.c 
- * modified for Scilab 
+ * Original source : GNUPLOT - readline.c
+ * modified for Scilab
  *******************************************
  *
  * Copyright (C) 1986 - 1993   Thomas Williams, Colin Kelley
  *
  * Permission to use, copy, and distribute this software and its
- * documentation for any purpose with or without fee is hereby granted, 
- * provided that the above copyright notice appear in all copies and 
- * that both that copyright notice and this permission notice appear 
+ * documentation for any purpose with or without fee is hereby granted,
+ * provided that the above copyright notice appear in all copies and
+ * that both that copyright notice and this permission notice appear
  * in supporting documentation.
  *
  * Permission to modify the software is granted, but not the right to
- * distribute the modified code.  Modifications are to be distributed 
+ * distribute the modified code.  Modifications are to be distributed
  * as patches to released version.
- *  
+ *
  * This software is provided "as is" without express or implied warranty.
- * 
+ *
  *
  * AUTHORS
  *
@@ -24,33 +24,33 @@
  *     Tom Tkacik
  *   Msdos port and some enhancements:
  *     Gershon Elber and many others.
- *   Scilab port 
- *     Jean-Philippe Chancelier 
- *     Allan CORNET 2004-2005 
+ *   Scilab port
+ *     Jean-Philippe Chancelier
+ *     Allan CORNET 2004-2005
 */
 
 /***********************************************************
- * a small portable version of GNU's readline 
- * this is not the BASH or GNU EMACS version of READLINE due to Copyleft restrictions 
- * do not need any terminal capabilities except backspace, 
- * and space overwrites a character 
- * NANO-EMACS line editing facility 
- * printable characters print as themselves (insert not overwrite) 
- * ^A moves to the beginning of the line 
- * ^B moves back a single character 
- * ^E moves to the end of the line 
- * ^F moves forward a single character 
- * ^K kills from current position to the end of line 
- * ^H and DEL delete the previous character 
- * ^D deletes the current character, or EOF if line is empty 
- * ^P moves back through history 
- * ^N moves forward through history 
- * ^L/^R redraw line in case it gets trashed 
- * ^U kills the entire line 
- * ^W kills last word 
- * LF and CR return the entire line regardless of the cursor postition 
- * EOF with an empty line returns (char *)NULL 
- * all other characters are ignored 
+ * a small portable version of GNU's readline
+ * this is not the BASH or GNU EMACS version of READLINE due to Copyleft restrictions
+ * do not need any terminal capabilities except backspace,
+ * and space overwrites a character
+ * NANO-EMACS line editing facility
+ * printable characters print as themselves (insert not overwrite)
+ * ^A moves to the beginning of the line
+ * ^B moves back a single character
+ * ^E moves to the end of the line
+ * ^F moves forward a single character
+ * ^K kills from current position to the end of line
+ * ^H and DEL delete the previous character
+ * ^D deletes the current character, or EOF if line is empty
+ * ^P moves back through history
+ * ^N moves forward through history
+ * ^L/^R redraw line in case it gets trashed
+ * ^U kills the entire line
+ * ^W kills last word
+ * LF and CR return the entire line regardless of the cursor postition
+ * EOF with an empty line returns (char *)NULL
+ * all other characters are ignored
  ***********************************************************/
 
 #include <stdio.h>
@@ -62,16 +62,16 @@
 #ifndef STRICT
 #define STRICT
 #endif
-	
+
 #include "wcommon.h"
-#include "printf.h"	
+#include "printf.h"
 #include "wtext.h"
 #include "../machine.h"
 
 /*-----------------------------------------------------------------------------------*/
 #define TEXTUSER 0xf1
 #define TEXTGNUPLOT 0xf0
-#define special_getc() msdos_getch()
+#define special_getc msdos_getch
 #define MAXBUF	512
 #define BACKSPACE 0x08		/* ^H */
 #define SPACE	' '
@@ -90,7 +90,7 @@ extern char copycur_line[MAXBUF];
 char cur_line[MAXBUF];	/* current contents of the line */
 extern struct sci_hist *history;	/* voir history.c */
 extern struct sci_hist *cur_entry;
-extern LPTW Backuplptw;	
+extern LPTW Backuplptw;
 extern TW textwin;
 /*-----------------------------------------------------------------------------------*/
 extern int MyGetCh (void);
@@ -100,15 +100,18 @@ extern void GetCurrentPrompt(char *CurrentPrompt);
 extern int C2F(ismenu) (void);
 
 extern int IsFromC(void);
-		       
+
 /*-----------------------------------------------------------------------------------*/
 static int cur_pos = 0;		/* current position of the cursor */
 static int max_pos = 0;		/* maximum character position */
 static int sendprompt=1;
 /* static char tosearch[SV_BUF_SIZE] = "";*//* place to store search string */
 /*-----------------------------------------------------------------------------------*/
+#ifdef USE_CONSOLE
 static char msdos_getch ();
+#else
 static char Windows_getch ();
+#endif
 static void fix_line ();
 static void redraw_line ();
 static void clear_line ();
@@ -117,7 +120,7 @@ static void copy_line ();
 /*-----------------------------------------------------------------------------------*/
 /************************************
  * Send a string to scilab interaction window
- * as if it was typed by the user 
+ * as if it was typed by the user
   ************************************/
 #ifdef USE_CONSOLE
 void Write_Scilab_Console (char *buf)
@@ -138,7 +141,7 @@ void Write_Scilab_Window (char *buf)
 		{
 			strcpy(buffer,buf);
 		}
-	
+
 		if (buffer[0] != '\0')
 		{
 			d	= buffer;
@@ -160,7 +163,7 @@ void Write_Scilab_Window (char *buf)
 /*-----------------------------------------------------------------------------------*/
 /* user_putc and user_puts should be used in the place of
  * fputc(ch,stdout) and fputs(str,stdout) for all output
- * of user typed characters.  This allows MS-Windows to 
+ * of user typed characters.  This allows MS-Windows to
  * display user input in a different color. */
 /*-----------------------------------------------------------------------------------*/
 static int user_putc (int ch)
@@ -168,7 +171,7 @@ static int user_putc (int ch)
 	int rv;
 
 	if (IsWindowInterface()) TextAttr (&textwin, TEXTUSER);
-	
+
 	if (IsWindowInterface())
 	{
 		rv =MyFPutC (ch, stdout);
@@ -179,16 +182,16 @@ static int user_putc (int ch)
 	}
 
   	if (IsWindowInterface()) TextAttr (&textwin, TEXTGNUPLOT);
-	
+
   	return rv;
 }
 /*-----------------------------------------------------------------------------------*/
 static int user_puts (char *str)
 {
 	int rv;
-	
+
   	if (IsWindowInterface()) TextAttr (&textwin, TEXTUSER);
-	
+
 	if (IsWindowInterface())
 	{
 		rv =MyFPutS (str, stdout);
@@ -198,7 +201,7 @@ static int user_puts (char *str)
 		rv = fputs (str, stdout);
 	}
    	if (IsWindowInterface()) TextAttr (&textwin, TEXTGNUPLOT);
-  
+
   	return rv;
 }
 /*-----------------------------------------------------------------------------------*/
@@ -226,9 +229,10 @@ static void backspace ()
 }
 /*-----------------------------------------------------------------------------------*/
 /***************************************************
- * reads one line when stdin is not a tty 
- * the input characters are not echoed 
+ * reads one line when stdin is not a tty
+ * the input characters are not echoed
  ***************************************************/
+#ifdef USE_CONSOLE
 static int NotTTyRead (char *prompt, char *buffer, int buf_size, int *eof)
 {
   static int firstentry = 0, tty;
@@ -258,12 +262,14 @@ static int NotTTyRead (char *prompt, char *buffer, int buf_size, int *eof)
     }
   return (0);
 }
-/*-----------------------------------------------------------------------------------*/
+#endif
+
 /***************************************************
- * reads one line 
+ * reads one line
  * a pointer to an allocated zone (alloc) where
- *   the read characters are stored is returned 
+ *   the read characters are stored is returned
  ***************************************************/
+
 #ifdef USE_CONSOLE
 char * readline_nw (char *prompt, int interrupt)
 {
@@ -317,7 +323,7 @@ char * readline_nw (char *prompt, int interrupt)
 	  cur_pos += 1;
 	  max_pos += 1;
 	  if (cur_pos < max_pos)    fix_line ();
-	  
+
 	  cur_line[max_pos] = '\0';
 
 	}
@@ -326,7 +332,7 @@ char * readline_nw (char *prompt, int interrupt)
 	  /* do normal editing commands */
 	  /* some of these are also done above */
 	  int i;
-	  
+
 	  switch (cur_char)
 	    {
 	    case 255:		/* jpc eof quand on fait un pipe */
@@ -334,8 +340,10 @@ char * readline_nw (char *prompt, int interrupt)
 	      new_line[0] = -1;
 	      new_line[1] = '\0';
 	      return (new_line);
+#ifndef WIN32
 	    case EOF:
 	      return ((char *) NULL);
+#endif
 	    case 001:		/* ^A */
 	      while (cur_pos > 0)
 		{
@@ -449,7 +457,7 @@ char * readline_nw (char *prompt, int interrupt)
 	    case '\r':		/* ^M */
 			cur_line[max_pos + 1] = '\0';
 	      	if (cur_line[0]=='!')
-			{ 
+			{
 				struct sci_hist *P=NULL;
 				P=SearchBackwardInHistory(&cur_line[1]);
 				clear_line (prompt);
@@ -475,7 +483,7 @@ char * readline_win (char *prompt,int interrupt)
 {
   unsigned char cur_char;
   char *new_line;  /* unsigned char *new_line; */
-  
+
   /* print the prompt */
   if (sendprompt) MyFPutS (prompt, stdout);
   sendprompt=1;
@@ -484,7 +492,7 @@ char * readline_win (char *prompt,int interrupt)
   cur_pos = 0;
   max_pos = 0;
   cur_entry = NULL;
-  
+
   /* get characters */
   for (;;)
     {
@@ -510,11 +518,11 @@ char * readline_win (char *prompt,int interrupt)
 
 		return (new_line);
         }
-	
+
 	if ((isprint (cur_char)  || ((unsigned char) cur_char > 0x7f)  ) && max_pos < MAXBUF - 1)
 	{
 	  int i;
- 
+
 	  for (i = max_pos; i > cur_pos; i--)
 	    {
 	      cur_line[i] = cur_line[i - 1];
@@ -524,26 +532,27 @@ char * readline_win (char *prompt,int interrupt)
 	  cur_pos += 1;
 	  max_pos += 1;
 	  if (cur_pos < max_pos)    fix_line ();
-	  
+
 	  cur_line[max_pos] = '\0';
-          
+
 	}
       else
 	{
 	  /* do normal editing commands */
 	  /* some of these are also done above */
 	  int i;
-	
+
 	  switch (cur_char)
 	    {
 	    case 255:		/* jpc eof quand on fait un pipe */
 	      new_line = (char *) alloc ((unsigned long) 2, "history");
 	      new_line[0] = -1;
 	      new_line[1] = '\0';
-      
 	      return (new_line);
+#ifndef WIN32
 	    case EOF:
 	      return ((char *) NULL);
+#endif
 	    case 001:		/* ^A */
 	      while (cur_pos > 0)
 		{
@@ -558,7 +567,7 @@ char * readline_win (char *prompt,int interrupt)
 		  backspace ();
 		}
 	      break;
-    
+
 	    case 005:		/* ^E */
 	      while (cur_pos < max_pos)
 		{
@@ -660,7 +669,7 @@ char * readline_win (char *prompt,int interrupt)
 	    case '\r':		/* ^M */
 			cur_line[max_pos + 1] = '\0';
 	      	if (cur_line[0]=='!')
-			{ 
+			{
 				struct sci_hist *P=NULL;
 				P=SearchBackwardInHistory(&cur_line[1]);
 				clear_line (prompt);
@@ -676,12 +685,12 @@ char * readline_win (char *prompt,int interrupt)
 		break;
 
 	    default:
- 
+
 	      break;
 	    }
 	}
     }
-      
+
 }
 #endif
 /*-----------------------------------------------------------------------------------*/
@@ -771,7 +780,7 @@ static void clear_eoline (prompt)
 	  {
 		  putc (SPACE, stdout);
 	  }
-   
+
   for (i = cur_pos; i < max_pos; i++) backspace ();
 }
 /*-----------------------------------------------------------------------------------*/
@@ -783,12 +792,15 @@ static void copy_line (line)
   user_puts (cur_line);
   cur_pos = max_pos = strlen (cur_line);
 }
-/*-----------------------------------------------------------------------------------*/
+
+
+#ifdef USE_CONSOLE
+
 /* Convert Arrow keystrokes to Control characters: */
 static char msdos_getch ()
 {
   char c ;
-  
+
   if (!IsFromC())
   {
 	  while( !_kbhit() && C2F(ismenu)()==0)  /* Test on C2F(ismenu) added (bug 1052) - Francois VOGEL */
@@ -800,7 +812,7 @@ static char msdos_getch ()
   if (C2F(ismenu)()==1) return 0;  /* This line added to fix bug 1052 - Francois VOGEL */
 
   c = getch ();
-  
+
   Sleep(1);
 
   if (c == 3)
@@ -809,10 +821,10 @@ static char msdos_getch ()
       SignalCtrC ();
       return ((int) '\n');
     }
-   
+
   if (c == -32) /* 0 avant ? ? ? */
     {
-	
+
   	 c = getch ();		/* Get the extended code. */
 
       switch (c)
@@ -824,7 +836,7 @@ static char msdos_getch ()
 	  c = 006;
 	  break;
 	case 72:		/* Up Arrow. */
-	
+
 	  c = 020;
 	  break;
 	case 80:		/* Down Arrow. */
@@ -852,14 +864,16 @@ static char msdos_getch ()
     }
   return c;
 }
-/*-----------------------------------------------------------------------------------*/
+#endif
 
+/*-----------------------------------------------------------------------------------*/
+#ifndef USE_CONSOLE
 static char Windows_getch ()
 {
   char c ;
 
   c = MyGetCh();
-  
+
   if (c == 3)
     {
 	/** control-C : we return a \n for stopping line processing **/
@@ -870,7 +884,7 @@ static char Windows_getch ()
   if (c == 0)
     {
   	 c = MyGetCh();		/* Get the extended code. */
-  
+
       switch (c)
 	{
 	case 75:		/* Left Arrow. */
@@ -905,8 +919,9 @@ static char Windows_getch ()
     {				/* ESC */
       c = 025;
     }
-  
+
   return c;
 }
+#endif
 
 /*-----------------------------------------------------------------------------------*/
