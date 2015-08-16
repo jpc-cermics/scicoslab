@@ -4,19 +4,19 @@
 #include <stdio.h>
 
 #if ~defined(THINK_C) && ~defined(__MWERKS__)
-	#if !(defined __MSC__) && !(defined __MINGW32__) 
+	#if !(defined __MSC__) && !(defined __MINGW32__)
 		#include <sys/time.h>
-	#else 
+	#else
 		#include <windows.h>
 		#include <winbase.h> /* header du compteur haute résolution */
-	#endif 
-#endif 
+	#endif
+#endif
 
 #include <time.h>
 #include "../machine.h"
 
 #if defined(THINK_C) || defined(__MWERKS__)
-	#include <Threads.h> 
+	#include <Threads.h>
 #endif
 /*-----------------------------------------------------------------------------------*/
 #define DT_TIMER 10000
@@ -42,7 +42,6 @@ static int init_clock = 1;
 
 #if WIN32
 PLATFORM GetPlatform(void);
-static long stimerwin(void);
 #endif
 /*-----------------------------------------------------------------------------------*/
 #if WIN32
@@ -54,7 +53,7 @@ PLATFORM GetPlatform()
   switch (osvi.dwPlatformId)
   {
     case VER_PLATFORM_WIN32_WINDOWS: return WIN9X;
-    case VER_PLATFORM_WIN32_NT: 
+    case VER_PLATFORM_WIN32_NT:
 			if (osvi.dwMajorVersion == 4)
 				return T_WINNT;
       else
@@ -67,7 +66,7 @@ PLATFORM GetPlatform()
 /* Allan CORNET 2004 */
 int C2F(timer)(double *etime)
 {
-#if WIN32 
+#if WIN32
   if (GetPlatform() == WIN9X)
   {
     /* Timer high Precision */
@@ -75,10 +74,10 @@ int C2F(timer)(double *etime)
     /* timer don't return CPU Time but time between 2 calls of Timer() 2.7 compatibility*/
     LARGE_INTEGER   Tick2;
     LARGE_INTEGER   freq;
-      
+
     QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&Tick2);
-      
+
     if (init_clock == 1) {init_clock = 0; Tick1 = Tick2;}
     *etime=(double) ( (double) (Tick2.QuadPart - Tick1.QuadPart) / (double)(freq.QuadPart));
     Tick1 = Tick2;
@@ -94,7 +93,7 @@ int C2F(timer)(double *etime)
 		/* Return CPU Time */
 		FILETIME  ftCreation, ftExit, ftKernel,  ftUser;
    	__int64 i64UserTick2;
-	
+
 		GetProcessTimes(GetCurrentProcess(), &ftCreation, &ftExit, &ftKernel, &ftUser);
 		i64UserTick2=*((__int64 *) &ftUser);
 		if (init_clock == 1) {init_clock = 0; i64UserTick1 = i64UserTick2;}
@@ -116,7 +115,7 @@ int C2F(timer)(double *etime)
 	#define X_GETTIMEOFDAY(t) gettimeofday(t)
 #else
 	#if defined(THINK_C) || defined(__MWERKS__)
-		#define X_GETTIMEOFDAY(t) 0 
+		#define X_GETTIMEOFDAY(t) 0
 	#else
 		#if defined(WIN32)
 			#if !(defined __MSC__)
@@ -133,9 +132,9 @@ int C2F(timer)(double *etime)
 			#define X_GETTIMEOFDAY(t) gettimeofday(t, (struct timezone*)0)
 		#endif
 	#endif
-#endif 
+#endif
 /*-----------------------------------------------------------------------------------*/
-/* returns 1 if interval from last call is greater than 
+/* returns 1 if interval from last call is greater than
  * a time interval of dt microsec (dt=10000)
  */
 /*-----------------------------------------------------------------------------------*/
@@ -156,14 +155,14 @@ int scilab_timer_check(void)
 	}
 
 	GetSystemTimeAsFileTime(&ftFileTime); /* Resolution 100 nsec */
-	ctime.LowPart = ftFileTime.dwLowDateTime; 
+	ctime.LowPart = ftFileTime.dwLowDateTime;
 	ctime.HighPart = ftFileTime.dwHighDateTime;
 
 	rep = ( (ctime.QuadPart  - ctime_old.QuadPart)  > DT_TIMER ) ? 1 : 0 ;
 	if (rep) ctime_old=ctime;
 	return rep;
 }
-#else 
+#else
 int scilab_timer_check(void)
 {
   int rep;

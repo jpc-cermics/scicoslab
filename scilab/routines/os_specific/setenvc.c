@@ -14,7 +14,7 @@
 #endif
 
 #ifdef WIN32
-static char *env=NULL;
+/* static char *env=NULL; */
 #endif
 
 int UpdateEnvVar=0;
@@ -24,11 +24,11 @@ int setenvtcl(char *string,char *value)
 {
   int bOK=FALSE;
   char MyTclCommand[2048];
-  
+
   sprintf(MyTclCommand,"env(%s)",string);
-  
+
   if (TCLinterp==NULL) return((int)FALSE);
-  
+
   if ( !Tcl_SetVar(TCLinterp,MyTclCommand, value, TCL_GLOBAL_ONLY) )
     {
       bOK=(int)(FALSE);
@@ -37,7 +37,7 @@ int setenvtcl(char *string,char *value)
     {
       bOK=(int)(TRUE);
     }
-  
+
   return bOK;
 }
 #endif
@@ -53,7 +53,7 @@ int setenvc(char *string,char *value)
 
 #if linux
   if ( setenv(string,value,1) ) ret=FALSE;
-  else 
+  else
     {
       ret=TRUE;
       UpdateEnvVar=1;
@@ -63,7 +63,7 @@ int setenvc(char *string,char *value)
   env=(char*)MALLOC((strlen(string)+strlen(value)+2)*sizeof(char));
   sprintf(env,"%s=%s",string,value);
   if ( putenv(env) ) ret=FALSE;
-  else 
+  else
     {
 #ifdef WITH_TK
       setenvtcl(string,value);

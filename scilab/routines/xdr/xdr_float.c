@@ -6,23 +6,23 @@
  * may copy or modify Sun RPC without charge, but are not authorized
  * to license or distribute it to anyone else except as part of a product or
  * program developed by the user.
- * 
+ *
  * SUN RPC IS PROVIDED AS IS WITH NO WARRANTIES OF ANY KIND INCLUDING THE
  * WARRANTIES OF DESIGN, MERCHANTIBILITY AND FITNESS FOR A PARTICULAR
  * PURPOSE, OR ARISING FROM A COURSE OF DEALING, USAGE OR TRADE PRACTICE.
- * 
+ *
  * Sun RPC is provided with no support and without any obligation on the
  * part of Sun Microsystems, Inc. to assist in its use, correction,
  * modification or enhancement.
- * 
+ *
  * SUN MICROSYSTEMS, INC. SHALL HAVE NO LIABILITY WITH RESPECT TO THE
  * INFRINGEMENT OF COPYRIGHTS, TRADE SECRETS OR ANY PATENTS BY SUN RPC
  * OR ANY PART THEREOF.
- * 
+ *
  * In no event will Sun Microsystems, Inc. be liable for any lost revenue
  * or profits or other special, indirect and consequential damages, even if
  * Sun has been advised of the possibility of such damages.
- * 
+ *
  * Sun Microsystems, Inc.
  * 2550 Garcia Avenue
  * Mountain View, California  94043
@@ -40,7 +40,7 @@ static char sccsid[] = "@(#)xdr_float.c 1.12 87/08/11 Copyr 1984 Sun Micro";
  * most common data items.  See xdr.h for more info on the interface to
  * xdr.
  */
- 
+
 #include <stdio.h>
 
 #include <sys/types.h>
@@ -48,14 +48,14 @@ static char sccsid[] = "@(#)xdr_float.c 1.12 87/08/11 Copyr 1984 Sun Micro";
 
 #ifdef __MINGW32__
 #define __MSC__
-#endif 
+#endif
 
 #if !(defined __MSC__)
 #include <sys/param.h>
-#include <rpc/types.h> 
+#include <rpc/types.h>
 #include <rpc/xdr.h>
 #else
-#include "rpc/types.h" 
+#include "rpc/types.h"
 #include "rpc/xdr.h"
 #endif
 
@@ -85,6 +85,8 @@ struct	vax_single {
 #define VAX_SNG_BIAS	0x81
 #define IEEE_SNG_BIAS	0x7f
 
+#if defined(WIN32) || defined(mc68000) || defined(sparc) || defined(mips) || defined(mmax) || defined(_X86_)
+#else
 static struct sgl_limits {
 	struct vax_single s;
 	struct ieee_single ieee;
@@ -94,6 +96,7 @@ static struct sgl_limits {
 	{{ 0x0, 0x0, 0x0, 0x0 },	/* Min Vax */
 	{ 0x0, 0x0, 0x0 }}		/* Min IEEE */
 };
+#endif
 #endif /* vax */
 
 bool_t
@@ -131,7 +134,7 @@ xdr_float(xdrs, fp)
 		is.sign = vs.sign;
 		return (XDR_PUTLONG(xdrs, (long *)&is));
 #endif
- 
+
 	case XDR_DECODE:
 #if defined(WIN32) || defined(mc68000) || defined(sparc) || defined(mips) || defined(mmax) || defined(_X86_)
 		return (XDR_GETLONG(xdrs, (long *)fp));
@@ -243,7 +246,7 @@ xdr_double(xdrs, dp)
 		id.sign = vd.sign;
 		lp = (long *)&id;
 #endif
-#if defined(WIN32) || defined(_X86_) 
+#if defined(WIN32) || defined(_X86_)
 		return (XDR_PUTLONG(xdrs, lp+1) && XDR_PUTLONG(xdrs, lp));
 #else
 		return (XDR_PUTLONG(xdrs, lp++) && XDR_PUTLONG(xdrs, lp));

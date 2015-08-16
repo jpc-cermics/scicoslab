@@ -1228,7 +1228,7 @@ c
          call error(17)
          return
       endif
-
+      
 C     SUBROUTINE PLCBAS(H,P,C,D,CI,CS,IRA,MI,MD,X,F,W,IV,DLAGR,IMP,IO,N,
 C    &                  MODO,INFO,ITER)
 C

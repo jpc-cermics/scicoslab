@@ -1,13 +1,14 @@
 /*------------------------------------------------------------------------
  *    Graphic library
  *    Copyright (C) 1998-2001 Enpc/Jean-Philippe Chancelier
- *    jpc@cermics.enpc.fr 
+ *    jpc@cermics.enpc.fr
  --------------------------------------------------------------------------*/
 /*------------------------------------------------------------------------
  * exported function : int C2F(xloadplots) (fname1,lvx)
  * --------------------------------------------------------------------------*/
 
-#include <string.h> 
+#include <string.h>
+#include <stdio.h>
 
 #ifdef __STDC__
 #include <stdlib.h>
@@ -26,15 +27,15 @@
 #	endif
 #endif /* not macintosh */
 
-#ifdef WIN32 
+#ifdef WIN32
+#define _STDIO_H_
 #include "../xdr/rpc/types.h"
 #include "../xdr/rpc/xdr.h"
-#else 
+#else
 #include <rpc/types.h>
 #include <rpc/xdr.h>
 #endif
 
-#include <stdio.h>
 #include "Math.h"
 #include "Rec.h"
 
@@ -52,26 +53,26 @@ static int LoadVectC(),LoadLI(),LoadVectLI(), LoadVectF(),LoadC(),LoadD();
 static int LoadTPlot();
 static int LoadVectS   __PARAMS((char ***nx));
 
-static int LoadPlot  __PARAMS((void)); 
-static int LoadSciAxis  __PARAMS((void)); 
-static int LoadGrid __PARAMS((void)); 
-static int LoadParam3D __PARAMS((void)); 
-static int LoadParam3D1 __PARAMS((void)); 
-static int LoadPlot3D __PARAMS((void)); 
-static int LoadFac3D __PARAMS((void)); 
-static int LoadFec __PARAMS((void)); 
-static int LoadContour __PARAMS((void)); 
-static int LoadContour2D __PARAMS((void)); 
-static int LoadGray __PARAMS((void)); 
-static int LoadChamp __PARAMS((void)); 
-static int LoadXcall1 __PARAMS((void)); 
-static int LoadEch __PARAMS((void)); 
+static int LoadPlot  __PARAMS((void));
+static int LoadSciAxis  __PARAMS((void));
+static int LoadGrid __PARAMS((void));
+static int LoadParam3D __PARAMS((void));
+static int LoadParam3D1 __PARAMS((void));
+static int LoadPlot3D __PARAMS((void));
+static int LoadFac3D __PARAMS((void));
+static int LoadFec __PARAMS((void));
+static int LoadContour __PARAMS((void));
+static int LoadContour2D __PARAMS((void));
+static int LoadGray __PARAMS((void));
+static int LoadChamp __PARAMS((void));
+static int LoadXcall1 __PARAMS((void));
+static int LoadEch __PARAMS((void));
 
 extern void C2F(syncexec)(char * str, int *ns, int *ierr, int *seq);
 extern int version_flag();
 
 /*---------------------------------------------------------------------
- * reload a xcall1 statement 
+ * reload a xcall1 statement
  *---------------------------------------------------------------------------*/
 
 static int LoadXcall1()
@@ -104,7 +105,7 @@ static int LoadXcall1()
       if (LoadVectF(&(lplot->dx4)) == 0) return(0);
       if (Store("xcall1",(char *) lplot) == 0) return(0);
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (xcall1): No more place \n");
       return(0);
@@ -113,7 +114,7 @@ static int LoadXcall1()
 }
 
 /*---------------------------------------------------------------------
- * scales 
+ * scales
  *---------------------------------------------------------------------------*/
 
 static int LoadEch()
@@ -128,9 +129,9 @@ static int LoadEch()
       if (LoadVectF(&(lplot->Frect)) == 0) return(0);
       if (LoadVectF(&(lplot->Frect_kp))   == 0) return(0);
       if (Store("scale",(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (Ech): No more place \n");
       return(0);
@@ -153,7 +154,7 @@ static int LoadNEch()
       if (LoadVectF(&(lplot->Frect_kp))   == 0) return(0);
       if (Store("nscale",(char *) lplot) == 0) return(0);
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (Ech): No more place \n");
       return(0);
@@ -162,7 +163,7 @@ static int LoadNEch()
 }
 
 /*---------------------------------------------------------------------
- * 2D plots  
+ * 2D plots
  *---------------------------------------------------------------------------*/
 
 static int LoadPlot()
@@ -183,7 +184,7 @@ static int LoadPlot()
 	case 'e': n=0;break;
 	case 'o': n=(lplot->n2);break;
 	}
-      if ( n != 0) 
+      if ( n != 0)
 	{
 	  if (LoadVectF(&(lplot->x)) == 0) return(0);
 	}
@@ -197,9 +198,9 @@ static int LoadPlot()
       if (LoadVectLI(&(lplot->aint)) == 0) return(0);
       if (LoadVectLI(&(lplot->aint_kp)) == 0) return(0);
       if (Store("plot2d",(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (plot): No more place \n");
       return(0);
@@ -209,14 +210,14 @@ static int LoadPlot()
 
 
 /*---------------------------------------------------------------------
- * xgrid 
+ * xgrid
  *---------------------------------------------------------------------------*/
 
 static int LoadSciAxis()
 {
   char type[3] ;
   struct sciaxis_rec *lplot;
-  if ((lplot= ((struct sciaxis_rec *) MALLOC(sizeof(struct sciaxis_rec)))) == NULL) 
+  if ((lplot= ((struct sciaxis_rec *) MALLOC(sizeof(struct sciaxis_rec)))) == NULL)
     {
       Scistring("\nLoad Plot (grid): No more place \n");
       return(0);
@@ -231,7 +232,7 @@ static int LoadSciAxis()
   if ( LoadLI(&lplot->seg_flag)==0) return(0);
   if ( LoadLI(&lplot->f_l)==0) return(0);
   if (LoadVectC(&(lplot->name)) == 0) return(0);
-  if ( lplot->f_l == 1) 
+  if ( lplot->f_l == 1)
     {
       if ( LoadVectC( &(lplot->format)) == 0) return(0);
     }
@@ -240,7 +241,7 @@ static int LoadSciAxis()
   if ( LoadVectF(&lplot->x) == 0) return(0);
   if ( LoadVectF(&lplot->y) == 0) return(0);
   if ( LoadVectS(&lplot->str) == 0) return(0);
-  
+
   lplot->pos =  type[0] ;
   lplot->xy_type =  type[1];
   lplot->logflag  = type[2];
@@ -249,11 +250,11 @@ static int LoadSciAxis()
 }
 
 /*---------------------------------------------------------------------
- * xgrid 
+ * xgrid
  *---------------------------------------------------------------------------*/
 
 static int LoadGrid()
-{ 
+{
   struct xgrid_rec *lplot ;
   lplot= ((struct xgrid_rec *) MALLOC(sizeof(struct xgrid_rec)));
   if (lplot != NULL)
@@ -261,9 +262,9 @@ static int LoadGrid()
       if (LoadLI(&lplot->style) == 0) return(0);
       if (LoadVectC(&(lplot->name))== 0) return(0);
       if (Store("xgrid",(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (grid): No more place \n");
       return(0);
@@ -273,7 +274,7 @@ static int LoadGrid()
 
 
 /*---------------------------------------------------------------------
- * param3d 
+ * param3d
  *---------------------------------------------------------------------------*/
 
 static int LoadParam3D()
@@ -293,7 +294,7 @@ static int LoadParam3D()
       if (LoadVectLI(&(lplot->flag)) == 0) return(0);
       if (LoadVectF(&(lplot->bbox))== 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
   else
     {
@@ -312,7 +313,7 @@ static int LoadParam3D1()
       if (LoadLI(&lplot->m) == 0) return(0);
       if (LoadLI(&lplot->n) == 0) return(0);
       if (LoadLI(&lplot->iflag) == 0) return(0);
-      if (lplot->iflag == 1) 
+      if (lplot->iflag == 1)
 	if (LoadVectLI(&(lplot->colors)) == 0) return(0);
       if (LoadD(&lplot->teta) ==0) return(0);
       if (LoadD(&lplot->alpha) ==0) return(0);
@@ -324,7 +325,7 @@ static int LoadParam3D1()
       if (LoadVectLI(&(lplot->flag)) == 0) return(0);
       if (LoadVectF(&(lplot->bbox))== 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
   else
     {
@@ -335,7 +336,7 @@ static int LoadParam3D1()
 }
 
 /*---------------------------------------------------------------------
- * plot3d 
+ * plot3d
  *---------------------------------------------------------------------------*/
 
 static int LoadPlot3D()
@@ -356,9 +357,9 @@ static int LoadPlot3D()
       if (LoadVectLI(&(lplot->flag)) == 0) return(0);
       if (LoadVectF(&(lplot->bbox))== 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (plot3d): No more place \n");
       return(0);
@@ -367,7 +368,7 @@ static int LoadPlot3D()
 }
 
 /*---------------------------------------------------------------------
- * fac3d 
+ * fac3d
  *---------------------------------------------------------------------------*/
 
 static int LoadFac3D()
@@ -381,9 +382,9 @@ static int LoadFac3D()
       if (LoadD(&lplot->teta) == 0) return(0);
       if (LoadD(&lplot->alpha) == 0) return(0);
       if (LoadVectC(&(lplot->name)) == 0) return(0);
-      if ( strcmp(lplot->name,"fac3d2")==0) 
+      if ( strcmp(lplot->name,"fac3d2")==0)
 	if ( LoadVectLI(&(lplot->cvect)) == 0) return(0);
-      if ( strcmp(lplot->name,"fac3d3")==0) /****** added by polpoth 4/5/2000 ******/ 
+      if ( strcmp(lplot->name,"fac3d3")==0) /****** added by polpoth 4/5/2000 ******/
 	if ( LoadVectLI(&(lplot->cvect)) == 0) return(0); /****** entry added by polpoth 4/5/2000 ******/
       if (LoadVectF(&(lplot->x)) == 0) return(0);
       if (LoadVectF(&(lplot->y)) == 0) return(0);
@@ -392,9 +393,9 @@ static int LoadFac3D()
       if (LoadVectLI(&(lplot->flag)) == 0) return(0);
       if (LoadVectF(&(lplot->bbox))== 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (fac3d): No more place \n");
       return(0);
@@ -403,7 +404,7 @@ static int LoadFac3D()
 }
 
 /*---------------------------------------------------------------------
- * fec 
+ * fec
  *---------------------------------------------------------------------------*/
 
 /* pas compatibility */
@@ -436,7 +437,7 @@ static int LoadFec()
       lplot->with_mesh = 0;
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (fec): No more place \n");
       return(0);
@@ -469,9 +470,9 @@ static int LoadFec_n()
       if (LoadVectC(&(lplot->strflag_kp)) == 0) return(0);
       if (LoadVectC(&(lplot->legend))  == 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (fec): No more place \n");
       return(0);
@@ -481,7 +482,7 @@ static int LoadFec_n()
 
 
 /*---------------------------------------------------------------------
- * contour 
+ * contour
  *---------------------------------------------------------------------------*/
 
 static int LoadContour()
@@ -494,7 +495,7 @@ static int LoadContour()
       if (LoadLI(&lplot->n2) == 0) return(0);
       if (LoadLI(&lplot->nz) == 0) return(0);
       if (LoadLI(&lplot->flagnz) == 0) return(0);
-      if (lplot->flagnz != 0) 
+      if (lplot->flagnz != 0)
 	{
 	  if (LoadVectF(&(lplot->zz))== 0) return(0);
 	}
@@ -509,9 +510,9 @@ static int LoadContour()
       if (LoadVectLI(&(lplot->flag)) == 0) return(0);
       if (LoadVectF(&(lplot->bbox)) == 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (contour): No more place \n");
       return(0);
@@ -530,7 +531,7 @@ static int LoadContour2D()
       if (LoadLI(&lplot->n2) == 0) return(0);
       if (LoadLI(&lplot->nz) == 0) return(0);
       if (LoadLI(&lplot->flagnz) == 0) return(0);
-      if (lplot->flagnz != 0) 
+      if (lplot->flagnz != 0)
 	{
 	  if (LoadVectF(&(lplot->zz))== 0) return(0);
 	}
@@ -547,9 +548,9 @@ static int LoadContour2D()
       if (LoadVectLI(&(lplot->aint)) == 0) return(0);
       if (LoadVectLI(&(lplot->aint_kp)) == 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (contour): No more place \n");
       return(0);
@@ -559,12 +560,12 @@ static int LoadContour2D()
 
 
 /*---------------------------------------------------------------------
- * gray plot 
+ * gray plot
  * ---------------------------------------------------------------------------*/
 
 static int LoadGray()
 {
- 
+
   struct gray_rec *lplot;
   lplot= ((struct gray_rec *) MALLOC(sizeof(struct gray_rec)));
   if (lplot != NULL)
@@ -582,9 +583,9 @@ static int LoadGray()
       if (LoadVectLI(&(lplot->aaint))  == 0) return(0);
       if (LoadVectLI(&(lplot->aaint_kp)) == 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (gray): No more place \n");
       return(0);
@@ -594,7 +595,7 @@ static int LoadGray()
 
 static int LoadGray1()
 {
- 
+
   struct gray_rec *lplot;
   lplot= ((struct gray_rec *) MALLOC(sizeof(struct gray_rec)));
   if (lplot != NULL)
@@ -611,9 +612,9 @@ static int LoadGray1()
       if (LoadVectLI(&(lplot->aaint))  == 0) return(0);
       if (LoadVectLI(&(lplot->aaint_kp)) == 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (gray): No more place \n");
       return(0);
@@ -623,7 +624,7 @@ static int LoadGray1()
 
 static int LoadGray2()
 {
- 
+
   struct gray_rec_2 *lplot;
   lplot= ((struct gray_rec_2 *) MALLOC(sizeof(struct gray_rec_2)));
   if (lplot != NULL)
@@ -634,9 +635,9 @@ static int LoadGray2()
       if (LoadVectF(&(lplot->z)) == 0) return(0);
       if (LoadVectF(&(lplot->xrect)) == 0) return(0);
       if (Store(lplot->name,(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (gray): No more place \n");
       return(0);
@@ -646,7 +647,7 @@ static int LoadGray2()
 
 
 /*---------------------------------------------------------------------
- * champ 
+ * champ
  * ---------------------------------------------------------------------------*/
 
 static int LoadChamp()
@@ -669,9 +670,9 @@ static int LoadChamp()
       if (LoadVectF(&(lplot->vrect)) == 0) return(0);
       if (LoadVectF(&(lplot->vrect_kp))== 0) return(0);
       if (Store("champ",(char *) lplot) == 0) return(0);
-      
+
     }
-  else 
+  else
     {
       Scistring("\nLoad Plot (champ): No more place \n");
       return(0);
@@ -681,7 +682,7 @@ static int LoadChamp()
 
 
 /*---------------------------------------------------------------------
- *  code for reload operations 
+ *  code for reload operations
  *---------------------------------------------------------------------------*/
 
 static char RFname[128];
@@ -701,10 +702,10 @@ static int LoadColormap()
   table  = (double *)  MALLOC(3*m*sizeof(double));
   if ( table == NULL) return(0);
   /**  assert( xdr_vector(rxdrs, (char *) table,3*m,sizeof(float), (xdrproc_t) xdr_float)) ;
-  for ( i = 3*m-1 ; i >= 0 ; i--) 
+  for ( i = 3*m-1 ; i >= 0 ; i--)
   table[i]= ((float *) table)[i]; **/
 
-  for ( i = 0 ; i < 3*m  ; i++ ) 
+  for ( i = 0 ; i < 3*m  ; i++ )
     {
       assert( xdr_vector(rxdrs, (char *) &x,1,sizeof(double), (xdrproc_t) xdr_double)) ;
       table[i]=x;
@@ -733,8 +734,8 @@ static LoadTable LoadCTable[] ={
   {"fec",LoadFec},
   {"fec_n",LoadFec_n},
   {"gray",LoadGray},
-  {"gray1",LoadGray1}, 
-  {"gray2",LoadGray2}, 
+  {"gray1",LoadGray1},
+  {"gray2",LoadGray2},
   {"nscale",LoadNEch},
   {"param3d",LoadParam3D},
   {"param3d1",LoadParam3D1},
@@ -748,7 +749,7 @@ static LoadTable LoadCTable[] ={
 
 #ifdef __MSC__
 #define __STDC__
-#endif 
+#endif
 
 int C2F(xloadplots)(fname1,lvx)
      char *fname1;
@@ -789,7 +790,7 @@ int C2F(xloadplots)(fname1,lvx)
       sciprint("Not a save graphics file: %s\n\n",fname1);
       return(0);
     }
-  if ( strcmp(SciF_version,"SciG1.0") != 0 && 
+  if ( strcmp(SciF_version,"SciG1.0") != 0 &&
        strcmp(SciF_version,"SciG1.1") != 0 )
     {
       sciprint("Wrong version of saved graphics %s : %s\n\n",
@@ -798,11 +799,11 @@ int C2F(xloadplots)(fname1,lvx)
     }
 
 
-  while (LoadVectC(&type) != 0 && strcmp(type,"endplots") != 0) 
+  while (LoadVectC(&type) != 0 && strcmp(type,"endplots") != 0)
     {
       if (LoadTPlot(type) == 0) break;
     }
-  assert(fflush((FILE *)rxdrs->x_private) != EOF) ; 
+  assert(fflush((FILE *)rxdrs->x_private) != EOF) ;
   assert(fclose(RF) != EOF) ;
   /** we plot the Loaded graphics **/
   GetDriver1(name,PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
@@ -824,12 +825,12 @@ static int LoadTPlot(type)
     {
       int j;
       j = strcmp(type,LoadCTable[i].name);
-      if ( j == 0 ) 
-	{ 
+      if ( j == 0 )
+	{
 	  return( (*(LoadCTable[i].Load))());
 	}
-      else 
-	{ 
+      else
+	{
 	  if ( j <= 0)
 	    {
 	      sciprint("Unknown Plot type <%s>\r\n",type);
@@ -858,7 +859,7 @@ static int LoadLI(ix)
   assert( xdr_vector(rxdrs, (char *)ix, rcount, rszof, (xdrproc_t) xdr_int)) ;
   return(1);
 }
-	
+
 static int LoadC(c)
      char *c;
 {
@@ -866,13 +867,13 @@ static int LoadC(c)
   assert( xdr_opaque(rxdrs,c,rszof));
   return(1);
 }
-      
+
 /**
 static int LoadVectI(nx)
      int **nx;
-{ 
+{
   rszof = sizeof(int) ;
-  assert( xdr_vector(rxdrs,(char *) &rcount,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;      
+  assert( xdr_vector(rxdrs,(char *) &rcount,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;
   *nx = (int *)  MALLOC(rcount*sizeof(int));
   if ( *nx == NULL) return(0);
   assert( xdr_vector(rxdrs, (char *)*nx, rcount, rszof, (xdrproc_t) xdr_int)) ;
@@ -883,7 +884,7 @@ static int LoadVectI(nx)
 
 static int LoadVectLI(nx)
      integer **nx;
-{ 
+{
   /** Attention integer peut etre un long int **/
   rszof = sizeof(int) ;
   assert( xdr_vector(rxdrs,(char *) &rcount,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;
@@ -914,15 +915,15 @@ static int LoadVectC(nx)
   return(1);
 }
 
-static int LoadVectS(nx) 
+static int LoadVectS(nx)
      char ***nx ;
 {
   int i;
   char **loc;
   assert( xdr_vector(rxdrs,(char *) &rcount,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;
-  if ( rcount == 0) { *nx = 0 ; return 1;} 
+  if ( rcount == 0) { *nx = 0 ; return 1;}
   if (( loc = (char **) MALLOC( (rcount+1)* sizeof(char*))) == NULL) return 0;
-  for ( i=0; i < (int) rcount ; i++) 
+  for ( i=0; i < (int) rcount ; i++)
     {
       if ( LoadVectC(&loc[i]) == 0 ) return 0;
     }
@@ -930,4 +931,3 @@ static int LoadVectS(nx)
   *nx = loc ;
   return 1;
 }
-

@@ -1,4 +1,4 @@
-  
+
 /* Copyright (c) 1997 by LIP ENS-LYON.  All Rights Reserved */
 
 /***
@@ -7,7 +7,7 @@
    PURPOSE
      PVM Control process
    NOTES
-     
+
    HISTORY
      fleury - Nov 6, 1997: Created.
      Revision 1.20  2005/10/22 18:53:10  cornet
@@ -155,30 +155,30 @@
 #include "../machine.h"
 #include "sci_pvm.h"
 
-#ifndef WIN32 
+#ifndef WIN32
 #include <unistd.h>
-#endif 
+#endif
 
-
-#ifdef WIN32 
+#ifdef WIN32
 #include <sys/utime.h>
-#else 
 #include <sys/time.h>
-#endif /** WIN32 **/
+#else
+#include <sys/time.h>
+#endif /* WIN32 */
 
 /* stat function */
-#if (defined __MSC__) || defined(__MINGW32__) 
-#define stat _stat 
-#endif 
+#if (defined __MSC__) || defined(__MINGW32__)
+#define stat _stat
+#endif
 
-#include <stdarg.h> 
+#include <stdarg.h>
 extern void sciprint_nd (char *fmt,...);
 extern void sciprint (char *fmt,...);
 extern int pvmendtask(void);
 
 typedef char *strings;
 
-static strings Scipvm_error[]= { 
+static strings Scipvm_error[]= {
       "OK",
       "bad parameter",
       "Barrier count mismatch",
@@ -211,7 +211,7 @@ static strings Scipvm_error[]= {
 };
 
 /*--------------------------------------------------
- * get error message 
+ * get error message
  *--------------------------------------------------*/
 
 
@@ -254,7 +254,7 @@ char *scipvm_error_msg(int err)
     case PvmCantStart:   return Scipvm_error[23];     break;
     case PvmAlready:     return Scipvm_error[24];     break;
     case PvmNoTask:      return Scipvm_error[25];     break;
-#ifdef PVM_MAJOR_VERSION 
+#ifdef PVM_MAJOR_VERSION
     case PvmNotFound:    return Scipvm_error[26];     break;
     case PvmExists:      return Scipvm_error[27];     break;
 #else
@@ -268,7 +268,7 @@ char *scipvm_error_msg(int err)
 
 
 /*------------------------------------------------------------------------
- * start pvm 
+ * start pvm
  *------------------------------------------------------------------------*/
 
 
@@ -283,14 +283,14 @@ void C2F(scipvmstart)(int *res, char *hostfile, int *l)
 
   argv[0] = "";
   argv[1] = (char*)0;
-  if (!strcmp(hostfile, "null")) 
+  if (!strcmp(hostfile, "null"))
     {
       /* on ne spécifie pas de hostfile */
       /* on essaye de prendre
        * $HOME/.pvmd.conf, puis
        * $SCI/.pvmd.conf sinon on laisse
        *	 faire pvmd...
-       */ 
+       */
       if (!argc && (ro = getenv("PVM_ROOT")) && (rd = getenv("HOME"))){
 	if ((path = (char *) MALLOC(strlen(rd)+12)) == NULL) {
 	  (void) fprintf(stderr, "Error MALLOC in pvm_error\n");
@@ -298,7 +298,7 @@ void C2F(scipvmstart)(int *res, char *hostfile, int *l)
 	  return;
 	}
 	strcpy(path, rd);
-	strcat(path, "/.pvmd.conf"); 
+	strcat(path, "/.pvmd.conf");
 	if (stat(path, &buf) == 0){
 	  argc = 1;
 	  argv[0] = path;
@@ -317,7 +317,7 @@ void C2F(scipvmstart)(int *res, char *hostfile, int *l)
 	  return;
 	}
 	strcpy(path, rd);
-	strcat(path, "/.pvmd.conf"); 
+	strcat(path, "/.pvmd.conf");
 	if (stat(path, &buf) == 0){
 	  sciprint_nd("The standard configuration file $SCI/.pvmd.conf will be used.\r\n");
 	  sciprint_nd("\tWith SCI=%s\r\n",rd);
@@ -341,12 +341,12 @@ void C2F(scipvmstart)(int *res, char *hostfile, int *l)
       }
     }
   *res = pvm_start_pvmd(argc, argv, 1);
-} 
+}
 
 
 
 /*------------------------------------------------------------------------
- * halt pvm 
+ * halt pvm
  *------------------------------------------------------------------------*/
 
 void C2F(scipvmhalt)(int *res)
@@ -357,7 +357,7 @@ void C2F(scipvmhalt)(int *res)
     *res = -1;
     return;
   }
-  *res =  pvm_halt(); 
+  *res =  pvm_halt();
   if (*res == 0) {
     *res = pvmendtask();
   }
@@ -368,17 +368,17 @@ void C2F(scipvmhalt)(int *res)
     *res = -1;
     return;
   }
-#endif 
+#endif
   if (SIG_ERR == signal(SIGTERM,SIG_DFL)){
     (void) fprintf(stderr, "Error pvm_halt - signal\n");
     *res = -1;
     return;
-  }         
-} 
+  }
+}
 
 
 /*------------------------------------------------------------------------
- * timer 
+ * timer
  *------------------------------------------------------------------------*/
 
 static struct timeval t1;
@@ -386,7 +386,7 @@ static struct timeval t1;
 void C2F(scipvmsettimer)(int *res)
 {
   *res = gettimeofday(&t1, NULL);
-} 
+}
 
 void C2F(scipvmgettimer)(double *res)
 {
@@ -396,66 +396,66 @@ void C2F(scipvmgettimer)(double *res)
     *res = (double)(t2.tv_sec-t1.tv_sec)*1000000.+(double)(t2.tv_usec-t1.tv_usec);
     t1 = t2;
   }
-} 
+}
 
 
 /*------------------------------------------------------------------------
- * spawn a scilab 
+ * spawn a scilab
  *------------------------------------------------------------------------*/
 
-void C2F(scipvmspawn)(char *task,  int *l1, 
+void C2F(scipvmspawn)(char *task,  int *l1,
 		      char *win,   int *l2,
-		      char *where, int *l3, 
+		      char *where, int *l3,
 		      int *ntask,  int *tids, int *res)
 {
-  
+
   int flag = PvmTaskDefault;
   char cmd[256];
   char *arg[4];
   int nargs= -1;
-    
+
   arg[0] = NULL;
-   
+
   cmd[0] = 0;
 
   if ( !strcmp(where, "null") )
     where = NULL;
   else
     flag = PvmTaskHost;
-#if (defined __MSC__)  || defined(__MINGW32__) 
+#if (defined __MSC__)  || defined(__MINGW32__)
   strcpy(cmd, "scilex.exe");
 #else
   /* I really need scilab here for gtk -version */
   strcpy(cmd, "scilab");
-#endif 
-#if (defined __MSC__) || defined(__MINGW32__) 
-  if ( _stricmp(task,"null") != 0) 
-#else 
-  if (strcasecmp(task, "null")) 
+#endif
+#if (defined __MSC__) || defined(__MINGW32__)
+  if ( _stricmp(task,"null") != 0)
+#else
+  if (strcasecmp(task, "null"))
 #endif
     {
       arg[++nargs] = "-f";
       arg[++nargs] = task;
     }
-  
+
   if ( strcmp(win, "nw") == 0 )  arg[++nargs] = "-nw";
   arg[++nargs]=NULL;
-  /* 
+  /*
   sciprint("cmd=[%s]\r\n",cmd) ;
-  nargs = 0; 
-  for ( i = 0 ; arg[i] != NULL ; i++) 
+  nargs = 0;
+  for ( i = 0 ; arg[i] != NULL ; i++)
     sciprint("arg %d =[%s]\r\n",i,arg[i]) ;
   */
   *res = pvm_spawn(cmd, arg, flag, where, *ntask, tids);
 }
 
 /*------------------------------------------------------------------------
- * spawn 
+ * spawn
  *------------------------------------------------------------------------*/
-  
-void C2F(scipvmspawnindependent)(char *task,  int *l1, 
+
+void C2F(scipvmspawnindependent)(char *task,  int *l1,
 				 int *ntask,
-				 char *where, int *l3, 
+				 char *where, int *l3,
 				 int *tids, int *res)
 {
   int flag = PvmTaskDefault;
@@ -466,8 +466,4 @@ void C2F(scipvmspawnindependent)(char *task,  int *l1,
     flag = PvmTaskHost;
 
   *res = pvm_spawn(task, NULL, flag, where, *ntask, tids);
-} 
-
-
-
-
+}
