@@ -243,6 +243,7 @@ if MSDOS then
   configure_msvc()
   clear configure_msvc setmsvc71 setmsvc70 setmsvc60 setmsvc50
   clear setmsvc80std setmsvc80pro setmsvc80express
+  clear setmsvc90 setmsvc100 setmsvc90express_old
 end
 
 // calling user initialization =========================================
