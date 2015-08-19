@@ -66,6 +66,7 @@ Source: macros\*.*; DestDir: {app}\macros\; Flags: recursesubdirs
 ;;Source: "tests\*.*"; DestDir: "{app}\tests\"; Flags: recursesubdirs
 Source: demos\*.*; DestDir: {app}\demos\; Flags: recursesubdirs
 Source: examples\*.*; DestDir: {app}\examples\; Flags: recursesubdirs
+Source: tests\*.*; DestDir: {app}\tests\; Flags: recursesubdirs
 Source: tcl\*.*; DestDir: {app}\tcl\; Flags: recursesubdirs
 Source: imp\*.*; DestDir: {app}\imp\; Flags: recursesubdirs
 Source: util\*.*; DestDir: {app}\util\; Flags: recursesubdirs
