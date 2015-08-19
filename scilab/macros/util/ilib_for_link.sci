@@ -209,9 +209,9 @@ function ilib_link_gen_Make_win32(names,files,libs,Makename,libname,ldflags, ...
   end
   
     mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
-	   " -Dmexfunction_=mex$*_  -DmexFunction=mex_$* "+ cflags +" \n"); 
+	   " -Dmexfunction_=mex\%|fF_  -DmexFunction=mex_\%|fF "+ cflags +" \n"); 
     mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
-	   " -Dmexfunction=mex$* "+ fflags +"\n"); 	   
+	   " -Dmexfunction=mex\%|fF "+ fflags +"\n"); 	   
   
   mfprintf(fd,"EXTRA_LDFLAGS = "+ ldflags+"\n");
   mfprintf(fd,"!include $(SCIDIR1)\\config\\Makedll.incl \n");
