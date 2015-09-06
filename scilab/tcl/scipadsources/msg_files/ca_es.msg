@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -449,7 +449,7 @@
                       "Creat per Joseph Acosta, joeja@mindspring.com.\n\
                        Modificat pel Consorci Scilab.\n\
                        Revisat per Enrico Segre 2003-2006\n i per\
-                       François Vogel (sobretot el depurador) 2004-2012."
+                       François Vogel (sobretot el depurador) 2004-2015."
 ::msgcat::mcset ca_es credits_translations_message \
                        "Traduccions:\n\
                         . Suec, Gunnar Lindholm 2005.\n\
@@ -460,7 +460,7 @@
                         . Xinès, Yung-Jang Lee 2007.\n\
                         . Danès, Kim B. Hansen 2007.\n\
                         . Català, Oriol González 2009."
-::msgcat::mcset ca_es Scipad_is_released_under_GPL "L'Scipad s'ha llençat sota la llicència GPL"
+::msgcat::mcset ca_es Scipad_is_released_under_GPL "L'Scipad s'ha llençat sota la llicència GPL."
 
 
 # infomessages.tcl

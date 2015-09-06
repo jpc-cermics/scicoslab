@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -58,6 +58,11 @@ proc delinfo {{infoid 0}} {
 
     global pad showinfocurrentid
 
+    if {![info exist pad]} {
+        # Scipad was destroyed
+        return
+    }
+
     if {$infoid == $showinfocurrentid ||
         $infoid == 0} {
         $pad.statusmes configure -state normal
@@ -103,11 +108,11 @@ proc dokeyposn {textarea} {
     # <DEBUG>: uncomment this to display the undo and redo stack depths
     #$pad.statusind configure -text [concat "undo:" $listoffile("$textarea",undostackdepth) "redo:" $listoffile("$textarea",redostackdepth)]
 
-    set allfunctionsareas [getallfunctionsareasintextarea $textarea]
-    set funandlineandnest [getfunandlogicallineandnestlevelatpos $textarea $allfunctionsareas $indexin]
     $pad.statusind2 configure -state normal
     $pad.statusind2 configure -text " "
     if {$listoffile("$textarea",language) eq "scilab" } {
+        set allfunctionsareas [getallfunctionsareasintextarea $textarea]
+        set funandlineandnest [getfunandlogicallineandnestlevelatpos $textarea $allfunctionsareas $indexin]
         if {[lindex $funandlineandnest 0] ne "" } {
             # display logical line number in current function
             set funname   [lindex $funandlineandnest 0]

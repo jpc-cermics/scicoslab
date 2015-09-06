@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2010 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the
 #  individual authors, listed in the header of each file
@@ -46,7 +46,7 @@
 ::msgcat::mcset de_de "Line" "Zeile"
 ::msgcat::mcset de_de "Error" "Fehler"
 ::msgcat::mcset de_de "Revert confirm?" "Verwerfen best\u00E4tigen?"
-::msgcat::mcset de_de "No action taken" "Es wurde nichts ver‰ndert"
+::msgcat::mcset de_de "No action taken" "Es wurde nichts ver√§ndert"
 ::msgcat::mcset de_de "replacements done" "Ersetzungen ausgef\u00FChrt"
 
 
@@ -99,7 +99,7 @@
 ::msgcat::mcset de_de "Expression" "Ausdruck"
 ::msgcat::mcset de_de "Hit if" "Treffer, wenn"
 ::msgcat::mcset de_de "istrue" "ist wahr"
-::msgcat::mcset de_de "haschanged" "hat sich ver‰ndert"
+::msgcat::mcset de_de "haschanged" "hat sich ver√§ndert"
 ::msgcat::mcset de_de "Watched" "Beobachten"
 ::msgcat::mcset de_de "Hit count" "Anzahl der Treffer"
 ::msgcat::mcset de_de "Break if" "Stop, wenn"
@@ -107,10 +107,10 @@
 ::msgcat::mcset de_de "always" "immer"
 ::msgcat::mcset de_de "equalto" "ist gleich"
 ::msgcat::mcset de_de "multipleof" "ist Vielfaches von"
-::msgcat::mcset de_de "greaterthan" "ist grˆﬂer als"
+::msgcat::mcset de_de "greaterthan" "ist gr√∂√üer als"
 ::msgcat::mcset de_de "lessthan" "ist kleiner als"
-::msgcat::mcset de_de "Reset hit" "Treffer zur¸cksetzen"
-::msgcat::mcset de_de "Breakpoints vocabulary" "Begriffe f¸r Stoppunkte"
+::msgcat::mcset de_de "Reset hit" "Treffer zur√ºcksetzen"
+::msgcat::mcset de_de "Breakpoints vocabulary" "Begriffe f√ºr Stoppunkte"
 ::msgcat::mcset de_de "A breakpoint is identified by its location, i.e. its\
                        position (a line number) in a function."\
                       "Ein Stoppunkt wird durch seine Position (eine\
@@ -118,14 +118,14 @@
 ::msgcat::mcset de_de "When the execution process encounters an enabled\
                        breakpoint, then this breakpoint is said to be\
                        reached."\
-                      "Wenn der ausf¸hrende Prozeﬂ auf einen aktiven\
-                       Stoppunkt stˆﬂt, dann wird dieser Stoppunkt als\
+                      "Wenn der ausf√ºhrende Proze√ü auf einen aktiven\
+                       Stoppunkt st√∂√üt, dann wird dieser Stoppunkt als\
                        \"erreicht\" bezeichnet."
 ::msgcat::mcset de_de "When the breakpoint is reached and its associated\
                        conditional expression is true (or changed), then the\
                        breakpoint is said to be hit."\
-                      "Wenn ein Stoppunkt erreicht und seine zugehˆrige\
-                       Bedingung wahr ist (oder sich ver‰ndert hat), dann\
+                      "Wenn ein Stoppunkt erreicht und seine zugeh√∂rige\
+                       Bedingung wahr ist (oder sich ver√§ndert hat), dann\
                        wird dieser Stoppunkt als \"getroffen\" bezeichnet."
 ::msgcat::mcset de_de "The hit count is the number of times the breakpoint\
                        has been hit."\
@@ -133,19 +133,19 @@
                        Stoppunkt getroffen wurde."
 ::msgcat::mcset de_de "Execution will stop at a breakpoint if the hit count\
                        satisfies the selectable break condition."\
-                      "Wenn die w‰hlbare Stopbedingung erf¸llt ist, dann\
-                       wird die Ausf¸hrung an einem Stoppunkt angehalten."
+                      "Wenn die w√§hlbare Stopbedingung erf√ºllt ist, dann\
+                       wird die Ausf√ºhrung an einem Stoppunkt angehalten."
 
 
 # db_bptsmanagement.tcl
 ::msgcat::mcset de_de "No breakpoint here!"\
                       "Hier kann kein Stoppunkt gesetzt werden!"
-::msgcat::mcset de_de "Delete all breakpoints" "Alle Stoppunkte lˆschen"
+::msgcat::mcset de_de "Delete all breakpoints" "Alle Stoppunkte l√∂schen"
 ::msgcat::mcset de_de "Are you sure you want to delete all the existing\
                        breakpoints?"\
-                      "Mˆchten Sie wirklich alle Stoppunkte lˆschen?"
+                      "M√∂chten Sie wirklich alle Stoppunkte l√∂schen?"
 ::msgcat::mcset de_de "All breakpoints deleted"\
-                      "Alle Stoppunkte wurden gelˆscht"
+                      "Alle Stoppunkte wurden gel√∂scht"
 ::msgcat::mcset de_de "No breakpoint!" "Kein Stoppunkt!"
 
 
@@ -202,7 +202,7 @@
 ::msgcat::mcset de_de "Reserved function names are:\n"\
                       "Reservierte Funktionsnamen:\n"
 ::msgcat::mcset de_de "See help scipad for further details."\
-                      "Siehe \"help scipad\" f¸r weitere Informationen."
+                      "Siehe \"help scipad\" f√ºr weitere Informationen."
 ::msgcat::mcset de_de "This file contains main level code.\nDebug as a\
                        single .sce file?"\
                       "Diese Datei enth\u00E4lt Code f\u00FCr die\
@@ -215,7 +215,7 @@
                       "wie eine .sce Datei behandelt. Debugger starten?"
 ::msgcat::mcset de_de "Could not send non level zero code to Scilab during\
                        configuration of the debugger for .sce file."\
-                      "W‰hrend der Konfiguration des Debuggers f¸r eine"
+                      "W√§hrend der Konfiguration des Debuggers f√ºr eine"
 ::msgcat::mcset de_de "You must enable colorization to be able to launch the\
                        debugger!"\
                       "Farbige Darstellung mu\u00DF aktiviert sein, um den\
@@ -237,10 +237,10 @@
                        the word \"function\",\n  when \"Colorize\
                        \'strings\'\" is unchecked in the Options menu."\
                       "Hinweis: Diese Nachricht kann auch durch eine\
-                       Zeichenkette mit einfachen Anf¸hrungszeichen, die das\
-                       Wort \"function\" enth‰lt, ausgelˆst werden, wenn\
-                       \"Farbige \'Zeichenketten\'\" im Men¸ \"Optionen\"\
-                       nicht ausgew‰hlt wurde."
+                       Zeichenkette mit einfachen Anf√ºhrungszeichen, die das\
+                       Wort \"function\" enth√§lt, ausgel√∂st werden, wenn\
+                       \"Farbige \'Zeichenketten\'\" im Men√º \"Optionen\"\
+                       nicht ausgew√§hlt wurde."
 ::msgcat::mcset de_de "This known bug can be worked around simply by\
                        checking \"Colorize \'strings\'\"."\
                       "Dieser bekannte Fehler kann durch die Option\
@@ -439,30 +439,30 @@
 ::msgcat::mcset de_de "does no longer exist on disk."\
                       "existiert nicht mehr auf der Festplatte."
 ::msgcat::mcset de_de "Do you want Scipad to close it?"\
-                      "Mˆchten Sie, daﬂ Scipad die Datei schlieﬂt?"
+                      "M√∂chten Sie, da√ü Scipad die Datei schlie√üt?"
 ::msgcat::mcset de_de "File has vanished!" "Die Datei ist verschwunden!"
 ::msgcat::mcset de_de "Inconsistent line endings" "Inkonsistente Zeilenenden"
 ::msgcat::mcset de_de "Inconsistent line endings in file:" "Inkonsistente Zeilenenden in Datei :"
 ::msgcat::mcset de_de "This file contains mixed (inconsistent) line ending\
                        characters."\
-                      "Diese Datei enth‰lt verschiedene (inkonsistente)\
+                      "Diese Datei enth√§lt verschiedene (inkonsistente)\
                        Zeilenendezeichen."
 ::msgcat::mcset de_de "When saving this file, it will receive consistent\
                        line endings as selected in the Options menu."\
-                      "Diese Datei erh‰lt beim n‰chsten Speichern\
-                       konsistente (im Men¸ Optionen gew‰hlte)\
+                      "Diese Datei erh√§lt beim n√§chsten Speichern\
+                       konsistente (im Men√º Optionen gew√§hlte)\
                        Zeilenendezeichen."
 ::msgcat::mcset de_de "This file is using" "Diese Datei verwendet"
 ::msgcat::mcset de_de "as its line ending character." "als Zeilenendezeichen."
-::msgcat::mcset de_de "Change of line endings" "Ver‰nderung der Zeilenenden"
-::msgcat::mcset de_de "Change of line endings in file:" "Ver‰nderung der Zeilenenden in Datei :"
+::msgcat::mcset de_de "Change of line endings" "Ver√§nderung der Zeilenenden"
+::msgcat::mcset de_de "Change of line endings in file:" "Ver√§nderung der Zeilenenden in Datei :"
 ::msgcat::mcset de_de "Warning: when saving this file, it will receive"\
                       "Warnung: Beim Speichern dieser Datei werden die\
                        Zeilenendezeichen durch"
 ::msgcat::mcset de_de "line endings unless you change this in the Options\
                        menu."\
-                      "ersetzt, falls im Men¸ \"Options\" nichts anderes\
-                       gew‰hlt wird."
+                      "ersetzt, falls im Men√º \"Options\" nichts anderes\
+                       gew√§hlt wird."
 ::msgcat::mcset de_de "Save as" "Speichern unter"
 ::msgcat::mcset de_de "Scilab files" "Scilab-Dateien"
 ::msgcat::mcset de_de "Scicos files" "Scicos-Dateien"
@@ -601,9 +601,9 @@
                        vanishing due to a race condition.\n\n Affected files\
                        were"\
                       "Scipad ist auf ein Problem bei der Suche in einigen\
-                       Dateien gestoﬂen. H‰ufig liegt die Ursache hierf¸r im\
-                       plˆtzlichen Verschwinden von Dateien, ausgelˆst durch\
-                       einen anderen Prozeﬂ (race condition). Es handelte\
+                       Dateien gesto√üen. H√§ufig liegt die Ursache hierf√ºr im\
+                       pl√∂tzlichen Verschwinden von Dateien, ausgel√∂st durch\
+                       einen anderen Proze√ü (race condition). Es handelte\
                        sich hierbei um folgende Dateien"
 ::msgcat::mcset de_de "Access error while reading" "Zugriffsfehler beim Lesen"
 ::msgcat::mcset de_de "Ignored files" "Ignorierte Dateien"
@@ -652,7 +652,7 @@
 ::msgcat::mcset de_de "(unsupported)" "(nicht unterst\u00FCtzt)"
 ::msgcat::mcset de_de "size:" "Gr\u00F6\u00DFe:"
 ::msgcat::mcset de_de "too large to be displayed"\
-                      "zu groﬂ, um angezeigt werden zu kˆnnen"
+                      "zu gro√ü, um angezeigt werden zu k√∂nnen"
 ::msgcat::mcset de_de "real" "reell"
 ::msgcat::mcset de_de "complex" "komplex"
 ::msgcat::mcset de_de "elements" "Elemente"
@@ -693,7 +693,7 @@
                        joeja@mindspring.com.\n Ver\u00E4nderungen durch das\
                        Scilab Konsortium.\n \u00DCberarbeitung durch Enrico\
                        Segre 2003-2006.\n Verbesserungen (insbesondere\
-                       Debugger) von Fran\u00E7ois Vogel 2004-2012."
+                       Debugger) von Fran\u00E7ois Vogel 2004-2015."
 ::msgcat::mcset de_de credits_translations_message \
                       "Schwedische \u00DCbersetzung von Gunnar Lindholm\
                        2005.\n Norwegische \u00DCbersetzung von\
@@ -705,7 +705,7 @@
                        Hansen 2007."
 ::msgcat::mcset de_de "Scipad_is_released_under_GPL"\
                       "Scipad wird unter der GNU General Public License (GNU\
-                       GPL) verˆffentlicht"
+                       GPL) ver√∂ffentlicht"
 
 
 # infomessages.tcl
@@ -759,13 +759,13 @@
 ::msgcat::mcset de_de "Print Se&tup" "D&rucken einrichten..."
 ::msgcat::mcset de_de "&Print" "&Drucken"
 ::msgcat::mcset de_de "&Close file" "S&chlie\u00DFen"
-::msgcat::mcset de_de "Close all" "Alle schlieﬂen"
+::msgcat::mcset de_de "Close all" "Alle schlie√üen"
 ::msgcat::mcset de_de "files &overall" "Alle Dateien zusammen"
 ::msgcat::mcset de_de "f&iles but current one (keep all its views)"\
-                      "Dateien, auﬂer der aktuellen Datei (und aller ihrer\
+                      "Dateien, au√üer der aktuellen Datei (und aller ihrer\
                        Ansichten)"
 ::msgcat::mcset de_de "files but current one (keep &current view only)"\
-                      "Dateien, auﬂer der aktuellen Datei (und ihrer\
+                      "Dateien, au√üer der aktuellen Datei (und ihrer\
                        aktuellen Ansicht)"
 ::msgcat::mcset de_de "&views of current file (keep current view)"\
                       "Ansichten der aktuellen Datei (aktuelle Ansicht\
@@ -808,7 +808,7 @@
 # menues.tcl - Debug menu
 ::msgcat::mcset de_de "&Insert/Remove breakpoint"\
                       "&Stoppunkt setzen/l\u00F6schen"
-::msgcat::mcset de_de "&Edit breakpoints" "S&toppunkte ‰ndern"
+::msgcat::mcset de_de "&Edit breakpoints" "S&toppunkte √§ndern"
 ::msgcat::mcset de_de "Remove &all breakpoints" "&Alle Stoppunkte l\u00F6schen"
 ::msgcat::mcset de_de "&Configure execution..."\
                       "A&usf\u00FChrung konfigurieren..."
@@ -838,7 +838,7 @@
 ::msgcat::mcset de_de "&Fonts..." "&Schriften..."
 ::msgcat::mcset de_de "&Colors" "&Farben"
 ::msgcat::mcset de_de "Colori&zation" "Farbi&ge Darstellung"
-::msgcat::mcset de_de "Colorize on file o&pen" "Beim ÷ffnen einer Datei"
+::msgcat::mcset de_de "Colorize on file o&pen" "Beim √ñffnen einer Datei"
 ::msgcat::mcset de_de "&Always" "&Immer"
 ::msgcat::mcset de_de "Ask for &big files" "Bei gro\u00DFen &Dateien fragen"
 ::msgcat::mcset de_de "&Never" "&Nie"
@@ -849,7 +849,7 @@
 ::msgcat::mcset de_de "Colorize user &variables"\
                       "Benutzerdefinierte &Variablen farbig"
 ::msgcat::mcset de_de "&Auto release (favor performance)"\
-                      "&Automatisch abschalten (f¸r hˆhere Leistung)"
+                      "&Automatisch abschalten (f√ºr h√∂here Leistung)"
 ::msgcat::mcset de_de "&Line numbers" "&Zeilennummern"
 ::msgcat::mcset de_de "&Hide" "&Verstecken"
 ::msgcat::mcset de_de "&Left aligned" "&Linksb\u00FCndig"
@@ -883,7 +883,7 @@
                       "V&ollst\u00E4ndiger Pfad (falls mehrdeutig)"
 ::msgcat::mcset de_de "&Unambiguous pruned path"\
                       "&Eindeutig abgek\u00FCrzter Pfad"
-::msgcat::mcset de_de "Pruned &directory path" "&Abgek¸rzter Pfad"
+::msgcat::mcset de_de "Pruned &directory path" "&Abgek√ºrzter Pfad"
 ::msgcat::mcset de_de "Windows menu &sorting" "So&rtierung im Fenstermen\u00FC"
 ::msgcat::mcset de_de "&File opening order" "Zuletzt ge&\u00F6ffnet"
 ::msgcat::mcset de_de "&Alphabetically" "&Alphabetisch"
@@ -910,12 +910,12 @@
 ::msgcat::mcset de_de "CR+LF (&Windows)" "CR+LF (&Windows)"
 ::msgcat::mcset de_de "CR (&Macintosh)" "CR (&Macintosh)"
 ::msgcat::mcset de_de "LF (&Linux/Unix)" "LF (&Linux/Unix)"
-::msgcat::mcset de_de "Open/Close files, E&xit" "\u00D6ffnen/S&chlieﬂen, Beenden"
-::msgcat::mcset de_de "Show closure &X" "&X zum Schlieﬂen anzeigen"
+::msgcat::mcset de_de "Open/Close files, E&xit" "\u00D6ffnen/S&chlie√üen, Beenden"
+::msgcat::mcset de_de "Show closure &X" "&X zum Schlie√üen anzeigen"
 ::msgcat::mcset de_de "Exit on &last file close"\
-                      "Beenden beim Schlieﬂen der &letzten Datei"
+                      "Beenden beim Schlie√üen der &letzten Datei"
 ::msgcat::mcset de_de "User &variables tooltips"\
-                      "Kurzinfos f¸r benutzerdefinierte &Variablen"
+                      "Kurzinfos f√ºr benutzerdefinierte &Variablen"
 ::msgcat::mcset de_de "&Always" "&Immer"
 ::msgcat::mcset de_de "Only when &debugging" "Nur im &Debug-Modus"
 ::msgcat::mcset de_de "&Never" "&Nie"
@@ -954,7 +954,7 @@
 # peerslayout.tcl
 ::msgcat::mcset de_de "Hide" "Verstecken"
 ::msgcat::mcset de_de "Close file (all tiles)"\
-                      "Datei schlieﬂen (alle Ansichten)"
+                      "Datei schlie√üen (alle Ansichten)"
 ::msgcat::mcset de_de "Close this tile, keep content"\
                       "Diese Ansicht schlie\u00DFen (Datei ge\u00F6ffnet\
                        lassen)"
@@ -1012,7 +1012,7 @@
 ::msgcat::mcset de_de "This feature is no longer available in Scilab 5 due\
                        to bug "\
                       "Diese Funktion ist wegen eines Fehlers in Scilab 5\
-                       nicht mehr verf¸gbar "
+                       nicht mehr verf√ºgbar "
 ::msgcat::mcset de_de "See details at " "Weitere Informationen: "
 ::msgcat::mcset de_de "See also:" "Siehe auch:"
 ::msgcat::mcset de_de "Note: Scilab 4.x and Scicoslab are offering this\
@@ -1021,7 +1021,7 @@
                        Funktion."
 ::msgcat::mcset de_de "A solution is to use a backported version of Scipad\
                        inside one of these environments, for instance:"\
-                      "Eine Lˆsung ist die Verwendung eines \"Backports\"\
+                      "Eine L√∂sung ist die Verwendung eines \"Backports\"\
                        von Scipad in diesen Umgebungen, z.B.:"
 ::msgcat::mcset de_de "Feature missing from Scilab 5"\
                       "Funktion fehlt in Scilab 5"

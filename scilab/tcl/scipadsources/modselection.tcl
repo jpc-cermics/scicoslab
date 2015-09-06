@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -1300,6 +1300,7 @@ proc joinlines {trimspaces mode} {
     if {$selindices == {}} {
         # no current selection: do nothing
         showinfo [mc "No text selected!"]
+        set newtext ""
 
     } else {
         # a single (contiguous) selection exists in $ta
@@ -1429,14 +1430,24 @@ proc reformatlinesdialog {} {
 
     frame $refdlg.preview
 
-    text $refdlg.preview.t -font $textFont -state disabled -wrap none \
-            -height 13 -yscrollcommand "managescroll $refdlg.preview.sb"
-    pack $refdlg.preview.t -in $refdlg.preview -side left -expand 1 -fill both
-    scrollbar $refdlg.preview.sb -command "$refdlg.preview.t" -takefocus 0
-    $refdlg.preview.sb set [lindex [$refdlg.preview.t yview] 0] \
-            [lindex [$refdlg.preview.t yview] 1]
-    pack $refdlg.preview.sb -in $refdlg.preview -side right -expand 0 -fill y \
-            -before $refdlg.preview.t
+    frame $refdlg.preview.ff
+    text $refdlg.preview.ff.t -font $textFont -state disabled -wrap none \
+            -height 13 -yscrollcommand "managescroll $refdlg.preview.ff.sby" \
+            -xscrollcommand "managescroll $refdlg.preview.sbx"
+    pack $refdlg.preview.ff.t -in $refdlg.preview.ff -side left -expand 1 -fill both
+    scrollbar $refdlg.preview.ff.sby -command "$refdlg.preview.ff.t yview" \
+            -takefocus 0
+    $refdlg.preview.ff.sby set [lindex [$refdlg.preview.ff.t yview] 0] \
+            [lindex [$refdlg.preview.ff.t yview] 1]
+    pack $refdlg.preview.ff.sby -in $refdlg.preview.ff -side right -expand 0 -fill y \
+            -before $refdlg.preview.ff.t
+    pack $refdlg.preview.ff -expand 1 -fill both
+    scrollbar $refdlg.preview.sbx -command "$refdlg.preview.ff.t xview" \
+            -takefocus 0 -orient horizontal
+    $refdlg.preview.sbx set [lindex [$refdlg.preview.ff.t xview] 0] \
+            [lindex [$refdlg.preview.ff.t xview] 1]
+    pack $refdlg.preview.sbx -in $refdlg.preview -expand 0 -fill x \
+            -after $refdlg.preview.ff
 
     updatereformatpreview
 
@@ -1467,6 +1478,8 @@ proc reformatlinesdialog {} {
 
 proc validreformatlinewidth {w value} {
 # a valid entry value for reformat line width is a positive integer only
+# no max value set checked here, the user may want any value (however the
+# preview window has a max display width in proc idleupdatereformatpreview)
     if {[string is integer -strict $value] &&
         $value >= 0} {
         after idle {updatereformatpreview}
@@ -1508,14 +1521,22 @@ proc updatereformatpreview {} {
 
 proc idleupdatereformatpreview {} {
 # update the text shown in the preview area of the reformat lines dialog
-    global refdlg reformatlinewidth
-    $refdlg.preview.t configure -state normal
-    $refdlg.preview.t delete 1.0 end
-    $refdlg.preview.t insert 1.0 [reformatlines dryrun]
-    $refdlg.preview.t configure -state disabled
-    $refdlg.preview.t configure -width $reformatlinewidth
-    # this is a validation proc
-    return true
+    global refdlg reformatlinewidth textFont
+    $refdlg.preview.ff.t configure -state normal
+    $refdlg.preview.ff.t delete 1.0 end
+    $refdlg.preview.ff.t insert 1.0 [reformatlines dryrun]
+    $refdlg.preview.ff.t configure -state disabled
+    # clamp width to some arbitrary reasonable maximum, which is 70% of
+    # the screen width (not 100% because of the controls displayed in the
+    # left of the reformat lines window)
+    set fontwidth [font measure $textFont "0"]
+    set maxlinewidth [expr {[winfo screenwidth $refdlg] *7/10 / $fontwidth}]
+    if {$reformatlinewidth > $maxlinewidth} {
+        set linewidthtouse $maxlinewidth
+    } else {
+        set linewidthtouse $reformatlinewidth
+    }
+    $refdlg.preview.ff.t configure -width $linewidthtouse
 }
 
 proc reformatlines {{mode realrun}} {
@@ -1549,8 +1570,8 @@ proc reformatlines {{mode realrun}} {
     $ta mark set rightbound [$ta index $sto]
     $ta mark gravity rightbound right
 
-    set seltext [joinlineswithspacetrim $mode]
-    
+    set seltext [string trim [joinlineswithspacetrim $mode]]
+
     $ta mark set insert leftbound
     if {$mode eq "realrun"} {
         foreach {sta sto} [gettaselind $ta single] {}
@@ -1558,7 +1579,6 @@ proc reformatlines {{mode realrun}} {
 
     set newtext ""
     set curlinetext ""
-    set textchanged false
     set firstline true
 
     set sllead1 [string length $reformatleadingstring1stline]

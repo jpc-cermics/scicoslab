@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -27,6 +27,14 @@
 ##################################################
 # file encoding procs
 ##################################################
+
+proc changeencondingtosystem {} {
+# switch the current encoding to the system encoding
+# (the default encoding always is the system encoding)
+    global currentencoding defaultencoding
+    set currentencoding $defaultencoding
+    changeencoding
+}
 
 proc changeencoding {} {
 # if the current textarea shows a file that was never saved before,

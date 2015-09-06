@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -35,7 +35,7 @@ proc createmenues {} {
     global FirstColorEntryInOptionsColorsMenu
     global Shift_Tab
     foreach c1 "$bgcolors $fgcolors" {global $c1}
-    global Tk85
+    global Tk85 standaloneScipad
     global currentencoding defaultencoding nbrecentencodings
     global autodetectencodinginxmlfiles
     global currenteolchar
@@ -506,11 +506,13 @@ proc createmenues {} {
     eval "$pad.filemenu.options add cascade [me "File&names"] \
            -menu $pad.filemenu.options.filenames "
         eval "$pad.filemenu.options.filenames add radiobutton \
-            [me "&Full path"] -command {RefreshWindowsMenuLabelsWrtPruning}\
-             -value full -variable filenamesdisplaytype"
+                 [me "&Full path"] \
+                 -command {RefreshWindowsMenuLabelsWrtPruning}\
+                 -value full -variable filenamesdisplaytype"
         eval "$pad.filemenu.options.filenames add radiobutton \
-            [me "Full path if &ambiguous"] -command {RefreshWindowsMenuLabelsWrtPruning}\
-             -value fullifambig -variable filenamesdisplaytype"
+                 [me "Full path if &ambiguous"] \
+                 -command {RefreshWindowsMenuLabelsWrtPruning}\
+                 -value fullifambig -variable filenamesdisplaytype"
         eval "$pad.filemenu.options.filenames add radiobutton \
                  [me "&Unambiguous pruned path"]\
                  -command {RefreshWindowsMenuLabelsWrtPruning}\
@@ -523,11 +525,11 @@ proc createmenues {} {
     eval "$pad.filemenu.options add cascade [me "Windows menu &sorting"] \
            -menu $pad.filemenu.options.windmenusort "
         eval "$pad.filemenu.options.windmenusort add radiobutton \
-            [me "&File opening order"] -command {sortwindowsmenuentries}\
-             -value openorder -variable windowsmenusorting"
+                 [me "&File opening order"] -command {sortwindowsmenuentries}\
+                 -value openorder -variable windowsmenusorting"
         eval "$pad.filemenu.options.windmenusort add radiobutton \
-            [me "&Alphabetically"] -command {sortwindowsmenuentries}\
-             -value alphabeticorder -variable windowsmenusorting"
+                 [me "&Alphabetically"] -command {sortwindowsmenuentries}\
+                 -value alphabeticorder -variable windowsmenusorting"
         eval "$pad.filemenu.options.windmenusort add radiobutton \
                  [me "&Most recently used"] -command {sortwindowsmenuentries}\
                  -value MRUorder -variable windowsmenusorting"
@@ -555,6 +557,11 @@ proc createmenues {} {
         eval "$pad.filemenu.options.opencloseexit add cascade [me "Enc&oding"] \
                    -menu $pad.filemenu.options.opencloseexit.encodings"
             menu $pad.filemenu.options.opencloseexit.encodings -tearoff 1
+            eval "$pad.filemenu.options.opencloseexit.encodings add command [me "&System encoding"] \
+              [ca changeencondingtosystem]"
+            $pad.filemenu.options.opencloseexit.encodings entryconfigure end -label \
+                    [concat [$pad.filemenu.options.opencloseexit.encodings entrycget end -label] "([encoding system])"]
+            $pad.filemenu.options.opencloseexit.encodings add separator
             set FirstMRUEncodingInOptEncMenu [expr {[$pad.filemenu.options.opencloseexit.encodings index last] + 1}]
             BuildInitialRecentEncodingsList
             # if the MRU list of encodings is empty, then add platform system encoding, iso8859-1 and utf-8
@@ -726,33 +733,43 @@ proc createmenues {} {
     eval "$pad.filemenu.help add command [me "&Help..."] [ca helpme]"
     eval "$pad.filemenu.help add command [me "&What's?..."] [ca helpword]"
     $pad.filemenu.help add separator
-    eval "$pad.filemenu.help add command [me "&About"] \
-             -command aboutme -accelerator Shift+F1"
-    eval "$pad.filemenu.help add command [me "Check for newer Scipad &versions"] \
-             -command {userrequestcheckfornewerscipadversion}"
-    $pad.filemenu.help add separator
     eval "$pad.filemenu.help add command [me "Change&log"] \
            -command {textbox [file join {$moduledir} changelog.txt] \
            \"[mc "Changes in the Scipad codebase"]\"}"
     eval "$pad.filemenu.help add command [me "&Bugs \& wishlist"] \
             -command {textbox [file join {$moduledir} BUGS] \
              \"[mc "Scipad known bugs"]\"}"
+    eval "$pad.filemenu.help add command [me "&Report a Scipad bug"] \
+             -command {invokebrowser $ticketentrypointatScipadprojectatSourceForgeURL}"
     eval "$pad.filemenu.help add command [me "Adding &translations"] \
              -command {textbox [file join $msgsdir AddingTranslations.txt] \
               \"[mc "Adding Scipad Translations"]\"}"
+    $pad.filemenu.help add separator
+    eval "$pad.filemenu.help add command [me "&Scipad website"] \
+             -command {invokebrowser $ScipadprojectatSourceForgeURL}"
+    eval "$pad.filemenu.help add command [me "Check for newer Scipad &versions"] \
+             -command {userrequestcheckfornewerscipadversion}"
+    $pad.filemenu.help add separator
+    eval "$pad.filemenu.help add command [me "&About"] \
+             -command aboutme -accelerator Shift+F1"
 ## additional hacker entries, some disabled for the moment
 # in case they become enabled, entries must be added in the msg files
 #    eval "$pad.filemenu.help add command \
 #            [me "&edit msg file"] \
 #            -command {openfile [file join $msgsdir \$lang.msg]}"
-    $pad.filemenu.help add separator
-    eval "$pad.filemenu.help add command [me "&Scipad website"] \
-             -command {invokebrowser $ScipadprojectatSourceForgeURL}"
-    eval "$pad.filemenu.help add command [me "&Report a Scipad bug"] \
-             -command {invokebrowser $ticketentrypointatScipadprojectatSourceForgeURL}"
+
+    # add entries in the system menu
+    if {$tcl_platform(platform) eq "windows"&& $standaloneScipad} {
+        menu $pad.filemenu.system -tearoff 0
+        eval "$pad.filemenu add cascade [me "System"] \
+                -menu $pad.filemenu.system "
+        ::consoleAux::setup
+        eval "$pad.filemenu.system add checkbutton [me "Show console"] \
+                -variable ::consoleAux::mapped -command ::consoleAux::toggle"
+    }
 
     # now make the menu bar visible
-    $pad configure -menu $pad.filemenu 
+    $pad configure -menu $pad.filemenu
 
     # create array of menu entries identifiers
     # this array allows to avoid to refer to menu entries by their hardcoded id

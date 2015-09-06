@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -559,7 +559,10 @@ proc notopenedfile {file fileisbin} {
         set detenc [detectencoding $file]
         set listoffile("$ta",encoding) $detenc
         set currentencoding $detenc
-        setencoding
+        # do NOT call proc setencoding here because the current textarea is still
+        # unchanged: that would set the detected encoding to the current textarea
+        # and not only on the file currently being opened! setenconding will be
+        # called by the caller of the present proc notopenedfile
     } else {
         # no auto-detection of encoding, just use the current encoding
         # selected in the options/encoding menu

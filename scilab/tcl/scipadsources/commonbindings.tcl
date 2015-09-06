@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -38,9 +38,13 @@ bind Text <Control-k> {}
 bind Text <Control-i> {}
 bind Text <Control-f> {} ; # avoids selection deletion on find box open
 
-bind Text <KeyPress>  {if {{%A} != {{}}} { \
-                          puttext %W %A "replaceallowed" ; \
-                       }}
+bind Text <KeyPress>  {
+                        if {[lsearch $listoftextarea %W] != -1} {
+                            if {{%A} != {{}}} {
+                                puttext %W %A "replaceallowed"
+                            }
+                        }
+                      }
 
 bind Text <BackSpace> {backspacetext}
 

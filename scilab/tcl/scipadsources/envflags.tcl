@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -90,7 +90,7 @@ if {[catch {ScilabEval ";" "sync" "seq"}] != 0} {
     wm withdraw .
 
     # show the console in a fixed screen position and size
-    if {$tcl_platform(platform) != "unix"} {
+    if {$tcl_platform(platform) eq "windows"} {
         console show
         console eval {wm geometry . 80x25+0+0}
         console title "Scipad debug"
@@ -259,6 +259,26 @@ if { $tcl_platform(platform) == "windows" && \
     set Tkbug3071836_shows_up true
 } else {
     set Tkbug3071836_shows_up false
+}
+
+
+# There was a bug in Tk with respect to panes resizing in a panedwindow having panes
+# with -stretch always 
+#
+# See:
+#   http://core.tcl.tk/tk/info/53f8fc9c2f
+#
+# I have fixed this bug in Tk 8.5 and 8.6 on 24/05/2015
+# The fix is therefore only available in Tk 8.5.19 and Tk 8.6.5 (or higher than one of
+# these).
+# Tk 8.4: N/A, the panedwindow does not have the -stretch option in 8.4, and the problem
+#         was introduced with this option that first came in with 8.5 (TIP #177)
+
+if { ($Tk86 && [package vcompare [info patchlevel] 8.6.5 ] >= 0)           || \
+     ($Tk85 && [package vcompare [info patchlevel] 8.5.19] >= 0 && !$Tk86)   } {
+    set Tkbug53f8fc9c2f_shows_up false
+} else {
+    set Tkbug53f8fc9c2f_shows_up true
 }
 
 

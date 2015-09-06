@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2010 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the
 #  individual authors, listed in the header of each file
@@ -613,7 +613,7 @@
                        joeja@mindspring.com.\n Modificato dal Consorzio\
                        Scilab.\n Migliorato da Enrico Segre 2003-2006\n e da\
                        François Vogel (in particolare il debugger)\
-                       2004-2012."
+                       2004-2015."
 ::msgcat::mcset it_it credits_translations_message \
                     "Traduzioni: \n   italiano, Enrico Segre 2003-2010; \n   norvegese, Torbjørn\
                        Pettersen 2005; \n   polacco, Bartosz Kosiorek 2005;\

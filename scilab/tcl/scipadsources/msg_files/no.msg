@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -516,7 +516,7 @@
                    "Lagd av Joseph Acosta, joeja@mindspring.com.\n\
                     Modifisert av Scilab Constortium.\n Revidert av Enrico\
                     Segre 2003-2006.\n Diverse forbedringer, spesielt\
-                    feilsøkingsverktøy av François Vogel 2004-2012."
+                    feilsøkingsverktøy av François Vogel 2004-2015."
 
 
 # infomessages.tcl

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -112,6 +112,8 @@ proc findtextdialog {typ} {
     grid $find.u.label -row 0 -column 0 -sticky we
     grid $find.u.combo -row 0 -column 1 -sticky we
     grid $find.u.mb    -row 0 -column 2
+    bind [$find.u.combo subwidget entry] <Enter> "update_bubble_if_needed enter %W \[winfo pointerxy $pad\] \[set SearchString\] true"
+    bind [$find.u.combo subwidget entry] <Leave> "update_bubble_if_needed leave %W \[winfo pointerxy $pad\] \[set SearchString\] true"
     if {$typ eq "replace"} {
         label $find.u.label2 -text [mc "Replace with:"] \
             -font $menuFont
@@ -129,6 +131,8 @@ proc findtextdialog {typ} {
         grid $find.u.label2 -row 1 -column 0 -sticky we
         grid $find.u.combo2 -row 1 -column 1 -sticky we
         grid $find.u.mb2    -row 1 -column 2
+        bind [$find.u.combo2 subwidget entry] <Enter> "update_bubble_if_needed enter %W \[winfo pointerxy $pad\] \[set ReplaceString\] true"
+        bind [$find.u.combo2 subwidget entry] <Leave> "update_bubble_if_needed leave %W \[winfo pointerxy $pad\] \[set ReplaceString\] true"
     } else {
         # no additional widgets to create, but add tooltip bubble only if $typ ne "replace"
         # because no search/replace directly in files is implemented
@@ -333,6 +337,10 @@ proc findtextdialog {typ} {
         pack $find.b.f -expand 1 -fill x
         bind $find.b.f.labeld <Enter> "update_bubble enter %W \[winfo pointerxy $pad\] \[mc \"Supported shortcuts: SCI, SCIHOME, ~ (user home directory)\"\] true"
         bind $find.b.f.labeld <Leave> "update_bubble leave %W \[winfo pointerxy $pad\] \[mc \"Supported shortcuts: SCI, SCIHOME, ~ (user home directory)\"\] true"
+        bind [$find.b.f.combot subwidget entry] <Enter> "update_bubble_if_needed enter %W \[winfo pointerxy $pad\] \[set fileglobpat\] true"
+        bind [$find.b.f.combot subwidget entry] <Leave> "update_bubble_if_needed leave %W \[winfo pointerxy $pad\] \[set fileglobpat\] true"
+        bind [$find.b.f.combod subwidget entry] <Enter> "update_bubble_if_needed enter %W \[winfo pointerxy $pad\] \[set initdir\] true"
+        bind [$find.b.f.combod subwidget entry] <Leave> "update_bubble_if_needed leave %W \[winfo pointerxy $pad\] \[set initdir\] true"
 
         eval "checkbutton $find.b.cbox9 [bl "Resul&ts in a new window"] \
             -variable findresultsinnewwindow \
@@ -401,8 +409,15 @@ proc findtextdialog {typ} {
                            }
                          }
 
-    # make mouse wheel work in the text area with the find/replace dialog
-    bind $find <MouseWheel> {[gettextareacur] yview scroll [expr {-(%D/3)}] pixels}
+    # make mouse wheel work in the text area with the find/replace dialog,
+    # but only if no combobox in this dialog is opened (otherwise when
+    # using the mouse wheel on an opened combobox, scrolling happens both
+    # in the opened combo and in the underlying textarea)
+    bind $find <MouseWheel> {
+                             if {![isanycomboboxopened $find]} {
+                                 [gettextareacur] yview scroll [expr {-(%D/3)}] pixels
+                             }
+                            }
 
     setwingeom $find
     wm deiconify $find
@@ -970,6 +985,7 @@ proc multiplefilesreplaceall {w} {
     global searchinsel wholeword listoftagsforfind
     global listoftextarea
     global prevfindres
+    global findreplaceboxalreadyopen
 
     # update comboboxes listboxes content with their entries fields (unless empty)
     updatefindreplacecomboslistboxes $w
@@ -989,37 +1005,54 @@ proc multiplefilesreplaceall {w} {
         return
     }
 
+    # grey out the controls (except cancel) since replacing all may last some time
+    foreach wid [list $w.f2.button1 $w.f2.button3 $w.f2.button4] {
+        $wid configure -state disabled
+    }
+    
     if {!$multiplefiles} {
         # search in current buffer only
         replaceall $w $pw $multiplefiles [gettextareacur] $SearchString $tosearchfor \
                    $caset $regexpcase $searchinsel $wholeword \
                    $listoftagsforfind $ReplaceString
-        return
+    } else {
+
+        # if we did not return before this point, we are replacing a non-empty
+        # string in all the opened buffers (but ignoring peers)
+
+        set totreplaced 0
+        foreach ta [filteroutpeers $listoftextarea] {
+            incr totreplaced [replaceall $w $pw $multiplefiles $ta $SearchString $tosearchfor \
+                                         $caset $regexpcase $searchinsel $wholeword \
+                                         $listoftagsforfind $ReplaceString]
+            if {!$findreplaceboxalreadyopen} {
+                # user cancelled before the end of the replace all operation
+                break
+            }
+        }
+
+        showinfo "$totreplaced [mc "replacements done"]"
+        if {$totreplaced == 0} {
+            notfoundinallmessagebox $SearchString $pw "Replace"
+        }
+
+        # userfun and uservar colorization must be done here because replacement
+        # might have changed a user function or variable - do it only once,
+        # not after each single replacement of a replace all, even not
+        # after each buffer in which replace all occurs
+        backgroundcolorizetasks
+
+        # update status bar data - do it once only, same as above
+        keyposn [gettextareacur]
     }
 
-    # if we did not return before this point, we are replacing a non-empty
-    # string in all the opened buffers (but ignoring peers)
-
-    set totreplaced 0
-    foreach ta [filteroutpeers $listoftextarea] {
-        incr totreplaced [replaceall $w $pw $multiplefiles $ta $SearchString $tosearchfor \
-                                     $caset $regexpcase $searchinsel $wholeword \
-                                     $listoftagsforfind $ReplaceString]
+    # ungrey the controls, if the dialog is still here (otherwise user cancelled
+    # during the replace, and the dialog is anyway destroyed)
+    if {$findreplaceboxalreadyopen} {
+        foreach wid [list $w.f2.button1 $w.f2.button3 $w.f2.button4] {
+            $wid configure -state normal
+        }
     }
-
-    showinfo "$totreplaced [mc "replacements done"]"
-    if {$totreplaced == 0} {
-        notfoundinallmessagebox $SearchString $pw "Replace"
-    }
-
-    # userfun and uservar colorization must be done here because replacement
-    # might have changed a user function or variable - do it only once,
-    # not after each single replacement of a replace all, even not
-    # after each buffer in which replace all occurs
-    backgroundcolorizetasks
-
-    # update status bar data - do it once only, same as above
-    keyposn [gettextareacur]
 }
 
 proc resetfind {} {

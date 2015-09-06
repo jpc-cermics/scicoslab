@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2011 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -171,5 +171,29 @@ proc setcombolistboxwidthtolargestcontent {comboname} {
         # display the full string
         incr widest 2
         $comboname configure -dropdownwidth $widest
+    }
+}
+
+proc isanycomboboxopened {w} {
+# return true if the dropdown listbox of any combobox among the children of $w is displayed
+    set res false
+    foreach ch [allchildren $w] {
+        if {[winfo class $ch] ne "Combobox"} {
+            continue
+        }
+        if {[iscomboboxopened $ch]} {
+            set res true
+            break
+        }
+    }
+    return $res
+}
+
+proc iscomboboxopened {comboname} {
+# return true if the dropdown listbox of the combobox $comboname is displayed
+    if {[winfo ismapped [$comboname subwidget dropdown]]} {
+        return true
+    } else {
+        return false
     }
 }

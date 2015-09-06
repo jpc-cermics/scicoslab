@@ -1,8 +1,9 @@
 #########################################################################################
 #
-# Code almost (but not yet!) edited by F. Vogel, 2011
+# Code edited by F. Vogel, 2015
 #
-# 1. Bug found:
+# 1. (no code change related to this point)
+#    Bug found:
 #        ::combobox::combobox .co -listvar myvar
 #        pack .co
 #        set myvar [list V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15]
@@ -23,7 +24,8 @@
 #           set varct [list V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15]
 #           foreach elt $varct {.co list insert end $elt}
 #
-# 2. Mysterious flashing behaviour triggered in UpdateVisualAttributes:
+# 2. (no code change related to this point)
+#    Mysterious flashing behaviour triggered in UpdateVisualAttributes:
 #    I thought about commenting out the line:
 #         $widgets(frame)   configure -background $background
 #    because it makes the combobox flash whenever the mouse enters/leaves it when
@@ -59,6 +61,10 @@
 #      http://groups.google.com/group/comp.lang.tcl/browse_thread/thread/2c93cbf91ac8b674
 #    but did not get an answer.
 #    Conclusion: I did nothing...
+#
+# 3. Fixed bug (typo) in proc ::combobox::WidgetProc
+#    oldFocus and oldGrab were mixed up, resulting in wrong focus restore after
+#    closure of the dropdown listbox - no error was throw since a catch is there!
 #
 #########################################################################################
 
@@ -1267,7 +1273,7 @@ proc ::combobox::WidgetProc {w command args} {
     upvar ::combobox::${w}::widgets widgets
     upvar ::combobox::${w}::options options
     upvar ::combobox::${w}::oldFocus oldFocus
-    upvar ::combobox::${w}::oldFocus oldGrab
+    upvar ::combobox::${w}::oldGrab oldGrab
 
     set command [::combobox::Canonize $w command $command]
 

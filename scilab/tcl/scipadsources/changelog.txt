@@ -1,6 +1,47 @@
-Francois VOGEL, 18/01/15
+Francois VOGEL, 06/09/15
   * Automatic conversion to the ScicosLab environment
-  * version --> 8.73-Scicoslab
+  * version --> 8.74-Scicoslab
+
+Francois VOGEL, 22/08/15
+ * Re-ordered the Help menu items
+ * Added a "System encoding" entry in the Encoding sub-menu
+ * Clamped the width of the reformat lines window to a maximum to avoid huge
+   temporary widths, especially during width changes - Added an horizontal
+   scrollbar to the preview area
+ * Display of margin showing modified lines is a saved preference
+ * Fixed Tcl error poping up after closing Scipad running in Scicoslab
+ * Fixed bug: After using find/replace, clicking close to the end of a long
+   line did not move the cursor to the desired place but closer to the
+   beginning of this line
+ * Fixed missing re-use of the find in files results window when several
+   such windows were opened and one of them got closed
+ * Fixed error when moving the y scrollbar in the reformat lines window
+ * Fixed cursor seen inside the selection when clicking on it, moving the
+   mouse, and releasing the button while still hovering above the selection
+ * Fixed error when launching "Join selected lines" command with no selection
+ * Fixed bug with reformat lines producing wrong result when the first line
+   has leading spaces
+ * Fixed incorrect behavior when cancelling a request for replace all
+ * Fixed unexpected scrolling of the text area when using the mouse wheel
+   in an opened combobox of the find/replace dialog
+ * Fixed bug: wrong focus restore after closure of comboboxes
+ * Fixed unexpected encoding switching of the current file when opening an
+   xml file for which encoding detection was successful
+ * Small speed up of Scipad startup
+ * Better performance with typing and clicking by distinguishing buffer
+   switches and running just what is needed to keep the display up-to-date
+ * Added console show/hide toggling in the system menu (on Windows only, and
+   for standalone Scipad only)
+ * Allowed some default bindings for the text widget to be used in the find
+   in files results dialog and text box, such as up/down, page up/down
+ * Added tooltips showing the contents of the find/replace comboboxes when
+   they are truncated by the available display space
+ * Incremental find saves history of what was searched previously
+ * Added some known file extensions to the file dialogs
+ * Added splitting handles on top and on the left of scrollbars, to split
+   the display into tiles (mouse button 1) or to split a file into several
+   views (mouse button 2)
+ * version --> 8.74
 
 Francois VOGEL, 06/01/15
  * Added new features:

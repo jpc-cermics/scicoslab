@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -45,14 +45,22 @@ proc getpathandext {ta} {
 proc knowntypes {} {
 # list of known file types - used for filtering items in the Open and Save dialogs
 # and in the Find dialog
+# note that preselection in the open and save dialogs is a useful feature even
+# if there is no language scheme (colorization...) associated to a given extension:
+# the dialog opens with preselection of the filter associated to the extension of
+# the file displayed in the current textarea
     set scifiles [mc "Scilab files"]
     set cosfiles [mc "Scicos files"]
     set xmlfiles [mc "XML files"]
+    set txtfiles [mc "Text files"]
+    set tclfiles [mc "Tcl/Tk files"]
     set modfiles [mc "Modelica files"]
     set allfiles [mc "All files"]
     set types [concat "{\"$scifiles\"" "{*.sce *.sci *.tst *.dem}}" \
                       "{\"$cosfiles\"" "{*.cosf}}" \
-                      "{\"$xmlfiles\"" "{*.xml *.xsd *.dtd}}" \
+                      "{\"$xmlfiles\"" "{*.xml *.xsd *.dtd *.xaml}}" \
+                      "{\"$txtfiles\"" "{*.txt *.log *.bat}}" \
+                      "{\"$tclfiles\"" "{*.tcl *.msg}}" \
                       "{\"$modfiles\"" "{*.mo}}" \
                       [knowntypes_layoutfiles] \
                       [knowntypes_allfiles] ]
@@ -117,13 +125,12 @@ proc extenstoknowntypes {exttomatch} {
 
 proc extenstolang {file} {
 # given a file extension, return the associated language scheme
-    set extens [string tolower [file extension $file]] 
-    if {$extens == ".xml" | $extens == ".xsd" | $extens == ".dtd"} {
+    set type [extenstoknowntypes [string tolower [file extension $file]]]
+    if {$type eq [mc "XML files"]} {
         return "xml"
-    } elseif {$extens == ".sce" | $extens == ".sci" | $extens == ".cosf" | \
-              $extens == ".tst" | $extens == ".dem"} {
+    } elseif {$type eq [mc "Scilab files"] || $type eq "Scicos files"} {
         return "scilab"
-    } elseif {$extens == ".mo"} {
+    } elseif {$type eq [mc "Modelica files"]} {
         return "modelica"
     } else {
         return "none"

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -30,6 +30,7 @@ proc showincremfindcontrols {} {
 
     global pad textFont menuFont
     global normalentryforeground normalentryselectforeground
+    global incfindtextcombolistvar
 
     set incfind $pad.incfind
 
@@ -50,7 +51,9 @@ proc showincremfindcontrols {} {
     # -textvariable is intentionally NOT SearchString from the
     # find dialog, so that the two searches have nothing in common
     # (opening one of them closes the other one)
-    entry $incfind.entry -textvariable incsearchstring -font $textFont \
+    combobox $incfind.combo -textvariable incsearchstring -font $textFont \
+        -editable true -listvar incfindtextcombolistvar -command sortcombolistboxMRUfirst
+    [$incfind.combo subwidget entry] configure \
         -validate key -validatecommand "launchnewincsearch %P" 
 
     checkbutton $incfind.mcase -text [mcra "Match &case"] \
@@ -73,13 +76,13 @@ proc showincremfindcontrols {} {
     button $incfind.buttonClose -text [mcra "&Close"]   -image icon_process_stop \
         -command "closeincremfindcontrols" -font $menuFont
 
-    pack $incfind.label $incfind.entry \
+    pack $incfind.label $incfind.combo \
         -side left -padx 6
     pack $incfind.buttonClose $incfind.buttonNext $incfind.buttonPrev \
         -side right -padx 6
     pack $incfind.mcase $incfind.wholeword \
         -side left -padx 6
-    pack configure $incfind.entry -expand 1 -fill x
+    pack configure $incfind.combo -expand 1 -fill x
 
     pack $incfind -side top -expand 0 -fill x -before $pad.pw0
 
@@ -98,10 +101,14 @@ proc showincremfindcontrols {} {
         \[concat [mcra "&Close"]    [mc "<Esc>"]\]                    true"
 
     # additional usability bindings
-    bind $incfind.entry <Return>       {incsearchnext}
-    bind $incfind.entry <Shift-Return> {incsearchprevious}
-    bind $incfind.entry <Escape>       {closeincremfindcontrols}
-    bind $incfind.entry <MouseWheel>   {[gettextareacur] yview scroll [expr {-(%D/3)}] pixels}
+    bind $incfind.combo <Return>       {updateincfindcombolistbox ; incsearchnext}
+    bind $incfind.combo <Shift-Return> {updateincfindcombolistbox ; incsearchprevious}
+    bind $incfind.combo <Escape>       {closeincremfindcontrols ; break}
+    bind $incfind.combo <MouseWheel>   {
+                                        if {![isanycomboboxopened $pad.incfind]} { 
+                                            [gettextareacur] yview scroll [expr {-(%D/3)}] pixels
+                                        }
+                                       }
 
     focusincsearchentry
 
@@ -110,8 +117,8 @@ proc showincremfindcontrols {} {
     # the first time - if we would do this at each opening we could get
     # the wrong color if the previous search did not find any match
     if {![info exists normalentryforeground]} {
-        set normalentryforeground       [$incfind.entry cget -foreground]
-        set normalentryselectforeground [$incfind.entry cget -selectforeground]
+        set normalentryforeground       [[$incfind.combo subwidget entry] cget -foreground]
+        set normalentryselectforeground [[$incfind.combo subwidget entry] cget -selectforeground]
     }
 }
 
@@ -120,9 +127,9 @@ proc focusincsearchentry {} {
 # and select this whole search term
     global pad
     set incfind $pad.incfind
-    focus $incfind.entry
-    $incfind.entry selection range 0 end
-    $incfind.entry icursor end
+    focus $incfind.combo
+    $incfind.combo selection range 0 end
+    $incfind.combo icursor end
 }
 
 proc incsearchsetvisualcuenomatch {} {
@@ -130,7 +137,7 @@ proc incsearchsetvisualcuenomatch {} {
 # search did not find any match
     global pad
     set incfind $pad.incfind
-    $incfind.entry configure -foreground red \
+    [$incfind.combo subwidget entry] configure -foreground red \
                              -selectforeground red
 }
 
@@ -139,7 +146,7 @@ proc incsearchsetvisualcueamatch {} {
 # search did find at least one match
     global pad normalentryforeground normalentryselectforeground
     set incfind $pad.incfind
-    $incfind.entry configure -foreground $normalentryforeground \
+    [$incfind.combo subwidget entry] configure -foreground $normalentryforeground \
                              -selectforeground $normalentryselectforeground
 }
 
@@ -359,5 +366,18 @@ proc repositiontoincsearchstartpoint {} {
     set ta  [lindex $incsearchstartpoint 0]
     set sta [lindex $incsearchstartpoint 1]
     $ta mark set insert $sta
+}
+
+proc updateincfindcombolistbox {} {
+# update the combo listbox of the incremental find dialog bar with the content of the entry
+    global pad
+    set incfind $pad.incfind
+    if {[winfo exists $incfind]} {
+        insertentrycontentincombolistbox $incfind.combo
+        setcombolistboxwidthtolargestcontent $incfind.combo
+    } else {
+        # incremental find dialog bar not open (should never happen)
+        # nothing to do
+    }
 }
 

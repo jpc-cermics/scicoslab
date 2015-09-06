@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -404,8 +404,10 @@ proc togglewordwrap {} {
                 set tapwfr [getpaneframename $ta]
                 pack forget $tapwfr.xscroll
                 destroy $tapwfr.xscroll
-                pack forget $tapwfr.bottom
-                destroy $tapwfr.bottom
+                pack forget $tapwfr.pwbottom.bottom
+                destroy $tapwfr.pwbottom.bottom
+                pack forget $tapwfr.pwbottom
+                destroy $tapwfr.pwbottom
             }
         }
     } else {
@@ -413,11 +415,22 @@ proc togglewordwrap {} {
         foreach ta $listoftextarea {
             if {[isdisplayed $ta]} {
                 set tapwfr [getpaneframename $ta]
-                frame $tapwfr.bottom
-                pack $tapwfr.bottom -side bottom -expand 0 -fill both
+                panedwindow $tapwfr.pwbottom -borderwidth 0 -opaqueresize false -sashrelief raised \
+                        -sashwidth 10 -orient horizontal
+                frame $tapwfr.pwbottom.bottom
+                frame $tapwfr.pwbottom.emptyframe -height 0 -borderwidth 0
+                $tapwfr.pwbottom add $tapwfr.pwbottom.emptyframe
+                $tapwfr.pwbottom add $tapwfr.pwbottom.bottom
+                $tapwfr.pwbottom sash place 0 0 0
+                bind $tapwfr.pwbottom <Button-1>        {focustaabouttobesplit %W}
+                bind $tapwfr.pwbottom <B1-Motion>       {after idle {clampproxy %W}}
+                bind $tapwfr.pwbottom <ButtonRelease-1> {after idle {splitfromsash %W tile}}
+                bind $tapwfr.pwbottom <Button-2>        {focustaabouttobesplit %W}
+                bind $tapwfr.pwbottom <ButtonRelease-2> {after idle {splitfromsash %W file}}
+                pack $tapwfr.pwbottom -side bottom -expand 0 -fill both
                 scrollbar $tapwfr.xscroll -command "$ta xview" \
                     -takefocus 0 -orient horizontal
-                pack $tapwfr.xscroll -in $tapwfr.bottom -side bottom \
+                pack $tapwfr.xscroll -in $tapwfr.pwbottom.bottom -side bottom \
                     -expand 1 -fill x
             }
         }

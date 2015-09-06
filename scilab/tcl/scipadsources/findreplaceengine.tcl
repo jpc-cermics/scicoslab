@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -159,30 +159,21 @@ proc findit {w pw mulfilcontext textarea tosearchfor cas reg sinsel whword tags 
     #       triggered when the user clicks Button-1
     #    b. the bound script for Button-1 contains a {break}, which is needed
     #       for dnd but prevents here the wanted ButtonPress binding to trigger
+    # also we must do the same for the anyfoundtext tag
     set bindtext [bind $textarea <KeyPress>]
+    set bindtext [string map {"%" "%%"} $bindtext]
     if {[string first " tag remove curfoundtext 1.0 end" $bindtext] == -1} {
-        bind $textarea <KeyPress> "+%W tag remove curfoundtext 1.0 end ; bind %W <KeyPress> [list $bindtext]"
+        bind $textarea <KeyPress> "+%W tag remove curfoundtext 1.0 end ; %W tag remove anyfoundtext 1.0 end ; bind %W <KeyPress> [list $bindtext]"
     }
     set bindtext [bind $textarea <ButtonPress>]
+    set bindtext [string map {"%" "%%"} $bindtext]
     if {[string first " tag remove curfoundtext 1.0 end" $bindtext] == -1} {
-        bind $textarea <ButtonPress> "+%W tag remove curfoundtext 1.0 end ; bind %W <ButtonPress> [list $bindtext]"
+        bind $textarea <ButtonPress> "+%W tag remove curfoundtext 1.0 end ; %W tag remove anyfoundtext 1.0 end ; bind %W <ButtonPress> [list $bindtext]"
     }
     set bindtext [bind $textarea <Button-1>]
+    set bindtext [string map {"%" "%%"} $bindtext]
     if {[string first " tag remove curfoundtext 1.0 end" $bindtext] == -1} {
-        bind $textarea <Button-1> "+%W tag remove curfoundtext 1.0 end ; bind %W <Button-1> [list $bindtext]"
-    }
-    # do the same for the anyfoundtext tag
-    set bindtext [bind $textarea <KeyPress>]
-    if {[string first " tag remove anyfoundtext 1.0 end" $bindtext] == -1} {
-        bind $textarea <KeyPress> "+%W tag remove anyfoundtext 1.0 end ; bind %W <KeyPress> [list $bindtext]"
-    }
-    set bindtext [bind $textarea <ButtonPress>]
-    if {[string first " tag remove anyfoundtext 1.0 end" $bindtext] == -1} {
-        bind $textarea <ButtonPress> "+%W tag remove anyfoundtext 1.0 end ; bind %W <ButtonPress> [list $bindtext]"
-    }
-    set bindtext [bind $textarea <Button-1>]
-    if {[string first " tag remove anyfoundtext 1.0 end" $bindtext] == -1} {
-        bind $textarea <Button-1> "+%W tag remove anyfoundtext 1.0 end ; bind %W <Button-1> [list $bindtext]"
+        bind $textarea <Button-1> "+%W tag remove curfoundtext 1.0 end ; %W tag remove anyfoundtext 1.0 end ; bind %W <Button-1> [list $bindtext]"
     }
 
     # prevent the dialog box from hiding the match string
@@ -375,6 +366,7 @@ proc replaceall {w pw mulfilcontext textarea searchstr tosearchfor cas reg sinse
     global listoffile
     global buffermodifiedsincelastsearch
     global pad
+    global findreplaceboxalreadyopen
 
     set buffermodifiedsincelastsearch false
 
@@ -397,7 +389,9 @@ proc replaceall {w pw mulfilcontext textarea searchstr tosearchfor cas reg sinse
 
     # loop on matches and update progress bar
     set prevfindres "searchagain"
-    while {$prevfindres eq "searchagain"} {
+    # the test on $findreplaceboxalreadyopen is to handle cancellation
+    # of a long replace operation
+    while {$prevfindres eq "searchagain" && $findreplaceboxalreadyopen} {
         set prevfindres [replaceit $w $pw $mulfilcontext $textarea $tosearchfor \
                                    $cas $reg $sinsel $whword $tags "forwards" $replacestr 0]
         SetProgress $replprogressbar $nbofreplaced $nbofmatches $listoffile("$textarea",displayedname)

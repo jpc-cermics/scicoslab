@@ -56,6 +56,7 @@ set listofpref "$colorpref wordWrap \
        scilabSingleQuotedStrings tabinserts lang completionbinding \
        showContinuedLines filebackupdepth bindstyle doubleclickscheme \
        colorizeenable windowsmenusorting linenumbersmargin linenumberstype \
+       modifiedlinemargin \
        ScilabErrorMessageBox colorizeuserfuns colorizeuservars \
        autoreleasecolorization showclosureXcross \
        exitwhenlastclosed autodetectencodinginxmlfiles \
@@ -73,7 +74,8 @@ set listofpref "$colorpref wordWrap \
 # as lists
 set listofpref_list { listofrecentfiles listofrecentencodings textFont menuFont \
        layoutstructureatendofprevsession \
-       findtextcombolistvar replacetextcombolistvar glopatterncombolistvar indirectorycombolistvar }
+       findtextcombolistvar replacetextcombolistvar glopatterncombolistvar indirectorycombolistvar \
+       incfindtextcombolistvar }
 
 # those are the preferences which are going to be saved conditionally
 # each item is a list of two elements  {thepref cond}
@@ -104,7 +106,7 @@ set doubleclickscheme "Scilab"  ;# "Scilab" or "Windows" or "Linux"
 set windowsmenusorting "openorder" ; # "openorder", or "alphabeticorder", or "MRUorder"
 set linenumbersmargin "right" ; # "hide" (line numbers are not displayed), or "left" (they are left-aligned), or "right" (right-aligned)
 set linenumberstype "logical_ignorecontlines" ; # "physical" (line numbers in the file) or "logical" (line numbers in Scilab functions) or "logical_ignorecontlines" (logical, but continued lines ignored, which makes it identical to line numbers reported by error messages in Scilab/Scicoslab)
-set modifiedlinemargin "show" ; # "show" (modified line tags margin not displayed) or "hide" (it is displayed)
+set modifiedlinemargin "show" ; # "hide" (modified line tags margin not displayed) or "show" (it is displayed)
 set ScilabErrorMessageBox true
 set colorizeenable "always"     ;# "always" or "ask" or "never"
 set colorizeuserfuns "yes"
@@ -130,6 +132,7 @@ set findtextcombolistvar [list ]
 set replacetextcombolistvar [list ]
 set glopatterncombolistvar [list ]
 set indirectorycombolistvar [list ]
+set incfindtextcombolistvar [list ]
 set autodetectproxy true       ; # true means: autodetect proxy name and port (this is done by the autoproxy package)
 set forcedproxyhost localhost  ; # may be a name (such as localhost or myproxy.com) or an IP address (e.g. 192.168.0.200)
 set forcedproxyport 8118       ; # localhost:8118 is the configuration for privoxy (my testing conf...)
@@ -563,7 +566,8 @@ set blockseltoggledwordwrap false
 # (in fact it's only off when retrieving user variables values from Scilab
 # for displaying them in tooltips - if it's on during the roundtrip, the
 # user gets a disturbing blinking of the status bar almost whenever he moves
-# the mouse!)
+# the mouse! - at least in scilab scheme when the mouse cursor hovers text
+# tagged as uservar, and the users selected the option to show the tooltip)
 set show_displaybusystate true
 
 # by default when opening the find dialog, force recursivity for search in files

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2012 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -274,7 +274,7 @@
                    przez Konsorcjum Scilab.\n Skorygowany przez Enrico Segre\
                    2003-2006.\n R\u00F3\u017Cnorodne ulepszenia,\
                    narz\u0119dzia debuguj\u0105ce, zosta\u0142y stworzone\
-                   przez Francois Vogel 2004-2012."
+                   przez Francois Vogel 2004-2015."
 ::msgcat::mcset pl credits_translations_message \
                   "Autorem szwedzkiej\
                    lokalizacji jest Lindholm 2005.\n Norweskej lokalizacji\

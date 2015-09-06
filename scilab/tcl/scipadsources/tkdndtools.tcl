@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -104,6 +104,11 @@ proc tkdndbind {w} {
                     }
                 } else {
                     # drop occurs at the same place as drag, do nothing
+                    # except prevent the cursor from being inside the selection
+                    # which should never be the case
+                    foreach {sta sto} [gettaselind %W single] {}
+                    %W mark set insert $sto
+                    %W see insert
                 }
 
             } else {
@@ -286,7 +291,7 @@ proc Button1BindTextArea { w x y } {
     # and in that Text class binding the insert point is normally set to
     # [::tk::TextClosestGap $w $x $y] which is slightly different from
     # @$x,$y  -- see redefinition of proc ::tk::TextClosestGap in
-    # modselection.tcl
+    # textarea.tcl
     $w mark set insert @$x,$y
     $w see insert
 

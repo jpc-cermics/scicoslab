@@ -33,7 +33,7 @@ proc findinfiles {tosearchfor cas reg whword initdir globpat recursesearchindir 
     global searchinfo pausesearchflag cancelsearchflag
     global openerrorfiles readerrorfiles searchinfilesalreadyrunning
     global nbsearchedfiles
-	global globalsearchID findresultsinnewwindow
+	global globalsearchID findresultsinnewwindow matchres
     global pad
 
     set searchinfilesalreadyrunning 1
@@ -44,7 +44,17 @@ proc findinfiles {tosearchfor cas reg whword initdir globpat recursesearchindir 
         if {$findresultsinnewwindow} {
             incr globalsearchID
         } else {
-            # just keep the latest globalsearchID value
+            # re-use the most recent match results window, if there is
+            # one still open: find the highest globalsearchID value
+            # such that the corresponding window is still open
+            for {set i $globalsearchID} {$i >= 1} {incr i -1} {
+                if {[winfo exists $matchres($i)]} {
+                    set globalsearchID $i
+                    break
+                }
+            }
+            # if no such window exists, we're here with an unmodified
+            # $globalsearchID which is just fine
         }
     }
     set searchID $globalsearchID
@@ -458,7 +468,6 @@ proc displaymatchresultswin {searchID} {
         bind $matchres($searchID).f1.resarea <Shift-Button-3> {break}
         bind $matchres($searchID).f1.resarea <Control-Button-3> {break}
         bind $matchres($searchID).f1.resarea <ButtonRelease-2> {break}
-        bind $matchres($searchID).f1.resarea <KeyPress> {break}
 
         wm deiconify $matchres($searchID)
 

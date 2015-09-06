@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -25,7 +25,7 @@
 #
 
 # Scipad texts in French by Francois Vogel
-# in sync at least with v8.71
+# in sync at least with v8.73
 
 
 # commons
@@ -354,6 +354,8 @@
 ::msgcat::mcset fr_fr "Scilab files" "Fichiers Scilab"
 ::msgcat::mcset fr_fr "Scicos files" "Fichiers Scicos"
 ::msgcat::mcset fr_fr "XML files" "Fichiers XML"
+::msgcat::mcset fr_fr "Text files" "Fichiers texte"
+::msgcat::mcset fr_fr "Tcl/Tk files" "Fichiers Tcl/Tk"
 ::msgcat::mcset fr_fr "Modelica files" "Fichiers Modelica"
 ::msgcat::mcset fr_fr "Wait seconds while loading and colorizing file" "Patientez un instant le temps du chargement et de la colorisation"
 ::msgcat::mcset fr_fr "The contents of this file may have changed, do you wish to save your changes?" "Voulez-vous enregistrer les modifications apportées à ce fichier ?"
@@ -551,13 +553,15 @@
 ::msgcat::mcset fr_fr "in a Scilab 5 environment." "dans un environnement Scilab 5."
 ::msgcat::mcset fr_fr "in a Scicoslab environment." "dans un environnement Scicoslab."
 ::msgcat::mcset fr_fr "in a Scilab 4 environment." "dans un environnement Scilab 4."
+::msgcat::mcset fr_fr "in an unknown environment." "dans un environnement inconnu."
 ::msgcat::mcset fr_fr "About" "A propos"
 ::msgcat::mcset fr_fr "Running on" "Tournant sous"
+::msgcat::mcset fr_fr "Source code:" "Code source :"
 ::msgcat::mcset fr_fr authors_message \
                    "Créé par Joseph Acosta, joeja@mindspring.com.\n\
                     Modifié par le Consortium Scilab.\n\
                     Amélioré par Enrico Segre 2003-2006.\n\
-                    Améliorations diverses, dont outils de débug, par François Vogel 2004-2012."
+                    Améliorations diverses, dont outils de débug, par François Vogel 2004-2015."
 ::msgcat::mcset fr_fr credits_message \
                     "Remerciements :\n\
                      - Georgios Petasis (tkdnd, toolbar)\n\
@@ -574,7 +578,7 @@
 ::msgcat::mcset fr_fr credits_translations_message \
                     "Traductions :\n\
                      - Italien, Enrico Segre 2003-2010\n\
-                     - Français, François Vogel 2004-2012\n\
+                     - Français, François Vogel 2004-2015\n\
                      - Suédois, Gunnar Lindholm 2005\n\
                      - Norvégien, Torbjørn Pettersen 2005\n\
                      - Allemand, Dirk Reusch 2005-2010\n\
@@ -584,7 +588,7 @@
                      - Danois, Kim B. Hansen 2007\n\
                      - Catalan, Oriol González 2009\n\
                      - Japonais, Hiroshi Saito 2009."
-::msgcat::mcset fr_fr Scipad_is_released_under_GPL "Scipad est un logiciel sous licence GPL"
+::msgcat::mcset fr_fr Scipad_is_released_under_GPL "Scipad est un logiciel sous licence GPL."
 ::msgcat::mcset fr_fr "View URL" "Visualisation d'une URL"
 ::msgcat::mcset fr_fr "An error happened when launching your browser." "Une erreur s'est produite lors du démarrage de votre browser."
 ::msgcat::mcset fr_fr "Command launched:" "Commande exécutée :"
@@ -796,6 +800,7 @@
         ::msgcat::mcset fr_fr "In Scilab &shell only" "Dans la fenêtre &Scilab seulement"
         ::msgcat::mcset fr_fr "Copied in a &message box" "Recopiées dans une &boîte de dialogue"
     ::msgcat::mcset fr_fr "Enc&oding" "Encod&age"
+        ::msgcat::mcset fr_fr "&System encoding" "Encodage du &système"
         ::msgcat::mcset fr_fr "More enc&odings" "Plus d'encod&ages"
         ::msgcat::mcset fr_fr "&Recent encodings" "Encodages &récents"
         ::msgcat::mcset fr_fr "&Auto-detect encoding when loading XML files" "&Auto-detection de l'encodage à l'ouverture des fichiers XML"
@@ -864,6 +869,9 @@
         ::msgcat::mcset fr_fr "Adding Scipad Translations" "Ajouter une nouvelle traduction de Scipad"
     ::msgcat::mcset fr_fr "&Scipad website" "Site web &Scipad"
     ::msgcat::mcset fr_fr "&Report a Scipad bug" "&Rapporter un bug de Scipad"
+
+    # menues.tcl - system menu
+    ::msgcat::mcset fr_fr "Show console" "Afficher la console"
 
 
 # modselection.tcl

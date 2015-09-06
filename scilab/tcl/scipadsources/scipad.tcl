@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -120,6 +120,11 @@ set dynamickeywords_running false
     source [file join $sourcedir proxy uri.tcl]   ; # order matters (dependencies)
     source [file join $sourcedir proxy base64.tcl]
     source [file join $sourcedir proxy autoproxy.tcl]
+    # console invocation from the system menu is a windows-only feature
+    # Linux does not have the "console" command since it does not need it
+    if {$tcl_platform(platform) eq "windows"} {
+        source [file join $sourcedir consoleaux.tcl]
+    }
 
     # now all the pure main level code
     source [file join $sourcedir defaults.tcl]

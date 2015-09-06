@@ -167,14 +167,48 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
     frame $tapwfr.topleft
     pack $tapwfr.topleft   -in $tapwfr.top    -side left   -expand 1 -fill both
 
+    # a panedwindow is used since it provides the sash, the moving of which
+    # splits the window vertically ("Split" feature)
+    panedwindow $tapwfr.pwright -borderwidth 0 -opaqueresize false -sashrelief raised \
+            -sashwidth 10 -orient vertical
     # this is where the close cross and the y scrollbar are packed
-    frame $tapwfr.topright
-    pack  $tapwfr.topright -in $tapwfr.top    -side right  -expand 0 -fill both 
+    frame $tapwfr.pwright.topright
+    # this empty frame is needed because there must be two panes for the sash to be drawn
+    frame $tapwfr.pwright.emptyframe -height 0 -borderwidth 0
+    $tapwfr.pwright add $tapwfr.pwright.emptyframe
+    $tapwfr.pwright add $tapwfr.pwright.topright
+    $tapwfr.pwright sash place 0 0 0
+    # "after idle" mandatory in <ButtonRelease-x> to control order of execution
+    # between class binding and widget binding: class binding shall execute first
+    # so that the panedwindow widget handles the sash drag/release properly *before*
+    # bindings proper to $tapwfr.pwright since this may no longer exist after
+    # window splitting
+    bind $tapwfr.pwright <Button-1>        {focustaabouttobesplit %W}
+    bind $tapwfr.pwright <B1-Motion>       {after idle {clampproxy %W}}
+    bind $tapwfr.pwright <ButtonRelease-1> {after idle {splitfromsash %W tile}}
+    bind $tapwfr.pwright <Button-2>        {focustaabouttobesplit %W}
+    bind $tapwfr.pwright <ButtonRelease-2> {after idle {splitfromsash %W file}}
+    pack $tapwfr.pwright -in $tapwfr.top    -side right  -expand 0 -fill both 
 
     # this is for the x scroll bar at the bottom of the pane
     if {$wordWrap == "none"} {
-        frame $tapwfr.bottom
-        pack $tapwfr.bottom                   -side bottom -expand 0 -fill both
+        # a panedwindow is used since it provides the sash, the moving of which
+        # splits the window horizontally ("Split" feature)
+        panedwindow $tapwfr.pwbottom -borderwidth 0 -opaqueresize false -sashrelief raised \
+                -sashwidth 10 -orient horizontal
+        frame $tapwfr.pwbottom.bottom
+        frame $tapwfr.pwbottom.emptyframe -height 0 -borderwidth 0
+        $tapwfr.pwbottom add $tapwfr.pwbottom.emptyframe
+        $tapwfr.pwbottom add $tapwfr.pwbottom.bottom
+        $tapwfr.pwbottom sash place 0 0 0
+        bind $tapwfr.pwbottom <Button-1>        {focustaabouttobesplit %W}
+        # binding to proc clampproxy needed only for <B1-Motion>
+        # (limits are respected by Tk for <B2-Motion>)
+        bind $tapwfr.pwbottom <B1-Motion>       {after idle {clampproxy %W}}
+        bind $tapwfr.pwbottom <ButtonRelease-1> {after idle {splitfromsash %W tile}}
+        bind $tapwfr.pwbottom <Button-2>        {focustaabouttobesplit %W}
+        bind $tapwfr.pwbottom <ButtonRelease-2> {after idle {splitfromsash %W file}}
+        pack $tapwfr.pwbottom -before $tapwfr.top -side bottom -expand 0 -fill both
     }
 
     $targetpw add $tapwfr -minsize [expr {$textfontsize * 2}]
@@ -226,11 +260,11 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
 
     pack $textarea            -in $tapwfr.topleft  -side left   -expand 1 -fill both
     if {$showclosureXcross} {
-        pack $tapwfr.clcanvas -in $tapwfr.topright -side top    -expand 0
+        pack $tapwfr.clcanvas -in $tapwfr.pwright.topright -side top    -expand 0
     }
-    pack $tapwfr.yscroll      -in $tapwfr.topright -side right  -expand 1 -fill y
+    pack $tapwfr.yscroll      -in $tapwfr.pwright.topright -side right  -expand 1 -fill y
     if {$wordWrap == "none"} {
-        pack $tapwfr.xscroll  -in $tapwfr.bottom   -side bottom -expand 1 -fill x
+        pack $tapwfr.xscroll  -in $tapwfr.pwbottom.bottom  -side bottom -expand 1 -fill x
     }
 
     if {[gettotnbpanes] > 1 || $forcetitlebar == 1} {
@@ -247,8 +281,6 @@ proc packnewbuffer {textarea targetpw forcetitlebar {whereafter ""} {wherebefore
     if {$modifiedlinemargin ne "hide"} {
         addmodifiedlinemargin $textarea
     }
-
-    spacesashesevenly $targetpw
 }
 
 proc packbuffer {textarea} {
@@ -314,8 +346,8 @@ proc toggleclosureXcross {} {
         foreach ta $listoftextarea {
             if {[isdisplayed $ta]} {
                 set tapwfr [getpaneframename $ta]
-                pack $tapwfr.clcanvas -in $tapwfr.topright -side top    -expand 0
-                pack configure $tapwfr.yscroll      -in $tapwfr.topright -side right  -expand 1 -fill y
+                pack $tapwfr.clcanvas -in $tapwfr.pwright.topright -side top -expand 0
+                pack configure $tapwfr.yscroll -in $tapwfr.pwright.topright -side right -expand 1 -fill y
             }
         }
     } else {
@@ -327,6 +359,113 @@ proc toggleclosureXcross {} {
             }
         }
     }
+}
+
+proc focustaabouttobesplit {pwsplit} {
+# force the current textarea to be the one aside the sash of $pwsplit,
+# and set limits of the move span for the proxy
+    global hrs_maxheightproxyspan hrs_maxwidthproxyspan
+    global hrs_mineffxproxymove
+    global linenumbersmargin modifiedlinemargin
+    set ta [gettafromwidget [winfo parent $pwsplit]]
+    focustextarea $ta
+    set tapwfr [getpaneframename $ta]
+    set hrs_maxheightproxyspan [winfo height $ta]
+    set hrs_maxwidthproxyspan  [winfo width  $ta]
+    set hrs_mineffxproxymove 1
+    if {$linenumbersmargin ne "hide"} {
+        set width1 [winfo width $tapwfr.marginln]
+        incr hrs_maxwidthproxyspan $width1
+        incr hrs_mineffxproxymove $width1
+    }
+    if {$modifiedlinemargin ne "hide"} {
+        set width2 [winfo width $tapwfr.propagationoffframe]
+        incr hrs_maxwidthproxyspan $width2
+        incr hrs_mineffxproxymove $width2
+    }
+}
+
+proc clampproxy {pwsplit} {
+# allow the proxy to move only within the textarea pane size
+# this proc is needed to work around Tk bug
+#    http://core.tcl.tk/tk/tktview?name=d7bad57c43
+#    (panedwindow proxy can be displayed outside the panedwindow limits)
+    global hrs_maxheightproxyspan hrs_maxwidthproxyspan
+
+    if {[$pwsplit cget -orient] eq "vertical"} {
+        set curpos [lindex [$pwsplit proxy coord] 1]
+        set maxsize $hrs_maxheightproxyspan
+    } else {
+        set curpos [lindex [$pwsplit proxy coord] 0]
+        set maxsize $hrs_maxwidthproxyspan
+    }
+    if {$curpos >= $maxsize} {
+        $pwsplit proxy place $maxsize $maxsize
+    }
+}
+
+proc splitfromsash {pwsplit splitmode} {
+# this proc is called when releasing the sash of $pwsplit allowing to split the file
+# displayed on its left (or top), it:
+#  - splits the file, taking into account $splitmode: "tile" or "file" (for 8.5+ only,
+#    on 8.4 do always "tile")
+#  - resets the sash position to the top (or left), giving all the space to the closure
+#    cross and scrollbar (for vertical case, or just scrollbar for horizontal case) 
+# however, if the sash is close to the upper (or left) end position then do nothing (this
+# implements sort of cancel action when the user moves the sash, changes his mind and
+# puts it back on top (or left))
+    global pad Tk85
+    global hrs_mineffxproxymove
+
+    if {[$pwsplit cget -orient] eq "vertical"} {
+        set sashcoord [lindex [$pwsplit sash coord 0] 1]
+        if {$splitmode eq "file" && $Tk85} {
+            set splitcommand {splitwindow vertical "" file nosasharrange}
+        } else {
+            set splitcommand {splitwindow vertical "" tile nosasharrange}
+        }
+        set mineffectivemove 1
+
+    } else {
+        set sashcoord [lindex [$pwsplit sash coord 0] 0]
+        if {$splitmode eq "file" && $Tk85} {
+            set splitcommand {splitwindow horizontal "" file nosasharrange}
+        } else {
+            set splitcommand {splitwindow horizontal "" tile nosasharrange}
+        }
+        set mineffectivemove $hrs_mineffxproxymove
+    }
+
+    # this must be done now, before calling the splitting command, because splitting
+    # may reorganize the panedwindow structure and $pwsplit may not exist later
+    $pwsplit sash place 0 0 0
+
+    if {$sashcoord <= $mineffectivemove} {
+        return
+    }
+
+    # launch splitting and adjust sash position according to where the moved sash
+    # was released
+
+    set ta [gettafromwidget [winfo parent $pwsplit]]
+
+    eval $splitcommand
+
+    # textarea $ta must now still be visible, get the panedwindow name now showing it
+    # (it might have changed by execution of the splitting command above
+    set tapwfr [getpaneframename $ta]
+    set pwname [getpwname $tapwfr]
+
+    # get the index of the sash separating $ta and the "next" (below or to the right)
+    # textarea (after the splitting process, there is always at least one sash in
+    # the panedwindow and $ta cannot be the last one), and the total pixel size of
+    # the panes located before the one that was just split
+    foreach {sashindex offset} [getsashfollowing $pwname $tapwfr] {}
+
+    set pos [expr {$offset + $sashcoord}]
+
+    update idletasks
+    $pwname sash place $sashindex $pos $pos
 }
 
 proc montretext {textarea} {
@@ -410,17 +549,25 @@ proc focustextarea {textarea} {
     }
 
     # set the new buffer as current
+    # try to do only what is really needed, e.g. be clever about
+    # whether we're switching to a new textarea or not - this has large
+    # performance impact since proc focustextarea is called really often
     settextareacur $textarea
     modifiedtitle $textarea
     focus $textarea
     keyposn $textarea
-    set Scheme $listoffile("$textarea",language)
-    set ColorizeIt $listoffile("$textarea",colorize)
-    set currentencoding $listoffile("$textarea",encoding)
-    schememenus $textarea
+    if {$oldta ne $textarea} {
+        set Scheme $listoffile("$textarea",language)
+        set ColorizeIt $listoffile("$textarea",colorize)
+        set currentencoding $listoffile("$textarea",encoding)
+        schememenus $textarea
+        TextStyles $textarea
+        set textareaid [gettaidfromwidgetname $textarea]
+    }
+    # let's do it in any case, since sometimes (proc tileallbuffers) it
+    # is needed because *all* textareas were removed from the display
+    # whereas the current textarea did not change
     highlighttextarea $textarea
-    TextStyles $textarea
-    set textareaid [gettaidfromwidgetname $textarea]
 
     # buffer were switched (even when clicking in the same buffer),
     # therefore the start point of incremental search must be reset
@@ -450,7 +597,7 @@ proc maximizebuffer {} {
     restoremenuesbinds
 }
 
-proc splitwindow {neworient tatopack {splitmode tile}} {
+proc splitwindow {neworient tatopack {splitmode tile} {mustarrangesashes sasharrange}} {
 # split current window:
 #    add a vertical pane if $neworient is "vertical"
 #    add an horizontal pane if $neworient is "horizontal"
@@ -465,6 +612,8 @@ proc splitwindow {neworient tatopack {splitmode tile}} {
 #          there is none an empty textarea is created (Tk 8.4 behaviour)
 #    - with Tk 8.4: the last hidden textarea is used, and if there is none
 #      an empty textarea is created
+# if $mustarrangesashes eq "sasharrange", then the sashes of the panedwindow
+# showing the window that was just split are spaced evenly after splitting
     global pad pwmaxid textfontsize listoftextarea tileprocalreadyrunning
     global Tk85
 
@@ -519,6 +668,9 @@ proc splitwindow {neworient tatopack {splitmode tile}} {
 
         # pack it
         packnewbuffer $newta $pwname 1 $tapwfr
+        if {$mustarrangesashes eq "sasharrange"} {
+            spacesashesevenly $pwname
+        }
         focustextarea $newta
 
     } else {
@@ -577,6 +729,9 @@ proc splitwindow {neworient tatopack {splitmode tile}} {
 
         # pack it
         packnewbuffer $newta $newpw 1
+        if {$mustarrangesashes eq "sasharrange"} {
+            spacesashesevenly $newpw
+        }
         focustextarea $newta
     }
 
@@ -694,6 +849,7 @@ proc createpeertextwidget {ta} {
 
 proc tileallbuffers {tileorient} {
     global pad listoftextarea tileprocalreadyrunning
+    global Tkbug53f8fc9c2f_shows_up
 
     if {$tileprocalreadyrunning} {return}
     disablemenuesbinds
@@ -723,7 +879,20 @@ proc tileallbuffers {tileorient} {
     # Pack the new panes
     foreach ta $talisttopack {
         packnewbuffer $ta $pad.pw0 $showtiletitle
+        # Oddity here!
+        # It should not be needed to call spacesashesevenly for each iteration
+        # of the loop - once, at the end, should be enough. But experience
+        # proves it does not work. proc spacesashesevenly is definitely
+        # correct, when called separately it does indeed what is intended. For
+        # some reason, calling several times packnewbuffer and then
+        # spacesashesevenly once only does not work
+        # it turns out this is bug  53f8fc9c2f - incorrect management of panes geometry
+        # http://core.tcl.tk/tk/info/53f8fc9c2f
+        if {$Tkbug53f8fc9c2f_shows_up} {
+            spacesashesevenly $pad.pw0
+        }
     }
+    spacesashesevenly $pad.pw0
     focustextarea $tacur
     updatepanestitles
 
@@ -1031,6 +1200,7 @@ proc repackwidget {w pwname {aftopt ""} {befopt ""}} {
         # $w is a frame node list, just pack it
         set ta [lindex $w 1]
         packnewbuffer $ta $pwname 1 $aftopt $befopt
+        spacesashesevenly $pwname
         focustextarea $ta
 
     } elseif {[llength $w] == 3 && [isapanedwindow [lindex $w 0]]} {
@@ -1460,6 +1630,32 @@ proc setrelsashesposition {pwname sashesrelpos} {
     }
 }
 
+proc getsashfollowing {pwname w} {
+# return a list of two elements:
+#   - the index of the sash separating pane $w and its next neighbour
+#     in panedwindow $pwname
+#   - the total size of the panes before (and not including) $w
+# hypothesis (unchecked in this proc):
+#   - there is more than one pane in the panedwindow (thus there is at least one sash)
+#   - $w is not the last pane
+    set allpanesinpwname [$pwname panes]
+    if {[$pwname cget -orient] eq "vertical"} {
+        set heightwidth "height"
+    } else {
+        set heightwidth "width"
+    }
+    set sashsize [expr {[$pwname cget -sashwidth] + [$pwname cget -sashpad]}]
+    set totsize 0
+    for {set sashind 0} {$sashind < [llength $allpanesinpwname]} {incr sashind} {
+        set curpane [lindex $allpanesinpwname $sashind]
+        if {$curpane eq $w} {
+            return [list $sashind $totsize]
+        }
+        incr totsize [expr {[winfo $heightwidth $curpane] + $sashsize}]
+    }
+    return [list "none" "none"]
+}
+
 proc getlayoutstructure {} {
 # create a list representing the complete textarea layout structure,
 # for all saved files (i.e. ignoring "UntitledX.sce" files)
@@ -1667,6 +1863,8 @@ proc restorelayoutstructure {struct} {
         }
     }
 
+    set restorelayoutrunning true
+
     updatepanestitles
     backgroundcolorizetasks
 
@@ -1683,6 +1881,8 @@ proc restorelayoutstructure {struct} {
                  The following files were ignored"] ":\n\n$notfoundfiles"] \
             -icon warning -title [mc "Ignored files"] -type ok -parent $pad
     }
+
+    set restorelayoutrunning false
 }
 
 proc repackhiddenlayout {hiddennodes sandboxta} {
@@ -1852,6 +2052,7 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
                     set newta [gettextareacur]
                     showtext $sandboxta
                     packnewbuffer $newta $pwname 1
+                    spacesashesevenly $pwname
                     $newta mark set insert $insertcursorpoint
                     $newta see insert
                     if {$selranges ne {}} {
@@ -1889,6 +2090,7 @@ proc repackvisiblelayout {subnode parentpwname sandboxta} {
                     set newta [gettextareacur]
                     destroypaneframe $newta nohierarchydestroy
                     packnewbuffer $newta $pwname 1
+                    spacesashesevenly $pwname
                     $newta mark set insert $insertcursorpoint
                     $newta see insert
                     if {$selranges ne {}} {
@@ -1978,6 +2180,10 @@ proc managescroll {scrbar a b} {
 # solution
     global listoftextarea
     global linenumbersmargin modifiedlinemargin
+    global restorelayoutrunning
+
+    # boost Scipad startup a bit
+    if {$restorelayoutrunning} {return}
 
     catch {$scrbar set $a $b}
 

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2010 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -31,7 +31,7 @@ proc update_bubble_uservar {type widgetname mousexy textarea} {
     if {$showuservartooltips eq "never"} {
         return
     }
-      if {$showuservartooltips eq "debug" && [getdbstate] ne "DebugInProgress"} {
+    if {$showuservartooltips eq "debug" && [getdbstate] ne "DebugInProgress"} {
         return
     }
     if {[getdbstate] ne "DebugInProgress"} {
@@ -172,6 +172,27 @@ proc update_bubble_watchvar {w type mousexy} {
         # then delete the bubble immediately
         update_bubble leave $w [list ] ""
         unset -nocomplain -- hovereditem_update_bubble_watchvar
+    }
+}
+
+
+proc update_bubble_if_needed {type widgetname mousexy bubbletxt {longontimeflag false}} {
+# show/delete a bubble tooltip if the text displayed in $widgetname is larger
+# than what the widget can display without truncation
+# if $widgetname is anything else than an entry widget, update_bubble is called
+# irrespective of what is displayed in the widget
+    if {[winfo class $widgetname] eq "Entry"} {
+        set pixwidth [winfo width $widgetname]
+        if {[font measure [$widgetname cget -font] [$widgetname get]] > $pixwidth} {
+            set callit true
+        } else {
+            set callit false
+        }
+    } else {
+        set callit true
+    }
+    if {$callit} {
+        update_bubble $type $widgetname $mousexy $bubbletxt $longontimeflag
     }
 }
 

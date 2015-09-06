@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -28,6 +28,7 @@ proc aboutme {} {
 # about box
     global applicationname ScipadVersion ScipadprojectatSourceForgeURL
     global standaloneScipad Scilab5 Scilab4 Scicoslab
+    global moduledir
     if {$standaloneScipad} {
         set envir [mc "in standalone mode."]
     } elseif {$Scilab5} {
@@ -40,7 +41,11 @@ proc aboutme {} {
         # should never happen
         set envir [mc "in an unknown environment."]
     }
-    set mes [concat $applicationname $ScipadVersion - [mc "Running on"] Tcl/Tk [info patchlevel] $envir]
+    set mes [concat $applicationname $ScipadVersion]
+    append mes "\n\n"
+    append mes [concat [mc "Running on"] "Tcl/Tk [info patchlevel] $envir"]
+    append mes "\n\n"
+    append mes [concat [mc "Source code:"] $moduledir]
     append mes "\n\n"
     append mes [mc authors_message]
     append mes "\n\n"
@@ -144,7 +149,6 @@ if {0} {
     bind $tbox.text <ButtonRelease-2> {break}
     bind $tbox.text <Return> "destroy $tbox;break"
     bind $tbox.text <KP_Enter> "destroy $tbox;break"
-    bind $tbox.text <KeyPress> "break"
     update idletasks
     setwingeom $tbox
     wm resizable $tbox 1 1

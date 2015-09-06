@@ -190,8 +190,13 @@ See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
  This is Tk bug 1449858, aka 2032 in Fossil!
  http://sourceforge.net/p/tktoolkit/bugs/2032/
 
--the encoding setting sometimes unexpectedly switches to utf-8. Can't reproduce.
-
+-Not sure this is a bug or not:
+   Create a file with just "  \n\n" in it
+   Open it, place the cursor at the end of the first line
+   Back 1 char
+   Save
+   Ctrl-z    -->  modified line margin shows nothing!
+   Save      -->  still nothing there!
 
 -------------------------------------------------------------------------------
 ---------------------------------  W I S H E S --------------------------------
@@ -206,7 +211,7 @@ See http://bugzilla.scilab.org/show_bug.cgi?id=6807#c1
   . this could automate a lot of sync work with watchvars and watchvarsprops
   . this could fix a Tcl bug I had once (but could not reproduce) when removing
     a variable from the watch window. Happened with scicoslab 4.4 (pre-release
-    dated 9 déc 09), scipad 8.32.BP1. No autowatch mode was used but variables
+    dated 9 dÃ©c 09), scipad 8.32.BP1. No autowatch mode was used but variables
     have been edited: listofrays watched, then edit, listofrays(1) watched,
     then remove, or something close
         can't unset "watchvarsprops(listofrays,value)": no such element in array
@@ -420,7 +425,7 @@ http://wiki.tcl.tk/15443
 -'Matlab' colorization scheme for .m files
 
 -"auto smart wrap on": lines exceeding a margin could be truncated at
- word boundaries with .. dots and \n
+ word boundaries with .. dots (for Scilab scheme only) and \n
  Hint: some clever use of the -wraplength option of text widgets?
 
 -*maybe* a global undo stack instead of one per buffer
@@ -459,6 +464,16 @@ http://wiki.tcl.tk/15443
     that matched the i'th parenthesized subexpression in the regexp find
     string) could be implemented
   . More than one find in files thread at the same time
+  . Find in files looks... in files! i.e. inside files on the disk. Now, when
+    clicking in the results window and the file is already opened in Scipad,
+    with some editing, line numbers in the opened file may no longer match
+    those given by the find in files results window. This triggers the
+    corresponding warning to the user and the goto line is not performed.
+    --> Think about finding in files while taking into account what is opened
+    currently in Scipad, perhaps as an option of the find in files dialog.
+    Save modified files in temporary files for searching?
+    Or better search in the opened version (rather than the version on disk)
+    instead?
 
 -detect duplicate/missing underlines in the message files
 
@@ -516,6 +531,8 @@ http://groups.google.fr/group/comp.lang.tcl/browse_thread/thread/eea78c744811e2c
  tool, distributed under the GPL.  http://sourceforge.net/projects/tkdiff/
  The GPL license and the fact it's written in Tcl are two strongly positive
  facts wrt integration in Scipad
+ Another nice diff tool having GPL license and being written in Tcl is Eskil:
+ http://eskil.tcl.tk/index.html/doc/trunk/htdocs/index.html
 
 -improvements in the font chooser (proposal to be refined):
  1. For each (text- and menu-) font, add a new area similar to the already
@@ -545,11 +562,52 @@ in Tk8.6. It's probably far better to make use of the Tcl-designed selection
 font, keeping mine as a default fallback whenever the user has an old Tk
 version. See also TIP #213 and TIP #324, and discussions on them on [TCLCORE].
 
--Improve the behavior with encodings and encoding errors
- See Scilab bug 4253, especially comment 11 and later
- See also "Tcl interface to stop on encoding errors":
-http://sourceforge.net/tracker/index.php?func=detail&aid=535705&group_id=10894&atid=360894
-
+-Improve the behavior with encodings and encoding errors:
+  . Regarding encoding errors:
+    See Scilab bug 4253, especially comment 11 and later
+    See also "Tcl interface to stop on encoding errors":
+    http://sourceforge.net/tracker/index.php?func=detail&aid=535705&group_id=10894&atid=360894
+    http://core.tcl.tk/tcl/tktview?name=535705ffff
+  . Bug: switching the encoding of a file to the same encoding triggers
+    the message box proposing to reload the file
+  . Regarding general behavior with encodings:
+    Scipad defines a so-called current encoding. This current encoding
+    is [encoding system] at startup. The encoding is a property of each
+    textarea (with same value for all peers). When opening a file, Scipad
+    uses the current encoding. It is possible to open a file with a given
+    encoding, usually the process is to use the current encoding first and
+    then to select the correct encoding in the options menu, which will
+    prompt the user for reload of the file with the newly selected
+    encoding. Scipad may therefore have several files open simultaneously,
+    and these files may use different encodings. When switching buffers,
+    the current encoding is set to the encoding used by the current
+    textarea. This leads to open files without clear knowledge of what is
+    the current encoding, with apparently surprising results: files
+    rendering depends on the encoding used by the current textarea! Now,
+    this may be a good thing when the user wants to open several filesin
+    turn using the same encoding: just open them with a current textarea
+    having the required encoding. On other occasions, this behavior is bad
+    however since it leads to counter-intuitive results.
+    Proposals:
+      ~ Display the current encoding somewhere (e.g. in the
+        toolbar, with a listbox showing the MRU list of encodings and a
+        pointer to the full list of encodings of the options menu)
+      ~ Add an option for switching between the current behavior
+        and a new behavior where all files will use [encoding system] at
+        open time
+      ~ Re-think all this:
+        . The encoding used to open files should always be the
+          encoding selected in the options menu - intuitive, non-ambiguous
+          behavior
+        . When selecting a new encoding in the options menu, no
+          reload of the file should be proposed, but a specific option
+          should be added in the file menu for reloading the current file
+          (use the revert command) using the currently selected encoding.
+          A reminder could be displayed (showinfo)
+        . When saving the file, the encoding selected in the
+          options menu should be used (if different from the encoding used
+          for opening, user confirmation shall be sought)
+ 
 -Improve performance for colorization of large files. User variables and
  functions seem to be colorized more often than absolutely necessary. Two
  test cases:
@@ -568,6 +626,16 @@ http://sourceforge.net/tracker/index.php?func=detail&aid=535705&group_id=10894&a
  old post:  http://computer-programming-forum.com/57-tcl/4af11d22be08afcf.htm
 
 -Wondering if keyposn is called twice in some cases - performance impact!
+
+-Performance again:
+ Load "changelog.txt" from Scipad, set scheme to "scilab", then in the console:
+     time {dokeyposn [gettextareacur]} 5
+ Results (15/03/16):
+        - release 8.5.16 (AS),      Scipad trunk:           0.4 s
+        - debug core-8-5-branch,    Scipad folded branch:   1.5 s
+        - debug core-8-5-branch,    Scipad trunk:           1.5 s
+        - release core-8-5-branch,  Scipad trunk:           0.7 s
+ Should perhaps work on performance change between first and fourth line
 
 -Copy and paste the *colourised* content of a buffer into other documents
  Use RTF (Rich Text Format)? Use HTML format? To be analyzed.
@@ -594,8 +662,31 @@ http://sourceforge.net/tracker/index.php?func=detail&aid=535705&group_id=10894&a
 http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff75cd3eb1ae08fe
 
 -Bug (request) 6553: Bookmarks toolbar (with toggle/previous/next/clear_all
- commands) like that in VisualStudio suite. Add a margin to show the bookmarks.
- Add a "bookmark all" button in the find window
+ commands) like that in VisualStudio suite.
+ Possible implementation and ideas:
+ Use marks in the text widget, with gravity left, positioned (and kept)
+ at the beginning of the line
+     . "line" == logical line or display line?
+ Bind removal of the bookmark to removal of the text widget mark
+ Put a "bookmark all" button in the find window
+ Visual identification of bookmarks location:
+     . Add a margin showing something where the bookmarks are positioned
+     . Or use the line numbers margin to add the info there e.g. with a
+       background color on the number?
+         - should be visible even if Scipad des not have the focus
+         - hoovering above it should a tooltip with... what inside?
+ User interface:
+     . In the toolbar
+         ~ only? what if the menu is not displayed?
+     . Buttons: add, go (?), del, next (go to next in the prev list, not
+       next in the list of created bookmarks), prev (go back)
+     . Combobox showing all bookmarks
+      ~ click on a bookmark jumps there
+     . Use the existing combo showing function names, and auto-create
+       bookmarks for those?
+     . The bookmark label in the combobox is the text that begins the
+       line where the bookmark has been set, with auto-update if that
+       text changes, with ... if too long
 
 -Instead of using filteroutpeers many times at different places of the code, I
  should maintain a listoftextarea_nopeers as a global variable. There are few
@@ -669,12 +760,6 @@ http://groups.google.fr/group/comp.soft-sys.math.scilab/browse_thread/thread/ff7
  includes genlib("utillib"), which recompiles these macros using the source
  from Scipad
 
--Add a "Console show" checkbox in the system menu of Scipad (even when not
- running standalone):  http://wiki.tcl.tk/1006
- Take care about sync'ing this with manual "console show/hide" instructions
- in the Scipad code
- Check that this solution works on Linux as well
-
 -Add command "Revert to default" for each single color (find a suitable
  scheme for selecting this)
 
@@ -739,7 +824,37 @@ http://gitweb.scilab.org/?p=scilab.git;a=commitdiff;h=b4632428214c737bd047d54808
 -Use the icons of the toolbar - at least - in front of menu items
 
 -When quitting with unsaved changes, propose to see these changes with respect
- to the saved version of the file. Use an underlying diff tool .
+ to the saved version of the file. Use an underlying diff tool.
+
+-add an option to adapt automatically tcl_wordchars and tcl_nonwordchars to
+ the language scheme (if scilab) or, when scheme is not scilab, to the platform
+
+-get a more intuitive behaviour with ctrl-left/right for cursor moving and
+ selection (with shift) regarding end of words. On windows, it currently is
+ the next start-of-word position after the next end-of-word position. That is
+ fine, except when the next end-of-word is at the end of a line, in that case
+ its counter-intuitive (and other editors do not behave like this.)
+ Perhaps see ntext in tklib:
+ http://core.tcl.tk/tklib/doc/trunk/embedded/www/tklib/files/modules/ntext/ntext.html
+
+-refine wrapping options, use directly what is available in the text widget:
+ The current "Word wrap" item in the Options menu could be changed to:
+    Word wrap
+      None
+      Word
+      Character
+  Or perhaps:
+    Current buffer   (including peers?)
+      None
+      Word
+      Character
+    All buffers
+      None
+      Word
+      Character
+
+-Incremental find: the entry box should be a combobox, with saved list of old searches
+
 
 -------------------------------------------------------------------------------
 -------------------------- O L D  B U G S / W I S H E S -----------------------

@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -232,4 +232,16 @@ proc setscipadicon {toplevelname} {
                             -file [file join $ntgiconsdir scipad-editor.gif]]
         catch {wm iconphoto $toplevelname $iconimage}
     }
+}
+
+proc allchildren {{w .}} {
+# return a flat list of all children of window $w
+# $w can be any widget or toplevel
+# this proc was borrowed from  http://wiki.tcl.tk/1327
+# where it was named "wlist"
+   set list [list $w]
+   foreach ch [winfo children $w] {
+      set list [concat $list [allchildren $ch]]
+   }
+   return $list
 }
