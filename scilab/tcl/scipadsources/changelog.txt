@@ -1,6 +1,14 @@
-Francois VOGEL, 06/09/15
+Francois VOGEL, 05/10/15
   * Automatic conversion to the ScicosLab environment
-  * version --> 8.74-Scicoslab
+  * version --> 8.75-Scicoslab
+
+Francois VOGEL, 04/10/15
+ * Fixed Tcl error that popped out when closing Scipad opened in Scicoslab
+   whereas Scipad did not have the focus
+ * Fixed preferences file write issues with non-initialized variables, which
+   was leading to several issues at Scipad startup (window position and
+   opened files restoration restoration missing)
+ * version --> 8.75
 
 Francois VOGEL, 22/08/15
  * Re-ordered the Help menu items

@@ -135,7 +135,7 @@ proc restorescipadgeometry {} {
 # not be done Scipad would open outside of the visible area)
 
     global Tkbug533519_shows_up
-    global pad WMGEOMETRY
+    global pad WMGEOMETRY WMSTATE
 
     # place the Scipad window where it was when Scipas was
     # last closed
@@ -205,6 +205,11 @@ proc restorescipadgeometry {} {
         # finally bring the window in the vroot area (and now take
         # decorations into account)
         wm geometry $pad [totalGeometryInv $pad $padw $padh $padxm $padym]
+
+        # only restore zoomed (maximized) state of the Scipad window
+        if {$WMSTATE == "zoomed"} {
+            wm state $pad $WMSTATE
+        }
     }
 }
 

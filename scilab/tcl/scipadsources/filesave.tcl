@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2014 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -374,40 +374,45 @@ proc savepreferences {} {
 
   set preffilename [file join $env(SCIHOME) .SciPadPreferences.tcl]
 
-  catch {
+  set preffile [open $preffilename w]
+  # the preferences file is always saved with the default platform system encoding
+  # this avoids to source it later in an encoding different than the platform
+  # native encoding, which is a feature available only from Tcl 8.5 onwards
+  fconfigure $preffile -encoding $defaultencoding
 
-    set preffile [open $preffilename w]
-    # the preferences file is always saved with the default platform system encoding
-    # this avoids to source it later in an encoding different than the platform
-    # native encoding, which is a feature available only from Tcl 8.5 onwards
-    fconfigure $preffile -encoding $defaultencoding
-
-    foreach opt $listofpref {
-        global $opt
-        puts $preffile [concat "set $opt" \{[set $opt]\}]
-    }
-
-    foreach opt $listofpref_list {
-        global $opt
-        set value ""
-        foreach item $opt {
-            set value [concat $value [set $item]]
-        }
-        puts $preffile "set $opt \[list $value\]"
-    }
-
-    foreach elt $listofcondpref {
-        foreach {opt cond} $elt {
-            global $opt $cond
-            if {[set $cond]} {
-                puts $preffile [concat "set $opt" \{[set $opt]\}]
-            }
-        }
-    }
-
-    close $preffile
-
+  foreach opt $listofpref {
+      global $opt
+      if {![info exists $opt]} {
+              continue
+      }
+      puts $preffile [concat "set $opt" \{[set $opt]\}]
   }
+
+  foreach opt $listofpref_list {
+      global $opt
+      if {![info exists $opt]} {
+              continue
+      }
+      set value ""
+      foreach item $opt {
+          set value [concat $value [set $item]]
+      }
+      puts $preffile "set $opt \[list $value\]"
+  }
+
+  foreach elt $listofcondpref {
+      foreach {opt cond} $elt {
+          global $opt $cond
+          if {![info exists $opt]} {
+                  continue
+          }
+          if {[set $cond]} {
+              puts $preffile [concat "set $opt" \{[set $opt]\}]
+          }
+      }
+  }
+
+  close $preffile
 
 }
 

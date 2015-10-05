@@ -2,7 +2,7 @@
 #
 #  Copyright (C) 2002 -      INRIA, Matthieu Philippe
 #  Copyright (C) 2003-2006 - Weizmann Institute of Science, Enrico Segre
-#  Copyright (C) 2004-2013 - Francois Vogel
+#  Copyright (C) 2004-2015 - Francois Vogel
 #
 #  Localization files ( in tcl/msg_files/) are copyright of the 
 #  individual authors, listed in the header of each file
@@ -234,8 +234,17 @@ proc checkifanythingchangedondisk {w} {
     # $listoftextarea, leading to checking if file changed on disk only on the
     # remaining textareas, and this case can no longer happen
     update
-    foreach ta [filteroutpeers $listoftextarea] {
-        checkiffilechangedondisk $ta
+    # catch needed to deal with the case Scipad is closed by the red cross
+    # while it did not have focus. The <FocusIn> event triggers, which launches
+    # the present proc but Scipad already has executed closure of its files.
+    # At this point, Tcl error would trigger in proc getpeerlist (called by
+    # proc filteroutpeers). This problem cannot be seen in Standalone mode, only
+    # when the Tcl interp still exists after Scipad closure, i.e. in Scicoslab
+    # for instance.
+    catch {
+        foreach ta [filteroutpeers $listoftextarea] {
+            checkiffilechangedondisk $ta
+        }
     }
     set checkifanythingchangedondisk_running false
 }

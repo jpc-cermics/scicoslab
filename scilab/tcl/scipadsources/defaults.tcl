@@ -260,7 +260,7 @@ set showlineendingswarningsonfileopen true
 # source the user preferences file if any
 # this must happen after the locale selection from Scilab's getlanguage() above
 
-set preffilename $env(SCIHOME)/.SciPadPreferences.tcl
+set preffilename [file join $env(SCIHOME) .SciPadPreferences.tcl]
 catch {source $preffilename}
 
 ##########################################################################

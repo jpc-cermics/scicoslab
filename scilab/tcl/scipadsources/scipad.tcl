@@ -181,11 +181,13 @@ set dynamickeywords_running false
     # restore the files opened during the previous Scipad session
     if {!$standaloneScipad} {
         # because of keywords loading scheduling, this has to be done this way...
+        ScilabEval_lt "TCL_EvalStr(\"restorescipadgeometry\",\"scipad\")" "seq"
         ScilabEval_lt "TCL_EvalStr(\"restorelayoutstructureatendofprevsession\",\"scipad\")" "seq"
     } else {
         # even in standalone mode, one wants this feature to be executed
         # but now there is no need for sequencing this after keywords loading
         # since there are anyway no Scilab keywords in standalone mode
+        restorescipadgeometry
         restorelayoutstructureatendofprevsession
     }
 }
