@@ -424,9 +424,11 @@ AC_DEFINE_UNQUOTED([SHREXT_NAME], ["$SHREXT_NAME"], [ shared library extension ]
 #############################################
 
 CC_OPTIONS="${CFLAGS}"
+CC_OPTIONS_PLUS=""
 CC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
 FC=$F77
 FC_OPTIONS="${FFLAGS}"
+FC_OPTIONS_PLUS=""
 FC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
 LD_LDFLAGS="${LDFLAGS}"
 
@@ -818,10 +820,12 @@ FORMATFILE=formatbug.o
 if test X"$enable_wall" != Xno; then
    ENABLE_DEBUG=" Wall "
    if test X"$GCC" = Xyes ; then
-      CC_OPTIONS="${CC_OPTIONS} -Wall  -Wno-unused-but-set-variable -Wno-unused-result"
+      CC_OPTIONS="${CC_OPTIONS} -Wall"
+      CC_OPTIONS_PLUS=" \$(CCPLUS) "
    fi
    if test X"$G77" = Xyes ; then
-      FC_OPTIONS="${FC_OPTIONS} -Wall \$(FCPLUS) -Wno-unused -Wno-uninitialized"
+      FC_OPTIONS="${FC_OPTIONS} -Wall"
+      FC_OPTIONS_PLUS=" \$(FCPLUS) "
    fi
 else
    ENABLE_DEBUG=
@@ -839,9 +843,9 @@ if test X"$enable_debug" = Xno; then
    ENABLE_DEBUG="${ENABLE_DEBUG}, debug off"
 fi
 
-# gfortran 4.8 ?
+# use -fno-strict-aliasing for recent gcc/gfortran 
 
-if test "$F77" = "gfortran" ; then
+if test X"$enable_optimize" = Xyes; then
   FC_OPTIONS="${FC_OPTIONS} -fno-range-check -fno-strict-aliasing" 
   CC_OPTIONS="${CC_OPTIONS} -fno-strict-aliasing" 
 fi
@@ -1820,6 +1824,7 @@ AC_SUBST(RC_FLAGS)
 AC_SUBST(FILES_TO_CLEAN)
 AC_SUBST(CC)
 AC_SUBST(CC_OPTIONS)
+AC_SUBST(CC_OPTIONS_PLUS)
 AC_SUBST(CC_LDFLAGS)
 AC_SUBST(CC_PICFLAGS)
 AC_SUBST(CXX)
@@ -1827,7 +1832,9 @@ AC_SUBST(CXXFLAGS)
 AC_SUBST(CXXCPP)
 AC_SUBST(FC)
 AC_SUBST(FC_OPTIONS)
+AC_SUBST(FC_OPTIONS_PLUS)
 AC_SUBST(FC_OPTIONS1)
+AC_SUBST(CC_OPTIONS1)
 AC_SUBST(FC_OPTIONS2)
 AC_SUBST(FC_LDFLAGS)
 AC_SUBST(FC_PICFLAGS)
