@@ -67,7 +67,7 @@ int gget(char *fname,unsigned long fname_len)
   switch(VarType(1))
     {
     case 1: /* tclsci handle */
-      lw = 1 + Top - Rhs;
+      lw = 1 + Top_stack - Rhs;
       C2F(overload)(&lw,"get",3);return 0;
       return 0;
       break;
@@ -75,7 +75,7 @@ int gget(char *fname,unsigned long fname_len)
       CheckRhs(2,2);
       GetRhsVar(1,"h",&m1,&n1,&l1);
       if (m1!=1||n1!=1) { 
-	lw = 1 + Top - Rhs;
+	lw = 1 + Top_stack - Rhs;
 	C2F(overload)(&lw,"get",3);return 0;
       }
       GetRhsVar(2,"c",&numrow2,&numcol2,&l2);
@@ -130,7 +130,7 @@ int gget(char *fname,unsigned long fname_len)
     
       break;
     default:
-      lw = 1 + Top - Rhs;
+      lw = 1 + Top_stack - Rhs;
       C2F(overload)(&lw,"get",3);return 0;
       /*Scierror(999,"%s: Incorrect argument\r\n",fname);*/
       return 0;

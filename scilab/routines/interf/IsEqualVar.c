@@ -98,13 +98,13 @@ int C2F(intisequalvar)(char * fname, int *job, long int fl)
     kmin = Ids[1 + Pt * nsiz];
     srhs = Ids[2 + Pt * nsiz];
     topk = Ids[3 + Pt * nsiz];
-    top1 = Top-1-srhs+1;/* Top-1 because Top has been increased to store the result of overloading function */
+    top1 = Top_stack-1-srhs+1;/* Top-1 because Top has been increased to store the result of overloading function */
   }
   else {
     CheckRhs(2,2000000);
     CheckLhs(1,1);
     srhs = Rhs;
-    top1 = Top-srhs+1;
+    top1 = Top_stack-srhs+1;
     topk = top1 + 1;
     kmin = 2;
     MaxRec = 0;
@@ -147,7 +147,7 @@ int C2F(intisequalvar)(char * fname, int *job, long int fl)
   }
 
  END:
-  Top = top1;
+  Top_stack = top1;
   C2F(crebmat)(fname, &top1, &one, &one, &l, strlen(fname));
   *istk(l)=res;
   FreeRec();
@@ -172,8 +172,8 @@ static int IsEqualOverloaded(double *d1, int n1, double *d2, int n2)
 
   if (Rstk[Pt]==914||Rstk[Pt]==915) { /* coming back after evaluation of overloading function */
     /* Get the computed value */
-    il = iadr(*Lstk(Top));
-    Top--;
+    il = iadr(*Lstk(Top_stack));
+    Top_stack--;
     Pt--;
     return  *istk(il+3);
   }
@@ -183,26 +183,26 @@ static int IsEqualOverloaded(double *d1, int n1, double *d2, int n2)
   l1=*Lstk(1) + (int)(d1-stk(*Lstk(1)));/*compute index in stk from absolute adress value */
   l2=*Lstk(1) + (int)(d2-stk(*Lstk(1)));/*compute index in stk from absolute adress value */
 
-  Top = Top+1;
+  Top_stack = Top_stack+1;
 
-  il = iadr(*Lstk(Top));
+  il = iadr(*Lstk(Top_stack));
   *istk(il) = -id1[0];
   *istk(il+1)= l1; /* index othe first element of the variable in stk */
   *istk(il+2) = 0; /* variable number unknown */
   *istk(il+3) = n1; /* variable memory size  */
-  *Lstk(Top+1) = *Lstk(Top)+2;
+  *Lstk(Top_stack+1) = *Lstk(Top_stack)+2;
 
-  Top = Top+1;
-  il = iadr(*Lstk(Top));
+  Top_stack = Top_stack+1;
+  il = iadr(*Lstk(Top_stack));
   *istk(il)=-id2[0];
   *istk(il+1)= l2;  /* index othe first element of the variable in stk */
   *istk(il+2)=0; /*variable number unknown */
   *istk(il+3)=n2; /*variable memory size */
-  *Lstk(Top+1)=*Lstk(Top)+2;
+  *Lstk(Top_stack+1)=*Lstk(Top_stack)+2;
 
   Ptover(1);
   Rhs = 2;
-  lw = Top - 1;
+  lw = Top_stack - 1;
 
   if( GetDoubleCompMode()==0) {
     C2F(overload)(&lw,"isequalbitwise",14L);
@@ -213,7 +213,7 @@ static int IsEqualOverloaded(double *d1, int n1, double *d2, int n2)
     Rstk[Pt]=915;
   }
 
-  /*DEBUG_OVERLOADING("IsEqualVar Overloaded calls the parser Top=%d, Rhs=%d, Pt=%d\n",Top,Rhs,Pt);*/
+  /*DEBUG_OVERLOADING("IsEqualVar Overloaded calls the parser Top_stack=%d, Rhs=%d, Pt=%d\n",Top_stack,Rhs,Pt);*/
 
   return -1;
 }

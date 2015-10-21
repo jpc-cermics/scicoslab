@@ -58,10 +58,10 @@ int C2F(intmsparse)(integer *id)
     --id;
     /* Function Body */
     Rhs = Max(0,Rhs);
-    top0 = Top + 1 - Rhs;
-    tops = Top;
+    top0 = Top_stack + 1 - Rhs;
+    tops = Top_stack;
 
-    lw = C2F(vstk).lstk[Top];
+    lw = C2F(vstk).lstk[Top_stack];
     if (Lhs != 1) {
 	C2F(error)(&c41);
 	return 0;
@@ -70,7 +70,7 @@ int C2F(intmsparse)(integer *id)
 	C2F(error)(&c39);
 	return 0;
     }
-    il = C2F(vstk).lstk[Top-1] + C2F(vstk).lstk[Top-1] - 1;
+    il = C2F(vstk).lstk[Top_stack-1] + C2F(vstk).lstk[Top_stack-1] - 1;
     if (*istk(il) == 5) {
 	nel = *istk(il + 4);
 	m = *istk(il+1);
@@ -117,7 +117,7 @@ int C2F(intmsparse)(integer *id)
 	I1 = nel * (it + 1);
 	C2F(unsfdcopy)(&I1, stk(lat ), &c1, stk(lr ), &
 		c1);
-	C2F(vstk).lstk[Top] = lr + nel * (it + 1);
+	C2F(vstk).lstk[Top_stack] = lr + nel * (it + 1);
     } else if (*istk(il ) == 7) {
     } else {
 	C2F(error)(&c44);
@@ -172,8 +172,8 @@ int C2F(intmspget)(integer *id)
 
     /* Function Body */
     Rhs = Max(0,Rhs);
-    top0 = Top + 1 - Rhs;
-    lw = C2F(vstk).lstk[Top];
+    top0 = Top_stack + 1 - Rhs;
+    lw = C2F(vstk).lstk[Top_stack];
     if (Rhs != 1) {
 	C2F(error)(&c39);
 	return 0;
@@ -182,7 +182,7 @@ int C2F(intmspget)(integer *id)
 	C2F(error)(&c41);
 	return 0;
     }
-    il = C2F(vstk).lstk[Top -1] + C2F(vstk).lstk[Top -1] - 1;
+    il = C2F(vstk).lstk[Top_stack -1] + C2F(vstk).lstk[Top_stack -1] - 1;
     ityp = *istk(il );
     nelmax = *istk(il + 4);
     m = *istk(il+1);
@@ -200,21 +200,21 @@ int C2F(intmspget)(integer *id)
 	*istk(il + 2) = 0;
 	*istk(il + 3) = 0;
 	I1 = il + 4;
-	C2F(vstk).lstk[Top] = I1 / 2 + 1;
+	C2F(vstk).lstk[Top_stack] = I1 / 2 + 1;
 	if (Lhs >= 2) {
-	    ++Top;
-	    il = C2F(vstk).lstk[Top -1] + C2F(vstk).lstk[Top -1] - 
+	    ++Top_stack;
+	    il = C2F(vstk).lstk[Top_stack -1] + C2F(vstk).lstk[Top_stack -1] - 
 		    1;
 	    *istk(il ) = 1;
 	    *istk(il+1) = 0;
 	    *istk(il + 2) = 0;
 	    *istk(il + 3) = 0;
 	    I1 = il + 4;
-	    C2F(vstk).lstk[Top] = I1 / 2 + 1;
+	    C2F(vstk).lstk[Top_stack] = I1 / 2 + 1;
 	}
 	if (Lhs == 3) {
-	    ++Top;
-	    il = C2F(vstk).lstk[Top -1] + C2F(vstk).lstk[Top -1] - 1;
+	    ++Top_stack;
+	    il = C2F(vstk).lstk[Top_stack -1] + C2F(vstk).lstk[Top_stack -1] - 1;
 	    *istk(il ) = 1;
 	    *istk(il+1) = 1;
 	    *istk(il + 2) = 2;
@@ -223,7 +223,7 @@ int C2F(intmspget)(integer *id)
 	    l = I1 / 2 + 1;
 	    *stk(l ) = (double) m;
 	    *stk(l+1) = (double) n;
-	    C2F(vstk).lstk[Top] = l + 2;
+	    C2F(vstk).lstk[Top_stack] = l + 2;
 	}
 	return 0;
     }
@@ -282,21 +282,21 @@ int C2F(intmspget)(integer *id)
     *istk(il+1) = nel;
     *istk(il + 2) = 2;
     *istk(il + 3) = 0;
-    C2F(vstk).lstk[Top] = lij + (nel << 1);
+    C2F(vstk).lstk[Top_stack] = lij + (nel << 1);
     if (Lhs >= 2) {
       /*           V              */
-	++Top;
-	il = C2F(vstk).lstk[Top -1] + C2F(vstk).lstk[Top -1] - 1;
+	++Top_stack;
+	il = C2F(vstk).lstk[Top_stack -1] + C2F(vstk).lstk[Top_stack -1] - 1;
 	*istk(il ) = 1;
 	*istk(il+1) = nel;
 	*istk(il + 2) = 1;
 	*istk(il + 3) = it;
-	C2F(vstk).lstk[Top] = lv + nel * (it + 1);
+	C2F(vstk).lstk[Top_stack] = lv + nel * (it + 1);
     }
     if (Lhs == 3) {
       /*            mn             */
-	++Top;
-	il = C2F(vstk).lstk[Top -1] + C2F(vstk).lstk[Top -1] - 1;
+	++Top_stack;
+	il = C2F(vstk).lstk[Top_stack -1] + C2F(vstk).lstk[Top_stack -1] - 1;
 	*istk(il ) = 1;
 	*istk(il+1) = 1;
 	*istk(il + 2) = 2;
@@ -305,7 +305,7 @@ int C2F(intmspget)(integer *id)
 	l = I1 / 2 + 1;
 	*stk(l ) = (double) m;
 	*stk(l+1) = (double) n;
-	C2F(vstk).lstk[Top] = l + 2;
+	C2F(vstk).lstk[Top_stack] = l + 2;
     }
     return 0;
 } 
@@ -328,8 +328,8 @@ int C2F(intmfull)(integer *id)
 
     /* Function Body */
     Rhs = Max(0,Rhs);
-    top0 = Top + 1 - Rhs;
-    lw = C2F(vstk).lstk[Top];
+    top0 = Top_stack + 1 - Rhs;
+    lw = C2F(vstk).lstk[Top_stack];
     if (Rhs != 1) {
 	C2F(error)(&c39);
 	return 0;
@@ -338,7 +338,7 @@ int C2F(intmfull)(integer *id)
 	C2F(error)(&c41);
 	return 0;
     }
-    il = C2F(vstk).lstk[Top -1] + C2F(vstk).lstk[Top -1] - 1;
+    il = C2F(vstk).lstk[Top_stack -1] + C2F(vstk).lstk[Top_stack -1] - 1;
     nel = *istk(il + 4);
     m = *istk(il+1);
     n = *istk(il + 2);
@@ -375,7 +375,7 @@ int C2F(intmfull)(integer *id)
       wmspful(&m, &n, stk(ls ), stk(ls + nel ), &nel,istk(ils ), 
 	      stk(l ), stk(l + m *n )); 
     }
-    C2F(vstk).lstk[Top] = l + m * n * (it + 1);
+    C2F(vstk).lstk[Top_stack] = l + m * n * (it + 1);
     return 0;
 }
 

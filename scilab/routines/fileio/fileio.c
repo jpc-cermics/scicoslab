@@ -520,8 +520,8 @@ int int_objsscanf(char *fname,unsigned long fname_len)
     maxrow=1;
   }
 
-  lw = iarg + Top - Rhs; /* Scilab string vector */
-  if (! C2F(getwsmat)("sscanf",&Top,&lw,&m1,&n1,&il1,&ild1,6L)) return 0;
+  lw = iarg + Top_stack - Rhs; /* Scilab string vector */
+  if (! C2F(getwsmat)("sscanf",&Top_stack,&lw,&m1,&n1,&il1,&ild1,6L)) return 0;
   GetRhsVar(iarg+1,"c",&m2,&n2,&l2); /* Format */
   n_count=StringConvert(cstk(l2))+1;  /* conversion */
 
@@ -1786,16 +1786,16 @@ static int  GetString(char *fname, int *previous_t, int *arg, int narg, int *ic,
     *arg = *arg+1;*ic=1;
     *previous_t = 2;
   }
-  lw = *arg + Top - Rhs;
+  lw = *arg + Top_stack - Rhs;
   
-  if (! C2F(getwsmat)(fname,&Top,&lw,&mx,&nx,&il,&ild, strlen(fname))) return RET_BUG;
+  if (! C2F(getwsmat)(fname,&Top_stack,&lw,&mx,&nx,&il,&ild, strlen(fname))) return RET_BUG;
   else {
     if ( *ic>nx ) {
       *arg=*arg+1;
       if (*arg>narg ) return NOT_ENOUGH_ARGS;
       *ic=1;
-      lw = *arg + Top - Rhs;
-      if (! C2F(getwsmat)(fname,&Top,&lw,&mx,&nx,&il,&ild, strlen(fname))) return RET_BUG;
+      lw = *arg + Top_stack - Rhs;
+      if (! C2F(getwsmat)(fname,&Top_stack,&lw,&mx,&nx,&il,&ild, strlen(fname))) return RET_BUG;
     }
   }
   if (ir>mx) return RET_END;

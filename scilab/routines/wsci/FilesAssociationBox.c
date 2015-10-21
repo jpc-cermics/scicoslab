@@ -1,20 +1,22 @@
-/*-----------------------------------------------------------------------------------*/
-/* INRIA 2005 */
-/* Allan CORNET */
-/*-----------------------------------------------------------------------------------*/
+/*-----------------------------------------------------------------------------------
+ * INRIA 2005 
+ * Allan CORNET
+ *-----------------------------------------------------------------------------------*/
 
-#if defined(__MINGW32__)
-#define WINSHLWAPI
-#else
-#pragma comment(lib, "shell32.lib")
-#endif
-
-#include "FilesAssociationBox.h"
+#include <windows.h>
+#include <windowsx.h>
 #include <shlobj.h>
+#include <shlwapi.h>
 
-/*-----------------------------------------------------------------------------------*/
+#include "wgnuplib.h"
+#include "resource.h"
+#include "../os_specific/win_mem_alloc.h"
+#include "../version.h"
+
+EXPORT void WINAPI FilesAssociationBox (HWND hwnd);
+
 typedef int (*fptr)(void);
-/*-----------------------------------------------------------------------------------*/
+
 static BOOL CALLBACK FilesAssociationDlgProc (HWND hDlg, UINT wMsg, WPARAM wParam, LPARAM lParam);
 static BOOL ON_FILESASSOCIATIONBOX_WM_INITDIALOG(HWND hDlg,HWND hwndFocus, LPARAM lParam);
 static BOOL ON_FILESASSOCIATIONBOX_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify);
@@ -65,7 +67,7 @@ extern BOOL IsWindowInterface(void);
 extern LPTW GetTextWinScilab(void);
 extern int GetCurrentLanguage(void);
 /*-----------------------------------------------------------------------------------*/
-#define PATH_MAX 512
+#define L_PATH_MAX 1024
 
 EXPORT BOOL CALLBACK FilesAssociationDlgProc (HWND hDlg, UINT wMsg, WPARAM wParam, LPARAM lParam);
 
@@ -733,10 +735,10 @@ char * GetWhereIsThisExe(void)
 void InitCheckSCI(HWND hDlgParent)
 {
 	BOOL bOK[5];
-	char Key[PATH_MAX];
-	char KeyENG[PATH_MAX];
-	char KeyFR[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char KeyENG[L_PATH_MAX];
+	char KeyFR[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxSCI = GetDlgItem(hDlgParent, IDC_CHECKSCI );
 
@@ -773,10 +775,10 @@ void InitCheckSCI(HWND hDlgParent)
 void InitCheckSCE(HWND hDlgParent)
 {
 	BOOL bOK[5];
-	char Key[PATH_MAX];
-	char KeyENG[PATH_MAX];
-	char KeyFR[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char KeyENG[L_PATH_MAX];
+	char KeyFR[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxSCE = GetDlgItem(hDlgParent, IDC_CHECKSCE );
 
@@ -813,10 +815,10 @@ void InitCheckSCE(HWND hDlgParent)
 void InitCheckTST(HWND hDlgParent)
 {
 	BOOL bOK[5];
-	char Key[PATH_MAX];
-	char KeyENG[PATH_MAX];
-	char KeyFR[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char KeyENG[L_PATH_MAX];
+	char KeyFR[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxTST = GetDlgItem(hDlgParent, IDC_CHECKTST );
 
@@ -853,10 +855,10 @@ void InitCheckTST(HWND hDlgParent)
 void InitCheckDEM(HWND hDlgParent)
 {
 	BOOL bOK[5];
-	char Key[PATH_MAX];
-	char KeyENG[PATH_MAX];
-	char KeyFR[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char KeyENG[L_PATH_MAX];
+	char KeyFR[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxDEM = GetDlgItem(hDlgParent, IDC_CHECKDEM );
 
@@ -893,10 +895,10 @@ void InitCheckDEM(HWND hDlgParent)
 void InitCheckCOS(HWND hDlgParent)
 {
 	BOOL bOK[3];
-	char Key[PATH_MAX];
-	char KeyENG[PATH_MAX];
-	char KeyFR[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char KeyENG[L_PATH_MAX];
+	char KeyFR[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxCOS = GetDlgItem(hDlgParent, IDC_CHECKCOS );
 
@@ -925,10 +927,10 @@ void InitCheckCOS(HWND hDlgParent)
 void InitCheckCOSF(HWND hDlgParent)
 {
 	BOOL bOK[4];
-	char Key[PATH_MAX];
-	char KeyENG[PATH_MAX];
-	char KeyFR[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char KeyENG[L_PATH_MAX];
+	char KeyFR[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxCOSF = GetDlgItem(hDlgParent, IDC_CHECKCOSF );
 
@@ -961,8 +963,8 @@ void InitCheckCOSF(HWND hDlgParent)
 void InitCheckSAV(HWND hDlgParent)
 {
 	BOOL bOK[3];
-	char Key[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxSAV = GetDlgItem(hDlgParent, IDC_CHECKSAV );
 
@@ -989,8 +991,8 @@ void InitCheckSAV(HWND hDlgParent)
 void InitCheckBIN(HWND hDlgParent)
 {
 	BOOL bOK[3];
-	char Key[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxBIN = GetDlgItem(hDlgParent, IDC_CHECKBIN );
 
@@ -1017,8 +1019,8 @@ void InitCheckBIN(HWND hDlgParent)
 void InitCheckGRAPH(HWND hDlgParent)
 {
 	BOOL bOK[3];
-	char Key[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxGRAPH = GetDlgItem(hDlgParent, IDC_CHECKGRAPH );
 
@@ -1045,8 +1047,8 @@ void InitCheckGRAPH(HWND hDlgParent)
 void InitCheckGRAPHB(HWND hDlgParent)
 {
 	BOOL bOK[3];
-	char Key[PATH_MAX];
-	char GoodValue[PATH_MAX];
+	char Key[L_PATH_MAX];
+	char GoodValue[L_PATH_MAX];
 	char *path=GetWhereIsThisExe();
 	HWND hControlCheckBoxGRAPHB = GetDlgItem(hDlgParent, IDC_CHECKGRAPHB );
 

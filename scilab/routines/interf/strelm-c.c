@@ -782,20 +782,20 @@ static int intsort(char* fname,int len)
 	Error(41);
 	return 0;
     }
-    tops = Top;
+    tops = Top_stack;
     /*     select type of sort to perform */
     sel = 0;
     if (Rhs == 2) {
-	C2F(getorient)(&Top, &sel);
+	C2F(getorient)(&Top_stack, &sel);
 	if (Err > 0) {
 	    return 0;
 	}
-	--Top;
+	--Top_stack;
     }
     if (sel == 2) {
-	Top = tops;
+	Top_stack = tops;
 	C2F(com).fun = -1;
-	ix1 = iadr(*Lstk(Top + 1 - Rhs ));
+	ix1 = iadr(*Lstk(Top_stack + 1 - Rhs ));
 	C2F(funnam)(&C2F(recu).ids[(C2F(recu).pt + 1) * nsiz - nsiz], "sort", &ix1, 4L);
 	return 0;
     }
@@ -804,7 +804,7 @@ static int intsort(char* fname,int len)
     }
     C2F(ref2val)();
 
-    il1 = iadr(*Lstk(Top ));
+    il1 = iadr(*Lstk(Top_stack ));
     ilr = il1;
     m = *istk(il1 +1);
     n = *istk(il1 + 1 +1);
@@ -814,7 +814,7 @@ static int intsort(char* fname,int len)
     vol = *istk(id1 + mn ) - 1;
 
     // id1r = id1;
-    ls = iadr(*Lstk(Top +1));
+    ls = iadr(*Lstk(Top_stack +1));
     lsz = ls + vol;
     lind = lsz + mn;
     lw = lind + mn;
@@ -854,7 +854,7 @@ static int intsort(char* fname,int len)
       l2 += *istk(lsz + ix );
       /* L93: */
     }
-    *Lstk(Top +1) = sadr(l2);
+    *Lstk(Top_stack +1) = sadr(l2);
     *istk(id1 ) = 1;
     ix1 = mn - 1;
     for (ix = 0; ix <= ix1; ++ix) {
@@ -864,8 +864,8 @@ static int intsort(char* fname,int len)
     if (Lhs == 1) {
       goto L999;
     }
-    ++Top;
-    il = iadr(*Lstk(Top ));
+    ++Top_stack;
+    il = iadr(*Lstk(Top_stack ));
     ix1 = il + 4;
     l = sadr(ix1);
     inc = -1;
@@ -877,7 +877,7 @@ static int intsort(char* fname,int len)
     *istk(il +1) = m;
     *istk(il + 1 +1) = n;
     *istk(il + 2 +1) = 0;
-    *Lstk(Top +1) = l + mn;
+    *Lstk(Top_stack +1) = l + mn;
     goto L999;
  L999:
     return 0;
@@ -990,18 +990,18 @@ static int intmacrostring(void)
   integer ltxt, l, n;
   integer il, nl, lw,  ilm, ilt, ilp;
   /*     argument on top */
-  il = iadr(*Lstk(Top ));
+  il = iadr(*Lstk(Top_stack ));
   if (*istk(il ) < 0) {
     il = iadr(*istk(il +1));
   }
   ilm = il;
   ++il;
   /*     first extract lout */
-  C2F(listnames)(Top + 1, &il);
+  C2F(listnames)(Top_stack + 1, &il);
   /*     first extract lin */
-  C2F(listnames)(Top + 2, &il);
+  C2F(listnames)(Top_stack + 2, &il);
   /*     now extract function body */
-  lw = *Lstk(Top + 3);
+  lw = *Lstk(Top_stack + 3);
   if (*istk(ilm ) == 13) {
     ltxt = lw;
     ilt = iadr(ltxt);
@@ -1010,7 +1010,7 @@ static int intmacrostring(void)
     *istk(ilt + 2 +1) = 0;
     *istk(ilt + 3 +1) = 1;
     ilt += 4;
-    *Lstk(Top + 4) = sadr( ilt + 1);
+    *Lstk(Top_stack + 4) = sadr( ilt + 1);
     return 0;
   }
   ltxt = lw;
@@ -1038,7 +1038,7 @@ static int intmacrostring(void)
   if (nl == 0) {
     *istk(ilt ) = 1;
     *istk(ilt + 2) = 0;
-    *Lstk(Top + 4) = sadr( ilt + 4);
+    *Lstk(Top_stack + 4) = sadr( ilt + 4);
     return 0;
   }
   
@@ -1049,7 +1049,7 @@ static int intmacrostring(void)
     {
       if (*istk(l) != eol) { ++l; continue;} 
       if (*istk(l+1) == eol) {
-	*Lstk(Top + 4) = sadr(ilt + 1);
+	*Lstk(Top_stack + 4) = sadr(ilt + 1);
 	return 0;
       }
       n = l - il;
@@ -1075,12 +1075,12 @@ static int intlibstring(void)
   integer l1, n1, il, nn, lw;
   integer ilr;
 
-  il = iadr(*Lstk(Top ));
+  il = iadr(*Lstk(Top_stack ));
   ilr = il;
   if (*istk(il ) < 0) {
     il = iadr(*istk(il +1));
   }
-  lw = iadr(*Lstk(Top +1));
+  lw = iadr(*Lstk(Top_stack +1));
   
   n1 = *istk(il +1);
   l1 = il + 2;
@@ -1112,7 +1112,7 @@ static int intlibstring(void)
     /* L49: */
   }
   ix1 = ilr + l - ilr;
-  *Lstk(Top + 1 +1) = sadr(ix1);
+  *Lstk(Top_stack + 1 +1) = sadr(ix1);
   return 0;
 } 
 

@@ -34,16 +34,8 @@
  *     values = vector of doubles or int8-16-32 or char
  --------------------------------------------------------------------------*/
 
-#include "../stack-c.h"
-#include "../calelm/calelm.h"
-
-#include "../mex.h"
 #include <string.h>
 #include <stdio.h>
-#if defined  sgi && ! defined  __STDC__
-#define __STDC__
-#endif
- 
 #ifdef __STDC__
 #include <stdarg.h>
 #else
@@ -51,11 +43,18 @@
 #endif 
 
 #ifdef WIN32
-#include <stdlib.h> /*pour exit()*/
+#include <stdlib.h> /* exit() declaration */
+#endif
+
+#include "../stack-c.h"
+#include "../calelm/calelm.h"
+#include "../mex.h"
+
+#if defined  sgi && ! defined  __STDC__
+#define __STDC__
 #endif
 
 #include "../os_specific/sci_mem_alloc.h" /* MALLOC */
-
 
 static char *the_current_mex_name;
 static int the_lock_status=0;
@@ -959,7 +958,7 @@ mxArray *mxCreateDoubleMatrix (int m, int n, mxComplexity it)
   for ( k=0; k<m*n*(it+1); k++ ) {
    *stk(lr+k)=0;
   }
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1];  /* C2F(intersci).iwhere[lw-1]);  */
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1];  /* C2F(intersci).iwhere[lw-1]);  */
 }
 
 mxArray *mxCreateDoubleScalar(double value)
@@ -1005,13 +1004,13 @@ mxArray *mxCreateStructArray(int ndim, const int *dims, int nfields, const char 
   int retval;
   Nbvars++;
   lw = Nbvars;
-  lw1 = lw + Top - Rhs;
+  lw1 = lw + Top_stack - Rhs;
   C2F(stcreate)(&lw1, &ndim, (int *) dims, &nfields, (char **) field_names, &retval);
   if( !retval) {
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1 ];
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 mxArray *mxCreateStructMatrix(int m, int n, int nfields, const char **field_names)
@@ -1025,13 +1024,13 @@ mxArray *mxCreateStructMatrix(int m, int n, int nfields, const char **field_name
 
   Nbvars++;
   lw = Nbvars;
-  lw1 = lw + Top - Rhs;
+  lw1 = lw + Top_stack - Rhs;
   C2F(stcreate)(&lw1, (ndim=2, &ndim), dims, &nfields, (char **) field_names, &retval);
   if( !retval) {
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1 ];
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 int IsReference(mxArray *array_ptr)
@@ -1071,7 +1070,7 @@ void mxSetFieldByNumber(mxArray *array_ptr, int index, int field_number, mxArray
   else 
     {
       pointed = arr2num(value);
-      point_ed = Top - Rhs + pointed;
+      point_ed = Top_stack - Rhs + pointed;
       headerobj[0]= - *istk( iadr(*Lstk( point_ed )) );  /* reference : 1st entry (type) is opposite */
       headerobj[1]= *Lstk(point_ed);  /* pointed adress */
       headerobj[2]= pointed; /* pointed variable */
@@ -1117,13 +1116,13 @@ mxArray *mxCreateNumericArray(int ndim, const int *dims, mxClassID CLASS, mxComp
   if (ndim < 3) return mxCreateNumericMatrix(dims[0],dims[1], CLASS, cmplx);
   Nbvars++;
   lw = Nbvars;
-  lw1 = lw + Top - Rhs;
+  lw1 = lw + Top_stack - Rhs;
   C2F(hmcreate)(&lw1, &ndim, (int *) dims,&iclass,&icmplx,&retval);
   if( !retval) {
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1 ]; 
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ]; 
 }
 
 mxArray *mxCreateNumericMatrix(int m, int n, mxClassID CLASS, int cmplx)
@@ -1134,34 +1133,34 @@ mxArray *mxCreateNumericMatrix(int m, int n, mxClassID CLASS, int cmplx)
   case mxDOUBLE_CLASS:
     return mxCreateDoubleMatrix(m, n, (mxComplexity)cmplx);
   case mxINT8_CLASS:
-    Nbvars++;lw = Nbvars;  lw1 = lw + Top - Rhs;
+    Nbvars++;lw = Nbvars;  lw1 = lw + Top_stack - Rhs;
     if (! C2F(creimat)("  ", &lw1, (it=1, &it), &m, &n, &lr, 4L)) return (mxArray *) 0;
     break;
   case mxINT16_CLASS:
-    Nbvars++;lw = Nbvars;  lw1 = lw + Top - Rhs;
+    Nbvars++;lw = Nbvars;  lw1 = lw + Top_stack - Rhs;
     if (! C2F(creimat)("  ", &lw1, (it=2, &it), &m, &n, &lr, 4L)) return (mxArray *) 0;
     break;
   case mxINT32_CLASS:
-    Nbvars++;lw = Nbvars;  lw1 = lw + Top - Rhs;
+    Nbvars++;lw = Nbvars;  lw1 = lw + Top_stack - Rhs;
     if (! C2F(creimat)("  ", &lw1, (it=4, &it), &m, &n, &lr, 4L)) return (mxArray *) 0;
     break;
   case mxUINT8_CLASS:
-    Nbvars++;lw = Nbvars;  lw1 = lw + Top - Rhs;
+    Nbvars++;lw = Nbvars;  lw1 = lw + Top_stack - Rhs;
     if (! C2F(creimat)("  ", &lw1, (it=11, &it), &m, &n, &lr, 4L)) return (mxArray *) 0;
     break;
   case mxUINT16_CLASS:
-    Nbvars++;lw = Nbvars;  lw1 = lw + Top - Rhs;
+    Nbvars++;lw = Nbvars;  lw1 = lw + Top_stack - Rhs;
     if (! C2F(creimat)("  ", &lw1, (it=12, &it), &m, &n, &lr, 4L)) return (mxArray *) 0;
     break;
   case mxUINT32_CLASS:
-    Nbvars++;lw = Nbvars;  lw1 = lw + Top - Rhs;
+    Nbvars++;lw = Nbvars;  lw1 = lw + Top_stack - Rhs;
     if (! C2F(creimat)("  ", &lw1, (it=14, &it), &m, &n, &lr, 4L)) return (mxArray *) 0;
     break;
   default:
     return (mxArray *) 0;  
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1 ];
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 
@@ -1171,13 +1170,13 @@ mxArray *mxCreateCharArray(int ndim, const int *dims)
   int retval;
   Nbvars++;
   lw = Nbvars;
-  lw1 = lw + Top - Rhs;
+  lw1 = lw + Top_stack - Rhs;
   C2F(hmcreate)(&lw1, &ndim, (int *) dims, (CLASS=11, &CLASS),(cmplx=0, &cmplx),&retval);
   if( !retval) {
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw+ Top - Rhs - 1];  /* C2F(intersci).iwhere[lw-1])  */
+  return (mxArray *) C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];  /* C2F(intersci).iwhere[lw-1])  */
 }
 
 mxArray *mxCreateCellArray(int ndim, const int *dims)
@@ -1187,15 +1186,15 @@ mxArray *mxCreateCellArray(int ndim, const int *dims)
   int nfields;char *field_names[] = {"entries"};
   Nbvars++;
   lw = Nbvars;
-  lw1 = lw + Top - Rhs;
+  lw1 = lw + Top_stack - Rhs;
   C2F(stcreate)(&lw1, &ndim, (int *) dims, (nfields=1,&nfields), field_names , &retval);
   if( !retval) {
     return (mxArray *) 0;
   }
-  header =  (int *) stk(C2F(vstk).lstk[lw + Top - Rhs - 1 ]);
+  header =  (int *) stk(C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ]);
   header[14]=12;header[15]=14; /*  "st" <-- "ce"  */
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1 ];
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 mxArray *mxCreateCellMatrix(int nrows, int ncols)
@@ -1232,7 +1231,7 @@ mxArray *mxGetCell(const mxArray *ptr, int index)
   headerobjcopy=GetData(lw);
   for (kk = 0; kk < 2*isize; ++kk) headerobjcopy[kk]=headerobj[kk];
   C2F(intersci).ntypes[lw-1]=AsIs;
-  C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top - Rhs - 1];
+  C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
   return (mxArray *) C2F(intersci).iwhere[lw-1];
 }
 
@@ -1289,7 +1288,7 @@ mxArray *mxGetField(const mxArray *ptr, int index, const char *string)
   headerobjcopy=GetData(lw);
   for (kk = 0; kk < 2*isize; ++kk) headerobjcopy[kk]=headerobj[kk];
   C2F(intersci).ntypes[lw-1]=AsIs;
-  C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top - Rhs - 1];
+  C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
   return (mxArray *) C2F(intersci).iwhere[lw-1];
 }
 
@@ -1328,7 +1327,7 @@ mxArray *mxGetFieldByNumber(const mxArray *ptr, int index, int field_number)
   headerobjcopy=GetData(lw);
   for (kk = 0; kk < 2*isize; ++kk) headerobjcopy[kk]=headerobj[kk];
   C2F(intersci).ntypes[lw-1]=AsIs;
-  C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top - Rhs - 1];
+  C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
   return (mxArray *) C2F(intersci).iwhere[lw-1];
 }
 
@@ -1600,7 +1599,7 @@ char *mxArrayToString(const mxArray *array_ptr)
 void mxFreeMatrix(mxArray *ptr)
 {
   /* If we free the last stored object we can decrement Nbvars */
-  if ( (int)ptr == C2F(vstk).lstk[Top - Rhs + Nbvars - 1]) {
+  if ( (int)ptr == C2F(vstk).lstk[Top_stack - Rhs + Nbvars - 1]) {
     /* sciprint("XXXX OK %dvar %d \r\n",(int)ptr,Nbvars); */
     Nbvars--;
   }
@@ -1622,9 +1621,9 @@ void  numberandsize(const mxArray  *ptr, int *number, int *size)
   for (kk = 1; kk <= Nbvars; kk++)
     {
       *number=kk;
-      if (lst_k == C2F(vstk).lstk[kk+ Top - Rhs -1]) break;
+      if (lst_k == C2F(vstk).lstk[kk+ Top_stack - Rhs -1]) break;
     }
-  *size = C2F(vstk).lstk[*number+ Top - Rhs] - lst_k;
+  *size = C2F(vstk).lstk[*number+ Top_stack - Rhs] - lst_k;
   } else
     {
     *number=0;
@@ -1647,7 +1646,7 @@ int arr2num( mxArray  *ptr )
   for (kk = 1; kk <= Nbvars; kk++)
     {
       number=kk;
-      if (lst_k == C2F(vstk).lstk[kk+ Top - Rhs -1]) break;
+      if (lst_k == C2F(vstk).lstk[kk+ Top_stack - Rhs -1]) break;
     }
   return number;
   } else
@@ -1671,7 +1670,7 @@ int arr2numcst(const mxArray  *ptr )
   for (kk = 1; kk <= Nbvars; kk++)
     {
       number=kk;
-      if (lst_k == C2F(vstk).lstk[kk+ Top - Rhs -1]) break;
+      if (lst_k == C2F(vstk).lstk[kk+ Top_stack - Rhs -1]) break;
     }
   return number;
   } else
@@ -1725,7 +1724,7 @@ mxArray *mxDuplicateArray(const mxArray *ptr)
   data = (double *) GetRawData(lw); 
   for (k = 0; k <size; ++k)
     data[k]=old[k];
-  return (mxArray *) C2F(vstk).lstk[lw+ Top - Rhs - 1];
+  return (mxArray *) C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
 }
 
 mxArray *UnrefStruct(mxArray *ptr)
@@ -1747,7 +1746,7 @@ mxArray *UnrefStruct(mxArray *ptr)
   mxNew = mxDuplicateArray(ptr);
   headernew = Header(mxNew);   /* RawHeader ?  */
   
-  offset = Top - Rhs;
+  offset = Top_stack - Rhs;
   newsize=header[4];   /* Initialize */
   nb=header[1]-2;      /* Number of fields  */
   headerdims = listentry(header,2);
@@ -1897,12 +1896,12 @@ mxArray *mxCreateSparse(int m, int n, int nzmax, mxComplexity cmplx)
   int lw, iprov, icmplx=cmplx;
   Nbvars++;
   lw=Nbvars;
-  iprov = lw + Top - Rhs;
+  iprov = lw + Top_stack - Rhs;
   if( ! C2F(mspcreate)(&iprov, &m, &n, &nzmax, &icmplx)) {
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1];     /* C2F(intersci).iwhere[lw-1])  */
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1];     /* C2F(intersci).iwhere[lw-1])  */
 }
 
 
@@ -1922,7 +1921,7 @@ mxArray *mxCreateString(const char *string)
   /* back conversion to Scilab coding */
   Convert2Sci(lw);
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top - Rhs - 1];
+  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1];
 }
 
 mxArray *mxCreateLogicalMatrix(int m, int n)
@@ -2079,7 +2078,7 @@ static int mexCallSCI(int nlhs, mxArray **plhs, int nrhs, mxArray **prhs, char *
   for (k = 1; k <= nrhs; ++k) 
     {
       for (kk = 1; kk <= nv; ++kk) 
-	if ((int) prhs[k-1] == C2F(vstk).lstk[kk + Top - Rhs - 1]) break;
+	if ((int) prhs[k-1] == C2F(vstk).lstk[kk + Top_stack - Rhs - 1]) break;
       if (kk == nv + 1) 
 	{
 	  mexErrMsgTxt("mexCallSCILAB: invalid pointer passed to called function");
@@ -2088,8 +2087,8 @@ static int mexCallSCI(int nlhs, mxArray **plhs, int nrhs, mxArray **prhs, char *
       else 
 	{
 	  ++Nbvars;
-	  i1 = Top - Rhs + kk;
-	  i2 = Top - Rhs + Nbvars;
+	  i1 = Top_stack - Rhs + kk;
+	  i2 = Top_stack - Rhs + Nbvars;
 	  C2F(vcopyobj)("mexCallSCILAB", &i1, &i2, 13L);
 	}
     }
@@ -2103,7 +2102,7 @@ static int mexCallSCI(int nlhs, mxArray **plhs, int nrhs, mxArray **prhs, char *
     /*	return 0;  */
   }
   for (k = 1; k <= nlhs; ++k) {
-    plhs[k-1] = (mxArray *) C2F(vstk).lstk[nv + k + Top - Rhs - 1];
+    plhs[k-1] = (mxArray *) C2F(vstk).lstk[nv + k + Top_stack - Rhs - 1];
   }
   Nbvars = nv+nlhs;
   return 0;
@@ -2237,7 +2236,7 @@ mxArray *mxCreateCharMatrixFromStrings(int m, const char **str)
   }
   Nbvars++;
   lw1= Nbvars;
-  lw = Nbvars + Top -Rhs;
+  lw = Nbvars + Top_stack -Rhs;
   /*      logical function cresmat3(fname,lw,m,n,nchar,lr) */
   if( ! C2F(cresmat4)("mxCreateString:", &lw, &m, &nmax, &lr1, 15L)) {
     return (mxArray *) 0;
@@ -2550,7 +2549,7 @@ int C2F(initmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
   for (output = 1; output <= *nlhs ; ++output) plhs[output-1]=0;
   for (k = 1; k <= *nrhs ; ++k) 
     {
-      RhsVar = k  + Top - Rhs;
+      RhsVar = k  + Top_stack - Rhs;
       prhs[k-1] = (mxArray *) C2F(vstk).lstk[RhsVar - 1];
       C2F(intersci).ntypes[k-1]=AsIs;
       header = (int *) stkptr((long int)prhs[k-1]);
@@ -2624,7 +2623,7 @@ int C2F(createptr)(char *type, int *m, int *n, int *it, int *lr, int *ptr, long 
   if (! C2F(createcvar)(&lw, type, it, m, n, lr, &lc, 1L)) {
     return 0;
   }
-  *ptr = C2F(vstk).lstk[lw + Top - Rhs - 1];
+  *ptr = C2F(vstk).lstk[lw + Top_stack - Rhs - 1];
   return 1;
 } 
 
@@ -2641,7 +2640,7 @@ int C2F(endmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
       LhsVar(k) = 0;
       for (kk = 1; kk <= nv; kk++)
 	{
-	  if (plhsk == C2F(vstk).lstk[kk+ Top - Rhs -1]) 
+	  if (plhsk == C2F(vstk).lstk[kk+ Top_stack - Rhs -1]) 
 	    {
 	      LhsVar(k) = kk;
 	      break;
@@ -2665,7 +2664,7 @@ void clear_mex(integer nlhs, mxArray **plhs, integer nrhs, mxArray **prhs)
   for (k = 1; k <= nrhs; k++)
     if ( (int)  prhs[k-1] > max ) max =  (int) prhs[k-1];
   for (k = 1; k <= nv; k++)
-    if ( max <  C2F(vstk).lstk[k + Top - Rhs -1]) Nbvars--;
+    if ( max <  C2F(vstk).lstk[k + Top_stack - Rhs -1]) Nbvars--;
 }
 
 void mexInfo(char *str) {
@@ -2873,13 +2872,13 @@ mxArray * C2F(mxcreatestring)(char *string, long int l)
   i= l;
   Nbvars++;
   lw=Nbvars;
-  iprov = lw + Top -Rhs;
+  iprov = lw + Top_stack -Rhs;
   if( ! C2F(cresmat2)("mxCreateString:", &iprov, &i, &lr1, 15L)) {
     return (mxArray *) 0;
   }
   C2F(cvstr)(&i, istk(lr1), string, (ilocal=0, &ilocal),l);
   C2F(intersci).ntypes[lw-1]=36;
-  return (mxArray *) C2F(vstk).lstk[Top -Rhs + lw - 1];
+  return (mxArray *) C2F(vstk).lstk[Top_stack -Rhs + lw - 1];
 }
 
 
@@ -2954,7 +2953,7 @@ static int C2F(createpointer)(int *lw, int *lr,int *  it,int * m,int * n)
     Scierror(999,"bad call to crepointerit! (1rst argument)\r\n");
     return 0 ;
   }
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   stlw=*Lstk(lw1);
   il = iadr(stlw);
   ix1 = il + 4;

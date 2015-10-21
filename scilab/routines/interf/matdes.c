@@ -794,7 +794,7 @@ int draw(char *fname,unsigned long fname_len)
     else {
       GetRhsVar(1,"h",&m,&n,&l); 
       if (m!=1||n!=1) { 
-	lw = 1 + Top - Rhs;
+	lw = 1 + Top_stack - Rhs;
 	C2F(overload)(&lw,"draw",4);return 0;
       }
       hdl = (unsigned long)*hstk(l);            /* Puts the value of the Handle to hdl */ 
@@ -5093,7 +5093,7 @@ int sci_delete(char *fname,unsigned long fname_len)
     case 9: /* delete Entity given by a handle */
       GetRhsVar(1,"h",&m1,&n1,&l1); /* Gets the Handle passed as argument */
       if (m1!=1||n1!=1) {
-	lw = 1 + Top - Rhs;
+	lw = 1 + Top_stack - Rhs;
 	C2F(overload)(&lw,"delete",6);return 0;}
       if (Rhs == 2)
 	GetRhsVar(2,"c",&m2,&n2,&l2); /* Gets the command name */
@@ -5234,7 +5234,7 @@ int copy(char *fname,unsigned long fname_len)
 
   /*  set or create a graphic window*/
   SciWin();
-  lw = 1 + Top - Rhs;
+  lw = 1 + Top_stack - Rhs;
   GetRhsVar(1,"h",&m1,&n1,&l1); /* Gets the Handle passed as argument*/
   if (m1!=1||n1!=1) {
     C2F(overload)(&lw,"copy",4);

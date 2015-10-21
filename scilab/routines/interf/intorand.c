@@ -20,7 +20,7 @@ int C2F(intor)(fname,l)
  CheckRhs(1,2);
  CheckLhs(1,1);
  if (VarType(1)!=4) {
-   lw = 1 + Top - Rhs;
+   lw = 1 + Top_stack - Rhs;
    C2F(overload)(&lw,"or",2L);
    return 0;}
 
@@ -88,7 +88,7 @@ int C2F(intand)(fname,l)
  CheckRhs(1,2);
  CheckLhs(1,1);
  if (VarType(1)!=4) {
-   lw = 1 + Top - Rhs;
+   lw = 1 + Top_stack - Rhs;
    C2F(overload)(&lw,"and",3L);
    return 0;}
 

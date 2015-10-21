@@ -35,15 +35,16 @@ all	:: $(RESOURCES)
 all	:: cscilex.o wscilex.o
 
 Rscilab.o: Rscilab-ming.rc wresource.h
-	$(RC) Rscilab-ming.rc Rscilab.o
+	@echo ressource compilation $*.o
+	@$(RC) Rscilab-ming.rc Rscilab.o
 
 #=================== lpr ===========================
 
 all:: ../../bin/lpr.exe
 
 ../../bin/lpr.exe 	: lpr.o
-	@echo Creation of $*.exe
-	$(CC) -mconsole -o $@  lpr.o  $(RESOURCES)
+	@echo Creation of $@
+	@$(CC) -mconsole -o $@  lpr.o  $(RESOURCES)
 
 lpr.o : gvwprn.c
 
@@ -52,7 +53,8 @@ lpr.o : gvwprn.c
 all:: ../../bin/dumpexts.exe
 
 ../../bin/dumpexts.exe 	:  winDumpExts.o
-	$(CC) -mconsole -o $@  winDumpExts.o
+	@echo Creation of $@
+	@$(CC) -mconsole -o $@  winDumpExts.o
 
 #==================== wevu =========================
 
@@ -60,7 +62,7 @@ all:: ../../bin/wevu.exe
 
 ../../bin/wevu.exe 	:  ./evu/evpr.o ./evu/evpp.o ./evu/evpa.o ./evu/wevu.o
 	@echo Creation of $@
-	$(CC) -mconsole -o $@  evpr.o evpp.o evpa.o wevu.o
+	@$(CC) -mconsole -o $@  evpr.o evpp.o evpa.o wevu.o
 
 Rscilab-ming.rc : icons/3DROT.ico \
 	icons/ARROW.ico \

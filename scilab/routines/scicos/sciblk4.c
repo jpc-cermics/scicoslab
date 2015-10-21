@@ -118,7 +118,7 @@ void sciblk4(Blocks,flag)
   int mlhs=1,mrhs=2;
 
   /* Save Top counter */
-  topsave=Top;
+  topsave=Top_stack;
 
   /* Retrieve block number */
   kfun = get_block_number();
@@ -148,7 +148,7 @@ void sciblk4(Blocks,flag)
    * Update C block structure
    **************************/
   /* get header of output variable Blocks of sciblk4 */
-  header = (int *) stk(*Lstk(Top));
+  header = (int *) stk(*Lstk(Top_stack));
 
   /* check output list type and size */
   if (header[0]!=16) {
@@ -577,14 +577,14 @@ void sciblk4(Blocks,flag)
    break;
   }
 
-  /* Restore initial position Top */
-  Top=topsave;
+  /* Restore initial position Top_stack */
+  Top_stack=topsave;
   return;
 
- /* if error then restore initial position Top
+ /* if error then restore initial position Top_stack
   * and set_block_error with flag -1 */
  err:
-  Top=topsave;
+  Top_stack=topsave;
   if (ierr!=0) /*check_lst, var2sci or sci2var error*/
   {
    /* Please update me !*/

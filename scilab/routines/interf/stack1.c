@@ -2243,7 +2243,7 @@ int C2F(pmatj)(fname, lw, j, fname_len)
   if (it == 1) {
     C2F(dcopy)(&n2, stk(lj + n ), &cx1, stk(l2 + n2 ), &cx1);
   }
-  *Lstk(Top +1) = l2 + n2 * (it + 1);
+  *Lstk(Top_stack +1) = l2 + n2 * (it + 1);
   il2 += -8;
   *istk(il2 ) = 2;
   *istk(il2 +1) = m2;
@@ -2784,9 +2784,9 @@ int C2F(mspcreate)(lw, m, n, nzMax, it)
   ix1 = il + 4 + (*n + 1) + NZMAX;
   *Lstk(*lw +1) = sadr(ix1) + (*it + 1) * NZMAX + 1;
 
-  C2F(intersci).ntypes[*lw-Top+Rhs-1] = '$';
-  C2F(intersci).iwhere[*lw-Top+Rhs-1] = *Lstk(*lw);
-  /* C2F(intersci).lad[*lw-Top+Rhs-1] = should point to numeric data */
+  C2F(intersci).ntypes[*lw-Top_stack+Rhs-1] = '$';
+  C2F(intersci).iwhere[*lw-Top_stack+Rhs-1] = *Lstk(*lw);
+  /* C2F(intersci).lad[*lw-Top_stack+Rhs-1] = should point to numeric data */
   return TRUE_;
 }
 
@@ -2816,7 +2816,7 @@ char *get_fname(fname,fname_len)
 
 /*------------------------------------------------------------------ 
  * realmat : 
- *     Top is supposed to be a matrix 
+ *     Top_stack is supposed to be a matrix 
  *     and the matrix is chnaged to its real part 
  *------------------------------------------------------------------ */
 
@@ -2825,13 +2825,13 @@ int C2F(realmat)()
   integer ix1;
   integer m, n, il;
 
-  il = iadr(*Lstk(Top ));
+  il = iadr(*Lstk(Top_stack ));
   if (*istk(il + 3 ) == 0) return 0;
   m = *istk(il + 1);
   n = *istk(il + 2);
   *istk(il + 3) = 0;
   ix1 = il + 4;
-  *Lstk(Top +1) = sadr(ix1) + m * n;
+  *Lstk(Top_stack +1) = sadr(ix1) + m * n;
   return 0;
 }
 

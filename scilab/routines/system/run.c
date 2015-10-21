@@ -136,7 +136,7 @@ int C2F(run)(void)
 
  L1: /*  Start execution of a "compiled" function  */
   tref = clock();
-  C2F(errgst).toperr = Top;
+  C2F(errgst).toperr = Top_stack;
   k = Lpt[1] - (13+nsiz);
   lc = Lin[k + 7];
 
@@ -159,7 +159,7 @@ int C2F(run)(void)
 	  Lpt[4] = Lin[k+4];
 	  Lpt[6] = k;
 	  C2F(recu).macr--;
-	  if (Rstk[p-1]==909) Top--; /* execed function*/
+	  if (Rstk[p-1]==909) Top_stack--; /* execed function*/
 	}
 	/* may it will be necessary to take care of for loop variables */
       }
@@ -241,7 +241,7 @@ int C2F(run)(void)
     --p;
     if (Rstk[p] == 612) {
       /* yes, remove the for loop variable */
-      --Top;
+      --Top_stack;
       goto L12;
     } else if (Rstk[p] != 501) {
       goto L12;
@@ -291,7 +291,7 @@ int C2F(run)(void)
     C2F(putid)(&Ids[1 +(Pt + 1) * nsiz ], istk(1 + lc));
     if (C2F(com).fun == 0) {
       /* the search variable is neither a regular variable nor a library one */
-      /*     Top--; why ???*/
+      /*     Top_stack--; why ???*/
       SciError(4);
       if (Err > 0||C2F(errgst).err1 > 0) {
 	lc += 9;
@@ -373,9 +373,9 @@ int C2F(run)(void)
   Lhs = *istk(3 + lc);
   lc += 4;
   if (Fin == extrac) {
-    C2F(isafunptr)(&Top, id, &ifun, &ifin);
+    C2F(isafunptr)(&Top_stack, id, &ifun, &ifin);
     if (ifun != 0) {
-      --Top;
+      --Top_stack;
       --Rhs;
       C2F(com).fun = ifun;
       Fin = ifin;
@@ -408,9 +408,9 @@ int C2F(run)(void)
  L40:
   n = *istk(1 + lc);
   if (C2F(errgst).err1 <= 0) {
-    ++Top;
-    if (C2F(cresmat)("run", &Top, &c__1, &c__1, &n, 3L)) {
-      C2F(getsimat)("run", &Top, &Top, &mm1, &nn1, &c__1, &
+    ++Top_stack;
+    if (C2F(cresmat)("run", &Top_stack, &c__1, &c__1, &n, 3L)) {
+      C2F(getsimat)("run", &Top_stack, &Top_stack, &mm1, &nn1, &c__1, &
 		    c__1, &lr, &nlr, 3L);
       C2F(icopy)(&n, istk(2 + lc), &c__1, istk(lr), &c__1);
     }
@@ -428,8 +428,8 @@ int C2F(run)(void)
       ix[1] = *istk(1 + lc);
       ix[0] = *istk(2 + lc);
     }
-    ++Top;
-    if (C2F(cremat)("run", &Top, &c__0, &c__1, &c__1, &lr, &lcc, 3L)) {
+    ++Top_stack;
+    if (C2F(cremat)("run", &Top_stack, &c__0, &c__1, &c__1, &lr, &lcc, 3L)) {
       *stk(lr) = *x;
     }
   }
@@ -469,12 +469,12 @@ int C2F(run)(void)
   Pstk[Pt] = 0;
   Ids[1 + Pt * nsiz] = l0;
   Ids[2 + Pt * nsiz] = Lct[8];
-  Ids[3 + Pt * nsiz] = Top;
+  Ids[3 + Pt * nsiz] = Top_stack;
   Ids[4 + Pt * nsiz] = C2F(errgst).toperr;
-  C2F(errgst).toperr = Top;
+  C2F(errgst).toperr = Top_stack;
  L47:
   lc = l0;
-  if (Top != Ids[3 + Pt * nsiz]) {
+  if (Top_stack != Ids[3 + Pt * nsiz]) {
     SciError(115);
     goto L48;
   }
@@ -535,11 +535,11 @@ int C2F(run)(void)
 
   if (*istk(Pstk[Pt]) == 10) {
     /*     copy first expression */
-    i2 = Top + 1;
-    if (! C2F(vcopyobj)("run", &Top, &i2,3L)) {
+    i2 = Top_stack + 1;
+    if (! C2F(vcopyobj)("run", &Top_stack, &i2,3L)) {
       return 0;
     }
-    ++Top;
+    ++Top_stack;
   }
 
   nc = *istk(lc);
@@ -561,7 +561,7 @@ int C2F(run)(void)
     /* if nc=0 the instruction correspond to the else */
     ok = TRUE_;
     if (*istk(Pstk[Pt]) == 10) {
-      --Top;
+      --Top_stack;
     }
     goto L59;
   } else if (*istk(Pstk[Pt]) != 10) {
@@ -598,11 +598,11 @@ int C2F(run)(void)
   }
  L59:
   nc = *istk(lc);
-  C2F(errgst).toperr = Top;
+  C2F(errgst).toperr = Top_stack;
   if (ok) {
     ++lc;
     if (*istk(Pstk[Pt]) == 10) {
-      --Top;
+      --Top_stack;
     }
     l0 = lc;
     Ids[1 + Pt * nsiz] = l0;
@@ -761,7 +761,7 @@ int C2F(run)(void)
     Lct[4] = -Lct[4] - 11;
   }
   Ids[1 + Pt * nsiz] = lc;
-  Ids[2 + Pt * nsiz] = Top;
+  Ids[2 + Pt * nsiz] = Top_stack;
   Ids[3 + Pt * nsiz] = tref;
   Ids[4 + Pt * nsiz] = l0;
   Ids[5 + Pt * nsiz] = nc;
@@ -771,7 +771,7 @@ int C2F(run)(void)
   return 0;
  L92:
   lc =   Ids[1 + Pt * nsiz];
-  Top =  Ids[2 + Pt * nsiz];
+  Top_stack =  Ids[2 + Pt * nsiz];
   tref = Ids[3 + Pt * nsiz];
   l0 =   Ids[4 + Pt * nsiz];
   nc =   Ids[5 + Pt * nsiz];
@@ -793,7 +793,7 @@ int C2F(run)(void)
     l0 = Ids[1 + p * nsiz];
     lc = l0 + *istk(1 + l0 - 8);
     Pt = p - 1;
-    --Top;
+    --Top_stack;
     goto L70;
   } else if (Rstk[p] == 616 && *istk(1 + Pstk[p] - 1) == 9)
     {
@@ -880,7 +880,7 @@ int C2F(run)(void)
   goto L101;
  L102:
   C2F(recu).icall = 10;
-  Top = 0;
+  Top_stack = 0;
   C2F(com).comp[0] = 0;
   if (C2F(recu).niv > 1) {
     Err = 9999999;
@@ -981,7 +981,7 @@ int C2F(run)(void)
   l0 = Ids[2 + Pt * nsiz];
   nc = Ids[3 + Pt * nsiz];
   tref = Ids[4 + Pt * nsiz];
-  --Top;
+  --Top_stack;
   --Pt;
   goto L71;
     /*  r = Rstk[Pt] - 610;
@@ -1006,7 +1006,7 @@ int C2F(run)(void)
     /*  suppress loop variables if any */
     if (Rstk[Pt]==802 || Rstk[Pt]==612 || 
 	(Rstk[Pt]==805 && Ids[1 + Pt * nsiz]==iselect) ||  
-	(Rstk[Pt]==616 && Pstk[Pt] ==10)) Top--;
+	(Rstk[Pt]==616 && Pstk[Pt] ==10)) Top_stack--;
     if (Rstk[Pt] != 503) goto L121;
     /* recall macro to terminate the pause level */
     C2F(com).fun=0;
@@ -1019,8 +1019,8 @@ int C2F(run)(void)
   /*     named variable */
 
  L130:
-  Infstk[Top] = 1;
-  C2F(putid)(&C2F(vstk).idstk[Top * nsiz - nsiz], istk(1 + lc));
+  Infstk[Top_stack] = 1;
+  C2F(putid)(&C2F(vstk).idstk[Top_stack * nsiz - nsiz], istk(1 + lc));
   lc += 7;
   goto L10;
 
@@ -1076,8 +1076,8 @@ int C2F(run)(void)
  L190:
   /*     deffnull */
   ++lc;
-  ++Top;
-  C2F(objvide)(" ", &Top, 1L);
+  ++Top_stack;
+  C2F(objvide)(" ", &Top_stack, 1L);
   goto L10;
 
  L200:
@@ -1094,8 +1094,8 @@ int C2F(run)(void)
   if (C2F(errgst).err1 <= 0) {
     n = *istk(1 + lc) * *istk(2 + lc);
     nc = *istk(lc + 4 + n) - 1;
-    ++Top;
-    il = Lstk[Top] + Lstk[Top] - 1;
+    ++Top_stack;
+    il = Lstk[Top_stack] + Lstk[Top_stack] - 1;
     i2 = il + 5 + n + nc;
     Err = i2 / 2 + 1 - Lstk[Bot];
     if (Err > 0 || C2F(errgst).err1 > 0) {
@@ -1107,7 +1107,7 @@ int C2F(run)(void)
     C2F(icopy)(&i2, istk(lc), &c__1, istk(il), &c__1);
     *istk(il) = 10;
     i2 = il + 5 + n + nc;
-    Lstk[1 + Top] = i2 / 2 + 1;
+    Lstk[1 + Top_stack] = i2 / 2 + 1;
   }
   lc = lc + 5 + n + nc;
   goto L10;
@@ -1126,7 +1126,7 @@ int C2F(run)(void)
   ndel = 0;
  L231:
   Rhs = *istk(6 + li);
-  lastindpos = Top - Lhs - ndel;
+  lastindpos = Top_stack - Lhs - ndel;
   if (C2F(errgst).err1 != 0) {
     goto L253;
   }
@@ -1173,7 +1173,7 @@ int C2F(run)(void)
   /*     take rhs (number of indices) computed at runtime into account */
   C2F(adjustrhs)();
   /*     partial variable affectation (insertion) */
-  if (lastindpos + 1 != Top) {
+  if (lastindpos + 1 != Top_stack) {
     /* create reference variables to get index1,...,indexn, value at */
     /* the top of the stack in this order */
     /* create reference variables pointing to the  indices */
@@ -1182,7 +1182,7 @@ int C2F(run)(void)
       C2F(createref1)(&i2);
     }
     /* create reference variable pointing to the value */
-    i2 = Top - Rhs;
+    i2 = Top_stack - Rhs;
     C2F(createref1)(&i2);
     /* remind to remove the original indices */
     ndel += Rhs;
@@ -1263,7 +1263,7 @@ int C2F(run)(void)
 
  L252:
   /*     remove variable containing the value if required */
-  if (lastindpos != Top)   --Top;
+  if (lastindpos != Top_stack)   --Top_stack;
 
  L253:
   li += 7;
@@ -1271,7 +1271,7 @@ int C2F(run)(void)
   if (Lhs > 0) {
     goto L231;
   }
-  Top -= ndel;
+  Top_stack -= ndel;
   lc = li;
   goto L10;
 
@@ -1279,12 +1279,12 @@ int C2F(run)(void)
  L260:
   if (*istk(1 + lc) == 1) {
     /* | case */
-    if (C2F(gettype)(&Top) != sci_ints && Istrue(0)) {
+    if (C2F(gettype)(&Top_stack) != sci_ints && Istrue(0)) {
       lc += *istk(2 + lc);
     }
   } else {
     /* & case */
-    if (C2F(gettype)(&Top) != sci_ints && ! Istrue(0)) {
+    if (C2F(gettype)(&Top_stack) != sci_ints && ! Istrue(0)) {
       lc += *istk(2 + lc);
     }
   }
@@ -1317,7 +1317,7 @@ int C2F(run)(void)
   /* set error recovery mode without message*/
   C2F(errgst).errct = -(900000+1);
   C2F(errgst).errpt = Pt;
-  Pstk[Pt] = Top;
+  Pstk[Pt] = Top_stack;
   goto L10;
  L271:
   /* try op-codes finished*/

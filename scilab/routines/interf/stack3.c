@@ -152,22 +152,22 @@ int C2F(cwritemat)(namex, m, n, mat, name_len)
      unsigned long name_len;
 {
   integer   ix1 = *m * *n;
-  integer Rhs_k = Rhs , Top_k = Top ;
+  integer Rhs_k = Rhs , Top_k = Top_stack ;
   integer l4, id[nsiz], lc, lr;
   
   C2F(str2name)(namex, id, name_len);
   /* jpc april 2002 */ 
-  /* ++Top; */
-  Top = Top + Nbvars + 1; 
-  if (! C2F(cremat)("cwritemat", &Top, &cx0, m, n, &lr, &lc, 9L)) return  FALSE_;
-  /* printf("cwritemat %s ix1=%d cx1=%d Top=%d\n",namex,ix1,cx1,Top); */
+  /* ++Top_stack; */
+  Top_stack = Top_stack + Nbvars + 1; 
+  if (! C2F(cremat)("cwritemat", &Top_stack, &cx0, m, n, &lr, &lc, 9L)) return  FALSE_;
+  /* printf("cwritemat %s ix1=%d cx1=%d Top_stack=%d\n",namex,ix1,cx1,Top_stack); */
   C2F(dcopy)(&ix1, mat, &cx1, stk(lr ), &cx1);
   Rhs = 0;
   l4 = C2F(iop).lct[3];
   C2F(iop).lct[3] = -1;
   C2F(stackp)(id, &cx0);
   C2F(iop).lct[3] = l4;
-  Top = Top_k;
+  Top_stack = Top_k;
   Rhs = Rhs_k;
   if (Err > 0)  return FALSE_;
   return TRUE_;
@@ -186,21 +186,21 @@ int C2F(cwritemat)(namex, m, n, mat, name_len)
 int C2F(cwritecmat)(char *namex,integer *m, integer*n,double *mat,unsigned long name_len)
 {
 	integer   ix1 = *m * *n *2; /* real part + imaginary part */
-	integer Rhs_k = Rhs , Top_k = Top ;
+	integer Rhs_k = Rhs , Top_k = Top_stack ;
 	integer l4, id[nsiz], lc, lr;
 	int IT=1; /* Type Complex */
 
 	C2F(str2name)(namex, id, name_len);
 	
-	Top = Top + Nbvars + 1; 
-	if (! C2F(cremat)("cwritecmat", &Top, &IT, m, n, &lr, &lc, 10L)) return  FALSE_;
+	Top_stack = Top_stack + Nbvars + 1; 
+	if (! C2F(cremat)("cwritecmat", &Top_stack, &IT, m, n, &lr, &lc, 10L)) return  FALSE_;
 	C2F(dcopy)(&ix1, mat, &cx1, stk(lr ), &cx1);
 	Rhs = 0;
 	l4 = C2F(iop).lct[3];
 	C2F(iop).lct[3] = -1;
 	C2F(stackp)(id, &cx0);
 	C2F(iop).lct[3] = l4;
-	Top = Top_k;
+	Top_stack = Top_k;
 	Rhs = Rhs_k;
 	if (Err > 0)  return FALSE_;
 	return TRUE_;
@@ -217,17 +217,17 @@ int C2F(putvar)(number, namex, name_len)
      int  *number;
      unsigned long name_len;
 {
-  integer Rhs_k = Rhs , Top_k = Top ;
+  integer Rhs_k = Rhs , Top_k = Top_stack ;
   integer l4, id[nsiz],/* lc, lr,*/ cx0=1;
   
   C2F(str2name)(namex, id, name_len);
-  Top = *number + Top -Rhs;
+  Top_stack = *number + Top_stack -Rhs;
   Rhs = 0;
   l4 = C2F(iop).lct[3];
   C2F(iop).lct[3] = -1;
   C2F(stackp)(id, &cx0);
   C2F(iop).lct[3] = l4;
-  Top = Top_k;
+  Top_stack = Top_k;
   Rhs = Rhs_k;
   if (Err > 0)  return FALSE_;
   return TRUE_;
@@ -389,11 +389,11 @@ int C2F(cwritechain)(namex, m, chai, name_len, chai_len)
     integer l4;
     integer id[nsiz], lr;
     C2F(str2name)(namex, id, name_len);
-    Top_k = Top;
+    Top_k = Top_stack;
     /* jpc april 2002 */ 
-    /* ++Top; */
-    Top = Top + Nbvars + 1; 
-    if (! C2F(cresmat2)("cwritechain", &Top, m, &lr, 11L)) {
+    /* ++Top_stack; */
+    Top_stack = Top_stack + Nbvars + 1; 
+    if (! C2F(cresmat2)("cwritechain", &Top_stack, m, &lr, 11L)) {
 	return FALSE_;
     }
     C2F(cvstr)(m, istk(lr ), chai, &cx0, chai_len);
@@ -403,7 +403,7 @@ int C2F(cwritechain)(namex, m, chai, name_len, chai_len)
     C2F(iop).lct[3] = -1;
     C2F(stackp)(id, &cx0);
     C2F(iop).lct[3] = l4;
-    Top = Top_k ;
+    Top_stack = Top_k ;
     Rhs = Rhs_k ;
     if (Err > 0)  return FALSE_;
     return TRUE_ ;
@@ -724,12 +724,12 @@ int C2F(creadbmat)(char *namex, integer *m, integer *n, int *scimat, unsigned lo
 int C2F(cwritebmat)(char *namex, integer *m, integer *n,  int *mat, unsigned long name_len)
 {
 	integer   ix1 = *m * *n;
-	integer Rhs_k = Rhs , Top_k = Top ;
+	integer Rhs_k = Rhs , Top_k = Top_stack ;
 	integer l4, id[nsiz], lr;
 
 	C2F(str2name)(namex, id, name_len);
-	Top = Top + Nbvars + 1; 
-	if (! C2F(crebmat)("cwritebmat", &Top, m, n, &lr, 10L)) return  FALSE_;
+	Top_stack = Top_stack + Nbvars + 1; 
+	if (! C2F(crebmat)("cwritebmat", &Top_stack, m, n, &lr, 10L)) return  FALSE_;
 
 	C2F(icopy)(&ix1, mat, &cx1, istk(lr ), &cx1);
 	Rhs = 0;
@@ -737,7 +737,7 @@ int C2F(cwritebmat)(char *namex, integer *m, integer *n,  int *mat, unsigned lon
 	C2F(iop).lct[3] = -1;
 	C2F(stackp)(id, &cx0);
 	C2F(iop).lct[3] = l4;
-	Top = Top_k;
+	Top_stack = Top_k;
 	Rhs = Rhs_k;
 	if (Err > 0)  return FALSE_;
 	return TRUE_;

@@ -1,12 +1,10 @@
-#include "../stack-c.h"
 #include <string.h>
 #include <stdio.h>
 
-
+#include "../stack-c.h"
 #if WIN32
 #include "../os_specific/win_mem_alloc.h"
 #endif
-
 #include "../os_specific/addinter.h"
 
 #define SCI_DOUBLE 1
@@ -18,9 +16,6 @@
 #define STRINGCOMPLEX 12
 #define YES 1
 #define NO 0
-
-
-/* #define Abs(x) ( (x) > 0) ? (x) : -(x) */
 
 extern int C2F(intlapack)  __PARAMS((void));
 

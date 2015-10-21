@@ -159,12 +159,12 @@ int intdata2sig(fname,fname_len)
     step_time = *((double *) &il2[4]);
   }
 
-  TopSave=Top;
+  TopSave=Top_stack;
 
   str2sci(str_stlst,1,4);
 
-  Top           = Top + 1;
-  il            = iadr(*Lstk(Top));
+  Top_stack           = Top_stack + 1;
+  il            = iadr(*Lstk(Top_stack));
   l             = sadr(il+4);
   *istk(il)     = 8;
   *istk(il+1)   = 1;
@@ -172,7 +172,7 @@ int intdata2sig(fname,fname_len)
   *istk(il+3)   = 4;
   *istk(il+4)   = 1;
   *istk(il+5)   = 1;
-  *Lstk(Top+1)  = l + 1;
+  *Lstk(Top_stack+1)  = l + 1;
 
   if ((m1!=1) && (n1!=1)) {
     ismat=1;
@@ -182,8 +182,8 @@ int intdata2sig(fname,fname_len)
   {
    case 1 :
            {
-            Top            = Top + 1;
-            il             = iadr(*Lstk(Top));
+            Top_stack            = Top_stack + 1;
+            il             = iadr(*Lstk(Top_stack));
             l              = sadr(il+4);
             *istk(il)      = 1;
             if (ismat) {
@@ -199,21 +199,21 @@ int intdata2sig(fname,fname_len)
               for(i=0;i<(m1*n1);i++) {
                 stk(l)[i]  = *((double *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + n1*m1;
+              *Lstk(Top_stack+1) = l + n1*m1;
             }
             else if (it==1) {
               for(i=0;i<(2*m1*n1);i++) {
                 stk(l)[i]  = *((double *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + 2*n1*m1;
+              *Lstk(Top_stack+1) = l + 2*n1*m1;
             }
             break;
            }
 
    case 8 :
            {
-            Top            = Top + 1;
-            il             = iadr(*Lstk(Top));
+            Top_stack            = Top_stack + 1;
+            il             = iadr(*Lstk(Top_stack));
             l              = sadr(il+4);
             *istk(il)      = 8;
             if (ismat) {
@@ -229,37 +229,37 @@ int intdata2sig(fname,fname_len)
               for(i=0;i<(m1*n1);i++) {
                 *((SCSINT32_COP *)(istk(il+4)) + i)  = *((SCSINT32_COP *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + (int)(ceil((n1*m1)/2)+1);
+              *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1)/2)+1);
             }
             else if (it==2) {
               for(i=0;i<(m1*n1);i++) {
                 *((SCSINT16_COP *)(istk(il+4)) + i)  = *((SCSINT16_COP *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + (int)(ceil((n1*m1)/4)+1);
+              *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1)/4)+1);
             }
             else if (it==1) {
               for(i=0;i<(m1*n1);i++) {
                 *((char *)(istk(il+4)) + i)  = *((char *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + (int)(ceil((n1*m1)/8)+1);
+              *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1)/8)+1);
             }
             else if (it==14) {
               for(i=0;i<(m1*n1);i++) {
                 *((SCSUINT32_COP *)(istk(il+4)) + i)  = *((SCSUINT32_COP *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + (int)(ceil((n1*m1)/2)+1);
+              *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1)/2)+1);
             }
             else if (it==12) {
               for(i=0;i<(m1*n1);i++) {
                 *((SCSUINT16_COP *)(istk(il+4)) + i)  = *((SCSUINT16_COP *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + (int)(ceil((n1*m1)/4)+1);
+              *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1)/4)+1);
             }
             else if (it==11) {
               for(i=0;i<(m1*n1);i++) {
                 *((SCSUINT8_COP *)(istk(il+4)) + i)  = *((SCSUINT8_COP *)(&il1[4]) + i);
               }
-              *Lstk(Top+1) = l + (int)(ceil((n1*m1)/8)+1);
+              *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1)/8)+1);
             }
             break;
            }
@@ -268,8 +268,8 @@ int intdata2sig(fname,fname_len)
            {
             str2sci(str_hmlst,1,3);
 
-            Top           = Top + 1;
-            il            = iadr(*Lstk(Top));
+            Top_stack           = Top_stack + 1;
+            il            = iadr(*Lstk(Top_stack));
             l             = sadr(il+4);
             *istk(il)     = 8;
             *istk(il+1)   = 1;
@@ -278,14 +278,14 @@ int intdata2sig(fname,fname_len)
             for(i=0;i<(n2h);i++) {
               *((SCSINT32_COP *)(istk(il+4)) + i)  = *((SCSINT32_COP *)(&ilh2[4]) + i);
             }
-            *Lstk(Top+1) = l + (int)(ceil((n2h)/2)+1);
+            *Lstk(Top_stack+1) = l + (int)(ceil((n2h)/2)+1);
 
             switch(ilh3[0])
             {
              case 1 :
                      {
-                      Top            = Top + 1;
-                      il             = iadr(*Lstk(Top));
+                      Top_stack            = Top_stack + 1;
+                      il             = iadr(*Lstk(Top_stack));
                       l              = sadr(il+4);
                       *istk(il)      = 1;
                       *istk(il+1)    = m1*n1*p1;
@@ -295,20 +295,20 @@ int intdata2sig(fname,fname_len)
                         for(i=0;i<(m1*n1*p1);i++) {
                           stk(l)[i]  = *((double *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + n1*m1*p1;
+                        *Lstk(Top_stack+1) = l + n1*m1*p1;
                       }
                       else if (it==1) {
                         for(i=0;i<(2*m1*n1*p1);i++) {
                            stk(l)[i] = *((double *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + 2*n1*m1*p1;
+                        *Lstk(Top_stack+1) = l + 2*n1*m1*p1;
                       }
                       break;
                      }
              case 8 :
                      {
-                      Top            = Top + 1;
-                      il             = iadr(*Lstk(Top));
+                      Top_stack            = Top_stack + 1;
+                      il             = iadr(*Lstk(Top_stack));
                       l              = sadr(il+4);
                       *istk(il)      = 8;
                       *istk(il+1)    = m1*n1*p1;
@@ -318,37 +318,37 @@ int intdata2sig(fname,fname_len)
                         for(i=0;i<(m1*n1*p1);i++) {
                           *((SCSINT32_COP *)(istk(il+4)) + i)  = *((SCSINT32_COP *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + (int)(ceil((n1*m1*p1)/2)+1);
+                        *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1*p1)/2)+1);
                       }
                       else if (it==2) {
                         for(i=0;i<(m1*n1*p1);i++) {
                           *((SCSINT16_COP *)(istk(il+4)) + i)  = *((SCSINT16_COP *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + (int)(ceil((n1*m1*p1)/4)+1);
+                        *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1*p1)/4)+1);
                       }
                       else if (it==1) {
                         for(i=0;i<(m1*n1*p1);i++) {
                           *((char *)(istk(il+4)) + i)  = *((char *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + (int)(ceil((n1*m1*p1)/8)+1);
+                        *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1*p1)/8)+1);
                       }
                       else if (it==14) {
                         for(i=0;i<(m1*n1*p1);i++) {
                           *((SCSUINT32_COP *)(istk(il+4)) + i)  = *((SCSUINT32_COP *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + (int)(ceil((n1*m1*p1)/2)+1);
+                        *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1*p1)/2)+1);
                       }
                       else if (it==12) {
                         for(i=0;i<(m1*n1*p1);i++) {
                           *((SCSUINT16_COP *)(istk(il+4)) + i)  = *((SCSUINT16_COP *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + (int)(ceil((n1*m1*p1)/4)+1);
+                        *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1*p1)/4)+1);
                       }
                       else if (it==11) {
                         for(i=0;i<(m1*n1*p1);i++) {
                           *((SCSUINT8_COP *)(istk(il+4)) + i)  = *((SCSUINT8_COP *)(&ilh3[4]) + i);
                         }
-                        *Lstk(Top+1) = l + (int)(ceil((n1*m1*p1)/8)+1);
+                        *Lstk(Top_stack+1) = l + (int)(ceil((n1*m1*p1)/8)+1);
                       }
                       break;
                      }
@@ -358,8 +358,8 @@ int intdata2sig(fname,fname_len)
            }
   }
 
-  Top           = Top + 1;
-  il            = iadr(*Lstk(Top));
+  Top_stack           = Top_stack + 1;
+  il            = iadr(*Lstk(Top_stack));
   l             = sadr(il+4);
   *istk(il)     = 1;
   if (il1[0]==17) {
@@ -378,11 +378,11 @@ int intdata2sig(fname,fname_len)
   for(i=0;i<(*istk(il+1));i++) {
     stk(l)[i]  = (double) i*step_time;
   }
-  *Lstk(Top+1) = l + *istk(il+1);
+  *Lstk(Top_stack+1) = l + *istk(il+1);
 
   C2F(mkmlist)((i=4,&i));
 
-  Top = TopSave;
+  Top_stack = TopSave;
 
   if (Rhs==2) {
     CreateVar(3,"m",(i=4,&i),(j=1,&j),&l_tmp);
@@ -484,10 +484,10 @@ int intsig2data(fname,fname_len)
     return 0;
   }
 
-  ierr=CopyVarFromlistentry(Top-Rhs+2,il1,3);
+  ierr=CopyVarFromlistentry(Top_stack-Rhs+2,il1,3);
   LhsVar(1)=2;
   if (Lhs==2) {
-    ierr=CopyVarFromlistentry(Top-Rhs+3,il1,4);
+    ierr=CopyVarFromlistentry(Top_stack-Rhs+3,il1,4);
     LhsVar(2)=3;
   }
 
@@ -2141,7 +2141,7 @@ int intmodel2blk(fname,fname_len)
   } 
   *Block.work = NULL;
 
-  TopSave = Top;
+  TopSave = Top_stack;
 
   ierr=createblklist(&Block, &ierr, -1, Block.type);
 
@@ -2168,7 +2168,7 @@ int intmodel2blk(fname,fname_len)
   FREE(Block.g);
   FREE(Block.jroot);
   FREE(Block.mode);
-  Top = TopSave;
+  Top_stack = TopSave;
 
   CreateVar(2,"t",&nblklst,(j=1,&j),&l_tmp);
   LhsVar(1) = 2;
@@ -2322,7 +2322,7 @@ int intcallblk(fname,fname_len)
   callf(&t, &Block, &flag);
 
   /* build output  scilab structure */
-  TopSave = Top;
+  TopSave = Top_stack;
 
   ierr=createblklist(&Block, &ierr, -1, Block.type);
 
@@ -2352,7 +2352,7 @@ int intcallblk(fname,fname_len)
   if (strlen(Block.label)!=0) FREE(Block.label);
   FREE(Block.mode);
 
-  Top = TopSave;
+  Top_stack = TopSave;
 
   CreateVar(4,"t",&nblklst,(j=1,&j),&l_tmp);
   LhsVar(1)=4;

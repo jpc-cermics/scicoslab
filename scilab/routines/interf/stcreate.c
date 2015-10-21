@@ -25,8 +25,8 @@ char *fnames[];
     *retval = 0;
     l0 = *Lstk(*lw);
 
-    C2F(intersci).ntypes[*lw -Top + Rhs - 1] = '$';
-    C2F(intersci).iwhere[*lw -Top + Rhs - 1] = *Lstk(*lw);
+    C2F(intersci).ntypes[*lw -Top_stack + Rhs - 1] = '$';
+    C2F(intersci).iwhere[*lw -Top_stack + Rhs - 1] = *Lstk(*lw);
 
     if (*lw > intersiz) {
       Scierror(998,"Too many arguments in the stack edit stack.h and enlarge intersiz\r\n");

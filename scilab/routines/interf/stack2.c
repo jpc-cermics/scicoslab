@@ -76,8 +76,8 @@ int C2F(checklhs)(char *fname,integer * iMin,integer * iMax,unsigned long fname_
 
 int C2F(isopt)(integer *k,char * namex,unsigned long name_len)
 {
-  integer i1 =  *k + Top - Rhs;
-  if ( C2F(isoptlw)(&Top, &i1, namex, name_len) == FALSE_) return FALSE_ ;
+  integer i1 =  *k + Top_stack - Rhs;
+  if ( C2F(isoptlw)(&Top_stack, &i1, namex, name_len) == FALSE_) return FALSE_ ;
   /* add a '\0' at the end of the string removing trailing blanks */
   for ( i1 = nlgh-1 ; i1 >=0 ; i1--) { if ( namex[i1] != ' ') break ;} 
   namex[i1+1]='\0';
@@ -109,7 +109,7 @@ integer C2F(firstopt)(void)
 {
   integer k;
   for (k = 1; k <= Rhs ; ++k) 
-    if (*Infstk(k + Top - Rhs )==1)
+    if (*Infstk(k + Top_stack - Rhs )==1)
       return k;
   return(Rhs+1);
 }
@@ -147,7 +147,7 @@ integer C2F(numopt)(void)
 {
   integer k, ret=0;
   for (k = 1; k <= Rhs ; ++k) 
-    if ( *Infstk(k + Top - Rhs) == 1 ) ret++;
+    if ( *Infstk(k + Top_stack - Rhs) == 1 ) ret++;
   return ret;
 } 
 
@@ -158,7 +158,7 @@ integer C2F(numopt)(void)
 
 integer C2F(vartype)(integer *number)
 {
-  integer ix1=  *number + Top - Rhs;
+  integer ix1=  *number + Top_stack - Rhs;
   return  C2F(gettype)(&ix1);
 } 
 
@@ -369,7 +369,7 @@ int IsRef(int number) {
 int C2F(isref)(integer *number) 
 {
   integer il,lw;
-  lw = *number + Top - Rhs;
+  lw = *number + Top_stack - Rhs;
   if ( *number > Rhs) {
     Scierror(999,"isref: bad call to isref! (1rst argument)\r\n");
     return FALSE_;
@@ -408,7 +408,7 @@ int C2F(createvar)(integer *lw,char * typex,integer * m,integer * n,
     return FALSE_ ;
   }
   Nbvars = Max(*lw,Nbvars);
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   if (*lw < 0) {
     Scierror(999,"%s: bad call to createvar! (1rst argument)\r\n",
 	     fname);
@@ -525,7 +525,7 @@ int C2F(createcvar)(integer *lw,char * typex,integer * it,integer * m, integer *
     return FALSE_;
   }
   Nbvars = Max(*lw,Nbvars);
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   if (*lw < 0) {
     Scierror(999,"%s: bad call to createcvar! (1rst argument)\r\n",
 	     fname);
@@ -573,7 +573,7 @@ int C2F(createlist)(integer *lw,integer * nel)
     return FALSE_;
   }
   Nbvars = Max(*lw,Nbvars);
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   if (*lw < 0) {
     Scierror(999,"%s: bad call to createlist! (1rst argument)\r\n",fname);
     return FALSE_;
@@ -608,7 +608,7 @@ int C2F(createvarfrom)(integer *lw,char * typex,integer * m,integer * n,integer 
     return FALSE_;
   }
   Nbvars = Max(*lw,Nbvars);
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   if (*lw < 0) {
     Scierror(999,"%s: bad call to createvarfrom! (1rst argument)\r\n",
 	     fname);
@@ -694,7 +694,7 @@ int C2F(createcvarfrom)(integer *lw,char * typex,integer * it,integer * m,intege
     return FALSE_;
   }
   Nbvars = Max(*lw,Nbvars);
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   MN = (*m)*(*n);
   if (*lw < 0) {
     Scierror(999,"%s: bad call to createcvarfrom! (1rst argument)\r\n",
@@ -765,7 +765,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
   switch ( Type ) {
   case 'c' :
     *n = 1;
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcrestring)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1], m, lr, nlgh)) {
       return FALSE_;
     }
@@ -774,7 +774,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     *lr = cadr( *lr);
     break;
   case 'd' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  &it, m, n, lr, &lc, nlgh)) {
       return FALSE_;
@@ -783,7 +783,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     *lar = *lr;
     break;
   case 'r' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  &it, m, n, lr, &lc, nlgh)) {
       return FALSE_;
@@ -793,7 +793,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     *lr = iadr(*lr);
     break;
   case 'i' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  &it, m, n, lr, &lc, nlgh)) {
       return FALSE_;
@@ -803,7 +803,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     *lr = iadr(*lr);
     break;
   case 'b' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcrebmat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1]
 			   , m, n, lr, nlgh)) {
       return FALSE_;
@@ -813,7 +813,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     break;
   case 'I' : 
     it = *lr ; /* it gives the type on entry */
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcreimat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			   &it, m, n, lr, nlgh)) {
       return FALSE_;
@@ -823,7 +823,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     *lar = *lr;
     break;
   case 'p' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcrepointer)(fname, &ix1, number, 
 			      &C2F(intersci).lad[*lnumber - 1], lr, nlgh)) 
       {
@@ -833,7 +833,7 @@ int C2F(createlistvarfrom)(integer *lnumber,integer * number,char * typex,intege
     *lar = *lr;
     break;
   case 'h' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcrehmat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			   m, n, lr, nlgh)) {
       return FALSE_;
@@ -873,7 +873,7 @@ int C2F(createlistcvarfrom)(integer *lnumber,integer * number,char * typex,integ
 
   switch ( Type ) { 
   case 'd' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],it, m, n, lr, lc, nlgh)) 
       return FALSE_;
     if (*lar != -1) C2F(dcopy)(&mn,  stk(*lar), &cx1, stk(*lr), &cx1);
@@ -882,7 +882,7 @@ int C2F(createlistcvarfrom)(integer *lnumber,integer * number,char * typex,integ
     *lac = *lc;
     break;
   case 'r' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  it, m, n, lr, lc, nlgh)) 
       return FALSE_;
@@ -894,7 +894,7 @@ int C2F(createlistcvarfrom)(integer *lnumber,integer * number,char * typex,integ
     *lc = *lr + *m * *n;
     break; 
   case 'i' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  it, m, n, lr, lc, nlgh)) 
       return FALSE_;
@@ -943,7 +943,7 @@ int C2F(createlistvarfromptr)(integer *lnumber,integer * number,char * typex,int
     return FALSE_;
   }
 
-  ix1 = *lnumber + Top - Rhs;  /* factorization of this term (Bruno 9 march 2005, bugfix ) */
+  ix1 = *lnumber + Top_stack - Rhs;  /* factorization of this term (Bruno 9 march 2005, bugfix ) */
   switch ( Type ) {
   case 'c' :
     *n = 1;
@@ -1052,7 +1052,7 @@ int C2F(createlistcvarfromptr)(integer *lnumber,integer * number,char * typex,in
   }
   switch ( Type ) {
   case 'd' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  it, m, n, &lr, &lc, nlgh)) {
       return FALSE_;
@@ -1062,7 +1062,7 @@ int C2F(createlistcvarfromptr)(integer *lnumber,integer * number,char * typex,in
     if ( *it == 1) C2F(cdouble) (&ix1,(double **) iptc, stk(lc));
     break;
   case 'r' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  it, m, n, &lr, &lc, nlgh)) {
       return FALSE_;
@@ -1072,7 +1072,7 @@ int C2F(createlistcvarfromptr)(integer *lnumber,integer * number,char * typex,in
     if ( *it == 1)     C2F(cfloat) (&ix1,(float **) iptc, stk(lc));
     break;
   case 'i' :
-    ix1 = *lnumber + Top - Rhs;
+    ix1 = *lnumber + Top_stack - Rhs;
     if (! C2F(listcremat)(fname, &ix1, number, &C2F(intersci).lad[*lnumber - 1],
 			  it, m, n, &lr, &lc, nlgh)) {
       return FALSE_;
@@ -1105,7 +1105,7 @@ int C2F(creatework)(integer *number,integer *m,integer *lr)
     return FALSE_ ;
   }
   Nbvars = Max(*number,Nbvars);
-  lw1 = *number + Top - Rhs;
+  lw1 = *number + Top_stack - Rhs;
   if (lw1 < 0) {
     Scierror(999,"%s: bad call to creatework! (1rst argument)\r\n",
 	     fname);
@@ -1136,7 +1136,7 @@ int C2F(setworksize)(int *number,int *size,int flag )
     return FALSE_ ;
   }
   Nbvars = Max(*number,Nbvars);
-  lw1 = *number + Top - Rhs;
+  lw1 = *number + Top_stack - Rhs;
   if (lw1 < 0) {
     Scierror(999,"%s: bad call to setworksize! (1rst argument)\r\n",
 	     fname);
@@ -1166,7 +1166,7 @@ int C2F(getmatdims)(integer *number,integer * m,integer * n)
   char *fname = Get_Iname();
   integer il,lw,typ;
 
-  lw = *number + Top - Rhs;
+  lw = *number + Top_stack - Rhs;
   if ( *number > Rhs) {
     Scierror(999,"%s: bad call to getmatdims! (1rst argument)\r\n",fname);
     return FALSE_;
@@ -1218,7 +1218,7 @@ int C2F(getrhsvar)(integer *number,char * typex,integer * m,integer * n,integer 
   }
 
   Nbvars = Max(Nbvars,*number);
-  lw = *number + Top - Rhs;
+  lw = *number + Top_stack - Rhs;
 
   if (*number > intersiz) {
     Scierror(999,"%s: (getrhsvar) too many arguments in the stack edit stack.h and enlarge intersiz\r\n",
@@ -1228,7 +1228,7 @@ int C2F(getrhsvar)(integer *number,char * typex,integer * m,integer * n,integer 
 
   if (  C2F(overloadtype)(&lw,fname,typex) == 0) return FALSE_;
   
-  topk = Top;
+  topk = Top_stack;
   switch ( Type ) 
     {
     case 'c' : 
@@ -1411,7 +1411,7 @@ int C2F(getrhscvar)(integer *number,char * typex,integer * it,integer * m,intege
   char *fname = Get_Iname();
   
   Nbvars = Max(Nbvars,*number);
-  lw = *number + Top - Rhs;
+  lw = *number + Top_stack - Rhs;
   if (*number > Rhs) {
     Scierror(999,"%s: bad call to getrhscvar! (1rst argument)\r\n", fname);
     return FALSE_;
@@ -1421,7 +1421,7 @@ int C2F(getrhscvar)(integer *number,char * typex,integer * it,integer * m,intege
 	     fname);
     return FALSE_;
   }
-  topk = Top;
+  topk = Top_stack;
   switch ( Type ) {
   case 'd' :
     if (! C2F(getmat)(fname, &topk, &lw, it, m, n, lr, lc, nlgh)) return FALSE_;
@@ -1464,7 +1464,7 @@ int C2F(elementtype)(integer *lnumber, integer *number)
     return FALSE_;
   }
 
-  lw = *lnumber + Top - Rhs; /*index of the variable numbered *lnumber in the stack */
+  lw = *lnumber + Top_stack - Rhs; /*index of the variable numbered *lnumber in the stack */
   il = iadr(*Lstk(lw)); 
   if (*istk(il) < 0) il = iadr(*istk(il + 1));
   itype = *istk(il ); /* type of the variable numbered *lnumber */
@@ -1505,14 +1505,14 @@ int C2F(getlistrhsvar)(integer *lnumber,integer * number,char * typex,integer * 
   char **items;
   int il1,ild1,nn,ierr=0;
   char *fname = Get_Iname();
-  integer m1, n1, lc, it, lw, topk = Top, ix1,ix2;
+  integer m1, n1, lc, it, lw, topk = Top_stack, ix1,ix2;
   unsigned char Type = *typex;   
   integer mnel,icol;
   SciSparse *Sp;
   SciIntMat *Im;
 
   Nbvars = Max(Nbvars,*lnumber);
-  lw = *lnumber + Top - Rhs;
+  lw = *lnumber + Top_stack - Rhs;
   if (*lnumber > Rhs) {
     Scierror(999,"%s: bad call to getlistrhsvar! (1rst argument)\r\n",fname);
     return FALSE_;
@@ -1632,12 +1632,12 @@ int C2F(getlistrhsvar)(integer *lnumber,integer * number,char * typex,integer * 
 int C2F(getlistrhscvar)(integer *lnumber,integer * number,char * typex,integer * it, integer *m,
 			integer * n,integer * lr,integer * lc, unsigned long  type_len)
 {
-  integer ix1, topk= Top, lw;
+  integer ix1, topk= Top_stack, lw;
   char *fname = Get_Iname();
   unsigned  char    Type = * typex;
 
   Nbvars = Max(Nbvars,*lnumber);
-  lw = *lnumber + Top - Rhs;
+  lw = *lnumber + Top_stack - Rhs;
   if (*lnumber > Rhs) {
     Scierror(999,"%s: bad call to getlistrhscvar! (1rst argument)\r\n",fname);
     return FALSE_;
@@ -1689,7 +1689,7 @@ int C2F(createvarfromptr)(integer *number,char * typex,integer * m,integer * n,v
   unsigned char Type = *typex;
   int MN= (*m)*(*n),lr,it,lw1;
   char *fname = Get_Iname();
-  lw1 = *number + Top - Rhs;
+  lw1 = *number + Top_stack - Rhs;
   switch ( Type ) 
     {
     case 'd' :
@@ -1762,7 +1762,7 @@ int C2F(createcvarfromptr)(integer *number,char * typex,integer * it,integer * m
 	     fname);
     return FALSE_;
   }
-  lw1 = *number + Top - Rhs;
+  lw1 = *number + Top_stack - Rhs;
   switch ( Type ) {
   case 'd' : 
     if (! C2F(cremat)(fname, &lw1, it, m, n, &lrs, &lcs, nlgh)) 
@@ -1801,12 +1801,12 @@ int C2F(createcvarfromptr)(integer *number,char * typex,integer * it,integer * m
 
 int C2F(mklistfromvars)(integer *pos,integer * n)
 {
-  integer tops =  Top;
+  integer tops =  Top_stack;
   int k;
   for ( k= *pos; k < *pos+*n; k++) C2F(convert2sci)(&k);
-  Top = Top - Rhs + *pos - 1 + *n;
+  Top_stack = Top_stack - Rhs + *pos - 1 + *n;
   C2F(mklist)(n);
-  Top = tops;
+  Top_stack = tops;
   C2F(intersci).ntypes[*pos - 1] = '$';
   return  TRUE_;
 } 
@@ -1819,12 +1819,12 @@ int C2F(mklistfromvars)(integer *pos,integer * n)
 int C2F(mktlistfromvars)(integer *pos,integer * n)
 {
   integer type=16;
-  integer tops =  Top;
+  integer tops =  Top_stack;
   int k;
   for ( k= *pos; k < *pos+*n; k++) C2F(convert2sci)(&k);
-  Top = Top - Rhs + *pos - 1 + *n;
+  Top_stack = Top_stack - Rhs + *pos - 1 + *n;
   C2F(mklistt)(n,&type);
-  Top = tops;
+  Top_stack = tops;
   C2F(intersci).ntypes[*pos - 1] = '$';
   return  TRUE_;
 } 
@@ -1837,12 +1837,12 @@ int C2F(mktlistfromvars)(integer *pos,integer * n)
 int C2F(mkmlistfromvars)(integer *pos,integer * n)
 {
   integer type=17;
-  integer tops =  Top;
+  integer tops =  Top_stack;
   int k;
   for ( k= *pos; k < *pos+*n; k++) C2F(convert2sci)(&k);
-  Top = Top - Rhs + *pos - 1 + *n;
+  Top_stack = Top_stack - Rhs + *pos - 1 + *n;
   C2F(mklistt)(n,&type);
-  Top = tops;
+  Top_stack = tops;
   C2F(intersci).ntypes[*pos - 1] = '$';
   return  TRUE_;
 } 
@@ -1872,7 +1872,7 @@ int C2F(callscifun)(char *string,unsigned long string_len)
 int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs)
 {
   integer cx26 = 26;
-  integer ix1, krec, iflagint, ix, k, intop=Top , il, ir, lw;
+  integer ix1, krec, iflagint, ix, k, intop=Top_stack , il, ir, lw;
   
   if ( intersci_push() == 0 ) 
     {
@@ -1881,7 +1881,7 @@ int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs
     }
 
   /*     macro execution */
-  Top = Top - Rhs + *number + *mrhs - 1;
+  Top_stack = Top_stack - Rhs + *number + *mrhs - 1;
   ++C2F(recu).pt;
   if (C2F(recu).pt > psiz) {
     C2F(error)(&cx26);
@@ -1932,11 +1932,11 @@ int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs
   }
 
  L89:
-  if (Top < Rhs) {
+  if (Top_stack < Rhs) {
     Scierror(22,"scifunction: recursion problems. Sorry....\r\n");
     goto L9999;
   }
-  if (Top - Rhs + Lhs + 1 >= Bot) {
+  if (Top_stack - Rhs + Lhs + 1 >= Bot) {
     Scierror(18,"scifunction: too many names\r\n");
     goto L9999;
   }
@@ -1945,8 +1945,8 @@ int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs
   if (Err > 0) {
     goto L9999;
   }
-  if (Top - Lhs + 1 > 0) {
-    C2F(iset)(&Lhs, &cx0, &C2F(vstk).infstk[Top - Lhs], &cx1);
+  if (Top_stack - Lhs + 1 > 0) {
+    C2F(iset)(&Lhs, &cx0, &C2F(vstk).infstk[Top_stack - Lhs], &cx1);
   }
  L91:
   k = C2F(com).fun;
@@ -1959,7 +1959,7 @@ int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs
     goto L60;
   }
   if (k == 2) {
-    il = iadr( *Lstk(Top + 1 - Rhs));
+    il = iadr( *Lstk(Top_stack + 1 - Rhs));
     iflagint = *istk(il + 3);
   }
  L95:
@@ -2006,18 +2006,18 @@ int C2F(scifunction)(integer *number,integer * ptr,integer * mlhs,integer * mrhs
   --C2F(recu).pt;
   --C2F(recu).niv;
   /* + */
-  Top = intop;
+  Top_stack = intop;
   ix1 = *mlhs;
   intersci_pop();
   for (ix = 1; ix <= ix1; ++ix) {
-    /* lw = Top - Rhs + *number + ix - 1; */
+    /* lw = Top_stack - Rhs + *number + ix - 1; */
     lw =  *number + ix - 1;
     C2F(intersci).ntypes[lw - 1] = '$';
   }
   return TRUE_;
 
  L9999:
-  Top = intop;
+  Top_stack = intop;
   --C2F(recu).niv;
   intersci_pop();
   return FALSE_;
@@ -2045,10 +2045,10 @@ int C2F(scistring)(integer *ifirst, char *thestring,integer * mlhs,integer * mrh
   if (op == 0) {
     C2F(cvname)(id, thestring, &cx0, nnn);
     C2F(com).fin = 0;
-    tops = Top;
-    Top = Top - Rhs + *ifirst + *mrhs - 1;
+    tops = Top_stack;
+    Top_stack = Top_stack - Rhs + *ifirst + *mrhs - 1;
     C2F(funs)(id);
-    Top = tops;
+    Top_stack = tops;
     if (C2F(com).fin == 0) {
       Scierror(999,"scistring: %s is not a Scilab function\r\n", 
 	       get_fname(thestring,thestring_len));
@@ -2111,7 +2111,7 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
 {
   integer krec, srhs, slhs, iflagint;
   integer ix, k, intop, il, ir, lw, pt0;
-  intop = Top;
+  intop = Top_stack;
   
   if ( intersci_push() == 0 ) 
     {
@@ -2119,7 +2119,7 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
       goto L9999;
     }
 
-  Top = Top - Rhs + *number + *mrhs - 1;
+  Top_stack = Top_stack - Rhs + *number + *mrhs - 1;
   slhs = Lhs;
   srhs = Rhs;
   Lhs = *mlhs;
@@ -2162,11 +2162,11 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
     goto L95;
   }
  L89:
-  if (Top < Rhs) {
+  if (Top_stack < Rhs) {
     Scierror(22,"scibuiltin: recursion problems. Sorry....\r\n");
     goto L9999;
   }
-  if (Top - Rhs + Lhs + 1 >= Bot) {
+  if (Top_stack - Rhs + Lhs + 1 >= Bot) {
     Scierror(18,"scibuiltin: too many names\r\n");
     goto L9999;
   }
@@ -2175,8 +2175,8 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
   if (Err > 0) {
     goto L9999;
   }
-  if (Top - Lhs + 1 > 0) {
-    C2F(iset)(&Rhs, &cx0, &C2F(vstk).infstk[Top - Lhs], &cx1);
+  if (Top_stack - Lhs + 1 > 0) {
+    C2F(iset)(&Rhs, &cx0, &C2F(vstk).infstk[Top_stack - Lhs], &cx1);
   }
  L91:
   k = C2F(com).fun;
@@ -2192,7 +2192,7 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
     goto L200;
   }
   if (k == 2) {
-    il = iadr(*Lstk(Top + 1 - Rhs));
+    il = iadr(*Lstk(Top_stack + 1 - Rhs));
     iflagint = *istk(il + 3);
   }
   if (! C2F(allowptr)(&k)) {
@@ -2238,10 +2238,10 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
  L200:
   Lhs = slhs;
   Rhs = srhs;
-  Top = intop;
+  Top_stack = intop;
   intersci_pop();
   for (ix = 0 ; ix < *mlhs ; ++ix) {
-    /* lw = Top - Rhs + *number + ix ; */
+    /* lw = Top_stack - Rhs + *number + ix ; */
     lw =  *number + ix ;
     C2F(intersci).ntypes[lw - 1] = '$';
   }
@@ -2259,10 +2259,10 @@ int C2F(scibuiltin)(integer *number,integer * ifun,integer * ifin,integer * mlhs
 
 int C2F(sciops)(integer *number,integer * op,integer * mlhs,integer * mrhs)
 {
-  integer ifin, ifun, srhs= Rhs , slhs= Lhs, ix, intop=Top , lw;
+  integer ifin, ifun, srhs= Rhs , slhs= Lhs, ix, intop=Top_stack , lw;
 
   Fin   = *op;
-  Top = Top - Rhs + *number + *mrhs - 1;
+  Top_stack = Top_stack - Rhs + *number + *mrhs - 1;
   Lhs = *mlhs;
   Rhs = *mrhs;
 
@@ -2271,7 +2271,7 @@ int C2F(sciops)(integer *number,integer * op,integer * mlhs,integer * mrhs)
       C2F(allops)();
       if (Err > 0) {return FALSE_;} ;
       if (C2F(com).fun == 0) break; 
-      Top = intop;
+      Top_stack = intop;
       ifun = C2F(com).fun;
       ifin = C2F(com).fin;
       if (! C2F(scibuiltin)(number, &ifun, &ifin, mlhs, mrhs)) 
@@ -2280,10 +2280,10 @@ int C2F(sciops)(integer *number,integer * op,integer * mlhs,integer * mrhs)
     }
   Lhs = slhs;
   Rhs = srhs;
-  Top = intop;
+  Top_stack = intop;
   
   for (ix = 1 ; ix <= *mlhs ; ++ix) {
-    /* lw = Top - Rhs + *number + ix - 1; */
+    /* lw = Top_stack - Rhs + *number + ix - 1; */
     lw = *number + ix - 1;
     C2F(intersci).ntypes[lw - 1] = '$';
   }
@@ -2417,7 +2417,7 @@ integer C2F(maxvol)(integer *lw,char * lw_type,unsigned long type_len)
 {
   unsigned char Type =  *(unsigned char *)lw_type ;
   /* I like this one a lot: a kind of free jazz pattern  */
-  integer m = *Lstk(Bot) - sadr(iadr(*Lstk(*lw + Top - Rhs)) +4);
+  integer m = *Lstk(Bot) - sadr(iadr(*Lstk(*lw + Top_stack - Rhs)) +4);
   switch ( Type ) 
     {
     case 'd' : return m; break;
@@ -2446,7 +2446,7 @@ static int Check_references(void)
       char cType = C2F(intersci).ntypes[ivar - 1];
       if ( Type != '$') 
 	{
-	  int lw = ivar + Top - Rhs;
+	  int lw = ivar + Top_stack - Rhs;
 	  int il = iadr(*Lstk(lw));
 	  if ( *istk(il) < 0) 
 	    {
@@ -2502,7 +2502,7 @@ int C2F(putlhsvar)(void)
   
   for (k = 1; k <= Lhs; k++)
     {
-      plhsk=*Lstk(LhsVar(k)+Top-Rhs);
+      plhsk=*Lstk(LhsVar(k)+Top_stack-Rhs);
       if (*istk( iadr(plhsk) ) < 0) {
 	if (*Lstk(Bot) > *Lstk(*istk(iadr (plhsk) +2)) )
 	  LhsVar(k)=*istk(iadr(plhsk)+2);
@@ -2515,8 +2515,8 @@ int C2F(putlhsvar)(void)
 					    overloaded function */
   if (LhsVar(1) == 0) 
     {
-      Top = Top - Rhs + Lhs;
-      C2F(objvide)(" ", &Top, 1L);
+      Top_stack = Top_stack - Rhs + Lhs;
+      C2F(objvide)(" ", &Top_stack, 1L);
       Nbvars = 0;
       return TRUE_;
     }
@@ -2538,7 +2538,7 @@ int C2F(putlhsvar)(void)
      * in increasing order 
      */
     for (ivar = 1; ivar <= Lhs; ++ivar) {
-      ix2 = Top - Rhs + nbvars1 + ivar;
+      ix2 = Top_stack - Rhs + nbvars1 + ivar;
       if (! C2F(mvfromto)(&ix2, &LhsVar(ivar))) {
 	return FALSE_;
       }
@@ -2556,12 +2556,12 @@ int C2F(putlhsvar)(void)
   /*  Second pass */
   for (ivar = 1; ivar <= Lhs ; ++ivar) 
     {
-      ix2 = Top - Rhs + ivar;
+      ix2 = Top_stack - Rhs + ivar;
       if (! C2F(mvfromto)(&ix2, &LhsVar(ivar))) {
 	return FALSE_;
       }
     }
-  Top = Top - Rhs + Lhs;
+  Top_stack = Top_stack - Rhs + Lhs;
   LhsVar(1) = 0;
   Nbvars = 0;
   return TRUE_;
@@ -2600,7 +2600,7 @@ static int C2F(mvfromto)(integer *itopl,integer * ix)
   Type = C2F(intersci).ntypes[*ix - 1];
   if ( Type != '$') 
     {
-      /* int iwh = *ix + Top - Rhs;
+      /* int iwh = *ix + Top_stack - Rhs;
 	 ilp = iadr(*Lstk(iwh)); */ 
       int iwh = C2F(intersci).iwhere[*ix - 1];
       ilp = iadr(iwh); 
@@ -2711,9 +2711,9 @@ static int C2F(mvfromto)(integer *itopl,integer * ix)
     break;
   case 'p' :   case '$' :
     /*     special case */
-    if (Top - Rhs + *ix != *itopl) 
+    if (Top_stack - Rhs + *ix != *itopl) 
       {
-	ix1 = Top - Rhs + *ix;
+	ix1 = Top_stack - Rhs + *ix;
 	if ( C2F(vcopyobj)("mvfromto", &ix1, itopl, 8L) == FALSE_) 
 	  return FALSE_;
       }
@@ -2735,7 +2735,7 @@ static int C2F(mvfromto)(integer *itopl,integer * ix)
 int Ref2val(int from , int to ) 
 {
   integer il,lw;
-  lw = from + Top - Rhs;
+  lw = from + Top_stack - Rhs;
   if ( from  > Rhs) {
     Scierror(999,"copyref: bad call to isref! (1rst argument)\r\n");
     return FALSE_;
@@ -2746,7 +2746,7 @@ int Ref2val(int from , int to )
       int lwd ; 
       /* from contains a reference */ 
       lw= *istk(il+2); 
-      lwd = to + Top -Rhs;
+      lwd = to + Top_stack -Rhs;
       C2F(copyobj)("copyref", &lw, &lwd, strlen("copyref"));
     }
   return 0;
@@ -2761,7 +2761,7 @@ int Ref2val(int from , int to )
 
 int C2F(convert2sci)(integer *ix)
 {
-  integer ix1 = Top - Rhs + *ix;
+  integer ix1 = Top_stack - Rhs + *ix;
   if (! C2F(mvfromto)(&ix1, ix)) return FALSE_;
   C2F(intersci).ntypes[*ix - 1] = '$';
   return TRUE_;
@@ -3060,7 +3060,7 @@ int C2F(createdata)(integer *lw,integer n)
     return FALSE_ ;
   }
   Nbvars = Max(*lw,Nbvars);
-  lw1 = *lw + Top - Rhs;
+  lw1 = *lw + Top_stack - Rhs;
   if (*lw < 0) {
     Scierror(999,"%s: bad call to createdata! (1rst argument)\r\n",
 	     fname);
@@ -3077,7 +3077,7 @@ int C2F(createdata)(integer *lw,integer n)
  
 void *GetData(int lw)
 {
-  int lw1 = lw + Top - Rhs ;
+  int lw1 = lw + Top_stack - Rhs ;
   int l1 = *Lstk(lw1);
   int *loci = (int *) stk(l1);
   if (loci[0] < 0) 
@@ -3095,7 +3095,7 @@ void *GetData(int lw)
             
 int GetDataSize(int lw)
 {
-  int lw1 = lw + Top - Rhs ;
+  int lw1 = lw + Top_stack - Rhs ;
   int l1 = *Lstk(lw1);
   int *loci = (int *) stk(l1);
   int n =  *Lstk(lw1+1)-*Lstk(lw1);
@@ -3112,7 +3112,7 @@ int GetDataSize(int lw)
 
 void *GetRawData(int lw)
 {
-  int lw1 = lw + Top - Rhs ;
+  int lw1 = lw + Top_stack - Rhs ;
   int l1 = *Lstk(lw1);
   int *loci = (int *) stk(l1);
   C2F(intersci).ntypes[lw - 1] = '$';
@@ -3142,7 +3142,7 @@ int C2F(createreference)(int number,int  pointed)
   int offset; int point_ed; int *header;
   CreateData( number, 4*sizeof(int) );
   header =  GetRawData(number);
-  offset = Top -Rhs;
+  offset = Top_stack -Rhs;
   point_ed = offset + pointed;
   header[0]= - *istk( iadr(*Lstk( point_ed )) );  /* reference : 1st entry (type) is opposite */
   header[1]= *Lstk(point_ed);  /* pointed adress */
@@ -3159,7 +3159,7 @@ int C2F(changetoref)(int number,int pointed)
 {
   int offset; int point_ed; int *header;
   header =  GetRawData(number);
-  offset = Top - Rhs;
+  offset = Top_stack - Rhs;
   point_ed = offset + pointed;
   header[0]= - *istk( iadr(*Lstk( point_ed )) );  /* reference : 1st entry (type) is opposite */
   header[1]= *Lstk(point_ed);  /* pointed adress */

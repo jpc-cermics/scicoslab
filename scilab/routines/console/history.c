@@ -525,7 +525,7 @@ static int CreSmatFromHist(char *fname, int number, sci_hist *Parcours)
   sci_hist *Htop;
 
   Nbvars = Max(number,Nbvars);
-  lw = number + Top - Rhs;
+  lw = number + Top_stack - Rhs;
 
   /* preserve the top of history adress */
   Htop=Parcours;
@@ -624,7 +624,7 @@ static int CreSmatFromHist(char *fname, int number, int from_line, int count)
   register HIST_ENTRY **the_list;
 
   Nbvars = Max(number,Nbvars);
-  lw = number + Top - Rhs;
+  lw = number + Top_stack - Rhs;
 
   the_list = history_list ();
 

@@ -110,7 +110,7 @@ static int get_rhs_real_hmat(int num, RealHyperMat *H)
 {
   int il, il1, il2, il3,/* it, */lw;
 
-  lw = num + Top - Rhs;
+  lw = num + Top_stack - Rhs;
   il = iadr(*Lstk( lw )); 
   if ( *istk(il) < 0 )
     il = iadr(*istk(il+1));
@@ -165,7 +165,7 @@ static int get_rhs_scalar_string(int num, int *length, int **tabchar)
 {
   int il, lw;
 
-  lw = num + Top - Rhs;
+  lw = num + Top_stack - Rhs;
   il = iadr(*Lstk( lw )); 
   if ( *istk(il) < 0 )
     il = iadr(*istk(il+1));

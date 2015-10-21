@@ -68,14 +68,14 @@ int C2F(createlistcvarfrom)();
 static int get_length(int num)
 {
   int il;
-  il = iadr(*Lstk( num + Top - Rhs ));
+  il = iadr(*Lstk( num + Top_stack - Rhs ));
   return(*istk(il+1));
 }
 
 static void get_length_and_pointer(int num, int *n, int **t)
 {
   int il;
-  il = iadr(*Lstk( num + Top - Rhs ));
+  il = iadr(*Lstk( num + Top_stack - Rhs ));
   *n = *istk(il+1);
   *t = istk(il+4);
 }
@@ -86,7 +86,7 @@ static int get_hmat(int num, HyperMat *H)
 {
   int il, il1, il2, il3,/* it,*/ lw;
 
-  lw = num + Top - Rhs;
+  lw = num + Top_stack - Rhs;
   il = iadr(*Lstk( lw )); 
   if ( *istk(il) < 0 )
     il = iadr(*istk(il+1));
@@ -172,9 +172,9 @@ static int get_hmat(int num, HyperMat *H)
  
 int C2F(ishm)()
 {
-  /* teste si l'argument en Top est une hypermatrice */
+  /* teste si l'argument en Top_stack est une hypermatrice */
   int il, il1, il2;
-  il = iadr(*Lstk( Top )); 
+  il = iadr(*Lstk( Top_stack )); 
   if ( *istk(il) < 0 )
     il = iadr(*istk(il+1));
 	  
@@ -206,7 +206,7 @@ static int get_mat_as_hmat(int num, HyperMat *H)
   int il, type, lw;
   static int dims[2];
 
-  lw = num + Top - Rhs;
+  lw = num + Top_stack - Rhs;
   il = iadr(*Lstk( lw )); 
   if ( *istk(il) < 0 )
     il = iadr(*istk(il+1));
@@ -304,7 +304,7 @@ static int get_sci_bool_sparse(int num, SciBoolSparse *M)
 {
   int il, lw;
 
-  lw = num + Top - Rhs;
+  lw = num + Top_stack - Rhs;
   il = iadr(*Lstk(lw));
   if ( *istk(il) < 0 )
     il = iadr(*istk(il+1));
@@ -430,7 +430,7 @@ static int create_index_vector(int pos, int pos_ind, int *mn,
 
     case (SCI_POLYNOMIAL):
 
-      il = iadr( *Lstk( pos + Top - Rhs ) );
+      il = iadr( *Lstk( pos + Top_stack - Rhs ) );
       if ( *istk(il) < 0 ) il = iadr( *istk(il+1) );
       m = *istk(il+1); n = *istk(il+2);
       if ( *istk(il+3) != 0 )
@@ -445,7 +445,7 @@ static int create_index_vector(int pos, int pos_ind, int *mn,
 
     case (SCI_IMPLICIT_POLY):         /* p1:p2:p3 */
 
-      il = iadr( *Lstk( pos + Top - Rhs ) );
+      il = iadr( *Lstk( pos + Top_stack - Rhs ) );
       if ( *istk(il) < 0 ) il = iadr( *istk(il+1) );
       l = sadr( il+12 );
       x = (double) nmax;
@@ -972,10 +972,10 @@ int C2F(intihm)()
  *  de putlhsvar.
  */
  the_end:
-  il = iadr(*Lstk(Top));
+  il = iadr(*Lstk(Top_stack));
   topk = *istk(il + 2);
-  Top = Top - Rhs + 1;
-  ilp = iadr(*Lstk(Top));
+  Top_stack = Top_stack - Rhs + 1;
+  ilp = iadr(*Lstk(Top_stack));
   *istk(ilp) = -1;
   *istk(ilp+1) = -1;
   *istk(ilp+2) = topk;
@@ -983,7 +983,7 @@ int C2F(intihm)()
     *istk(ilp+3) = *Lstk(topk+1) - *Lstk(topk);
   else
     *istk(ilp+3) = 0;
-  *Lstk(Top+1) = sadr(ilp+4);
+  *Lstk(Top_stack+1) = sadr(ilp+4);
 
   LhsVar(1) = 0;
   Nbvars = 0;

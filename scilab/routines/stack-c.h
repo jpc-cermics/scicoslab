@@ -52,7 +52,7 @@ typedef struct scisparse {
 } SciSparse ; 
 
 extern SciSparse* NewSparse (int *it,int *m,int *n,int*nel);
-extern void FreeSparse (     SciSparse *x);
+extern void FreeSparse (SciSparse *x);
 
 /*-------------------------------------------------
  * structure used for int matrix 
@@ -106,7 +106,7 @@ static int c_local;
 #define sadr(l) (((l)/2)+1)
 #define cadr(l) ((l)+(l)+(l)+(l)-3)
 
-#define Top C2F(vstk).top
+#define Top_stack C2F(vstk).top
 #define Fin C2F(com).fin
 #define Rhs C2F(com).rhs
 #define Lhs C2F(com).lhs
@@ -165,12 +165,12 @@ extern  void * GetFuncPtr (char *,int,void *,void (*f)(),int *,int*,int*);
 
 #define FreeRhsSVar(S) { c_local =0; while ( S[c_local] != 0) { FREE(S[c_local]);c_local++;}; FREE(S);} 
 
-#define GetType(n)   C2F(gettype)((c_local = n +Top - Rhs, &c_local))
+#define GetType(n)   C2F(gettype)((c_local = n + Top_stack - Rhs, &c_local))
 
 #define VarType(n)   C2F(vartype)((c_local=n,&c_local))
 #define ElementType(n,m)   C2F(elementtype)((c_local=n,&c_local),(c1_local=m,&c1_local))
 
-#define OverLoad(n) C2F(overload)((c_local = n +Top - Rhs, &c_local),fname,strlen(fname))
+#define OverLoad(n) C2F(overload)((c_local = n + Top_stack - Rhs, &c_local),fname,strlen(fname))
 
 #define GetRhsVar(n,ct,mx,nx,lx) if (! C2F(getrhsvar)((c_local=n,&c_local),ct,mx,nx,(integer *) lx,1L))\
     { return 0;  }

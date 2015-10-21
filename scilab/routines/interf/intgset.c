@@ -82,7 +82,7 @@ int gset(fname,fname_len)
   switch(VarType(1))
     {
     case 1: /* tclsci handle */
-      lw = 1 + Top - Rhs;
+      lw = 1 + Top_stack - Rhs;
       C2F(overload)(&lw,"set",3);return 0;
       return 0;
       break;
@@ -97,7 +97,7 @@ int gset(fname,fname_len)
 	   &&  *hstk(l1) != sciGetHandle(pSUBWIN_FEATURE(paxesmdl)->mon_z_label))
 	{
 	  if (m1!=1||n1!=1) {
-	    lw = 1 + Top - Rhs;
+	    lw = 1 + Top_stack - Rhs;
 	    C2F(overload)(&lw,"set",3);return 0;
 	  }
 	  if (version_flag() ==0)
@@ -243,7 +243,7 @@ int gset(fname,fname_len)
       }
       break;
     default:
-      lw = 1 + Top - Rhs;
+      lw = 1 + Top_stack - Rhs;
       C2F(overload)(&lw,"set",3);return 0;
       break;
     }

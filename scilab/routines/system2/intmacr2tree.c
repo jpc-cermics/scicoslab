@@ -79,7 +79,7 @@ int C2F(macr2tree) (char *fname)
   CheckLhs(minLhs,maxLhs);
 
   /* Read all data */
-  stkdata = (int *) stk(*Lstk(Top));
+  stkdata = (int *) stk(*Lstk(Top_stack));
 
   if (stkdata[0] > 0) /* Not a reference to variable */
     {
@@ -112,13 +112,13 @@ int C2F(macr2tree) (char *fname)
   (name[0])[nlgh]='\0';
   
   /* Get function name: variable name on top of idstk */
-  /* Must be done before writing anything on stack or else we have to save Top when entering this program */
+  /* Must be done before writing anything on stack or else we have to save Top_stack when entering this program */
 
-  CvNameL(idstk(1,Top),name[0],&job1,&namelgth);
+  CvNameL(idstk(1,Top_stack),name[0],&job1,&namelgth);
   (name[0])[namelgth]='\0';
 
   /* Input variable is no more useful */
-  Top--;
+  Top_stack--;
 
   /* Write 'program' tlist first element on stack */
   str2sci(pgrm_tlist,m_pgrm_tlist,n_pgrm_tlist);
@@ -165,23 +165,23 @@ int C2F(macr2tree) (char *fname)
     data[k]=stkdata[k];
 
   /* List header */
-  /* Considering Top is pointing last occupied place */
+  /* Considering Top_stack is pointing last occupied place */
 
   /* Number of elements in list */
   cod_ind = ilt + 1;
   nbstat = complexity(data,&ilt,&codelength);
 
-  Top++; /* First free place */
+  Top_stack++; /* First free place */
    
-  il = iadr(*Lstk(Top));
+  il = iadr(*Lstk(Top_stack));
   *istk(il) = 15;
   *istk(il+1) = nbstat;
   *istk(il+2) = 1;
 
-  *Lstk(Top+1) = sadr(il+3+nbstat);
+  *Lstk(Top_stack+1) = sadr(il+3+nbstat);
   
   /* Error handling (S. Steer */
-  if (*Lstk(Top+1) >= *Lstk(Bot)) {
+  if (*Lstk(Top_stack+1) >= *Lstk(Bot)) {
     Scierror(17,"macr2tree: stack size exceeded (Use stacksize function to increase it)\r\n");
 
     /* Free memory */
@@ -198,7 +198,7 @@ int C2F(macr2tree) (char *fname)
   for(k=1;k<=nbstat;k++)
     {
       newinstr = 0;
-      TopSave=Top;
+      TopSave=Top_stack;
       while(newinstr==0)
   	{
 	  cod_sav=data[cod_ind];
@@ -222,12 +222,12 @@ int C2F(macr2tree) (char *fname)
 	      /* a = ['a'
 		 'b'
 		 ] */
-	      Top--; /* EOL is erased */
+	      Top_stack--; /* EOL is erased */
 	      last_eol_pos=-10; /* EOL position is erased */
 	      newinstr=0; /* No new instruction created */
 	      nbstat--; /* One statement deleted */
 	    }
-	  else if(cod_sav==15 && Top!=TopSave+1) /* Column catenation with EOL after semi-colon */
+	  else if(cod_sav==15 && Top_stack!=TopSave+1) /* Column catenation with EOL after semi-colon */
 	    newinstr=0;
 	  else if(cod_sav==15) /* If EOL is not after semi-colon in catenation, it is ignored */
 	    last_eol_pos=-10;
@@ -251,8 +251,8 @@ int C2F(macr2tree) (char *fname)
 	    }
 
 	}
-      if(TopSave!=Top-1) {
-	Scierror(999,"macr2tree: wrong Top value %d instead of %d\r\n",Top,TopSave+1);
+      if(TopSave!=Top_stack-1) {
+	Scierror(999,"macr2tree: wrong Top_stack value %d instead of %d\r\n",Top_stack,TopSave+1);
 
 	/* Free memory */
 	FREE(name[0]);
@@ -264,13 +264,13 @@ int C2F(macr2tree) (char *fname)
 	return 0;
       }
 
-      sz = *Lstk(Top+1) - *Lstk(Top);
+      sz = *Lstk(Top_stack+1) - *Lstk(Top_stack);
 
       *istk(il+2+k) = *istk(il+1+k) + sz ;
 
-      Top--;
+      Top_stack--;
       
-      *Lstk(Top+1) = *Lstk(Top+2);
+      *Lstk(Top_stack+1) = *Lstk(Top_stack+2);
     }
 
   /* Number of lines */
@@ -517,7 +517,7 @@ static int GetInstruction(int *data,int *index,int *nblines,int *addinstr)
   case 15: /* EOL */
     (*nblines)++;
     CreateEOLList();
-    last_eol_pos = Top;
+    last_eol_pos = Top_stack;
     *addinstr=1;
     break;
   case 16: /* Set line number */
@@ -700,7 +700,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
       endindex = *index + codelgth;
     
       /* Get all instructions */
-      TopSave = Top;
+      TopSave = Top_stack;
       while(*index<=endindex)
 	{
 	  /* Get all instructions */
@@ -709,7 +709,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	}
       (*index)--;
       /* Make list of instructions */
-      nbinstr = Top - TopSave;
+      nbinstr = Top_stack - TopSave;
       C2F(mklist)(&nbinstr);
 
       /* Create FOR tlist */
@@ -734,7 +734,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
       codelgth = data[index0+1];
       endindex = *index + codelgth - 1;
       
-      TopSave = Top;
+      TopSave = Top_stack;
       /* Get try instructions */
       while(*index<=endindex)
 	{
@@ -742,7 +742,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	  (*index)++;
 	}
 	
-      nbinstr = Top - TopSave;
+      nbinstr = Top_stack - TopSave;
   
       /* Create list of try instructions */
       C2F(mklist)(&nbinstr);
@@ -751,7 +751,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
       codelgth = data[index0+2];
       endindex = *index + codelgth - 1;
       
-      TopSave = Top;
+      TopSave = Top_stack;
       /* Get catch instructions */
       while(*index<=endindex)
 	{
@@ -759,7 +759,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	  (*index)++;
 	}  
       
-      nbinstr = Top - TopSave;
+      nbinstr = Top_stack - TopSave;
   
       /* Create list of catch instructions */
       C2F(mklist)(&nbinstr);
@@ -811,14 +811,14 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	  /* If control instruction is a select, I get expression */
 	  if(data[index0]==10)
 	    {
-	      TopSave = Top;
+	      TopSave = Top_stack;
 	      while(*index<=endindex)
 		{
 		  GetInstruction(data,index,nblines,&newinstr);
 		  (*index)++;
 		}
 	      /* Create a list for expression because can be expression+EOL */
-	      nbinstr = Top - TopSave;
+	      nbinstr = Top_stack - TopSave;
 	      /* Create list of then instructions */
 	      C2F(mklist)(&nbinstr);
 	      last_eol_pos = -10; 
@@ -834,7 +834,7 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	      
 	      /* For a select: on first pass save position on stack to get the number of cases */
 	      if(icase==ncase && data[index0]==10)
-      		TopSave_elseifsorcases = Top; /* Saved to know how many cases have been written */
+      		TopSave_elseifsorcases = Top_stack; /* Saved to know how many cases have been written */
 	      
 	      if(icase<ncase && data[index0]==8) /* For a if (if loop already executed one time): found a elseif */
 		{
@@ -864,13 +864,13 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	      endindex = *index + codelgth - 1;
 	      
 	      /* Get then instructions */
-	      TopSave = Top; /* Position on stack saved to get the number of instructions */
+	      TopSave = Top_stack; /* Position on stack saved to get the number of instructions */
 	      while(*index<=endindex)
 		{
 		  GetInstruction(data,index,nblines,&newinstr);
 		  (*index)++;
 		}
-	      nbinstr = Top - TopSave;
+	      nbinstr = Top_stack - TopSave;
 	      /* Create list of then instructions */
 	      C2F(mklist)(&nbinstr);
 	      
@@ -888,10 +888,10 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	      
 	      /* IF: after first pass, save position on stack to get the number of elseifs */
 	      if(icase==ncase && data[index0]==8)
-		TopSave_elseifsorcases = Top; /* Saved to know how many elseifs have been written */
+		TopSave_elseifsorcases = Top_stack; /* Saved to know how many elseifs have been written */
 	    }
 	  
-	  nbelseifsorcases = Top - TopSave_elseifsorcases;
+	  nbelseifsorcases = Top_stack - TopSave_elseifsorcases;
 	  
 	  /* IF: create list of elseifs */
 	  /* SELECT: create list of cases */
@@ -909,13 +909,13 @@ static int GetControlInstruction(int *data,int *index,int *nblines)
 	  endindex = *index + codelgth - 1;
 	  
 	  /* Get else instructions */
-	  TopSave = Top;
+	  TopSave = Top_stack;
 	  while(*index<=endindex)
 	    {
 	      GetInstruction(data,index,nblines,&newinstr);
 	      (*index)++;
 	    }
-	  nbinstr = Top - TopSave;
+	  nbinstr = Top_stack - TopSave;
 	  /* Create list of else instructions */
 	  if(data[index0]==8 || data[index0]==10)
 	    C2F(mklist)(&nbinstr);
@@ -1171,34 +1171,34 @@ static int CreateOperationTList(int *data,int *index)
   /* Special case for column concatenation followed by a EOL */
   /*  Example: a=[1,2;
                   3,4] */
-  if( (operator_index==26) && (last_eol_pos==Top-2) )
+  if( (operator_index==26) && (last_eol_pos==Top_stack-2) )
     {
       /* Change operator */
       operator_index = 32;
       
       /* First operand is placed before EOL */
       orig = last_eol_pos - 1;
-      dest = Top + 1;
+      dest = Top_stack + 1;
       VCopyObj("CreateOperationTList",&orig,&dest,20L);
 
       /* Second operand is placed after EOL */
       orig = last_eol_pos + 1;
-      dest = Top + 1;
+      dest = Top_stack + 1;
       VCopyObj("CreateOperationTList",&orig,&dest,20L);
       offset = 1;
     }
   else if(operator_index==24) /* For extraction: variable is moved to be the first operand */
     {
       /* Move variable */
-      orig = Top - 1;
-      dest = Top + 1;
+      orig = Top_stack - 1;
+      dest = Top_stack + 1;
       VCopyObj("CreateOperationTList",&orig,&dest,20L);
 
       /* Move all indices */
       for(k=nb_operands;k>1;k--)
 	{
-	  orig = Top - nb_operands - 1;
-	  dest = Top + 1;
+	  orig = Top_stack - nb_operands - 1;
+	  dest = Top_stack + 1;
 	  VCopyObj("CreateOperationTList",&orig,&dest,20L);
 	}
 
@@ -1207,8 +1207,8 @@ static int CreateOperationTList(int *data,int *index)
     {
       for(k=nb_operands;k>0;k--)
 	{
-	  orig = Top - nb_operands;
-	  dest = Top + 1;
+	  orig = Top_stack - nb_operands;
+	  dest = Top_stack + 1;
 	  VCopyObj("CreateOperationTList",&orig,&dest,20L);
 	}
     }
@@ -1225,8 +1225,8 @@ static int CreateOperationTList(int *data,int *index)
   C2F(mktlist)(&n_op_tlist);
 
   /* Move resulting list to first free place in stack */
-  orig = Top;
-  dest = Top - nb_operands - offset;
+  orig = Top_stack;
+  dest = Top_stack - nb_operands - offset;
   VCopyObj("CreateOperationTList",&orig,&dest,20L);
 
   return 0;
@@ -1366,8 +1366,8 @@ static int CreateFuncallTList(char *fromwhat,int *data,int *index)
   str2sci(fun_tlist,m_fun_tlist,n_fun_tlist);
 
   /* Copy rhs list */
-  orig = Top - 1;
-  dest = Top + 1;
+  orig = Top_stack - 1;
+  dest = Top_stack + 1;
   VCopyObj("CreateFuncallTList",&orig,&dest,18L);
 
   /* Add funname to stack */
@@ -1380,8 +1380,8 @@ static int CreateFuncallTList(char *fromwhat,int *data,int *index)
   C2F(mktlist)(&n_fun_tlist);
 
   /* Copy tlist to first free place in stack */
-  orig = Top;
-  dest = Top - 1;
+  orig = Top_stack;
+  dest = Top_stack - 1;
   VCopyObj("CreateFuncallTList",&orig,&dest,18L);
 
   /* Free memory */
@@ -1459,11 +1459,11 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
   if(!strncmp(fromwhat,"code29",6))  /* A code 29 was found in data */
     {
       /* Copy expression */
-      orig = Top - 1;
-      dest = Top + 1;
+      orig = Top_stack - 1;
+      dest = Top_stack + 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
 
-      indexes_pos = Top - 3;
+      indexes_pos = Top_stack - 3;
       
       /* Create list of lhs */
       (*index)++; /* Code 29 is passed */
@@ -1541,7 +1541,7 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
 	      for(l=0;l<nbrhs;l++)
 		{
 		  orig = indexes_pos - nbrhs + l + 1;
-		  dest = Top + 1;
+		  dest = Top_stack + 1;
 		  VCopyObj("CreateEqualTList",&orig,&dest,16L);
 		}
 	      indexes_pos = indexes_pos - nbrhs;
@@ -1560,8 +1560,8 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
       /* Reverse order of lhs */
       for(k=0;k<nblhs;k++)
 	{
-	  orig = Top - 2 * k;
-	  dest = Top + 1;
+	  orig = Top_stack - 2 * k;
+	  dest = Top_stack + 1;
 	  VCopyObj("CreateEqualTList",&orig,&dest,16L);
 	}
       
@@ -1569,8 +1569,8 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
       C2F(mklist)(&nblhs);
       
       /* Copy lhs list to first free place */
-      orig = Top;
-      dest = Top - nblhs;
+      orig = Top_stack;
+      dest = Top_stack - nblhs;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
 
       /* Symbol */
@@ -1580,15 +1580,15 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
       C2F(mktlist)(&n_eq_tlist);
  
       /* Copy tlist to first free place */
-      orig = Top;
-      dest = Top - nb_indexes - 1;
+      orig = Top_stack;
+      dest = Top_stack - nb_indexes - 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
     }
   else if(!strncmp(fromwhat,"code18",6)) /* A code 18 was found in data */
     {
       /* Copy expression */
-      orig = Top - 1;
-      dest = Top + 1;
+      orig = Top_stack - 1;
+      dest = Top_stack + 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
 
       (*index)++;
@@ -1620,15 +1620,15 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
       C2F(mktlist)(&n_eq_tlist);
 
       /* Copy equal tlist */
-      orig = Top;
-      dest = Top - 1;
+      orig = Top_stack;
+      dest = Top_stack - 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
    }
   else if(!strncmp(fromwhat,"code1",5)) /* A code 1 was found in data (should no more exist) */
     {
       /* Copy expression */
-      orig = Top - 1;
-      dest = Top + 1;
+      orig = Top_stack - 1;
+      dest = Top_stack + 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
 
       while(data[*index]==1)
@@ -1665,13 +1665,13 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
   else if(!strncmp(fromwhat,"forexpr",7))
     {
       /* Copy expression */
-      orig = Top - 2;
-      dest = Top + 1;
+      orig = Top_stack - 2;
+      dest = Top_stack + 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
 
       /* Copy variable after tlist items */
-      orig = Top - 2;
-      dest = Top + 1;
+      orig = Top_stack - 2;
+      dest = Top_stack + 1;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
 
       nblhs = 1;
@@ -1696,8 +1696,8 @@ static int CreateEqualTList(char *fromwhat,int *data,int *index)
       C2F(mktlist)(&n_eq_tlist);
 
       /* Copy tlist to first free place */
-      dest = Top - 2;
-      orig = Top;
+      dest = Top_stack - 2;
+      orig = Top_stack;
       VCopyObj("CreateEqualTList",&orig,&dest,16L);
     }
   else /* Should not happen */
@@ -1799,7 +1799,7 @@ static int CreateRecursiveIndexList(int *data,int *index)
 static int VCopyObj(char *fname,int *orig,int *dest,unsigned long fname_length)
 {
   C2F(vcopyobj)(fname,orig,dest,fname_length);
-  Top = *dest;
+  Top_stack = *dest;
   return 0;
 }
 

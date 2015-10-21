@@ -3,9 +3,12 @@
 #ifndef __WIN_MEM_ALLOC__
 #define __WIN_MEM_ALLOC__
 
+/* 
 #ifdef Top
 #undef Top
 #endif
+#define Top C2F(vstk).top 
+*/
 
 #include <windows.h>
 
@@ -47,8 +50,5 @@ void MyHeapFree(LPVOID lpAddress,char *fichier,int ligne);
 
 LPVOID MyVirtualAlloc(SIZE_T dwSize,char *fichier,int ligne);
 void MyVirtualFree(LPVOID lpAddress,char *fichier,int ligne);
-
-
-#define Top C2F(vstk).top
 
 #endif /* __WIN_MEM_ALLOC__ */

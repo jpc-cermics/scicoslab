@@ -193,7 +193,7 @@ int C2F(parse)(void)
   if (C2F(iop).rio == -1) {
     job = -1;
   }
-  Top = 0;
+  Top_stack = 0;
   Fin = 0;
   C2F(recu).macr = 0;
   C2F(recu).paus = 0;
@@ -249,9 +249,9 @@ int C2F(parse)(void)
 	  Msgs(30,0);
 	  Pt = 0;
 	}
-	if (Top != 0) {
+	if (Top_stack != 0) {
 	  Msgs(31,0);
-	  Top = 0;
+	  Top_stack = 0;
 	}
       }
     }
@@ -303,7 +303,7 @@ int C2F(parse)(void)
   }
   if (C2F(iop).ddt == 4) {
     sprintf(tmp," parse  pt:%d rstk(pt):%d top: %d niv: %d err:%d",
-	    Pt,r,Top, C2F(recu).niv,Err);
+	    Pt,r,Top_stack, C2F(recu).niv,Err);
     C2F(basout)(&io, &C2F(iop).wte,tmp, (long)strlen(tmp));
   }
 
@@ -317,7 +317,7 @@ int C2F(parse)(void)
     goto L98;
   }
   Pstk[Pt] = C2F(iop).rio;
-  Ids[2 + Pt * nsiz] = Top;
+  Ids[2 + Pt * nsiz] = Top_stack;
   C2F(iop).rio = C2F(iop).rte;
   Rstk[Pt] = 701;
   C2F(basbrk).iflag = FALSE_;
@@ -331,7 +331,7 @@ int C2F(parse)(void)
   /*     pauses termination */
  L17:
   C2F(iop).rio = Pstk[Pt];
-  Top = Ids[2 + Pt * nsiz];
+  Top_stack = Ids[2 + Pt * nsiz];
   --Pt;
   goto L15;
  L18:
@@ -827,7 +827,7 @@ int C2F(parse)(void)
   ndel = 0;
  L71:
   Rhs = Pstk[Pt];
-  lastindpos = Top - Lhs - ndel;
+  lastindpos = Top_stack - Lhs - ndel;
   if (C2F(errgst).err1 != 0) {
     goto L76;
   }
@@ -848,7 +848,7 @@ int C2F(parse)(void)
     goto L73;
   }
   /*     partial variable affectation (insertion) */
-  if (lastindpos + 1 != Top) {
+  if (lastindpos + 1 != Top_stack) {
     /* create reference variables to get index1,...,indexn, value at */
     /* the top of the stack in this order */
     /* create reference variables pointing to the  indices */
@@ -858,7 +858,7 @@ int C2F(parse)(void)
       C2F(createref1)(&i__3);
     }
     /* create reference variable pointing to the value */
-    i__2 = Top - Rhs;
+    i__2 = Top_stack - Rhs;
     C2F(createref1)(&i__2);
     /* remind to remove the original indices */
     ndel += Rhs;
@@ -904,8 +904,8 @@ int C2F(parse)(void)
   /*     topk points on the newly saved variable */
   topk = Fin;
   /*     remove variable containing the value if required */
-  if (lastindpos != Top) {
-    --Top;
+  if (lastindpos != Top_stack) {
+    --Top_stack;
   }
  L73:
   /*     print if required */
@@ -951,7 +951,7 @@ int C2F(parse)(void)
   if (Lhs > 0) {
     goto L71;
   }
-  Top -= ndel;
+  Top_stack -= ndel;
 
   /*     finish statement */
   /* --------------------- */
@@ -999,7 +999,7 @@ int C2F(parse)(void)
       goto L16;
     }
   }
-  C2F(errgst).toperr = Top;
+  C2F(errgst).toperr = Top_stack;
   /*     fin instruction */
   if (C2F(com).sym != eol) {
     if (C2F(com).sym == cmt){
@@ -1409,7 +1409,7 @@ int C2F(parse)(void)
   if (Eptover(1)) {
     goto L98;
   }
-  Pstk[Pt] = Top;
+  Pstk[Pt] = Top_stack;
   Rstk[Pt] = 706;
   Ids[1 + Pt * nsiz] = iret;
   /*     *call* macro */
@@ -1421,7 +1421,7 @@ int C2F(parse)(void)
       returnFromCallbackExec = TRUE_;
     }
 
-  Top = Pstk[Pt] - 1;
+  Top_stack = Pstk[Pt] - 1;
   C2F(basbrk).interruptible = TRUE_;
   iret = Ids[1 + Pt * nsiz];
   --Pt;
@@ -1518,7 +1518,7 @@ void handle_onprompt(int *where_)
       C2F(errgst).errct = Pstk[Pt];
       --Pt;
       C2F(errgst).err2 = 0;
-      Top = 0;
+      Top_stack = 0;
       Fin = 0;
       C2F(com).fun = 0;
     }
@@ -1614,7 +1614,7 @@ int C2F(syncexec)(str, ns, ierr, seq, str_len)
   static int *Lstk = C2F(vstk).lstk-1;
   static int *Infstk  = C2F(vstk).infstk-1;
   Pt = Max(Pt,0);Pts=Pt;
-  Top = Max(Top,0);Tops=Top;
+  Top_stack = Max(Top_stack,0);Tops=Top_stack;
   C2F(bexec)(str, ns, ierr, (*ns));
   if (*ierr != 0) {
     goto L9998;
@@ -1672,11 +1672,11 @@ int C2F(syncexec)(str, ns, ierr, seq, str_len)
   }
 
  L89:
-  if (Top < Rhs) {
+  if (Top_stack < Rhs) {
     SciError(22);
     goto L9999;
   }
-  if (Top - Rhs + Lhs + 1 >= C2F(vstk).bot) {
+  if (Top_stack - Rhs + Lhs + 1 >= C2F(vstk).bot) {
     SciError(18);
     goto L9999;
   }
@@ -1707,8 +1707,8 @@ int C2F(syncexec)(str, ns, ierr, seq, str_len)
   /*      if (k.eq.krec) krec=99999 */
   C2F(recu).krec = -1;
   if (C2F(com).fun >= 0) {
-    if (Top - Lhs + 1 > 0) {
-      C2F(iset)(&Rhs, &c__0, &Infstk[Top - Lhs+1], &c__1);
+    if (Top_stack - Lhs + 1 > 0) {
+      C2F(iset)(&Rhs, &c__0, &Infstk[Top_stack - Lhs+1], &c__1);
     }
     goto L90;
   }
@@ -1749,7 +1749,7 @@ int C2F(syncexec)(str, ns, ierr, seq, str_len)
   C2F(basbrk).interruptible = Ids[4 + Pt * nsiz];
 
   --Pt;
-  --Top;
+  --Top_stack;
   /* + */
   --C2F(recu).niv;
   *ierr = 0;
@@ -1759,15 +1759,15 @@ int C2F(syncexec)(str, ns, ierr, seq, str_len)
  L9998:
   *ierr = 1;
   C2F(basbrk).interruptible = Ids[4 + Pt * nsiz];
-  Pt=Pts;Top=Tops;
+  Pt=Pts;Top_stack=Tops;
   return 0;
  L9999:
   /* Err == 9999999 arises if abort has been used to terminate the callback execution */
   if (Err != 9999999) *ierr = 1;
-  --Top;
+  --Top_stack;
   --C2F(recu).niv;
   C2F(basbrk).interruptible = Ids[4 + Pt * nsiz];
-  Pt=Pts;Top=Tops;
+  Pt=Pts;Top_stack=Tops;
   return 0;
 } /* syncexec */
 
