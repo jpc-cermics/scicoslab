@@ -40,5 +40,4 @@ sp.o: spd.h ../machine.h
 
 pars03.o: pars03.f
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c pars03.f 
-
+	@$(FC) $(FC_OPTIONS1) -c pars03.f 

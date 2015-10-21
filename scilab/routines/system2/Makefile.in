@@ -22,7 +22,6 @@ OBJSF = fmttyp.o formatnumber.o getfun.o chkvar.o\
 include ../../Makefile.incl
 
 CFLAGS = $(CC_OPTIONS)
-
 FFLAGS = $(FC_OPTIONS)
 
 include ../Make.lib
@@ -62,11 +61,9 @@ matzs.o: ../stack.h
 namstr.o: ../stack.h
 rwstack.o: ../stack.h
 tradsl.o: ../stack.h
-
 intmacr2tree.o: ../stack-c.h
-
 
 formatnumber.o : formatnumber.f 
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c formatnumber.f -o formatnumber.o
+	@$(FC) $(FC_OPTIONS1) -c formatnumber.f -o formatnumber.o
 

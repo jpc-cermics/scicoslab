@@ -57,11 +57,11 @@ include ../Make.lib
 
 icopy.o: icopy.f
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c icopy.f -o icopy.o
+	@$(FC) $(FC_OPTIONS1) -c icopy.f -o icopy.o
 
 @UNSFDCOPY@.o: @UNSFDCOPY@.f
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c @UNSFDCOPY@.f -o @UNSFDCOPY@.o
+	@$(FC) $(FC_OPTIONS1) -c @UNSFDCOPY@.f -o @UNSFDCOPY@.o
 
 watan.o: ../stack.h
 

@@ -1,8 +1,9 @@
 #include <math.h>
 #include "../machine.h"
+
 void C2F(vfloor)(n,x,ix,y,iy)
-     double *x, *y;
-     int *n, *ix, *iy;
+  double *x, *y;
+int *n, *ix, *iy;
 {
   int ix1,iy1,i;
   ix1=0;

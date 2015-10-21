@@ -24,10 +24,20 @@ FTables.h : Flist
 	./FCreate
 
 clean::
-	$(RM) *.o *.obj 
+	@echo cleaning
+	@$(RM) *.o *.obj 
 
 distclean::
-	$(RM) *.o *.obj 
+	@echo distcleaning
+	@$(RM) *.o *.obj 
+
+.c.o:
+	@echo "compiling $<"
+	@$(CC) $(CFLAGS)  -c $<
+
+.f.o:
+	@echo "compiling $<"
+	@$(FC) $(FFLAGS) -c $<
 
 #=============================== dependencies 
 
@@ -46,4 +56,3 @@ mexlib.o: mexlib.c ../mex.h ../stack-c.h ../graphics/Math.h ../machine.h \
 	../graphics/Graphics.h ../stack-def.h ../interf/stack1.h \
 	../interf/stack2.h ../interf/stack3.h
 scimem.o: scimem.c ../machine.h
-

@@ -31,13 +31,9 @@ OBJSF = lstelm.o lstelmi.o matelm.o matold.o lstops.o intl_e.o intl_i.o \
 	hmcreate.o lapackf.o lapackf2.o fmexslicot.o fscislicot.o \
 	intlinmeq.o hndlops.o formatops.o
 
-
 include ../../Makefile.incl
 
-#CFLAGS = $(CC_OPTIONS) -DNODCD -DNOMETANET -DNOSCICOS -DNOSIGNAL -DNOSOUND -DNOSPARSE
-
 CFLAGS = $(CC_OPTIONS) $(XFLAGS) $(TK_INC_PATH) $(TCL_INC_PATH)
-
 FFLAGS = $(FC_OPTIONS)
 
 include ../Make.lib
@@ -46,23 +42,19 @@ include ../Make.lib
 
 intmgetl.o: intmgetl.f ../stack.h
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c $*.f -o $*.o 
-
-# bug with gfortran 4.8 if optimize is used 
+	@$(FC) $(FC_OPTIONS1) -c $*.f -o $*.o 
 
 formatops.o: formatops.f ../stack.h
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c $*.f -o $*.o 
-
-#	@$(FC) -g  -Wall -Wno-unused -Wno-uninitialized -c $*.f -o  $*.o
-
-# warning a corriger ? 
+	@$(FC) $(FC_OPTIONS1) -c $*.f -o $*.o 
 
 matsys.o: matsys.f ../stack.h
 	@echo "compiling $<  Wall (no optimize)"
-	@$(FC) @FC_OPTIONS1@ -c $*.f -o $*.o 
+	@$(FC) $(FC_OPTIONS1) -c $*.f -o $*.o 
 
-# @$(FC) -g -Wall -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -fno-range-check -fno-strict-aliasing -Wno-unused-but-set-variable -c $*.f -o  $*.o
+intlib.o: intlib.f ../stack.h
+	@echo "compiling $<  Wall (no optimize)"
+	@$(FC) $(FC_OPTIONS1) -c $*.f -o $*.o 
 
 bva.o: ../stack.h
 comm.o: ../stack.h
