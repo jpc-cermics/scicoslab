@@ -34,9 +34,9 @@ char * UsageStr[]={
   "\torientation : p[ortrait] or l[andscape]  \n",
   "fin"};
 
-#define PATH_MAX 1024
+#define L_PATH_MAX 1024
 
-static char file1[PATH_MAX],file2[PATH_MAX];
+static char file1[L_PATH_MAX],file2[L_PATH_MAX];
 
 int main(int argc,char *argv[])
 {
@@ -126,7 +126,7 @@ static  void dos2win32(char *filename,char *filename1)
  * by adding a preamble 
  **************************************************/
 
-static char entete[PATH_MAX];
+static char entete[L_PATH_MAX];
 
 int ScilabPsToEps(char orientation,char *filein,char *fileout)
 {
