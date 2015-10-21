@@ -5,7 +5,7 @@ SCIDIR=../../..
 include $(SCIDIR)/Makefile.incl
 
 NOWARNINGS= -Wno-parentheses -Wno-return-type -Wno-implicit-int \
-	 -Wno-unused-variable -Wno-char-subscripts -Wno-trigraphs -Wno-format
+	 -Wno-unused-variable -Wno-char-subscripts -Wno-trigraphs -Wno-format -Wno-maybe-uninitialized
 CFLAGS = $(CC_OPTIONS) $(NOWARNINGS) -trigraphs
 
 OBJECTSd = main.o init.o gram.o lex.o proc.o equiv.o data.o format.o \

@@ -467,7 +467,7 @@ main(int argc, char **argv)
 #endif
 {
 	int c2d, k;
-	FILE *c_output;
+	FILE *c_output=NULL;
 	char *cdfilename;
 	static char stderrbuf[BUFSIZ];
 	extern char **dfltproc, *dflt1proc[];

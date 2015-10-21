@@ -1,13 +1,7 @@
 /* Copyright INRIA/ENPC */
 
-#include "../machine.h"
 #include <stdio.h>
-
-#ifdef WIN32
-#include "../os_specific/win_mem_alloc.h" /* MALLOC */
-#else
-#include "../os_specific/sci_mem_alloc.h" /* MALLOC */
-#endif
+#include "../machine.h"
 
 #if WIN32
 #include <windows.h>
@@ -22,6 +16,12 @@
 extern  char  *getenv();
 #endif
 
+#ifdef WIN32
+#include "../os_specific/win_mem_alloc.h" /* MALLOC */
+#else
+#include "../os_specific/sci_mem_alloc.h" /* MALLOC */
+#endif
+
 #if (defined __MSC__) || defined(__MINGW32__)
 #define putenv(x) _putenv(x)
 #include <process.h>
@@ -29,9 +29,7 @@ extern  char  *getenv();
 
 extern void C2F(setprlev) __PARAMS((int*));
 
-
 static char tmp_dir[256],buf[256];
-
 
 /****************************
  * creates a tmp dir for a scilab session 
@@ -41,22 +39,22 @@ static char tmp_dir[256],buf[256];
 void C2F(settmpdir)(void)
 {
 #if WIN32
-	#define PATH_MAX 1024
-	char TmpDirDefault[PATH_MAX];
+#define L_PATH_MAX 1024
+  char TmpDirDefault[L_PATH_MAX];
 #endif
   static int first =0;
   if ( first == 0 ) 
     {
       first++;
 #ifdef WIN32 
-	  if (!GetTempPath(PATH_MAX,TmpDirDefault))
+	  if (!GetTempPath(L_PATH_MAX,TmpDirDefault))
 	  {
 		  MessageBox(NULL,"Don''t find Windows temporary directory","Error",MB_ICONERROR);
 		  exit(1);
 	  }
 	  else
 	  {
-		  if (!GetShortPathName(TmpDirDefault,TmpDirDefault,PATH_MAX))
+		  if (!GetShortPathName(TmpDirDefault,TmpDirDefault,L_PATH_MAX))
 	  	  {
 		  	  MessageBox(NULL,"Can''t convert Windows temporary directory to short name format","Error",MB_ICONERROR);
 		  	  exit(1);
@@ -81,7 +79,7 @@ void C2F(settmpdir)(void)
 		  exit(1);
 		  #endif
 
-		  GetTempPath(PATH_MAX,TmpDirDefault);
+		  GetTempPath(L_PATH_MAX,TmpDirDefault);
 		  sprintf(tmp_dir,"%s",TmpDirDefault);
 		  tmp_dir[strlen(tmp_dir)-1]='\0'; /* Remove last \ */
 

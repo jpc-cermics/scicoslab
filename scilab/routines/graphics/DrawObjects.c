@@ -6427,9 +6427,8 @@ void DrawMerge3d(sciPointObj *psubwin, sciPointObj *pmerge, int * DPI)
   double * verticesX = NULL ; /* normally max size is 4 for facets (2 for lines and segs) but may be one day we will manage greater complex patchs (that is why the 10) */
   double * verticesY = NULL ;  /* no it can have any size, but display of facets with more than 4 edges might not be accurate */
   double * verticesZ = NULL ;
-  
 #ifdef WIN32 
-  int hdcflag;
+  int hdcflag = 0;
 #endif
 
   if(sciGetEntityType (psubwin) != SCI_SUBWIN) return;

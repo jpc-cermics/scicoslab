@@ -252,7 +252,7 @@ int intspvm_bcast(fname)
   /* Build a pack vector for buff: size is the max size 
    * allowed for packing 
    */ 
-  address = Top-Rhs+2;
+  address = Top_stack-Rhs+2;
   C2F(varpak)(&address,Ipack,&used,&size,&ierr); 
   switch (ierr ) { 
   case 1: Scierror(999,"%s: work space (stacksize) is too small d\r\n",fname);
@@ -668,7 +668,7 @@ int intspvm_send(fname)
   /* Build a pack vector for buff: size is the max size 
    * allowed for packing 
    */ 
-  address = Top-Rhs+2;
+  address = Top_stack-Rhs+2;
   C2F(varpak)(&address,Ipack,&used,&size,&ierr); 
   switch (ierr ) { 
   case 1: Scierror(999,"%s: work space (stacksize) is too small d\r\n",fname);
@@ -841,7 +841,7 @@ int intspvm_sci2f77(fname)
   CheckLhs(0,1);
   /*  checking variable func */
   header = GetData(1);
-  C2F(scipvmscitof77)(&Top);
+  C2F(scipvmscitof77)(&Top_stack);
   if ( IsRef(1) ) 
     { 
       /* arg is a reference it is changed */
@@ -868,7 +868,7 @@ int intspvm_f772sci(fname)
   CheckRhs(1,1);
   CheckLhs(1,1);
   header = GetData(1);
-  C2F(scipvmf77tosci)(&Top);
+  C2F(scipvmf77tosci)(&Top_stack);
   if ( IsRef(1) ) 
     { 
       /* arg is a reference it is changed */

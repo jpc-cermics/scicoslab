@@ -33,6 +33,7 @@
 /*
  * Rpc additions to <sys/types.h>
  */
+
 #ifndef _RPC_TYPES_H
 #define _RPC_TYPES_H
 
@@ -80,17 +81,7 @@ typedef char * caddr_t;
 #define	INADDR_LOOPBACK		(u_long)0x7F000001
 #endif
 
-/** not useful for gcwin32 
-#ifdef __GCWIN32__
-#ifndef PASCAL 
-#define PASCAL      __stdcall
-#endif
-u_long PASCAL htonl (u_long hostlong);
-u_long PASCAL ntohl (u_long netlong);
-#endif 
-**/
-/** for MINGWIN32   **/
-
+/* already defined in winsock.h
 #ifdef __MINGW32__
 #ifndef PASCAL 
 #define PASCAL      __stdcall
@@ -98,5 +89,6 @@ u_long PASCAL ntohl (u_long netlong);
 u_long PASCAL htonl (u_long hostlong);
 u_long PASCAL ntohl (u_long netlong);
 #endif 
+*/
 
 #endif /* !_RPC_TYPES_H */

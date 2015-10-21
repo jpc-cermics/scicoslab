@@ -82,7 +82,7 @@ int C2F(copyvarfromname)(lw,varname)
   l_lstk=GetSciDataLstkPtr(varname);
 
   if (l_lstk!=0) {
-   sz_ddata=GetDataSize(Rhs-Top+l_lstk);
+   sz_ddata=GetDataSize(Rhs-Top_stack+l_lstk);
 
    l=*Lstk(l_lstk);
 
@@ -90,7 +90,7 @@ int C2F(copyvarfromname)(lw,varname)
 
    C2F(unsfdcopy)(&sz_ddata,
                   stk(l),&un,
-                  stk(*Lstk(*lw + Top - Rhs)),&un);
+                  stk(*Lstk(*lw + Top_stack - Rhs)),&un);
 
    return(1);
   }

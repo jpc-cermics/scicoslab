@@ -274,7 +274,7 @@ __BEGIN_DECLS
 /* XDR using memory buffers */
 extern void   xdrmem_create	__P((XDR *, char *, u_int, enum xdr_op));
 
-#ifdef _STDIO_H_
+#if defined(_STDIO_H) || defined(_FILE_DEFINED)
 /* XDR using stdio library */
 extern void   xdrstdio_create	__P((XDR *, FILE *, enum xdr_op));
 #endif
