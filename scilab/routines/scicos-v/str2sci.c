@@ -10,12 +10,12 @@ void str2sci(char** x,int n,int m)
       
   int l=0,il=0,zero=0,err,n1,i,m1=0;
       
-  if (Top >= Bot) {
+  if (Top_stack >= Bot) {
     i=18;
     C2F(error)(&i);
   } else {
-    Top = Top + 1;
-    il = iadr(*Lstk(Top));
+    Top_stack = Top_stack + 1;
+    il = iadr(*Lstk(Top_stack));
     l = sadr(il+6);
   }
   
@@ -36,7 +36,7 @@ void str2sci(char** x,int n,int m)
   if (n1 > 0) C2F(cvstr)(&n1,istk(il+m*n+5 -1 + *istk(il+3+i)),x[i-1],&zero,(unsigned long) n1);
   m1=m1+n1;
   }
-  *Lstk(Top+1) = l + m1;      
+  *Lstk(Top_stack+1) = l + m1;      
                 
 } 
       
