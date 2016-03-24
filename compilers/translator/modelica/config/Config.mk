@@ -22,9 +22,9 @@
 
 # $Id: Config.mk.in 5925 2013-09-14 18:30:37Z weis $
 
-SRC_ROOT_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers/translator/modelica/config/../"
-PREFIX_INSTALL_DIR="/usr/local"
-SRC_INSTALL_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers/translator/modelica/config/../"
+SRC_ROOT_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers"
+PREFIX_INSTALL_DIR="pook"
+SRC_INSTALL_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers"
 
 OCAMLC="ocamlc"
 OCAMLOPT="ocamlopt"

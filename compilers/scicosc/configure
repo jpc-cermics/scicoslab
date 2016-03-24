@@ -19,7 +19,7 @@
 # value of the ${PREFIX} directory for installation.
 
 PREFIX_INSTALL_DIR_DEFAULT="/usr/local"
-SRC_ROOT_DIR_DEFAULT="`pwd`"
+SRC_ROOT_DIR_DEFAULT="$(pwd)"
 
 usage () {
  echo "Usage: ./configure [prefix directory for installation (default ${PREFIX_INSTALL_DIR_DEFAULT})]"\
@@ -35,7 +35,6 @@ case $# in
     ;;
  *) usage; exit 2;;
 esac
-
 
 # if CONFIG_FILE exists 
 # it give a script to execute 

@@ -31,6 +31,11 @@ case $# in
  *) usage; exit 2;;
 esac
 
+case $PREFIX_INSTALL_DIR in 
+    "--prefix="* ) 
+	PREFIX_INSTALL_DIR=`echo $PREFIX_INSTALL_DIR | sed -e "s/--prefix=//"`;;
+esac
+
 for d in ${SUB_DIRS}; do
   echo "--> Configuring directory $d" &&
   (cd $d &&\
