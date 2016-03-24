@@ -22,9 +22,9 @@
 
 # $Id: Config.mk.in 5925 2013-09-14 18:30:37Z weis $
 
-SRC_ROOT_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers"
+SRC_ROOT_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers/modelicac"
 PREFIX_INSTALL_DIR="/usr/local"
-SRC_INSTALL_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers"
+SRC_INSTALL_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers/modelicac"
 
 OCAMLC="ocamlc"
 OCAMLOPT="ocamlopt"
@@ -35,12 +35,12 @@ OCAMLLEX="ocamllex"
 OCAMLYACC="ocamlyacc"
 OCAMLDEP="ocamldep"
 OCAMLDEP_FLAGS=-slash
-OCAMLPRINTC="touch"
+OCAMLPRINTC="ocamlprintc"
 OCAMLPRINTC_FLAGS=-c
 HTMLC_CONF_INCLUDES=
 HTMLC_CONF_ENV=
-HTMLC_FLAGS=-c
-HTMLC_COMMAND="touch"
+HTMLC_FLAGS=-lang en -honor_line_continuation true
+HTMLC_COMMAND="htmlc"
 
 OCAMLVERSION="4.01.0"
 OCAML_VERSION_MAJOR="4"

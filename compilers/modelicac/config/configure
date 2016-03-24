@@ -59,7 +59,7 @@ set_value OCAMLLEX  ocamllex
 set_value OCAMLYACC  ocamlyacc
 set_value OCAMLDEP ocamldep
 set_value OCAMLDEP_FLAGS "-slash"
-set_value OCAMLPRINTC "touch" 
+set_value OCAMLPRINTC "ocamlprintc" 
 set_value OCAMLPRINTC_FLAGS "-c"
 
 # Tools: Htmlc file generator.
@@ -70,15 +70,19 @@ set_value HTMLC_CONF_INCLUDES ""
 set_value HTMLC_CONF_ENV "" 
 # Additional flags to set in Makefiles
 set_value HTMLC_FLAGS  "-lang en -honor_line_continuation true"
-set_value HTMLC_COMMAND "touch"
+set_value HTMLC_COMMAND "htmlc"
 
-if test "$HTMLC_COMMAND" = "touch"; then
+# trying to find a safe replacement when htmlc and ocamlprintc are not found 
+
+if test "$HTMLC_COMMAND" = "no"; then
+    HTMLC=echo
     HTMLC_FLAGS="-c"
     HTMLC_CONF_ENV=""
     HTMLC_CONF_INCLUDES=""
 fi
 
-if test "$OCAMLPRINTC" = "touch"; then
+if test "$OCAMLPRINTC" = "no"; then
+    OCAMLPRINTC=echo 
     OCAMLPRINTC_FLAGS="-c"
 fi
 
