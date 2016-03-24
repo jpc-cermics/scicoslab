@@ -2528,3 +2528,10 @@ and ident_of_path path =
   | Index _i :: _path -> assert false
 ;;
 *)
+
+
+(*
+ Local Variables:
+  compile-command: "cd ../; make"
+  End:
+*)

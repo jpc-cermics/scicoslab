@@ -72,11 +72,11 @@ $(EXE).bin: $(LINK_BIN_OBJS)
 	$(CAML_BIN_LIBR) -o $(EXE).bin $(LINK_BIN_OBJS)
 
 distclean: clean-all
-	$(RM) $(CONFIG_DIR)/banner $(MATLAB_DIR)/banner
+	@$(RM) $(CONFIG_DIR)/banner $(MATLAB_DIR)/banner
 
 clean::
-	$(RM) $(EXE) $(EXE).b*
-	$(RM) $(PAKSAZI_LIBRARY_OBJS)
+	@echo cleaning
+	@$(RM) $(EXE) $(EXE).b* $(PAKSAZI_LIBRARY_OBJS)
 
 info:
 	@echo &&\

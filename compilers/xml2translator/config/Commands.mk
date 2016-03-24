@@ -46,9 +46,8 @@ CAML_INCLUDES=
 CAML_BYT_INCLUDES=$(CAML_INCLUDES)
 CAML_BIN_INCLUDES=$(CAML_INCLUDES)
 
-CAML_COMP_FLAGS=-strict-sequence
-CAML_BYT_FLAGS=$(CAML_COMP_FLAGS) -w A -warn-error Ae -annot -g
-CAML_BIN_FLAGS=$(CAML_COMP_FLAGS) -w Ae -unsafe -noassert -inline 10000
+CAML_BYT_FLAGS=$(CAML_BYT_COMP_FLAGS)
+CAML_BIN_FLAGS=$(CAML_BIN_COMP_FLAGS)
 
 CAML_BYT_CONFIG=$(CAML_BYT_FLAGS) $(CAML_BYT_INCLUDES)
 CAML_BIN_CONFIG=$(CAML_BIN_FLAGS) $(CAML_BIN_INCLUDES)
@@ -56,25 +55,25 @@ CAML_BIN_CONFIG=$(CAML_BIN_FLAGS) $(CAML_BIN_INCLUDES)
 CAML_BYT_LIBS=
 CAML_BIN_LIBS=$(CAML_BYT_LIBS:.cma=.cmxa)
 CAML_BYT_LIBR_CONFIG=$(CAML_BYT_INCLUDES) -a $(CAML_BYT_LIBS)
-CAML_BIN_LIBR_CONFIG=$(CAML_BIN_INCLUDES) $(CAML_BIN_LIBS)
+CAML_BIN_LIBR_CONFIG=$(CAML_BIN_INCLUDES)  $(CAML_BIN_LIBS)
 
 CAML_YAC_CONFIG=-v
 CAML_LEX_CONFIG=
 
 # The Caml compilers and auxilliaries commands.
-CAML_BYT=ocamlc $(CAML_BYT_CONFIG)
-CAML_BIN=ocamlopt $(CAML_BIN_CONFIG)
-CAML_YAC=ocamlyacc $(CAML_YAC_CONFIG)
-CAML_LEX=ocamllex $(CAML_LEX_CONFIG)
-CAML_BYT_LIBR=ocamlc $(CAML_BYT_LIBR_CONFIG)
-CAML_BIN_LIBR=ocamlopt $(CAML_BIN_LIBR_CONFIG)
+CAML_BYT=$(OCAMLC) $(CAML_BYT_CONFIG) 
+CAML_BIN=$(OCAMLOPT) $(CAML_BIN_CONFIG)
+CAML_YAC=$(OCAMLYACC) $(CAML_YAC_CONFIG)
+CAML_LEX=$(OCAMLLEX) $(CAML_LEX_CONFIG)
+CAML_BYT_LIBR=$(CAML_BYT) $(CAML_BYT_LIBR_CONFIG)
+CAML_BIN_LIBR=$(CAML_BIN) $(CAML_BIN_LIBR_CONFIG)
 
 # Tools: the pretty printer program generator
 CAML_GEN_INCLUDE=$(CAML_INCLUDES)
-CAML_GEN=ocamlprintc $(CAMLGEN_INCLUDE)
+CAML_GEN=$(OCAMLPRINTC) $(OCAMLPRINTC_FLAGS) $(CAMLGEN_INCLUDE)
 
 # Tools: dependancies generation.
-CAML_DEP=ocamldep -slash $(CAMLC_INCLUDES)
+CAML_DEP=$(OCAMLDEP) $(OCAMLDEP_FLAGS) $(CAMLC_INCLUDES)
 
 # Tools: the moca program generator
 CAML_MOCA_CONFIG=
@@ -92,22 +91,11 @@ CAML_DOC=ocamldoc
 CAML_DOC_HTML_FLAGS=-html -d doc -v -colorize-code
 CAML_DOC_LATEX_FLAGS=-latex -d doc -v
 
-# Tools: Htmlc file generator.
-# Configuration of Htmlc to generate Web pages:
-# where are include files
-#HTMLC_CONF_INCLUDES=-I $(SRC_ROOT_DIR)/Data/Includes
-HTMLC_CONF_INCLUDES=
-# where is the configuration file for Htmlc.
-#HTMLC_CONF_ENV=-env $(SRC_ROOT_DIR)/Data/config.ml
-HTMLC_CONF_ENV=-env $(CONFIG_DIR)/simport.env
 
-# Basic compilation tools
+# Htmlc
+
 HTMLC_CONF=$(HTMLC_CONF_INCLUDES) $(HTMLC_CONF_ENV)
-
-# Additional flags to set in Makefiles
-HTMLC_FLAGS=-lang en -honor_line_continuation true
-
-HTMLC=htmlc $(HTMLC_FLAGS) $(HTMLC_CONF)
+HTMLC=$(HTMLC_COMMAND) $(HTMLC_FLAGS) $(HTMLC_CONF)
 
 # To handle banners
 BH=bh

@@ -44,22 +44,26 @@ clean::
 SPURIOUS_EXT_TO_CLEAN=*~ .*~ a.out .\#*
 
 clean-spurious:
+	@echo cleaning spurious
 	@for EXT in $(SPURIOUS_EXT_TO_CLEAN); do\
 	  find . -name "$$EXT" -exec $(RM) "{}" \; ;\
 	done
 
 clean-all::
-	$(MAKE) clean-spurious &&\
+	@$(MAKE) clean-spurious &&\
 	$(MAKE) clean-generated &&\
-	$(MAKE) clean &&\
-	$(MAKE) depend
+	$(MAKE) clean
+
+#	$(MAKE) depend
 
 clean-generated:
-	$(RM) $(CAML_GENERATED_FILES)
+	@echo cleaning generated files
+	@$(RM) $(CAML_GENERATED_FILES)
 
 # Rebuilding dependencies
 depend:: $(CAML_FILES)
-	$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
+	@echo generate .depend
+	@$(CAML_DEP) $(CAML_INCLUDES) $(CAML_FILES) > .depend
 
 # Compilation rules
 .SUFFIXES:

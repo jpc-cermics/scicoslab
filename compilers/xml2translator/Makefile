@@ -93,11 +93,11 @@ clean-all::
 	@$(MAKE) clean-test
 
 distclean: clean-all
-	$(RM) $(CONFIG_DIR)/banner
+	@$(RM) $(CONFIG_DIR)/banner
 
 clean::
-	$(RM) $(EXE) $(EXE).b*
-	#$(RM) $(XML2MODELICA_LIBRARY_OBJS)
+	@echo Cleaning
+	@$(RM) $(EXE) $(EXE).b* $(XML2MODELICA_LIBRARY_OBJS)
 
 info:
 	@echo &&\

@@ -15,8 +15,15 @@
 # $Id$
 
 ROOT_DIR=..
+# where to copy EXECUTABLES 
+SRC_INSTALL_DIR=$(ROOT_DIR)/scilab/
 
-include $(ROOT_DIR)/config/Config.mk
+# suffix of ocaml executables to copy 
+COMPILE=bin
+# command for copying
+CPC=cp -f
+# extension to copy when copying in $SRC_INSTALL_DIR
+EXE_EXT=.exe
 
 SUB_DIRS=xml2translator translator/modelica scicosc modelicac
 
@@ -27,8 +34,6 @@ EXECUTABLES=\
  modelicac/bin/modelicac
 
 IN_PROGRESS=translator/mdl/driver/simport\
-
-SRC_INSTALL_DIR=$(SRC_ROOT_DIR)/scilab
 
 .PHONY: all byt bin install clean distclean
 
@@ -64,6 +69,8 @@ install:
 	       exit $$IER;;\
 	   esac;\
 	done
+
+# propagate executables in th ebin directory of nsp or scicoslab
 
 install_src:
 	@for file in $(EXECUTABLES); do\

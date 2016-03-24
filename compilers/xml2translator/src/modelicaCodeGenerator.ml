@@ -74,7 +74,8 @@ let generate_code init filename model =
     | Variable, true -> Printf.fprintf oc "  output Real"
     | DiscreteVariable, _ when init -> Printf.fprintf oc "  Real"
     | DiscreteVariable, _ -> Printf.fprintf oc "  discrete Real"
-    | _ -> Printf.fprintf oc "  Real"
+    | Variable, false -> Printf.fprintf oc "  Real"
+
   and generate_identifier oc t =
     Printf.fprintf oc " `%s`" (decode_spc t.id)
   and generate_comment oc t =
