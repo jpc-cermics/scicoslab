@@ -16,7 +16,8 @@
 
 ROOT_DIR=..
 # where to copy EXECUTABLES 
-SRC_INSTALL_DIR=$(ROOT_DIR)/scilab/
+# COMPILERS_SRC_INSTALL_DIR
+include ./config/Config.mk
 
 # suffix of ocaml executables to copy 
 COMPILE=bin
@@ -75,7 +76,7 @@ install:
 install_src:
 	@for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
-	  $(CPC) $${file}.$(COMPILE) $(SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
+	  $(CPC) $${file}.$(COMPILE) $(COMPILERS_SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
 	   IER=$$? &&\
 	   case $$IER in\
 	    0) ;;\
@@ -87,7 +88,7 @@ install_src:
 clean_src:
 	@for file in $(EXECUTABLES); do\
 	  command=$$(basename $$file) &&\
-	  $(RM) $(SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
+	  $(RM) $(COMPILERS_SRC_INSTALL_DIR)/bin/$${command}$(EXE_EXT);\
 	   IER=$$? &&\
 	   case $$IER in\
 	    0) ;;\
