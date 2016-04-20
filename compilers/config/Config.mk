@@ -14,4 +14,4 @@
 
 # $Id: Config.mk.in 5925 2013-09-14 18:30:37Z weis $
 
-COMPILERS_SRC_INSTALL_DIR="../.."
+COMPILERS_SRC_INSTALL_DIR="../scilab"
