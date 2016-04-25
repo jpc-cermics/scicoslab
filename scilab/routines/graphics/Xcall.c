@@ -88,17 +88,7 @@ struct funreplace { char *name; func action[4]; };
 #define MAX_HASH_VALUE 86
 /* maximum key range = 78, duplicates = 0 */
 
-#ifdef __GNUC__
-__inline
-#else
-#ifdef __cplusplus
-inline
-#endif
-#endif
-static unsigned int
-hash (str, len)
-     register const char *str;
-     register unsigned int len;
+static unsigned int hash (register const char *str,register unsigned int  len)
 {
   static const unsigned char asso_values[] =
     {
@@ -133,13 +123,7 @@ hash (str, len)
   return len + asso_values[(unsigned char)str[3]] + asso_values[(unsigned char)str[2]] + asso_values[(unsigned char)str[1]] + asso_values[(unsigned char)str[len - 1]];
 }
 
-#ifdef __GNUC__
-__inline
-#endif
-const struct funreplace *
-xcall_in_word_set (str, len)
-     register const char *str;
-     register unsigned int len;
+const struct funreplace *xcall_in_word_set (register const char *str,register unsigned int len)
 {
   static const struct funreplace wordlist[] =
     {
