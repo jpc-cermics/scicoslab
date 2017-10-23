@@ -11,7 +11,7 @@ function A = companion(p)
     error('Compan: Input argument must be a polynomial');
   end
   p=p(:);
-  p=p';
+  p=p.';
   A=[];
   for pp=p;
     c=coeff(pp);
@@ -22,7 +22,7 @@ function A = companion(p)
     elseif n == 2
       B=-c(2)/c(1);
     else
-      c=c(:)';
+      c=c(:).';
       B=diag(ones(1,n-2),-1);
       B(1,:) = -c(2:n)/c(1);
     end
