@@ -3627,7 +3627,7 @@ static int CVRcheck1_orig(CVodeMem cv_mem)
   return(CV_SUCCESS);
 
 } 
-#endif 
+#endif
 
 /*
  * CVRcheck2
@@ -3699,7 +3699,7 @@ static int CVRcheck2_orig(CVodeMem cv_mem)
   return(CV_SUCCESS);
 
 }
-#endif 
+#endif
 
 /*
  * CVRcheck3
@@ -3750,7 +3750,7 @@ static int CVRcheck3_orig(CVodeMem cv_mem)
   return(RTFOUND);
 
 }
-#endif 
+#endif
 
 /*
  * CVRootFind
@@ -3972,7 +3972,7 @@ static int CVRootfind_orig(CVodeMem cv_mem)
 static int CVRcheck1(CVodeMem cv_mem)
 {
   int i, retval;
-  booleantype zroot;
+  /* booleantype zroot; */
 
   for (i = 0; i < nrtfn; i++) iroots[i] = 0;
   tlo = tn;
@@ -3983,7 +3983,7 @@ static int CVRcheck1(CVodeMem cv_mem)
   nge = 1;
   if (retval != 0) return(CV_RTFUNC_FAIL);
 
-  zroot = FALSE;
+  /* zroot = FALSE; */
   for (i = 0; i < nrtfn; i++) {
     if (ABS(glo[i]) == ZERO) 
       iroots[i] =MASKED; /* arbitrary choice*/
@@ -4442,7 +4442,7 @@ void CVProcessError(CVodeMem cv_mem,
                     const char *msgfmt, ...)
 {
   va_list ap;
-  char msg[256];
+  char msg[512];
 
   /* Initialize the argument pointer variable 
      (msgfmt is the last required argument to CVProcessError) */
@@ -4453,7 +4453,8 @@ void CVProcessError(CVodeMem cv_mem,
 
 #ifndef NO_FPRINTF_OUTPUT
     fprintf(stderr, "\n[%s ERROR]  %s\n  ", module, fname);
-    fprintf(stderr, "%s", msgfmt);
+    vsprintf(msg, msgfmt, ap);
+    fprintf(stderr, "%s",msg);
     fprintf(stderr, "\n\n");
 #endif
 

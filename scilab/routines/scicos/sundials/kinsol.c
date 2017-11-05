@@ -1858,7 +1858,8 @@ void KINProcessError(KINMem kin_mem,
 
 #ifndef NO_FPRINTF_OUTPUT
     fprintf(stderr, "\n[%s ERROR]  %s\n  ", module, fname);
-    fprintf(stderr, "%s", msgfmt);
+    vsprintf(msg, msgfmt, ap);
+    fprintf(stderr, "%s", msg );
     fprintf(stderr, "\n\n");
 #endif
 

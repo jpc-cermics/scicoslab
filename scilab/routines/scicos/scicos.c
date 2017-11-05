@@ -1547,7 +1547,7 @@ void cossim(double *told)
 	   
 	case 5:   /* DOPRI5*/
 	  if (hot==0){ /* hot==0 : cold restart*/
-	    set_tstop(dopri5_mem, tstop);	    
+	    DP5_set_tstop(dopri5_mem, tstop);	    
 	  }
 	  break;	  
 	}
@@ -4868,7 +4868,7 @@ int what_is_hot()
 /* get_scicos_time : return the current
  * simulation time
  */
-double get_scicos_time(block)
+double get_scicos_time()
 {
   return scicos_time;
 }
