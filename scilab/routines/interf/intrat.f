@@ -18,6 +18,7 @@ c
 c     
       tops=top
 c
+c
       if(rhs.gt.2) then
          call error(42)
          return
