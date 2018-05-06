@@ -305,7 +305,7 @@ function [scs_m,newparameters,needcompile,edited] = scicos(scs_m,menus)
         if MSDOS then x_message=tk_messageW,
         else x_message=tk_message,
         end
-        if %f & with_ttk() then
+        if with_ttk() then
           //do_pal_tree=do_pal_ttktree
           //do_placeindiagram=do_ttkplaceindiagram
           tk_mdialog=ttk_mdialog
@@ -452,7 +452,7 @@ function [scs_m,newparameters,needcompile,edited] = scicos(scs_m,menus)
       TCL_EvalFile(SCI+"/macros/scicos/MIHM.tcl")
 
       //## add ttk_scicos_widget rev 0.1beta
-      if %f & with_ttk() then
+      if with_ttk() then
         //do_pal_tree=do_pal_ttktree
         //do_placeindiagram=do_ttkplaceindiagram
         tk_getvalue=ttk_getvalue;
