@@ -31,7 +31,8 @@ Directories=["util",
 	     "m2sci",
 	     "gui",
 	     "maxplus",
-	     "scitexgendoc"];
+	     "scitexgendoc",
+	     "scicosapi"];
  
 Dim=size(Directories);
 timer();

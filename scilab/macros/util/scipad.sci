@@ -264,7 +264,6 @@ function scipad(varargin)
             TCL_EvalStr("set tmpdir """+pathconvert(TMPDIR,%f,%t)+"""","scipad")
             TCL_EvalStr("set env(SCIINSTALLPATH) """+pathconvert(SCI,%f,%t)+"""","scipad")
         end
-
         if Scilab5 then
             // Scipad in Scilab 5, installed through atoms
             scipadrootpath_sci5 = pathconvert(scipadrootpath_sci5,%f,%t); // expand SCI
@@ -282,9 +281,14 @@ function scipad(varargin)
           else
               TCL_EvalStr("set env(SCIPADINSTALLPATH) """+pathconvert(SCI+"/tcl/scipadsources",%f,%t)+"""","scipad")
           end
-          TCL_EvalStr("source """+SCI+"/tcl/scipadsources/scipad.tcl""","scipad")
+          TCL_eval_str = "source """+SCI+"/tcl/scipadsources/scipad.tcl"""; 
+          TCL_eval_str1 = "scipad";
+          if execstr('TCL_EvalStr(TCL_eval_str, TCL_eval_str1)','errcatch') <> 0 then 
+             printf("first start failed for scipad, restart again\n");
+          end
+          //TCL_EvalStr("source """+SCI+"/tcl/scipadsources/scipad.tcl""","scipad")
         end
-
+         
         // open the files specified on the command line that launched Scipad
         nfiles=argn(2)
         if nfiles>0 then
