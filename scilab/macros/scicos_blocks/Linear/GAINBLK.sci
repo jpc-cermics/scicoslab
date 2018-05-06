@@ -134,6 +134,7 @@ function [x,y,typ]=GAINBLK(job,arg1,arg2)
     x=arg1;
     graphics=arg1.graphics;exprs=graphics.exprs
     model=arg1.model;
+    if size(exprs,'*')==3 then exprs=exprs(1:2,1);end // compatibility
     if size(exprs,'*')==1 then exprs=[exprs;sci2exp(0)];end // compatibility
     while %t do
       [ok,gain,over,exprs]=getvalue('Set gain block parameters',..
