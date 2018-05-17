@@ -1,20 +1,14 @@
-\documentstyle[11pt]{article}
+\documentclass[11pt]{article}
 % Copyright ENPC
-             \textheight=660pt 
-             \textwidth=15cm
-             \topmargin=-27pt 
-             \oddsidemargin=0.7cm
-             \evensidemargin=0.7cm
-             \marginparwidth=60pt
-             \title{Simulation of an n-link pendulum} 
-             \author{J.Ph. Chancelier\thanks{Cergrene. Ecole Nationale des Ponts et Chauss\'ees, La Courtine  93167 Noisy le Grand C\'{e}dex }}
+\title{Simulation of an n-link pendulum} 
+\author{J.Ph. Chancelier\thanks{Cermics. \'Ecole Nationale des Ponts et Chauss\'ees}}
  
 \begin{document}\maketitle
 
 \def\tenrm{\size{10}{11pt}\shape{n}\family{cmr}\selectfont} 
 \def\elvrm{\size{11}{12pt}\shape{n}\family{cmr}\selectfont} 
 \def\sixrm{\size{6}{7pt}\shape{n}\family{cmr}\selectfont} 
-\def\sevrm{\size{7}{8pt}\shape{n}\family{cmr}\selectfont} 
+\def\sevrm{}%{\size{7}{8pt}\shape{n}\family{cmr}\selectfont} 
 \def\dotx{\dot{x}}
 \def\doty{\dot{y}}
 \def\dotq{\dot{q}}
@@ -57,7 +51,7 @@ And is subject to the following set of constraints~:
 	 x_i -x_{i-1} &=& l_i \cos(\theta_i) \\
 	 y_i -y_{i-1} &=& l_i \sin(\theta_i) \\
 	\end{array} \right.
-\label{const}
+\label{const1}
 \end{equation}
 
 A time derivative of equation~(\ref{const}) leads to~:

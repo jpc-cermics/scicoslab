@@ -131,7 +131,7 @@ sortieinit(`systeme.tex`);
 with(`linalg`):
 
 euler_equations:=proc(L,q,qd,qdd)
- 	local k,m:
+ 	local k,m,i,v:
 	m:=nops(q);
 	v:=matrix(m,1,0);
 	for i to m  do  
@@ -224,12 +224,12 @@ RRE:=proc(E,ME,CE,q,qd,qdd)
 # FORTRAN GENERATION 
 #-----------------------------------------------------
 
-Gener:=proc(filename,fortranlist)
+Gener:=proc(filename,flist)
 	global optimized;
 	init_genfor();
 	optimized:=true:
 	writeto(filename):
-	genfor(fortranlist):
+	genfor(flist):
 	writeto(terminal):
 	end:
 
