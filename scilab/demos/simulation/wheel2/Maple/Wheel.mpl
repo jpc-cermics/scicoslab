@@ -1,14 +1,7 @@
-# Copyright ENPC
+# Copyright ENPC 2009
 
-if SearchText(`Release 3`,interface(version))<>0 then
-	matadd:=add;
-elif SearchText(`Release 4`,interface(version))<>0 then
-	1;
-else
-  ERROR(`Unknown Release`)
-fi;
+read(`Euler.mpl`);
 
-read(`Euler.map`);
 #----------------------------------------------------------------------------
 # AND NOW THE WHEEL
 #-----------------------------------------------------------------------------
@@ -238,7 +231,7 @@ SSF:=subs(fvar,eval(SS)):
 flist:=[subroutinem,`wheel`,[`neq`,`t`,`z`,`zdot`],
            [
             [ declaref,`implicit double precision`,[`(t)`] ],
-            [ parameterf,[`kn=`.kn]],
+            [ parameterf,[`kn=` || kn]],
             [ declaref,doubleprecision,[`t,z(8),zdot(8),r,j(3),m`]],
             [ declaref,doubleprecision,[`me3s(kn,kn)`]],
             [ declaref,doubleprecision,[`const(kn,1),w(3*kn),rcond`]],

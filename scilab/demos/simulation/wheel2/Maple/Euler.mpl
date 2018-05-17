@@ -1,15 +1,11 @@
-# Copyright ENPC
-# Jean-Philippe Chancelier 
-with(share):
+# Copyright ENPC (2018) Jean-Philippe Chancelier 
+# with(share):
+# Works with Maple7
 
-release:=interface(version):
-if SearchText(`Release 4`,release)<> 0 or
-   SearchText(`Release 5`,release)<> 0 then
-	with(`tex`):
-	with(`macrofor`):
-else
-# use the file provided in Scilab  
-   read(`macrofort.mpl`);
+read(`macrofort.mpl`);
+use_mtex := true;
+
+if use_mtex then 
    read(`tex.mpl`);
 fi:
 
@@ -42,29 +38,73 @@ sortieinit:=proc(filename)
 	writeto(terminal);
 end:
 
-sorties:=proc(filename,comment,exp)
+if use_mtex then 
+
+ # use mtex for tex output 
+ # -----------------------
+ sorties:=proc(filename,comment,exp)
 	appendto(filename);
-	lprint(comment);
-	lprint(` `);
+	printf("\\paragraph{%s} \n",comment);
 	mtex(exp,latex);
-	lprint(` `);
 	writeto(terminal);
 end:
 
 sortiesI:=proc(filename,comment)
 	appendto(filename);
-	lprint(comment);
+	printf("%s\n",comment);
 	writeto(terminal);
 end:
 
-sortiesM:=proc(filename,comment,expr)
+sortiesM1:=proc(filename,expr)
 	appendto(filename);
-	lprint(comment);
-	lprint(` `);
-	map(x -> mtex(x,latex),expr);
-	lprint(` `);
+	printf("\n");
+	mtex(expr,latex);
+ end:
+ 
+ sortiesM:=proc(filename,comment,expr)
+	appendto(filename);
+	printf("\\paragraph{%s} \n\n",comment);
+	map(x -> sortiesM1(filename,x),expr);
 	writeto(terminal);
+ end:
+
+else 
+ # use latex command for tex output 
+ # -----------------------
+
+ sorties:=proc(filename,comment,exp)
+	appendto(filename);
+	printf("\\paragraph{%s} \n \\[\n",comment);
+	latex(exp,filename,'append');
+	appendto(filename);
+	printf(" \\]\n");
+	writeto(terminal);
+ end:
+
+ sortiesI:=proc(filename,comment)
+	appendto(filename);
+	printf("%s\n",comment);
+	writeto(terminal);
+ end:
+
+ sortiesM1:=proc(filename,expr)
+	appendto(filename);
+	printf("\n \\[\n",comment);
+	latex(expr,filename,'append');
+	appendto(filename);
+	printf(" \\]\n");
+	writeto(terminal);
+ end:
+
+ sortiesM:=proc(filename,comment,expr)
+	appendto(filename);
+	printf("\\paragraph{%s} \n",comment);
+	map(x -> sortiesM1(filename,x),expr);
+	writeto(terminal);
+ end:
 end:
+
+
 
 texwid:=120;
 sortieinit(`systeme.tex`);
@@ -74,10 +114,11 @@ sortieinit(`systeme.tex`);
 # L : the Lagrangian,
 # q,qd,qdd are the state vector and its derivatives
 #---------------------------------------------------------------
+
 with(`linalg`):
 
 euler_equations:=proc(L,q,qd,qdd)
- 	local k,m:
+ 	local k,m,i,v:
 	m:=nops(q);
 	v:=matrix(m,1,0);
 	for i to m  do  
@@ -93,12 +134,11 @@ euler_equations:=proc(L,q,qd,qdd)
 # used to compute Euler equations 
 #---------------------------------------------------------------
 
-	ttvar:=proc(xx)
-    		if type(xx,`indexed`) 
-		then cat(op(0,xx),`d`)[op(xx)]
-		else cat(xx,`d`) fi
-	end:
-
+ttvar:=proc(xx)
+	if type(xx,`indexed`) 
+	then cat(op(0,xx),`d`)[op(xx)]
+	else cat(xx,`d`) fi
+end:
 
 time_diff:=proc(phi,q,qd,qdd)
 	local phi_copy,k,diff_phi:
@@ -155,11 +195,12 @@ MME:=proc(E,q,qd,qdd)
 #-----------------------------------------------------
 # extract the CE(q) matrix  El= ME(q)  qdd + CE(q) qd^2 + RE(q)
 #-----------------------------------------------------
-	ttvarp:=proc(xx)
-    		if type(xx,`indexed`) 
-		then cat(op(0,xx),`2`)[op(xx)]
-		else cat(xx,`2`) fi
-	end:
+
+ttvarp:=proc(xx)
+	if type(xx,`indexed`) 
+	then cat(op(0,xx),`2`)[op(xx)]
+	else cat(xx,`2`) fi
+end:
 
 CCE:=proc(E,q,qd,qdd)
  	local E_copy,q2d:
