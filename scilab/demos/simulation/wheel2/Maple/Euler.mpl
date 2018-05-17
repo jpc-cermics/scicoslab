@@ -228,7 +228,7 @@ RRE:=proc(E,ME,CE,q,qd,qdd)
 # FORTRAN GENERATION 
 #-----------------------------------------------------
 
-Gener:=proc(filename,fortranlist)
+Gener:=proc(filename,flist)
 	global optimized ;
 	init_genfor();
 	optimized:=true:
