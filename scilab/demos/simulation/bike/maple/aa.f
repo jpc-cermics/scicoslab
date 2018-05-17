@@ -8,10 +8,70 @@ c
         implicit doubleprecision (a-h,o-z)
         doubleprecision q(23),qd(23),u(2),param(23),b0,b1,a0
         dimension fmat(43,1)
+         fmat(28,1) = -b0*(x32-x42-(sin(p51)*cos(p33)+cos(p51)*cos(p52)*
+     +sin(p33))*l3)
+         fmat(3,1) = -param(3)*param(23)
+         fmat(37,1) = -b0*(sin(p11)*sin(p12)*conjugate((cos(p51)*cos(p33
+     +)-sin(p51)*cos(p52)*sin(p33))*l3)-cos(p11)*sin(p12)*conjugate((sin
+     +(p51)*cos(p33)+cos(p51)*cos(p52)*sin(p33))*l3)+cos(p12)*conjugate(
+     +sin(p52)*sin(p33)*l3))
+         fmat(20,1) = 0
+         fmat(14,1) = -(2*qd(14)*(param(4)-param(5))*cos(q(15))*sin(q(15
+     +))-param(5)*sin(q(15))*qd(23))*qd(15)+u(1)*sin(p12)*cos(p11-p51)/(
+     +sin(p52)*sin(p12)*cos(p11-p51)+cos(p52)*cos(p12))
+         fmat(10,1) = 0
+         fmat(27,1) = -b0*(x31-x41-(cos(p51)*cos(p33)-sin(p51)*cos(p52)*
+     +sin(p33))*l3)
+         fmat(23,1) = sin(q(15))*qd(14)*param(5)*qd(15)
+         fmat(26,1) = -b0*(x13-x23+sin(p12)*sin(p23)*l2)
+         fmat(17,1) = 0
+         fmat(25,1) = -b0*(x12-x22+(sin(p11)*cos(p23)+cos(p11)*cos(p12)*
+     +sin(p23))*l2)
+         fmat(43,1) = -a0*(rw*(dp53+cos(p52)*dp51)*sin(p51)+cos(p51)*sin
+     +(p52)*dp52*rw+dx52)
+         fmat(13,1) = -param(13)*param(23)
+         fmat(5,1) = -(-qd(4)*(param(1)-param(2))*cos(q(5))*sin(q(5))+pa
+     +ram(2)*sin(q(5))*qd(6)/2)*qd(4)-sin(q(5))*qd(4)*param(2)*qd(6)/2-u
+     +(1)*cos(p12)*sin(p11-p51)/(sin(p52)*sin(p12)*cos(p11-p51)+cos(p52)
+     +*cos(p12))
+         fmat(32,1) = -b0*(x53-x43+sin(p52)*cos(p33)*l6)
+         fmat(38,1) = -b0*(x13-sin(p12)*rw)
+         fmat(34,1) = -b0*(x11-x41-l4/l2*(x11-x21)-l5/l3*(x31-x41))
+         fmat(39,1) = -b0*(x53-sin(p52)*rw)
+         fmat(19,1) = -param(16)*param(23)
+         fmat(42,1) = -a0*(rw*(dp53+cos(p52)*dp51)*cos(p51)-sin(p51)*sin
+     +(p52)*dp52*rw+dx51)
+         fmat(7,1) = 0
+         fmat(24,1) = -b0*(x11-x21+(cos(p11)*cos(p23)-sin(p11)*cos(p12)*
+     +sin(p23))*l2)
+         fmat(16,1) = u(1)*cos(p33)*sin(p12)*sin(p11-p51)/(sin(p52)*sin(
+     +p12)*cos(p11-p51)+cos(p52)*cos(p12))/sin(p33)
+         fmat(12,1) = 0
+         fmat(9,1) = -param(10)*param(23)
+         fmat(6,1) = sin(q(5))*qd(4)*param(2)*qd(5)+u(2)
+         fmat(29,1) = -b0*(x33-x43-sin(p52)*sin(p33)*l3)
          fmat(2,1) = 0
-         fmat(35,1) = -b1*(1-param(20)/param(18))*qd(2)-b1*param(20)/par
-     +am(18)*qd(8)+b1*param(21)/param(19)*qd(12)-b1*(-1+param(21)/param(
-     +19))*qd(18)-b0*(q(2)-q(18)-param(20)/param(18)*(q(2)-q(8))-param(2
-     +1)/param(19)*(q(12)-q(18)))
-                              unable to translate
-
+         fmat(35,1) = -b0*(x12-x42-l4/l2*(x12-x22)-l5/l3*(x32-x42))
+         fmat(11,1) = 0
+         fmat(1,1) = 0
+         fmat(21,1) = 0
+         fmat(30,1) = -b0*(x51-x41+(-cos(p51)*sin(p33)-sin(p51)*cos(p52)
+     +*cos(p33))*l6)
+         fmat(8,1) = 0
+         fmat(41,1) = -a0*(rw*(dp13+cos(p12)*dp11)*sin(p11)+cos(p11)*sin
+     +(p12)*dp12*rw+dx12)
+         fmat(40,1) = -a0*(rw*(dp13+cos(p12)*dp11)*cos(p11)-sin(p11)*sin
+     +(p12)*dp12*rw+dx11)
+         fmat(15,1) = -(-qd(14)*(param(4)-param(5))*cos(q(15))*sin(q(15)
+     +)+param(5)*sin(q(15))*qd(23)/2)*qd(14)-sin(q(15))*qd(14)*param(5)*
+     +qd(23)/2
+         fmat(33,1) = -b0*((x11-x41)**2+(x12-x42)**2+(x13-x43)**2-l1**2)
+         fmat(4,1) = -(2*qd(4)*(param(1)-param(2))*cos(q(5))*sin(q(5))-p
+     +aram(2)*sin(q(5))*qd(6))*qd(5)-u(1)*sin(p12)*cos(p11-p51)/(sin(p52
+     +)*sin(p12)*cos(p11-p51)+cos(p52)*cos(p12))
+         fmat(22,1) = -param(6)*param(23)
+         fmat(18,1) = 0
+         fmat(36,1) = -b0*(x13-x43-l4/l2*(x13-x23)-l5/l3*(x33-x43))
+         fmat(31,1) = -b0*(x52-x42+(-sin(p51)*sin(p33)+cos(p51)*cos(p52)
+     +*cos(p33))*l6)
+      end

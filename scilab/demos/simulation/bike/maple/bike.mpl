@@ -8,7 +8,7 @@ read(`maple2scilab.mpl`);
 with(`linalg`);
 
 trig_simp:=proc(expr)
-    simp(expr,trig):
+    simplify(expr,trig):
 end:
 
 eulerp:=proc(kin,pot)
@@ -22,24 +22,6 @@ local s1,s2:
     print(`Done`);
 end:
 
-mkmodel:=proc(M,F,Uq,Ke,f,g,q,qd)
-global EE,A,fg_x,fg:
-local fq,fqqdq,ffqq,G,xd,xxd,lam:
-    fq:=jacobian(convert(f,vector),q):
-    fqqdq:=jacobian(evalm(fq&*qd),q):
-    ffqq:=evalm(fqqdq+ b1*fq):
-    G:=jacobian(convert(g,vector),qd):
-    fg:=vectstack(f,evalm(fq&*qd),g):
-    fg_x:=jacobian(fg,vectstack(q,qd)):
-    EE:=stack(augment(M,transpose(fq),transpose(G)),
-              extend(fq,0,rowdim(fq)+rowdim(G),0),
-              extend(G ,0,rowdim(fq)+rowdim(G),0)):
-    A:=convert(vectstack(
-        evalm(-F&*qd+Uq+Ke),
-        evalm(-ffqq&*qd-b0*f),
-        evalm(-jacobian(convert(g,vector),q)&*qd-a0*g)),
-               matrix):
-end:
 
 vectstackold:=proc() local i:
 #stacks an arbitrary number of vectors to one large vector
@@ -116,6 +98,7 @@ local i,np:
     p_g:=map(suss,map(suss,g,{eq}),{p_eq}):
     p_Ke:=map(suss,map(suss,Ke,{eq}),{p_eq}):
 end:
+
 ##############Model Definition for the bicycle###########################
 #-number of bodies
 nb:= 5:
@@ -157,8 +140,10 @@ J[5]:=diag(Ifwn,Ifwn,Ifwr):
 J[2]:=diag(Ifrr,Ifrn,Ifrn):
 J[3]:=diag(Ifor,Ifon,Ifon):
 J[4]:=diag(Ifpr,Ifpn,Ifpn):
+
 #Masses
 m:=vector([mrw,mfr,mfo,mfp,mfw]):
+
 #Direct cosine matrices
 ############################
 Az:=proc(phi) matrix(3,3,[[cos(phi),sin(phi),0],
@@ -174,15 +159,15 @@ Ay:=proc(phi) matrix(3,3, [[cos(phi),0,-sin(phi)],
 ###################
 omega_i:=proc(i) local s1,s2:
 #Angular velocity of body i with respect to body fixed basis
-    s1:=evalm(Az(p.i.1)&*vector([0,0,dp.i.1])):
-    s2:=evalm(Ax(p.i.2)&*(vector([dp.i.2,0,0])+s1)):
-    evalm(Az(p.i.3)&*(vector([0,0,dp.i.3])+s2)):
+    s1:=evalm(Az(p || i || 1)&*vector([0,0,dp || i || 1])):
+    s2:=evalm(Ax(p || i || 2)&*(vector([dp || i || 2,0,0])+s1)):
+    evalm(Az(p || i || 3)&*(vector([0,0,dp || i || 3])+s2)):
 end:
 omega_0:=proc(i) local s1,s2:
 #Angular velocity of body i with respect to inertial frame
-    s1:=evalm(transpose(Az(p.i.3))&*vector([0,0,dp.i.3])):
-    s2:=evalm(transpose(Ax(p.i.2))&*(vector([dp.i.2,0,0])+s1)):
-    evalm(transpose(Az(p.i.1))&*(vector([0,0,dp.i.1])+s2)):
+    s1:=evalm(transpose(Az(p || i || 3))&*vector([0,0,dp || i || 3])):
+    s2:=evalm(transpose(Ax(p || i || 2))&*(vector([dp || i || 2,0,0])+s1)):
+    evalm(transpose(Az(p || i || 1))&*(vector([0,0,dp || i || 1])+s2)):
 end:
 wi:=array([seq(omega_i(i),i=1..nb)]):
 #Vectors to body fixed frames (r[i]) and its linear velocities(v[i])
@@ -238,9 +223,8 @@ f1:=evalm(r[1]-r[2]-
 f2:=evalm(r[3]-r[4]-
           transpose(Az(p51))&*transpose(Ax(p52))&*transpose(Az(p33))&*b_4):
 f3:=evalm(r[5]-r[4]-
-          transpose(Az(p51))&*transpose(Ax(p52))&*transpose(Az(p33))&*c__4):
+          transpose(Az(p51))&*transpose(Ax(p52))&*transpose(Az(p33))&*c_4):
 
-print(`fxx`):
 f4:=vector([sum('(evalm(r[1]-r[4])[i])^2','i'=1..3)-l1^2]):
 f5:=evalm((r[1]-r[4])-
           (l4/l2*(r[1]-r[2])+l5/l3*(r[3]-r[4]))):
@@ -261,7 +245,28 @@ p_make2(Ka,Ua,Ke,f,g,qq):
 print(`p_make2 done`):
 eulerp(p_Ka,p_Ua):
 print(`Euler done`):
-mkmodel(M,F,Uq,p_Ke,p_f,p_g,q,qd):
+
+#mkmodel:=proc(M,F,Uq,Ke,f,g,q,qd)
+#global EE,A,fg_x,fg:
+#local fq,fqqdq,ffqq,G,xd,xxd,lam:
+fq:=jacobian(convert(f,vector),q):
+fqqdq:=jacobian(evalm(fq&*qd),q):
+ffqq:=evalm(fqqdq+ b1*fq):
+G:=jacobian(convert(g,vector),qd):
+fg:=vectstack(f,evalm(fq&*qd),g):
+fg_x:=jacobian(fg,vectstack(q,qd)):
+EE:=stackmatrix(augment(M,transpose(fq),transpose(G)),
+                extend(fq,0,rowdim(fq)+rowdim(G),0),
+                extend(G ,0,rowdim(fq)+rowdim(G),0)):
+A:=convert(vectstack(
+    evalm(-F&*qd+Uq+Ke),
+    evalm(-ffqq&*qd-b0*f),
+    evalm(-jacobian(convert(g,vector),q)&*qd-a0*g)),
+           matrix):
+#end:
+
+#mkmodel(M,F,Uq,p_Ke,p_f,p_g,q,qd):
+
 print(`model finished`):
 ############### writes associated fortran subroutines and SCILAB functions ###
 #the fortran subroutines and scilab functions a written in rpath
