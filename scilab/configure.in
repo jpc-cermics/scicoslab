@@ -113,6 +113,10 @@ if test xx"$enable_optimize" = xx; then
    enable_optimize=yes
 fi
 
+# optimize gives wrong results on recent gcc
+
+enable_optimize=no
+ 
 #################################
 # default value is to use gtk2
 #################################
