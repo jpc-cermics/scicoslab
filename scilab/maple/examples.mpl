@@ -1,4 +1,7 @@
-# load macrofort to be able o generate Fortran code
+# interface between maple and scicoslab
+# shocld work with Maple7 (May 2018)
+
+# load macrofort to be able to generate Fortran code
 read "macrofort.mpl":
 # load macroC to be able to generate C code
 read "macroC.mpl":
@@ -6,22 +9,10 @@ read "macroC.mpl":
 read "maple2scilab.mpl":
 
 # If necessary, change the path of Scilab below
-machine_include:="/usr/local/lib/scilab/routines/machine.h":
+machine_include:="../routines/machine.h":
 
 # we want optimized code
 optimized:=true:
-
-# If necessary, change the way to call Fortran compiler below
-compF:=proc(file) local FF;
-FF:='f77';
-system(``||FF||` -c `||file||`.f`);
-end:
-
-# If necessary, change the way to call C compiler below
-compC:=proc(file) local CC;
-CC:='cc';
-system(``||CC||` -c `||file||`.c`);
-end:
 
 ################################################
 # example 1: algebraic expression
@@ -30,11 +21,7 @@ end:
 m:=exp(1+x)/sin(x);
 
 maple2scilab(foof1,m,x,'f');
-compF(foof1);
-
 maple2scilab(fooc1,m,x,'c');
-compC(fooc1);
-
 maple2scilab(foos1,m,x,'s');
 
 ################################################
@@ -44,11 +31,7 @@ maple2scilab(foos1,m,x,'s');
 m:=linalg[randmatrix](5,10);
 
 maple2scilab(foof2,m,[],'f');
-compF(foof2);
-
 maple2scilab(fooc2,m,[],'c');
-compC(fooc2);
-
 maple2scilab(foos2,m,[],'s');
 
 ################################################
@@ -58,11 +41,7 @@ maple2scilab(foos2,m,[],'s');
 v:=vector([sqrt(x),sin(1-x^2)]);
 
 maple2scilab(foof3,v,[x],'f');
-compF(foof3);
-
 maple2scilab(fooc3,v,[x],'c');
-compC(fooc3);
-
 maple2scilab(foos3,v,[x],'s');
 
 ################################################
@@ -72,11 +51,7 @@ maple2scilab(foos3,v,[x],'s');
 m:=matrix([[x,y]]);
 
 maple2scilab(foof4,m,[x,y],'f');
-compF(foof4);
-
 maple2scilab(fooc4,m,[x,y],'c');
-compC(fooc4);
-
 maple2scilab(foos4,m,[x,y],'s');
 
 ################################################
@@ -87,11 +62,7 @@ x:=vector(3);
 m:=matrix([[k*x[1],x[2]-x[1]],[(1-k)*sin(x[3]),x[3]]]);
 
 maple2scilab(foof5,m,[k,x],'f');
-compF(foof5);
-
 maple2scilab(fooc5,m,[k,x],'c');
-compC(fooc5);
-
 maple2scilab(foos5,m,[k,x],'s');
 
 ################################################
@@ -102,11 +73,7 @@ x:=matrix(2,3);
 m:=matrix([[x[1,1]+x[2,2],k*(x[1,2]+x[2,1])],[10*k,1],[x[2,3],x[1,3]]]);
 
 maple2scilab(foof6,m,[k,x],'f');
-compF(foof6);
-
 maple2scilab(fooc6,m,[k,x],'c');
-compC(fooc6);
-
 maple2scilab(foos6,m,[k,x],'s');
 
 ################################################
@@ -120,11 +87,7 @@ m[2,4]:=k*x[2,3];
 m[15,6]:=k*(x[1,2]-x[2,1]);
 
 maple2scilab(foof7,m,[k,x],'f');
-compF(foof7);
-
 maple2scilab(fooc7,m,[k,x],'c');
-compC(fooc7);
-
 maple2scilab(foos7,m,[k,x],'s');
 
 ################################################
@@ -136,11 +99,7 @@ fooc8:=linalg[randmatrix](5,10):
 foos8:=linalg[randmatrix](5,10):
 
 maple2scilab('foof8',foof8,[],'f');
-compF(foof8);
-
 maple2scilab('fooc8',fooc8,[],'c');
-compC(fooc8);
-
 maple2scilab('foos8',foos8,[],'s');
 
 ################################################
