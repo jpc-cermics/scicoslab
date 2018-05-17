@@ -24,6 +24,9 @@ function [x,y,typ]=LOGIC(job,arg1,arg2)
       u1=floor(nin)
       if (herit<>0) then herit=1;end;
       if (u1<>nin) then message ("The number of rows of the truth table must be a power of two");ok=%f;end
+      // non null entries are considered to be 1
+      mat(mat > 0)=uint8(1);
+      mat(mat == 0) = uint8(0);
       if (find(mat(:)<>0&mat(:)<>1)<>[]) then message ("number in truth table must be 0 or 1");ok=%f;end
       if ok then
         in=[ones(nin,1) ones(nin,1)]
