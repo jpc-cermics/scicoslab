@@ -1,24 +1,26 @@
 // example 1
 x=1
 
-link('foof1.o','foof1');
+ilib_for_link('foof1','foof1.o',[],"f");
+exec('loader.sce');
 exec('foof1.sci');
 out=foof1(x)
 
-link('fooc1.o','fooc1','c');
+ilib_for_link('fooc1','fooc1.o',[],"c");
+exec('loader.sce');
 exec('fooc1.sci');
 out=fooc1(x)
 
 exec('foos1.sci');
-out=foos1(x)
+out=foos1(x) 
 
 // example 2
 
-link('foof2.o','foof2');
+ilib_for_link('foof2','foof2.o',[],"f");exec('loader.sce');
 exec('foof2.sci');
 out=foof2()
 
-link('fooc2.o','fooc2','c');
+ilib_for_link('fooc2','fooc2.o',[],"c");exec('loader.sce');
 exec('fooc2.sci');
 out=fooc2()
 
@@ -28,11 +30,11 @@ out=foos2()
 // example 3
 x=2
 
-link('fooc3.o','fooc3','c');
+ilib_for_link('fooc3','fooc3.o',[],"c");exec('loader.sce');
 exec('fooc3.sci');
 out=fooc3(x)
 
-link('foof3.o','foof3');
+ilib_for_link('foof3','foof3.o',[],"f");exec('loader.sce');
 exec('foof3.sci');
 out=foof3(x)
 
@@ -43,11 +45,11 @@ out=foos3(x)
 x=1
 y=2
 
-link('foof4.o','foof4');
+ilib_for_link('foof4','foof4.o',[],"f");exec('loader.sce');
 exec('foof4.sci');
 out=foof4(x,y)
 
-link('fooc4.o','fooc4','c');
+ilib_for_link('fooc4','fooc4.o',[],"c");exec('loader.sce');
 exec('fooc4.sci');
 out=fooc4(x,y)
 
@@ -58,11 +60,11 @@ out=foos4(x,y)
 k=2
 x=[1,2,3]
 
-link('foof5.o','foof5');
+ilib_for_link('foof5','foof5.o',[],"f");exec('loader.sce');
 exec('foof5.sci');
 out=foof5(k,x)
 
-link('fooc5.o','fooc5','c');
+ilib_for_link('fooc5','fooc5.o',[],"c");exec('loader.sce');
 exec('fooc5.sci');
 out=fooc5(k,x)
 
@@ -73,11 +75,11 @@ out=foos5(k,x)
 k=2
 x=[1,2,3;4,5,6]
 
-link('foof6.o','foof6');
+ilib_for_link('foof6','foof6.o',[],"f");exec('loader.sce');
 exec('foof6.sci');
 out=foof6(k,x)
 
-link('fooc6.o','fooc6','c');
+ilib_for_link('fooc6','fooc6.o',[],"c");exec('loader.sce');
 exec('fooc6.sci');
 out=fooc6(k,x)
 
@@ -88,11 +90,11 @@ out=foos6(k,x)
 k=2
 x=[1,2,3;4,5,6]
 
-link('foof7.o','foof7');
+ilib_for_link('foof7','foof7.o',[],"f");exec('loader.sce');
 exec('foof7.sci');
 out=foof7(k,x)
 
-link('fooc7.o','fooc7','c');
+ilib_for_link('fooc7','fooc7.o',[],"c");exec('loader.sce');
 exec('fooc7.sci');
 out=fooc7(k,x)
 
@@ -101,11 +103,11 @@ out=foos7(k,x)
 
 // example 8
 
-link('foof8.o','foof8');
+ilib_for_link('foof8','foof8.o',[],"f");exec('loader.sce');
 exec('foof8.sci');
 out=foof8()
 
-link('fooc8.o','fooc8','c');
+ilib_for_link('fooc8','fooc8.o',[],"c");exec('loader.sce');
 exec('fooc8.sci');
 out=fooc8()
 

@@ -12,7 +12,7 @@ tests:
 	$(SCIDIR)/util/scidem $(SCIDIR) examples.tst examples.dia
 
 clean::
-	$(RM) foo* examples.out examples.dia
+	$(RM) foo*.o foo*.lo libfoo* examples.out examples.dia loader.sce Makelib
 
 distclean::
 	$(RM) foo* examples.out examples.dia
