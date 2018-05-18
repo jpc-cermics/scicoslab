@@ -5,15 +5,15 @@
 #                       Copyright (C) 1990-2004 INRIA
 #
 #                                Claude Gomez
-#			email: Claude.Gomez@inria.fr	
+#			email: Claude.Gomez@inria.fr
 #
 #				 SCILAB project
 #
-#                                    INRIA				    
-# 			      Domaine de Voluceau			    
-# 			     Rocquencourt - BP 105			    
-# 			     78153 Le Chesnay Cedex			    
-# 				     FRANCE	
+#                                    INRIA
+# 			      Domaine de Voluceau
+# 			     Rocquencourt - BP 105
+# 			     78153 Le Chesnay Cedex
+# 				     FRANCE
 #
 #****************************************************************************
 
@@ -27,9 +27,9 @@
 
 #****************************************************************************
 #  internal functions directly related to Macrofort : (`macrofort/<name>`)
-# callf closef commentf commonf continuef declaref dof dom elsef endf endiff 
-# equalf formatf functionf functionm gotof ifgotof ifthenelsem ifthenf 
-# ifthenm matrixm openf openm parameterf programf programm readf readm 
+# callf closef commentf commonf continuef declaref dof dom elsef endf endiff
+# equalf formatf functionf functionm gotof ifgotof ifthenelsem ifthenf
+# ifthenm matrixm openf openm parameterf programf programm readf readm
 # returnf subroutinef subroutinem untilm whilem writef writem
 #
 #  other internal functions:
@@ -52,13 +52,13 @@ fi:
 # the second argument of PUSHE (the list) must be quoted
 pushe := proc(e,l) l:=[op(eval(l)),e] end:
 
-`macrofort/space` := proc(n) 
-  if n = 0 then `` else map(cat,` `$n) fi 
+`macrofort/space` := proc(n)
+  if n = 0 then `` else map(cat,` `$n) fi
 end:
 
 `macrofort/get_label` := proc(label)
 global `macrofort/label`,`macrofort/nlabel`;
-  if type(label,'integer') then 
+  if type(label,'integer') then
     cat(`macrofort/space`(4-length(label)),label)
   elif evaln(`macrofort/label`[label])  <> `macrofort/label`[label] then
     `macrofort/label`[label]
@@ -70,7 +70,7 @@ end:
 
 `macrofort/get_flabel` := proc(flabel)
 global `macrofort/nflabel`,`macrofort/flabel`;
-  if type(flabel,'integer') then 
+  if type(flabel,'integer') then
     cat(`macrofort/space`(4-length(flabel)),flabel)
   elif evaln(`macrofort/flabel`[flabel])  <> `macrofort/flabel`[flabel] then
     `macrofort/flabel`[flabel]
@@ -80,17 +80,17 @@ global `macrofort/nflabel`,`macrofort/flabel`;
   fi
 end:
 
-`macrofort/list` := proc(l) 
+`macrofort/list` := proc(l)
   if l = [] then RETURN(l) fi;
-  if type(l[1],'list') then l else [l] fi 
+  if type(l[1],'list') then l else [l] fi
 end:
 
 `macrofort/listcomp` := proc(list)
   local i, listc;
   if list = [] then RETURN(``) fi;
-  if type(list[1], `=`) then 
+  if type(list[1], `=`) then
     listc:=cat(m_fortrans(op(1,list[1])),`=`,m_fortrans(op(2,list[1])))
-  else listc := m_fortrans(list[1]) fi; 
+  else listc := m_fortrans(list[1]) fi;
   for i in list[2..nops(list)] do
     if type(i,`=`) then
       listc:=cat(listc,`,`,m_fortrans(op(1,i)),`=`,m_fortrans(op(2,i)))
@@ -146,7 +146,7 @@ end:
   fi
 end:
 
-`macrofort/lprint` := proc(str) 
+`macrofort/lprint` := proc(str)
   local l;
   l := length(str);
   if l <= 72 then printf(`%s\n`,str);
@@ -160,10 +160,10 @@ end:
 #          by a list
 #****************************************************************************
 
-genfor := proc(l) 
+genfor := proc(l)
   local old_Digits, old_quiet, old_labelling, mres;
   old_Digits := Digits;
-  if assigned(precision) and 
+  if assigned(precision) and
      not member(precision,['single','double'])
   then ERROR(`bad setting for precision`,precision) fi;
   if precision = 'double' then Digits := 16 else Digits := 7 fi;
@@ -172,11 +172,11 @@ genfor := proc(l)
   interface(quiet=true);
   interface(labelling=false);
   mres := traperror(`macrofort/genform`(l));
-  if mres<>lasterror then 
+  if mres<>lasterror then
     if whattype(mres)='exprseq' then mres := [mres] fi;
     if traperror(`macrofort/genfor`(mres,0))=lasterror then
-      print(lasterror) 
-    fi; 
+      print(lasterror)
+    fi;
   else print(lasterror) fi;
   interface(quiet=old_quiet);
   interface(labelling=old_labelling);
@@ -226,7 +226,7 @@ end:
 # code generation when all macros have been expanded
 `macrofort/genfor` := proc(l,level)
   local e, oper;
-  for e in l do 
+  for e in l do
     if e <> [] then
       if type(e,'name') then RETURN(`macrofort/genfor`([l],level)) fi;
       oper:=e[1];
@@ -241,7 +241,7 @@ end:
 end:
 
 #****************************************************************************
-# ELEMENTARY INSTRUCTIONS 
+# ELEMENTARY INSTRUCTIONS
 #****************************************************************************
 
 # for internal use only
@@ -251,22 +251,22 @@ end:
   fi
 end:
 
-# [EQUALF,VARIABLE,EXPRESSION] 
-# [EQUALF,[[VARIABLE,EXPRESSION],...]] 
-`macrofort/equalf` := proc(level,variable,expression) 
+# [EQUALF,VARIABLE,EXPRESSION]
+# [EQUALF,[[VARIABLE,EXPRESSION],...]]
+`macrofort/equalf` := proc(level,variable,expression)
   local res,res2,l,v;
   res:=NULL; res2:=NULL;
   if type(variable,list) then
     for l in variable do
       res:=res,m_fortrans(l[1])=l[2];
     od;
-    if optimized then 
+    if optimized then
       res:=[codegen[optimize]([res])];
       for l in res do
         res2:=res2,cat(`macrofort/space`(level),op(1,l))=op(2,l);
       od;
       `m_fortran/statement`([res2]);
-    else 
+    else
       for l in [res] do
         res2:=res2,cat(`macrofort/space`(level),op(1,l))=op(2,l);
       od;
@@ -278,22 +278,22 @@ end:
   fi
 end:
 
-# [RETURNF] 
+# [RETURNF]
 `macrofort/returnf` := proc(level)
   printf(`%s\n`,cat(`macrofort/space`(level+6),'`return`'))
 end:
 
-# [ENDF] 
+# [ENDF]
 `macrofort/endf` := proc(level)
   printf(`%s\n`,cat(`macrofort/space`(level+6),'`end`'))
 end:
 
-# [COMMENTF,CHAINE] 
+# [COMMENTF,CHAINE]
 `macrofort/commentf` := proc(level,chaine)
   printf(`%s\n`,cat('c',`macrofort/space`(level+5),chaine))
 end:
 
-# [FORMATF,LABEL,LIST] 
+# [FORMATF,LABEL,LIST]
 `macrofort/formatf` := proc(level,label,list)
   `macrofort/lprint`(cat(` `,`macrofort/get_flabel`(label),
            `macrofort/space`(level+1),'format',`(`,
@@ -499,8 +499,8 @@ end:
   [['if_then_f',condition],`macrofort/list`(then_list),['endiff']]
 end:
 
-# [WHILEM,CONDITION,INIT_LIST,WHILE_LIST,MAX_WHILE] 
-# [WHILEM,CONDITION,INIT_LIST,WHILE_LIST] 
+# [WHILEM,CONDITION,INIT_LIST,WHILE_LIST,MAX_WHILE]
+# [WHILEM,CONDITION,INIT_LIST,WHILE_LIST]
 `macrofort/macro`['whilem'] := true:
 `macrofort/whilem` := proc(condition,init_list,while_list)
   global `macrofort/nlab`,`macrofort/nwhile`;
@@ -514,7 +514,7 @@ end:
   `macrofort/nlab` := `macrofort/nlab` + 1;
   isbreak := false; isnext:=false;
   if max_while = false then inun:=NULL
-  else 
+  else
     mxntl:=`maxwhile`||`macrofort/nwhile`;
     nwhile:=`nwhile`||`macrofort/nwhile`;
     inun:=[['equalf',mxntl,max_while],
@@ -528,7 +528,7 @@ end:
   if (init_list <> []) or (max_while <> false) then
     whf:=[op(whf),['auto_comment',`WHILE LOOP INITIALIZATION`]];
     if (init_list = []) or type(init_list[1],'list') then
-      whf:=[op(whf),[inun,op(init_list)]] 
+      whf:=[op(whf),[inun,op(init_list)]]
     else whf:=[op(whf),[inun,init_list]] fi;
   fi;
   whf:=[op(whf),
@@ -580,15 +580,15 @@ end:
   whf
 end:
 
-# [UNTILM,CONDITION,INIT_LIST,UNTIL_LIST,MAX_UNTIL] 
-# [UNTILM,CONDITION,INIT_LIST,UNTIL_LIST] 
+# [UNTILM,CONDITION,INIT_LIST,UNTIL_LIST,MAX_UNTIL]
+# [UNTILM,CONDITION,INIT_LIST,UNTIL_LIST]
 `macrofort/macro`['untilm'] := true:
 `macrofort/untilm` := proc(condition,init_list,until_list)
   global `macrofort/nlab`,`macrofort/nuntil`;
   local breaklabel,isbreak,isnext,nextlabel,slabel,max_until,mxntl,
         nuntil,unf,inun;
   if nargs = 4 then max_until:=args[4]
-  else max_until:=false fi;  
+  else max_until:=false fi;
   slabel:=`m_label`||`macrofort/nlab`;
   `macrofort/nlab`:=`macrofort/nlab` + 1;
   breaklabel := `m_label`||`macrofort/nlab`;
@@ -612,7 +612,7 @@ end:
   if (init_list <> []) or (max_until <> false) then
     unf:=[op(unf),['auto_comment',`UNTIL LOOP INITIALIZATION`]];
     if (init_list = []) or type(init_list[1],'list') then
-      unf:=[op(unf),[inun,op(init_list)]] 
+      unf:=[op(unf),[inun,op(init_list)]]
     else unf:=[op(unf),[inun,init_list]] fi;
   fi;
   unf:=[op(unf),
@@ -772,7 +772,7 @@ end:
 #****************************************************************************
 
 m_fortran := proc(x) local statseq;
-        if type(x,'boolean') then statseq := ['m_boolean'(x)] 
+        if type(x,'boolean') then statseq := ['m_boolean'(x)]
         elif optimized then statseq := [codegen[optimize](x)]
 	elif type(x,'list'('name'='algebraic')) then statseq := x
 	elif type(x,'array') and type(x,'name')
@@ -780,14 +780,14 @@ m_fortran := proc(x) local statseq;
 	elif type(x,'algebraic') then statseq := [x]
 	else ERROR(`invalid argument`,x)
 	fi;
-        `m_fortran/statement`(statseq); 
+        `m_fortran/statement`(statseq);
 	RETURN()
 end:
 
 m_fortrans := proc(x) local statseq;
 global _istr;
   _istr:=true;
-        if type(x,'boolean') then statseq := ['m_boolean'(x)] 
+        if type(x,'boolean') then statseq := ['m_boolean'(x)]
 	elif type(x,'list'('name'='algebraic')) then statseq := x
 	elif type(x,'array') and type(x,'name')
 	then statseq := [x]
@@ -806,7 +806,7 @@ end:
 `m_fortran/write` := proc(e) local l,d;
 global _buffer;
    if _istr = true then
-     _buffer:=cat(_buffer,e); 
+     _buffer:=cat(_buffer,e);
    else
 	l := length(e);
 	d := length(_buffer) + l - 72;
@@ -830,14 +830,14 @@ global _buffer;
 option `Copyright 1989 by the University of Waterloo`;
 
 	for k in s do
-		if _istr <> true then _buffer := `      ` 
+		if _istr <> true then _buffer := `      `
                 else _buffer:=`ISTR ` fi;
                 if type(k,'function') and op(0,k)='m_boolean' then
 		  `m_fortran/expression`(op(1,k))
 		elif type(k,'algebraic') then `m_fortran/expression`(k)
 		elif type(k,'equation') then
 			`m_fortran/expression`(op(1,k));
-			`m_fortran/write`(` = `); 
+			`m_fortran/write`(` = `);
 			`m_fortran/expression`(op(2,k))
 		else ERROR(`not implemented yet`)
 		fi;
@@ -848,7 +848,7 @@ end:
 
 `m_fortran/expression` := proc(e) local k,p,s;
 option `Copyright 1989 by the University of Waterloo`;
-	
+
 if type(e,'integer') then `m_fortran/write`(`m_fortran/integer`(e))
 elif (e = Pi or e = gamma) then `m_fortran/write`(`m_fortran/float`(evalf(e)))
 elif type(e,'float') then `m_fortran/write`(`m_fortran/float`(evalf(e)))
@@ -884,8 +884,8 @@ elif type(e,`*`) then
 	if p then `m_fortran/write`(`)`) fi;
 	for k from 2 to nops(e) do
 		if type(op(k,e),`^`) and type(op(2,op(k,e)),'numeric')
-			and sign(op(2,op(k,e))) = -1 
-		then s := op(1,op(k,e))^(-op(2,op(k,e))); 
+			and sign(op(2,op(k,e))) = -1
+		then s := op(1,op(k,e))^(-op(2,op(k,e)));
                   `m_fortran/write`(`/`)
 		else s := op(k,e); `m_fortran/write`(`*`)
 		fi;
@@ -1017,11 +1017,11 @@ option `Copyright 1989 by the University of Waterloo`;
 	then mantissa := 0; exponent := 0
 	else mantissa := op(1,f); exponent := op(2,f) fi;
 	if exponent = 0 and mantissa < 1000000 then
-		if precision <> 'double' then 
+		if precision <> 'double' then
                   RETURN( cat(mantissa,`.0`) ) fi;
 		RETURN( cat(mantissa,`.D0`) )
 	fi;
-	if precision = 'double' then letter := 'D' 
+	if precision = 'double' then letter := 'D'
         else letter := 'E' fi;
 	if mantissa < 0 then
 		prefix := `-0.`;
@@ -1046,13 +1046,16 @@ end:
 `m_fortran/function` := proc(e)
   local f,k,n;
   f:=op(0,e); n:=nops(e);
-  if f = 'abs' then 
-    if n <> 1 then ERROR(f,`function must have one and only one argument`); 
+  if f = 'abs' then
+    if n = 1 then
+       `m_fortran/function_IR1`(`m_fortran/function_name`[f],op(1,e));
+    else
+        ERROR(f,`abs function must have one argument`);
     fi;
     `m_fortran/function_IR1`(`m_fortran/function_name`[f],op(1,e));
   elif member(f,{'arccos','arcsin','cos','cosh','exp','ln','sin','sinh',
                  'sqrt','tan','tanh'}) then
-    if n <> 1 then ERROR(f,`function must have one and only one argument`); 
+    if n <> 1 then ERROR(f,`function must have one and only one argument`);
     fi;
     `m_fortran/function_R1`(`m_fortran/function_name`[f],op(1,e));
   elif f = 'arctan' then
@@ -1089,7 +1092,7 @@ end:
   `m_fortran/write`(`(`);
    va:=a;
    if type(a,'numeric') then
-    if a = 0 then 
+    if a = 0 then
       if precision = 'single' then va:=`0.0E0` else va:=`0.0D0` fi;
     else va:=evalf(a) fi;
   fi;
@@ -1104,7 +1107,7 @@ end:
   `m_fortran/write`(`(`);
   v:=a;
   if type(a,'numeric') then
-    if a = 0 then 
+    if a = 0 then
       if precision = 'single' then v:=`0.0E0` else v:=`0.0D0` fi;
     else v:=evalf(a) fi;
   fi;
@@ -1112,7 +1115,7 @@ end:
   `m_fortran/write`(`,`);
   v:=b;
   if type(b,numeric) then
-    if b = 0 then 
+    if b = 0 then
       if precision = 'single' then v:=`0.0E0` else v:=`0.0D0` fi;
     else v:=evalf(b) fi;
   fi;

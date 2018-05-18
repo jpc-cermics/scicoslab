@@ -7,10 +7,6 @@ read(`macrofort.mpl`);
 read(`maple2scilab.mpl`);
 with(`linalg`);
 
-trig_simp:=proc(expr)
-    simplify(expr,trig):
-end:
-
 eulerp:=proc(kin,pot)
 global M,F,Uq:
 local s1,s2:
@@ -21,7 +17,6 @@ local s1,s2:
     Uq:=evalm(-grad(pot,q)):
     print(`Done`);
 end:
-
 
 vectstackold:=proc() local i:
 #stacks an arbitrary number of vectors to one large vector
@@ -58,14 +53,14 @@ local i,l,k,dqq,ddqq:
             if not(member(qq[k][l],convert(s_q,set))) then
                 s_q:=extend(s_q,0,1,qq[k][l]):
             fi:
-            if l > 3 and qq[k][l] <> cat(p.k,eval(l-3)) then
-                eq:=eq,cat(p.k,eval(l-3))=qq[k][l],
-                cat(dp.k,eval(l-3))=cat(d,qq[k][l]),
-                cat(ddp.k,eval(l-3))=cat(dd,qq[k][l]):
-            elif l <= 3 and qq[k][l] <> x.k.l then
-                eq:=eq,x.k.l=qq[k][l],
-                dx.k.l=cat(d,qq[k][l]),
-                ddx.k.l=cat(dd,qq[k][l]):
+            if l > 3 and qq[k][l] <> cat(p || k,eval(l-3)) then
+                eq:=eq,cat(p || k,eval(l-3))=qq[k][l],
+                cat(dp || k,eval(l-3))=cat(d,qq[k][l]),
+                cat(ddp || k,eval(l-3))=cat(dd,qq[k][l]):
+            elif l <= 3 and qq[k][l] <> x || k || l then
+                eq:=eq,x || k || l=qq[k][l],
+                dx || k || l=cat(d,qq[k][l]),
+                ddx || k || l=cat(dd,qq[k][l]):
             fi:
         od:
     od:
@@ -178,6 +173,11 @@ v:=array([seq(vector([seq(cat(d,qq[i][j]),j=1..3)]),i=1..nb)]):
 ###########################################
 #Rotational part
 Tr:=array([seq(1/2*evalm(transpose(wi[i])&*J[i]&*wi[i]),i=1..nb)]):
+
+trig_simp:=proc(expr)
+    simplify(expr,trig):
+end:
+
 Tr:=map(trig_simp,Tr):
 #Linear part
 Tl:=array([seq(1/2*m[i]*evalm(transpose(v[i])&*v[i]),i=1..nb)]):
@@ -228,11 +228,12 @@ f3:=evalm(r[5]-r[4]-
 f4:=vector([sum('(evalm(r[1]-r[4])[i])^2','i'=1..3)-l1^2]):
 f5:=evalm((r[1]-r[4])-
           (l4/l2*(r[1]-r[2])+l5/l3*(r[3]-r[4]))):
-f6:=vector([simplify(
+f6:=vector([
     dotprod(
         evalm(transpose(Az(p11))&*transpose(Ax(p12))&*n_1),
-        evalm(transpose(Az(p51))&*transpose(Ax(p52))&*transpose(Az(p33))&*b_4)
-           ),trig)]):
+        evalm(transpose(Az(p51))&*transpose(Ax(p52))&*transpose(Az(p33))&*b_4),
+	'orthogonal'
+           )]):
 f7:=vector([x13-rw*sin(p12)]):# primitive of g1[3]
 f8:=vector([x53-rw*sin(p52)]):# primitive of g2[3]
 f:=vectstack(f1,f2,f3,f4,f5,f6,f7,f8):
@@ -246,9 +247,9 @@ print(`p_make2 done`):
 eulerp(p_Ka,p_Ua):
 print(`Euler done`):
 
-#mkmodel:=proc(M,F,Uq,Ke,f,g,q,qd)
-#global EE,A,fg_x,fg:
-#local fq,fqqdq,ffqq,G,xd,xxd,lam:
+mkmodel:=proc(M,F,Uq,Ke,f,g,q,qd)
+global EE,A,fg_x,fg:
+local fq,fqqdq,ffqq,G,xd,xxd,lam:
 fq:=jacobian(convert(f,vector),q):
 fqqdq:=jacobian(evalm(fq&*qd),q):
 ffqq:=evalm(fqqdq+ b1*fq):
@@ -263,9 +264,9 @@ A:=convert(vectstack(
     evalm(-ffqq&*qd-b0*f),
     evalm(-jacobian(convert(g,vector),q)&*qd-a0*g)),
            matrix):
-#end:
+end:
 
-#mkmodel(M,F,Uq,p_Ke,p_f,p_g,q,qd):
+mkmodel(M,F,Uq,p_Ke,p_f,p_g,q,qd):
 
 print(`model finished`):
 ############### writes associated fortran subroutines and SCILAB functions ###
