@@ -1487,8 +1487,8 @@ if test "$with_gtk2" = yes; then
   PKG_CHECK_MODULES(GTK,[$GTK_PKGS_CFLAGS >= $GTK_REQUIRED_VERSION])
   ##Indeed PKG_CHECK_MODULES returns two variable (GTK_CFLAGS and GTK_LIBS)
   ##that should be used instead of GTKCFLAGS/GTKLIBS
-  GTKCFLAGS='`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags`'
-  GTKLIBS='`$PKG_CONFIG $GTK_PKGS_LIBS --libs`'
+  GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
+  GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
   AC_MSG_CHECKING([if gtk is version 2.1 or later])
   GTK_VER=`$PKG_CONFIG --modversion $GTK_PKGS_CFLAGS`
   case $GTK_VER in
@@ -1501,7 +1501,7 @@ if test "$with_gtk2" = yes; then
   # path, then we don't want to generate a full path
   # for gtk-config or to directly generate the
   # result of `pkg-config --cflags`. Idem for gnome
-  GNOMECFLAGS='`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags`'
+  GNOMECFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
   AC_DEFINE(WITH_GTK,[], [with gtk])
   GUILIB='gtksci'
   # GZVT='gzvt2' dose not work: gtk2 bug with plugged menus
@@ -1513,7 +1513,7 @@ if test "$with_gtk2" = yes; then
   PERIFILE=periGtk.o
   # gtk 1 HTMLFLAGS=`gnome-config --cflags gnome`
   # gtk 2 HTMLFLAGS=`pkg-config libgtkhtml-2.0 --cflags`
-  HTMLFLAGS='`$PKG_CONFIG libgtkhtml-2.0 --cflags`'
+  HTMLFLAGS="\`$PKG_CONFIG libgtkhtml-2.0 --cflags\`"
   # check for libgtkhtml-2.0
   # check first for vte
   ac_save_LIBS="$LIBS"
