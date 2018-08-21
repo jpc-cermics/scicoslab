@@ -70,7 +70,7 @@ icon_title_changed(GtkWidget *widget, gpointer win)
 	    VTE_TERMINAL(widget)->icon_title);
 }
 
-
+static void
 char_size_changed(GtkWidget *widget, guint width, guint height, gpointer data)
 {
   GtkWindow *window;
@@ -186,17 +186,15 @@ static GtkWidget *popup_menu = NULL ;
 
 static GtkWidget *create_menu (GtkWidget *wterminal,  gpointer data)
 {
-  GtkWidget *menu;
-  GtkWidget *menuitem;
+  GtkWidget *menu = NULL;
+  GtkWidget *menuitem = NULL;
   VteTerminal *terminal =  VTE_TERMINAL(wterminal);
   static fsize_data data1={NULL,NULL};
 
-  g_return_if_fail(GTK_IS_WINDOW(data));
-
+  g_return_val_if_fail(GTK_IS_WINDOW(data), NULL);
   if ( popup_menu != NULL) gtk_widget_destroy (popup_menu);
-
   popup_menu = menu = gtk_menu_new ();
-
+  
   /* copy */
   menuitem = gtk_image_menu_item_new_from_stock (GTK_STOCK_COPY, NULL);
   gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
