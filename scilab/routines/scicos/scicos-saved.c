@@ -388,7 +388,6 @@ int C2F (scicos) (double *x_in, integer * xptr_in, double *z__,
   zcptr = zcptr_in - 1;
   --simpar;
 
-  /* Function Body */
   Atol = simpar[1];
   rtol = simpar[2];
   ttol = simpar[3];
@@ -1088,7 +1087,6 @@ cosini (double *told)
   /* Jacobian */
   AJacobian_block = 0;
 
-  /* Function Body */
   *ierr = 0;
 
   /*     initialization (flag 4) */
@@ -1370,7 +1368,6 @@ cosini (double *told)
   freeouttbptr;
 }
 
-
 int
 Setup_Cvode (void **cvode_mem, int solver, int N, N_Vector * y, User_CV_data * cv_data,
 	     double reltol, double *abstol, double t0, double *x, int ng1, double hmax)
@@ -1602,7 +1599,6 @@ cossim (double *told)
       return;
     }
 
-  /* Function Body */
   C2F (coshlt).halt = 0;
   *ierr = 0;
 
@@ -2589,7 +2585,6 @@ cossimdaskr (double *told)
   while (1.0 + uround != 1.0);
   uround = uround * 2.0;
   SQuround = sqrt (uround);
-  /* Function Body */
 
   C2F (coshlt).halt = 0;
   *ierr = 0;
@@ -2853,7 +2848,8 @@ cossimdaskr (double *told)
 		      freeallx;
 		      return;
 		    };
-		  flag = IDASetMaxNumItersIC (ida_mem, 10);	/* (def=10) setting the maximum number of Newton iterations in any one attemp to solve CIC */
+		  /* (def=10) setting the maximum number of Newton iterations in any one attemp to solve CIC */
+		  flag = IDASetMaxNumItersIC (ida_mem, 10);
 		  if (check_flag (&flag, "IDASetMaxNumItersIC", 1))
 		    {
 		      *ierr = 200 + (-flag);
@@ -2964,8 +2960,7 @@ cossimdaskr (double *told)
 		    }		/* mode-CIC  counter */
 		  if (Mode_change == 1)
 		    {
-		      /* In tghis case, we try again by relaxing all modes and calling IDA_calc again 
-		         /Masoud */
+		      /* In this case, we try again by relaxing all modes and calling IDA_calc again (Masoud) */
 		      phase = 1;
 		      copy_IDA_mem->ida_kk = 1;
 		      flagr = IDACalcIC (ida_mem, IDA_YA_YDP_INIT, (realtype) (t));
@@ -2985,7 +2980,6 @@ cossimdaskr (double *told)
 		      freeallx;
 		      return;
 		    }
-
 		}		/* CIC calculation when hot==0 */
 
 	      if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
@@ -3023,7 +3017,8 @@ cossimdaskr (double *told)
 
 	      /*--discrete zero crossings----dzero--------------------*/
 	      if (Discrete_Jump == 0)
-		{		/* if there was a dzero, its event should be activated */
+		{
+		  /* if there was a dzero, its event should be activated */
 		  phase = 2;
 		  if (hot == 0)
 		    {
@@ -3082,7 +3077,8 @@ cossimdaskr (double *told)
 		}
 	      else
 		{
-		  flagr = IDA_ROOT_RETURN;	/* in order to handle discrete jumps */
+		  /* in order to handle discrete jumps */
+		  flagr = IDA_ROOT_RETURN;
 		  for (jj = 0; jj < ng; ++jj)
 		    jroot[jj] = jroottmp[jj];
 		}
@@ -3129,7 +3125,8 @@ cossimdaskr (double *told)
 		{
 		  hot = 0;
 		  zcrossing_unhandeled = 0;
-		};		/* new feature of sundials, detects unmasking */
+		};
+	      /* new feature of sundials, detects unmasking */
 	      if (flagr == IDA_ROOT_RETURN)
 		{
 		  zcrossing_unhandeled = 0;
@@ -3186,8 +3183,6 @@ cossimdaskr (double *told)
 				    {
 				      Blocks[C2F (curblk).kfun - 1].evout[j] = -1;
 				    }
-
-
 				  flag__ = 3;
 				  if (Blocks[C2F (curblk).kfun - 1].nx > 0)
 				    {
@@ -3206,8 +3201,6 @@ cossimdaskr (double *told)
 				  /*     update event agenda */
 				  for (k = 0; k < Blocks[C2F (curblk).kfun - 1].nevout; ++k)
 				    {
-
-
 				      if (isinf (Blocks[C2F (curblk).kfun - 1].evout[k]))
 					{
 					  i3 = k + clkptr[C2F (curblk).kfun];
@@ -3217,10 +3210,7 @@ cossimdaskr (double *told)
 					{
 					  i3 = k + clkptr[C2F (curblk).kfun];
 					  addevs (Blocks[C2F (curblk).kfun - 1].evout[k] + (*told), &i3, &ierr1);
-					}	/*else {
-						  i3 = k + clkptr[C2F(curblk).kfun] ;
-						  rmevs(&i3, pointi);
-						  } */
+					}
 				    }
 				}
 			      /* update state */
@@ -3269,19 +3259,6 @@ cossimdaskr (double *told)
 		  freeallx;
 		  return;
 		}
-	      /* if(*pointi!=0){
-	         t=tevts[*pointi];
-	         if(*told<t-ttol){
-	         cdoit(told);
-	         goto L15;
-	         }
-	         }else{
-	         if(*told<*tf){
-	         cdoit(told);
-	         goto L15;
-	         }
-	         } */
-
 	      /*--discrete zero crossings----dzero--------------------*/
 	      if (ng > 0)
 		{		/* storing ZC signs just after a ddaskr call */
@@ -3547,7 +3524,6 @@ callf (double *t, scicos_block * block, int *flag)
 
 	break;
       }
-
       /*******************/
       /* function type 1 */
       /*******************/
@@ -3604,7 +3580,6 @@ callf (double *t, scicos_block * block, int *flag)
 
 	break;
       }
-
       /*******************/
       /* function type 2 */
       /*******************/
@@ -3649,24 +3624,22 @@ callf (double *t, scicos_block * block, int *flag)
 
 	break;
       }
-
       /*******************/
       /* function type 4 */
       /*******************/
     case 4:
-      {				/* get pointer of the function type 4 */
+      {
+	/* get pointer of the function type 4 */
 	loc4 = (ScicosF4) loc;
-
 	(*loc4) (block, *flag);
-
 	break;
       }
-
       /***********************/
       /* function type 10001 */
       /***********************/
     case 10001:
-      {				/* This is for compatibility */
+      {
+	/* This is for compatibility */
 	/* jroot is returned in g for old type */
 	if (block->nevprt < 0)
 	  {
@@ -3717,12 +3690,12 @@ callf (double *t, scicos_block * block, int *flag)
 
 	break;
       }
-
       /***********************/
       /* function type 10002 */
       /***********************/
     case 10002:
-      {				/* This is for compatibility */
+      {
+	/* This is for compatibility */
 	/* jroot is returned in g for old type */
 	if (block->nevprt < 0)
 	  {
@@ -3765,19 +3738,16 @@ callf (double *t, scicos_block * block, int *flag)
 
 	break;
       }
-
       /***********************/
       /* function type 10004 */
       /***********************/
     case 10004:
-      {				/* get pointer of the function type 4 */
+      {
+	/* get pointer of the function type 4 */
 	loc4 = (ScicosF4) loc;
-
 	(*loc4) (block, *flag);
-
 	break;
       }
-
       /***********/
       /* default */
       /***********/
@@ -3921,7 +3891,6 @@ DP5simblk (unsigned n, double t, double *x, double *y, void *udata)
   return;
 }
 
-
 int
 CVsimblk (realtype t, N_Vector yy, N_Vector yp, void *f_data)
 {
@@ -4039,7 +4008,6 @@ simblkdaskr (realtype tres, N_Vector yy, N_Vector yp, N_Vector resval, void *rda
       */
       zdoit (&tx, NV_DATA_S (yy), NV_DATA_S (yp), (double *) ida_data->gwork);
     }
-
 
   hh = ZERO;
   flag = IDAGetCurrentStep (ida_mem, &hh);
@@ -4173,7 +4141,6 @@ addevs (double t, integer * evtnb, integer * ierr1)
 {
   static integer i, j;
 
-  /* Function Body */
   *ierr1 = 0;
   if (evtspt[*evtnb] != -1)
     {
@@ -4438,7 +4405,6 @@ cdoit (double *told)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  cdoit(): %f\r\n", *told);
 
-  /* Function Body */
   for (j = 0; j < *(scs_imp->ncord); j++)
     {
       kf = &scs_imp->cord[j];
@@ -4506,7 +4472,6 @@ ddoit (double *told)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  ddoit(): %f\r\n", *told);
 
-  /* Function Body */
   kiwa = 0;
   edoit (told, &kiwa);
   if (*ierr != 0)
@@ -4574,10 +4539,7 @@ ddoit (double *told)
 			{
 			  i3 = j + scs_imp->clkptr[*kf - 1];
 			  addevs (scs_imp->blocks[*kf - 1].evout[j] + (*told), &i3, &ierr1);
-			}	/* else {
-				   i3 = j + scs_imp->clkptr[*kf-1] ;
-				   rmevs(&i3, pointi);
-				   } */
+			}
 		    }
 		}
 	    }
@@ -4634,7 +4596,6 @@ edoit (double *told, integer * kiwa)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  edoit(): %f\r\n", *told);
 
-  /* Function Body */
   kever = *pointi;
 
   *pointi = evtspt[kever];
@@ -4717,7 +4678,6 @@ odoit (double *told, double *xt, double *xtd, double *residual)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  odoit(): %f\r\n", *told);
 
-  /* Function Body */
   kiwa = 0;
   for (jj = 0; jj < *(scs_imp->noord); jj++)
     {
@@ -4875,7 +4835,6 @@ reinitdoit (double *told)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  reinitdoit(): %f\r\n", *told);
 
-  /* Function Body */
   kiwa = 0;
   for (jj = 0; jj < *(scs_imp->noord); jj++)
     {
@@ -4991,7 +4950,6 @@ ozdoit (double *told, double *xt, double *xtd, integer * kiwa)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  ozdoit(): %f\r\n", *told);
 
-  /* Function Body */
   kever = *pointi;
   *pointi = evtspt[kever];
   evtspt[kever] = -1;
@@ -5074,7 +5032,6 @@ zdoit (double *told, double *xt, double *xtd, double *g)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  zdoit(): %f\r\n", *told);
 
-  /* Function Body */
   for (i = 0; i < *(scs_imp->ng); i++)
     {
       g[i] = 0.;
@@ -5246,7 +5203,6 @@ Jdoit (double *told, double *xt, double *xtd, double *residual, int *job)
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  Jdoit(): %f\r\n", *told);
 
-  /* Function Body */
   kiwa = 0;
   for (jj = 0; jj < *(scs_imp->noord); jj++)
     {
@@ -5707,27 +5663,27 @@ get_phase_simulation ()
   return phase;
 }
 
+/* 
+   CVODE: 2,3 -> Functional iterations
+   CVODE: 4,5 -> Newton iterations
+   CVODE: 1  -> The very first call to block at cold-start
+   CVODE: -2  -> (numerical-Jacobian) 
+   CVODE: -3  -> CVYddNorm (Second derivative computing)
+   CVODE: -4  -> (CVDoErrorTest)
+   ------------------------------------------------
+   IDA: 10,11 -> Newton iteration
+   IDA: -12   -> (numerical-Jacobian) integration
+   IDA: 13   -> (IDAnlsIC) consistent initial condition computation 
+   IDA: -14   -> (IDAfnorm) consistent initial condition computation 
+   IDA: -15   -> (numerical-Jacobian) consistent initial condition computation
+   IDA: -17   -> (Jacobians) Analytical Jacobian defined in scicos.c
+   IDA: -18   -> (reinitdoit) called by reinitdoit
+*/
+
 int
 get_fcaller_id ()
 {
   return Sfcallerid;
-  /* 
-     CVODE: 2,3 -> Functional iterations
-     CVODE: 4,5 -> Newton iterations
-     CVODE: 1  -> The very first call to block at cold-start
-     CVODE: -2  -> (numerical-Jacobian) 
-     CVODE: -3  -> CVYddNorm (Second derivative computing)
-     CVODE: -4  -> (CVDoErrorTest)
-     ------------------------------------------------
-     IDA: 10,11 -> Newton iteration
-     IDA: -12   -> (numerical-Jacobian) integration
-     IDA: 13   -> (IDAnlsIC) consistent initial condition computation 
-     IDA: -14   -> (IDAfnorm) consistent initial condition computation 
-     IDA: -15   -> (numerical-Jacobian) consistent initial condition computation
-     IDA: -17   -> (Jacobians) Analytical Jacobian defined in scicos.c
-     IDA: -18   -> (reinitdoit) called by reinitdoit
-  */
-
 }
 
 void
@@ -5998,7 +5954,7 @@ Jacobians (long int Neq, realtype tt, N_Vector yy, N_Vector yp,
 
   if (AJacobian_block > 0)
     {
-      nx = Blocks[AJacobian_block - 1].nx;	/* quant on est là cela signifie que AJacobian_block>0 */
+      nx = Blocks[AJacobian_block - 1].nx;	/* quant on est la cela signifie que AJacobian_block>0 */
       no = Blocks[AJacobian_block - 1].nout;
       ni = Blocks[AJacobian_block - 1].nin;
       y = (double **) Blocks[AJacobian_block - 1].outptr;	/*for compatibility */
