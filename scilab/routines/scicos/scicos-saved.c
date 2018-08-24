@@ -306,7 +306,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
   int *outtbtyp;	/*type of object of outtb */
   int *zcptr, *xptr, *evtspt, *clkptr, *iord, *funtyp, *inpptr, *outptr, *critev, *ordclk, *xprop, *pointi;
   int *cord, *ordptr, *zord, *oord, *inplnk, *modptr, *outlnk, *mod;
-  int i1, kf, lprt, in, out, job = 1;
+  int i1, kf, in, out, job = 1;
   int nblk, xsim_ng, ncord, nmod, nordptr, noord, niord, nzord, nlnk;
   double hmax, deltat;
   double *tevts;
@@ -375,7 +375,6 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 
   nordptr = *nordptr1;
   nblk = *nblk1;
-  sim_nblk = nblk; /* FREE_blocks can be called before makescicosimport */
   ncord = *ncord1;
   noord = *noord1;
   nzord = *nzord1;
@@ -393,6 +392,13 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
   nx = xptr[nblk + 1] - 1;	/* number of object parameters */
   neq = &nx;
 
+  /* the fields are filled when calling makescicosimport, but 
+   * we may need some of them before
+   */
+
+  scs_imp = getscicosimportptr ();
+  scs_imp->nblk = &nblk;/* FREE_blocks can be called before makescicosimport */
+  
   xsim_xd = &xsim_x[xptr[nblk + 1] - 1];
 
   for (i = 1; i <= nblk; ++i)
@@ -594,8 +600,10 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       Blocks[kf].nrpar = rpptr[kf + 2] - rpptr[kf + 1];
       Blocks[kf].nipar = ipptr[kf + 2] - ipptr[kf + 1];
       Blocks[kf].nopar = opptr[kf + 2] - opptr[kf + 1];
-      Blocks[kf].nin = inpptr[kf + 2] - inpptr[kf + 1];	/* number of input ports */
-      Blocks[kf].nout = outptr[kf + 2] - outptr[kf + 1];	/* number of output ports */
+      /* number of input ports */
+      Blocks[kf].nin = inpptr[kf + 2] - inpptr[kf + 1];
+      /* number of output ports */
+      Blocks[kf].nout = outptr[kf + 2] - outptr[kf + 1];	
 
       /* in insz, we store :
        *  - insz[0..nin-1] : first dimension of input ports
@@ -606,28 +614,24 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       Blocks[kf].inptr = NULL;
       if (Blocks[kf].nin != 0)
 	{
-	  if ((Blocks[kf].insz =
-	       MALLOC (Blocks[kf].nin * 3 * sizeof (int))) == NULL)
+	  Blocks[kf].insz = MALLOC (Blocks[kf].nin * 3 * sizeof (int));
+	  Blocks[kf].inptr = MALLOC (Blocks[kf].nin * sizeof (double *));
+	  
+	  if ( Blocks[kf].insz == NULL || Blocks[kf].inptr == NULL)
 	    {
 	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
-	  if ((Blocks[kf].inptr =
-	       MALLOC (Blocks[kf].nin * sizeof (double *))) == NULL)
+	
+	  for (in = 0; in < Blocks[kf].nin; in++)
 	    {
-	      FREE_blocks ();
-	      *ierr = 5;
-	      return 0;
+	      int lprt = inplnk[inpptr[kf + 1] + in];
+	      Blocks[kf].inptr[in] = outtbptr[lprt - 1];
+	      Blocks[kf].insz[in] = outtbsz[lprt - 1];
+	      Blocks[kf].insz[Blocks[kf].nin + in] = outtbsz[(lprt - 1) + nlnk];
+	      Blocks[kf].insz[2 * Blocks[kf].nin + in] = outtbtyp[lprt - 1];
 	    }
-	}
-      for (in = 0; in < Blocks[kf].nin; in++)
-	{
-	  lprt = inplnk[inpptr[kf + 1] + in];
-	  Blocks[kf].inptr[in] = outtbptr[lprt - 1];
-	  Blocks[kf].insz[in] = outtbsz[lprt - 1];
-	  Blocks[kf].insz[Blocks[kf].nin + in] = outtbsz[(lprt - 1) + nlnk];
-	  Blocks[kf].insz[2 * Blocks[kf].nin + in] = outtbtyp[lprt - 1];
 	}
 
       /* in outsz, we store :
@@ -639,38 +643,31 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       Blocks[kf].outptr = NULL;
       if (Blocks[kf].nout != 0)
 	{
-	  if ((Blocks[kf].outsz =
-	       MALLOC (Blocks[kf].nout * 3 * sizeof (int))) == NULL)
+	  Blocks[kf].outsz = MALLOC (Blocks[kf].nout * 3 * sizeof (int));
+	  Blocks[kf].outptr =MALLOC (Blocks[kf].nout * sizeof (double *));
+	  if ( Blocks[kf].outsz == NULL || Blocks[kf].outptr == NULL )
 	    {
 	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
-	  if ((Blocks[kf].outptr =
-	       MALLOC (Blocks[kf].nout * sizeof (double *))) == NULL)
+	  
+	  for (out = 0; out < Blocks[kf].nout; out++)
 	    {
-	      FREE_blocks ();
-	      *ierr = 5;
-	      return 0;
+	      int lprt = outlnk[outptr[kf + 1] + out];
+	      Blocks[kf].outptr[out] = outtbptr[lprt - 1];
+	      Blocks[kf].outsz[out] = outtbsz[lprt - 1];
+	      Blocks[kf].outsz[Blocks[kf].nout + out] = outtbsz[lprt - 1 + nlnk];
+	      Blocks[kf].outsz[2 * Blocks[kf].nout + out] = outtbtyp[lprt - 1];
 	    }
 	}
-      for (out = 0; out < Blocks[kf].nout; out++)
-	{
-	  lprt = outlnk[outptr[kf + 1] + out];
-	  Blocks[kf].outptr[out] = outtbptr[lprt - 1];
-	  Blocks[kf].outsz[out] = outtbsz[lprt - 1];
-	  Blocks[kf].outsz[Blocks[kf].nout + out] =
-	    outtbsz[(lprt - 1) + nlnk];
-	  Blocks[kf].outsz[2 * Blocks[kf].nout + out] = outtbtyp[lprt - 1];
-	}
-
+      
       /* evtout */
-      Blocks[kf].evout = NULL;
       Blocks[kf].nevout = clkptr[kf + 2] - clkptr[kf + 1];
+      Blocks[kf].evout = NULL;
       if (Blocks[kf].nevout != 0)
 	{
-	  if ((Blocks[kf].evout =
-	       CALLOC (Blocks[kf].nevout, sizeof (double))) == NULL)
+	  if ((Blocks[kf].evout = CALLOC (Blocks[kf].nevout, sizeof (double))) == NULL)
 	    {
 	      FREE_blocks ();
 	      *ierr = 5;
@@ -691,8 +688,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       else
 	{
 	  Blocks[kf].ozptr = &(oz[ozptr[kf + 1] - 1]);
-	  if ((Blocks[kf].ozsz =
-	       MALLOC (Blocks[kf].noz * 2 * sizeof (int))) == NULL)
+	  if ((Blocks[kf].ozsz = MALLOC (Blocks[kf].noz * 2 * sizeof (int))) == NULL)
 	    {
 	      FREE_blocks ();
 	      *ierr = 5;
@@ -707,10 +703,8 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  Blocks[kf].oztyp = &(oztyp[ozptr[kf + 1] - 1]);
 	}
 
-      /* rpar */
-      Blocks[kf].rpar = &(rpar[rpptr[kf + 1] - 1]);
 
-      /* ipar */
+      Blocks[kf].rpar = &(rpar[rpptr[kf + 1] - 1]);
       Blocks[kf].ipar = &(ipar[ipptr[kf + 1] - 1]);
 
       /* opar */
@@ -831,8 +825,6 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 			  &ncord, &ordclk[1], &nordclk, &clkptr[1],
 			  &ordptr[1], &nordptr, &critev[1], iwa, Blocks, t0,
 			  tf, &params_Atol, &params_rtol, &params_ttol, &deltat, &hmax, xprop, xsim_xd);
-  
-  scs_imp = getscicosimportptr ();
     
   if (*flag__ == 1)
     {
