@@ -174,7 +174,7 @@ function [ok,%tcur,%cpr,alreadyran,needcompile,%state0,solver]=do_run(%cpr)
     
     ierr=execstr('[state,t]=scicosim(%cpr.state,%tcur,tf,%cpr.sim,'+..
                  '''start'',tolerances)','errcatch')
-
+    
     %cpr.state=state
     //** error case
     if ierr<>0 then
