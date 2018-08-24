@@ -18,13 +18,7 @@
 #endif
 #include <math.h>
 #include "../graphics/Math.h"
-
-/* #if WIN32
- * #include "../os_specific/win_mem_alloc.h"
- * #else
- */
-#include "../os_specific/sci_mem_alloc.h"	/* malloc */
-/* #endif */
+#include "../os_specific/sci_mem_alloc.h"
 
 #include "sundials/cvode.h"	/* prototypes for CVODES fcts. and consts. */
 #include "sundials/cvode_dense.h"	/* prototype for CVDense */
@@ -76,6 +70,9 @@
 #define sim_ordptr scs_imp->ordptr
 #define sim_nzord *(scs_imp->nzord)
 #define sim_zord scs_imp->zord
+#define sim_nmod *(scs_imp->nmod)
+#define sim_nlnk *(scs_imp->nlnk)
+#define sim_mod scs_imp->mod
 
 ScicosImport *scs_imp = NULL;
 
@@ -111,41 +108,30 @@ typedef struct
 #define IMPORT extern
 #endif
 
-#define abs(x) ((x) >= 0 ? (x) : -(x))
-#define max(a,b) ((a) >= (b) ? (a) : (b))
-#define min(a,b) ((a) <= (b) ? (a) : (b))
-
 #define SUNDIALS_ONE   RCONST(1.0)
 #define SUNDIALS_ZERO  RCONST(0.0)
 #define T0    RCONST(0.0)
-/* #define Ith(v,i)    NV_Ith_S(v,i-1)*//* Ith numbers components 1..NEQ */
-/* #define IJth(A,i,j) DENSE_ELEM(A,i-1,j-1)*//* IJth numbers rows,cols 1..NEQ */
+
+extern int C2F (intdy) ();
 
 static int check_flag (void *flagvalue, char *funcname, int opt);
 void cosini (double *);
 void cosend (double *);
-
 void cossimdaskr (double *);
 void cossim (double *);
 void callf (double *t, scicos_block * block, int *flag);
-extern int C2F (intdy) ();
-
 int C2F (simblk) (int *, double *, double *, double *);
 int C2F (grblk) (int *, double *, double *, int *, double *);
 int CVsimblk (realtype t, N_Vector yy, N_Vector yp, void *f_data);
 void DP5simblk (unsigned n, double t, double *x, double *y, void *udata);
 int DP5grblk (unsigned n, double t, double *xc, double *g, void *udata);
-int simblkdaskr (realtype tres, N_Vector yy, N_Vector yp, N_Vector resval,
-		 void *rdata);
+int simblkdaskr (realtype tres, N_Vector yy, N_Vector yp, N_Vector resval,void *rdata);
 int CVgrblk (realtype t, N_Vector yy, realtype * gout, void *g_data);
-int grblkdaskr (realtype t, N_Vector yy, N_Vector yp, realtype * gout,
-		void *g_data);
+int grblkdaskr (realtype t, N_Vector yy, N_Vector yp, realtype * gout,void *g_data);
 static int simblkKinsol (N_Vector, N_Vector, void *);
-
 void rmevs (int *, int *);
 void addevs (double, int *, int *);
 void putevs (double *, int *, int *);
-
 void idoit (double *);
 void cdoit (double *);
 void doit (double *);
@@ -156,9 +142,7 @@ void ozdoit (double *, double *, double *, int *);
 void zdoit (double *, double *, double *, double *);
 void Jdoit (double *, double *, double *, double *, int *);	/* Jacobian */
 void reinitdoit (double *);
-
-void FREE_blocks(int n_blocks);
-
+void FREE_blocks(void);
 int synchro_nev (int, int *);
 int synchro_g_nev (double *, int, int *);
 
@@ -173,9 +157,6 @@ static void Multp (double *, double *, double *, int, int, int, int);
 void Set_Jacobian_flag (int flag);
 double Get_Jacobian_parameter (void);
 double Get_Scicos_SQUR (void);
-/*void DISP(A,ra ,ca,name);*/
-/* Jacobian*/
-
 int read_xml_initial_states (int, const char *, char **, double *);
 static int read_id (ezxml_t *, char *, double *);
 int write_xml_states (int, const char *, char **, double *);
@@ -186,6 +167,7 @@ int rho_ (double *, double *, double *, double *, double *, int *);
 int fx_ (double *, double *);
 int hfjac_ (double *, double *, int *);
 static int CallKinsol (double *);
+/* utilities used in blocks */
 double pow_ (double, double);
 double exp_ (double);
 double log_ (double);
@@ -194,6 +176,7 @@ IMPORT struct
 {
   int cosd;
 } C2F (cosdebug);
+
 IMPORT struct
 {
   int counter;
@@ -204,7 +187,6 @@ extern void sciblk2 ();
 extern void sciblk4 ();
 extern void GetDynFunc ();
 extern void C2F (iislink) ();
-
 extern int C2F (cvstr) ();
 extern int C2F (dset) ();
 extern int C2F (dcopy) ();
@@ -215,18 +197,11 @@ extern int C2F (sxevents) ();
 extern int C2F (stimer) ();
 extern int C2F (xscion) ();
 extern int C2F (lsodar2) ();
-
 extern int scilab_timer_check ();
-
-/*  */
 extern ScicosImport *getscicosimportptr (void);
-/* ScicosImport *scs_imp; */
-
-static int nordptr, nlnk, noord, nzord;
-static int niord, nmod;
+extern void call_debug_scicos (scicos_block * block, int *flag, int flagi, int deb_blk);
 
 static int *neq;
-
 static double params_Atol, params_rtol, params_ttol;
 static int params_hot;
 
@@ -234,18 +209,22 @@ extern struct
 {
   int iero;
 } C2F (ierode);
+
 extern struct
 {
   int kfun;
 } C2F (curblk);
+
 extern struct
 {
   int halt;
 } C2F (coshlt);
+
 extern struct
 {
   char buf[4096];
 } coserr;
+
 extern struct
 {
   int callerid;
@@ -255,6 +234,7 @@ struct
 {
   double scale;
 } C2F (rtfactor);
+
 struct
 {
   int solver;
@@ -262,17 +242,7 @@ struct
 
 /* Table of constant values */
 
-static int c__90 = 90;
-static int c__0 = 0;
-static int c__91 = 91;
-static int c__1 = 1;
-
-static int *modptr;
-static int *outptr, *inplnk, *outlnk;
-static int *oord;
 static int *ierr;
-
-static int *mod;
 static double *t0, *tf;
 
 SCSREAL_COP *outtbdptr;		/*to store double of outtb */
@@ -287,8 +257,8 @@ static outtb_el *outtb_elem;
 static int nelem;
 static scicos_block *Blocks;
 
-/* xproperty */
-static double *alpha, *beta;
+/* xproperty: sim_alpha and  *sim_beta should be added in sim structure */
+static double *sim_alpha, *sim_beta;
 
 /* pass to external variable for code generation */
 /* reserved variable name */
@@ -301,32 +271,8 @@ double CI, CJ;
 double SQuround;
 int Sfcallerid;
 
-/* Jacobian*/
 static int AJacobian_block;
 
-/* utilities for certain blocks (should be moved elsewhere) */
-
-double exp_(double x) 
-{
-  double Limit=16;
- 
-  if (x<Limit) {return exp(x);} else {return exp(Limit)*(x+1-Limit);};
-}
- 
-double log_(double x)
-{
-  double eps=1e-10;
-  if (abs(x)>eps) {return log(abs(x));} else {return (abs(x)/eps)+log(eps)-1;};
- 
-}
- 
-double pow_(double x, double y)
-{
-  return exp_(y*log_(x));
-}
- 
-
-void call_debug_scicos (scicos_block * block, int *flag, int flagi, int deb_blk);
 static int debug_block;
 
 /* Subroutine */
@@ -358,10 +304,10 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
   int *outtbsz;	/*size of object of outtb */
   void **outtbptr;		/*pointer array of object of outtb */
   int *outtbtyp;	/*type of object of outtb */
-  int *zcptr, *xptr, *evtspt, *clkptr, *iord, *funtyp, *inpptr, *critev, *ordclk, *xprop, *pointi;
-  int *cord, *ordptr, *zord;
+  int *zcptr, *xptr, *evtspt, *clkptr, *iord, *funtyp, *inpptr, *outptr, *critev, *ordclk, *xprop, *pointi;
+  int *cord, *ordptr, *zord, *oord, *inplnk, *modptr, *outlnk, *mod;
   int i1, kf, lprt, in, out, job = 1;
-  int nblk, xsim_ng, ncord;
+  int nblk, xsim_ng, ncord, nmod, nordptr, noord, niord, nzord, nlnk;
   double hmax, deltat;
   double *tevts;
   
@@ -429,6 +375,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 
   nordptr = *nordptr1;
   nblk = *nblk1;
+  sim_nblk = nblk; /* FREE_blocks can be called before makescicosimport */
   ncord = *ncord1;
   noord = *noord1;
   nzord = *nzord1;
@@ -448,7 +395,6 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 
   xsim_xd = &xsim_x[xptr[nblk + 1] - 1];
 
-  /* check for hard coded maxsize */
   for (i = 1; i <= nblk; ++i)
     {
       if (funtyp[i] < 10000)
@@ -466,7 +412,8 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if (ni + no > 11)
 	    {
 	      /*     hard coded maxsize in callf.c */
-	      C2F (msgs) (&c__90, &c__0);
+	      int c__90 = 90, c0= 0;
+	      C2F (msgs) (&c__90, &c0);
 	      params_curblk = i;
 	      *ierr = i + 1005;
 	      return 0;
@@ -477,7 +424,8 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  /*     hard coded maxsize in scicos.h */
 	  if (ni + no > SZ_SIZE)
 	    {
-	      C2F (msgs) (&c__90, &c__0);
+	      int c__90 = 90, c0=0;
+	      C2F (msgs) (&c__90, &c0);
 	      params_curblk = i;
 	      *ierr = i + 1005;
 	      return 0;
@@ -491,7 +439,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	      for (j = 1; j <= ni; ++j)
 		{
 		  k = inplnk[inpptr[i] - 1 + j];
-		  mxtb = mxtb + (outtbsz[k - 1] * outtbsz[(k - 1) + nlnk]);
+		  mxtb += (outtbsz[k - 1] * outtbsz[k - 1 + nlnk]);
 		}
 	    }
 	  if (no > 1)
@@ -499,12 +447,13 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	      for (j = 1; j <= no; ++j)
 		{
 		  k = outlnk[outptr[i] - 1 + j];
-		  mxtb = mxtb + (outtbsz[k - 1] * outtbsz[(k - 1) + nlnk]);
+		  mxtb += (outtbsz[k - 1] * outtbsz[k - 1 + nlnk]);
 		}
 	    }
 	  if (mxtb > TB_SIZE)
 	    {
-	      C2F (msgs) (&c__91, &c__0);
+	      int c__91 = 91, c0=0;
+	      C2F (msgs) (&c__91, &c0);
 	      params_curblk = i;
 	      *ierr = i + 1005;
 	      return 0;
@@ -521,8 +470,8 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  *ierr = 5;
 	  return 0;
 	}
-      alpha = (double *) (xprop + nx);
-      beta = (double *) (alpha + nx);
+      sim_alpha = (double *) (xprop + nx);
+      sim_beta = (double *) (sim_alpha + nx);
     }
   for (i = 0; i < nx; i++)
     {				/* initialize */
@@ -581,12 +530,12 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	    case 1:
 	      sciprint ("type 1 function not allowed for scilab blocks\r\n");
 	      *ierr = 1000 + kf + 1;
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      return 0;
 	    case 2:
 	      sciprint ("type 2 function not allowed for scilab blocks\r\n");
 	      *ierr = 1000 + kf + 1;
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      return 0;
 	    case 3:
 	      Blocks[kf].funpt = sciblk2;
@@ -609,7 +558,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	    default:
 	      sciprint ("Undefined Function type\r\n");
 	      *ierr = 1000 + kf + 1;
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      return 0;
 	    }
 	  Blocks[kf].scsptr = -i;	/* set scilab function adress for sciblk */
@@ -629,7 +578,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	    {
 	      sciprint ("Function not found\r\n");
 	      *ierr = 1000 + kf + 1;
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      return 0;
 	    }
 	  Blocks[kf].scsptr = 0;	/* this is done for being able to test if a block
@@ -660,14 +609,14 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].insz =
 	       MALLOC (Blocks[kf].nin * 3 * sizeof (int))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
 	  if ((Blocks[kf].inptr =
 	       MALLOC (Blocks[kf].nin * sizeof (double *))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -693,14 +642,14 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].outsz =
 	       MALLOC (Blocks[kf].nout * 3 * sizeof (int))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
 	  if ((Blocks[kf].outptr =
 	       MALLOC (Blocks[kf].nout * sizeof (double *))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -723,7 +672,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].evout =
 	       CALLOC (Blocks[kf].nevout, sizeof (double))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -745,7 +694,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].ozsz =
 	       MALLOC (Blocks[kf].noz * 2 * sizeof (int))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -777,7 +726,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].oparsz =
 	       MALLOC (Blocks[kf].nopar * 2 * sizeof (int))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -797,7 +746,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].res =
 	       MALLOC (Blocks[kf].nx * sizeof (double))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -807,7 +756,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       i1 = izptr[kf + 2] - izptr[kf + 1];
       if ((Blocks[kf].label = MALLOC (sizeof (char) * (i1 + 1))) == NULL)
 	{
-	  FREE_blocks (nblk);
+	  FREE_blocks ();
 	  *ierr = 5;
 	  return 0;
 	}
@@ -821,7 +770,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((Blocks[kf].jroot =
 	       CALLOC (Blocks[kf].ng, sizeof (int))) == NULL)
 	    {
-	      FREE_blocks (nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
@@ -844,8 +793,8 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       if (Blocks[kf].nx != 0)
 	{
 	  Blocks[kf].xprop = &(xprop[xptr[kf + 1] - 1]);
-	  Blocks[kf].alpha = &(alpha[xptr[kf + 1] - 1]);
-	  Blocks[kf].beta = &(beta[xptr[kf + 1] - 1]);
+	  Blocks[kf].alpha = &(sim_alpha[xptr[kf + 1] - 1]);
+	  Blocks[kf].beta = &(sim_beta[xptr[kf + 1] - 1]);
 	}
 
       /* g */
@@ -860,7 +809,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
     {
       if ((iwa = MALLOC (sizeof (int) * (*nevts))) == NULL)
 	{
-	  FREE_blocks (nblk);
+	  FREE_blocks ();
 	  *ierr = 5;
 	  return 0;
 	}
@@ -973,11 +922,11 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
 	  if ((W = MALLOC (sizeof (double) * (Max (sim_nx, sim_ng)))) == NULL)
 	    {
 	      FREE (sim_iwa);
-	      FREE_blocks (sim_nblk);
+	      FREE_blocks ();
 	      *ierr = 5;
 	      return 0;
 	    }
-	  if (sim_ng > 0 && nmod > 0)
+	  if (sim_ng > 0 && sim_nmod > 0)
 	    {
 	      /* updating modes as a function of state values; this was necessary in iGUI */
 	      zdoit (t0, sim_x, sim_x + sim_nx, W);
@@ -1013,7 +962,7 @@ int C2F (scicos) (double *x_in, int * xptr_in, double *z__,
       *ierr = C2F (ierode).iero;
     }
   FREE (iwa);
-  FREE_blocks (sim_nblk);
+  FREE_blocks ();
   C2F (clearscicosimport) ();
   return 0;
 }
@@ -1051,6 +1000,7 @@ static int check_flag (void *flagvalue, char *funcname, int opt)
 void cosini (double *told)
 {
   double c_b14 = 0.;
+  int c1 = 1;
   static int flag__;
   static int i;
   static int kfune;
@@ -1074,59 +1024,59 @@ void cosini (double *told)
   int sszz;			/*local size of element of outtb */
 
   /*Allocation of arrays for outtb */
-  for (ii = 0; ii < nlnk; ii++)
+  for (ii = 0; ii < sim_nlnk; ii++)
     {
       switch (sim_outtbtyp[ii])
 	{
 	case SCSREAL_N:
-	  szouttbd += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*double real matrix */
+	  szouttbd += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*double real matrix */
 	  outtbd =
 	    (SCSREAL_COP *) REALLOC (outtbd, szouttbd * sizeof (SCSREAL_COP));
 	  break;
 
 	case SCSCOMPLEX_N:
-	  szouttbd += 2 * sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*double complex matrix */
+	  szouttbd += 2 * sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*double complex matrix */
 	  outtbd =
 	    (SCSCOMPLEX_COP *) REALLOC (outtbd,
 					szouttbd * sizeof (SCSCOMPLEX_COP));
 	  break;
 
 	case SCSINT8_N:
-	  szouttbc += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*int8 */
+	  szouttbc += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*int8 */
 	  outtbc =
 	    (SCSINT8_COP *) REALLOC (outtbc, szouttbc * sizeof (SCSINT8_COP));
 	  break;
 
 	case SCSINT16_N:
-	  szouttbs += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*int16 */
+	  szouttbs += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*int16 */
 	  outtbs =
 	    (SCSINT16_COP *) REALLOC (outtbs,
 				      szouttbs * sizeof (SCSINT16_COP));
 	  break;
 
 	case SCSINT32_N:
-	  szouttbl += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*int32 */
+	  szouttbl += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*int32 */
 	  outtbl =
 	    (SCSINT32_COP *) REALLOC (outtbl,
 				      szouttbl * sizeof (SCSINT32_COP));
 	  break;
 
 	case SCSUINT8_N:
-	  szouttbuc += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*uint8 */
+	  szouttbuc += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*uint8 */
 	  outtbuc =
 	    (SCSUINT8_COP *) REALLOC (outtbuc,
 				      szouttbuc * sizeof (SCSUINT8_COP));
 	  break;
 
 	case SCSUINT16_N:
-	  szouttbus += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*uint16 */
+	  szouttbus += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*uint16 */
 	  outtbus =
 	    (SCSUINT16_COP *) REALLOC (outtbus,
 				       szouttbus * sizeof (SCSUINT16_COP));
 	  break;
 
 	case SCSUINT32_N:
-	  szouttbul += sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];	/*uint32 */
+	  szouttbul += sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];	/*uint32 */
 	  outtbul =
 	    (SCSUINT32_COP *) REALLOC (outtbul,
 				       szouttbul * sizeof (SCSUINT32_COP));
@@ -1145,7 +1095,7 @@ void cosini (double *told)
 
   /*     initialization (flag 4) */
   /*     loop on blocks */
-  C2F (dset) (&sim_ng, &c_b14, sim_g, &c__1);
+  C2F (dset) (&sim_ng, &c_b14, sim_g, &c1);
 
   for (params_curblk = 1; params_curblk <= sim_nblk; ++params_curblk)
     {
@@ -1234,13 +1184,13 @@ void cosini (double *told)
       curouttbuc = 0;
       curouttbus = 0;
       curouttbul = 0;
-      for (jj = 0; jj < nlnk; jj++)
+      for (jj = 0; jj < sim_nlnk; jj++)
 	{
 	  switch (sim_outtbtyp[jj])	/*for each type of ports */
 	    {
 	    case SCSREAL_N:
 	      outtbdptr = (SCSREAL_COP *) sim_outtbptr[jj];	/*double real matrix */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbdptr[kk] != (SCSREAL_COP) outtbd[curouttbd + kk])
@@ -1251,7 +1201,7 @@ void cosini (double *told)
 
 	    case SCSCOMPLEX_N:
 	      outtbdptr = (SCSCOMPLEX_COP *) sim_outtbptr[jj];	/*double complex matrix */
-	      sszz = 2 * sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = 2 * sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbdptr[kk] !=
@@ -1263,7 +1213,7 @@ void cosini (double *told)
 
 	    case SCSINT8_N:
 	      outtbcptr = (SCSINT8_COP *) sim_outtbptr[jj];	/*int8 */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbcptr[kk] != (SCSINT8_COP) outtbc[curouttbc + kk])
@@ -1274,7 +1224,7 @@ void cosini (double *told)
 
 	    case SCSINT16_N:
 	      outtbsptr = (SCSINT16_COP *) sim_outtbptr[jj];	/*int16 */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbsptr[kk] != (SCSINT16_COP) outtbs[curouttbs + kk])
@@ -1285,7 +1235,7 @@ void cosini (double *told)
 
 	    case SCSINT32_N:
 	      outtblptr = (SCSINT32_COP *) sim_outtbptr[jj];	/*int32 */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtblptr[kk] != (SCSINT32_COP) outtbl[curouttbl + kk])
@@ -1296,7 +1246,7 @@ void cosini (double *told)
 
 	    case SCSUINT8_N:
 	      outtbucptr = (SCSUINT8_COP *) sim_outtbptr[jj];	/*uint8 */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbucptr[kk] !=
@@ -1308,7 +1258,7 @@ void cosini (double *told)
 
 	    case SCSUINT16_N:
 	      outtbusptr = (SCSUINT16_COP *) sim_outtbptr[jj];	/*uint16 */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbusptr[kk] !=
@@ -1320,7 +1270,7 @@ void cosini (double *told)
 
 	    case SCSUINT32_N:
 	      outtbulptr = (SCSUINT32_COP *) sim_outtbptr[jj];	/*uint32 */
-	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + nlnk];
+	      sszz = sim_outtbsz[jj] * sim_outtbsz[jj + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		{
 		  if (outtbulptr[kk] !=
@@ -1346,29 +1296,27 @@ void cosini (double *told)
       curouttbuc = 0;
       curouttbus = 0;
       curouttbul = 0;
-      for (ii = 0; ii < nlnk; ii++)	/*for each link */
+      for (ii = 0; ii < sim_nlnk; ii++)	/*for each link */
 	{
 	  switch (sim_outtbtyp[ii])	/*switch to type of outtb object */
 	    {
 	    case SCSREAL_N:
 	      outtbdptr = (SCSREAL_COP *) sim_outtbptr[ii];	/*double real matrix */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
-	      C2F (dcopy) (&sszz, outtbdptr, &c__1, &outtbd[curouttbd],
-			   &c__1);
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
+	      C2F (dcopy) (&sszz, outtbdptr, &c1, &outtbd[curouttbd], &c1);
 	      curouttbd += sszz;
 	      break;
 
 	    case SCSCOMPLEX_N:
 	      outtbdptr = (SCSCOMPLEX_COP *) sim_outtbptr[ii];	/*double complex matrix */
-	      sszz = 2 * sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
-	      C2F (dcopy) (&sszz, outtbdptr, &c__1, &outtbd[curouttbd],
-			   &c__1);
+	      sszz = 2 * sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
+	      C2F (dcopy) (&sszz, outtbdptr, &c1, &outtbd[curouttbd], &c1);
 	      curouttbd += sszz;
 	      break;
 
 	    case SCSINT8_N:
 	      outtbcptr = (SCSINT8_COP *) sim_outtbptr[ii];	/*int8 */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		outtbc[curouttbc + kk] = (SCSINT8_COP) outtbcptr[kk];
 	      curouttbc += sszz;
@@ -1376,7 +1324,7 @@ void cosini (double *told)
 
 	    case SCSINT16_N:
 	      outtbsptr = (SCSINT16_COP *) sim_outtbptr[ii];	/*int16 */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		outtbs[curouttbs + kk] = (SCSINT16_COP) outtbsptr[kk];
 	      curouttbs += sszz;
@@ -1384,7 +1332,7 @@ void cosini (double *told)
 
 	    case SCSINT32_N:
 	      outtblptr = (SCSINT32_COP *) sim_outtbptr[ii];	/*int32 */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		outtbl[curouttbl + kk] = (SCSINT32_COP) outtblptr[kk];
 	      curouttbl += sszz;
@@ -1392,7 +1340,7 @@ void cosini (double *told)
 
 	    case SCSUINT8_N:
 	      outtbucptr = (SCSUINT8_COP *) sim_outtbptr[ii];	/*uint8 */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		outtbuc[curouttbuc + kk] = (SCSUINT8_COP) outtbucptr[kk];
 	      curouttbuc += sszz;
@@ -1400,7 +1348,7 @@ void cosini (double *told)
 
 	    case SCSUINT16_N:
 	      outtbusptr = (SCSUINT16_COP *) sim_outtbptr[ii];	/*uint16 */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		outtbus[curouttbus + kk] = (SCSUINT16_COP) outtbusptr[kk];
 	      curouttbus += sszz;
@@ -1408,7 +1356,7 @@ void cosini (double *told)
 
 	    case SCSUINT32_N:
 	      outtbulptr = (SCSUINT32_COP *) sim_outtbptr[ii];	/*uint32 */
-	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + nlnk];
+	      sszz = sim_outtbsz[ii] * sim_outtbsz[ii + sim_nlnk];
 	      for (kk = 0; kk < sszz; kk++)
 		outtbul[curouttbul + kk] = (SCSUINT32_COP) outtbulptr[kk];
 	      curouttbul += sszz;
@@ -1539,8 +1487,7 @@ int Setup_Lsodar (int *nrwp, int *niwp, double **rhot, int **ihot,
 		  double hmax, int *iopt, int N, int ng1)
 {
   int jj;
-  int c1 = 1;
-  int c__0 = 0;
+  int c1 = 1, c0 = 0;
   double c_b14 = 0.0;
   *nrwp = (N) * Max (16, N + 9) + 22 + ng1 * 3;
   *niwp = N + 20 + ng1;		/* + ng is for change in lsodar2 to handle masking */
@@ -1557,7 +1504,7 @@ int Setup_Lsodar (int *nrwp, int *niwp, double **rhot, int **ihot,
       return -1;
     }
   jj = *niwp + 1;
-  C2F (iset) (&jj, &c__0, *ihot, &c1);	/*set to 0  */
+  C2F (iset) (&jj, &c0, *ihot, &c1);	/*set to 0  */
   jj = *nrwp + 1;
   C2F (dset) (&jj, &c_b14, *rhot, &c1);	/*set to 0.0 */
 
@@ -1836,7 +1783,7 @@ void cossim (double *told)
 	      tstop = rhotmp;
 	      t = Min (*told + params_deltat, Min (t, *tf + params_ttol));
 
-	      if (sim_ng > 0 && params_hot == 0 && nmod > 0)
+	      if (sim_ng > 0 && params_hot == 0 && sim_nmod > 0)
 		{
 		  zdoit (told, sim_x, sim_x, sim_g);
 		  if (*ierr != 0)
@@ -2587,8 +2534,8 @@ void cossimdaskr (double *told)
   CI = 1.0;
   for (jj = 0; jj < *neq; jj++)
     {
-      alpha[jj] = CI;
-      //beta[jj]=CJ;
+      sim_alpha[jj] = CI;
+      //sim_beta[jj]=CJ;
     }
 
   if (sim_ng != 0)
@@ -2611,9 +2558,9 @@ void cossimdaskr (double *told)
     }
 
   Mode_save = NULL;
-  if (nmod != 0)
+  if (sim_nmod != 0)
     {
-      if ((Mode_save = MALLOC (sizeof (int) * nmod)) == NULL)
+      if ((Mode_save = MALLOC (sizeof (int) * sim_nmod)) == NULL)
 	{
 	  *ierr = 10000;
 	  if (sim_ng != 0)
@@ -2629,7 +2576,7 @@ void cossimdaskr (double *told)
       if ((tmpneq = MALLOC (*neq * sizeof (realtype))) == NULL)
 	{
 	  *ierr = 10000;
-	  if (nmod)
+	  if (sim_nmod)
 	    FREE (Mode_save);
 	  if (sim_ng != 0)
 	    FREE (jroot);
@@ -2656,7 +2603,7 @@ void cossimdaskr (double *told)
 	  *ierr = 10000;
 	  if (*neq > 0)
 	    FREE (tmpneq);
-	  if (nmod)
+	  if (sim_nmod)
 	    FREE (Mode_save);
 	  if (sim_ng)
 	    FREE (jroot);
@@ -2843,7 +2790,7 @@ void cossimdaskr (double *told)
 	      if (params_hot == 0)
 		{
 		  /* CIC calculation when hot==0 */
-		  if (sim_ng > 0 && nmod > 0)
+		  if (sim_ng > 0 && sim_nmod > 0)
 		    {
 		      phase = 1;
 		      zdoit (told, sim_x, sim_xd, sim_g);
@@ -2872,8 +2819,8 @@ void cossimdaskr (double *told)
 			scicos_xproperty[jj] = SUNDIALS_ONE;
 		      if (sim_xprop[jj] == -1)
 			scicos_xproperty[jj] = SUNDIALS_ZERO;
-		      alpha[jj] = CI;
-		      beta[jj] = CJ;
+		      sim_alpha[jj] = CI;
+		      sim_beta[jj] = CJ;
 		    }
 
 		  Jacobians (*neq, (realtype) (*told), yy, yp, bidon,
@@ -2919,8 +2866,8 @@ void cossimdaskr (double *told)
 		  CI = 1.0;
 		  for (jj = 0; jj < *neq; jj++)
 		    {
-		      alpha[jj] = CI;
-		      /* beta[jj]=CJ; */
+		      sim_alpha[jj] = CI;
+		      /* sim_beta[jj]=CJ; */
 		    }
 
 		  /*--------------------------------------------*/
@@ -2948,7 +2895,7 @@ void cossimdaskr (double *told)
 		      return;
 		    };
 
-		  N_iters = 10 + Min (nmod * 3, 30);
+		  N_iters = 10 + Min (sim_nmod * 3, 30);
 		  for (j = 0; j <= N_iters; j++)
 		    {		/* counter to reevaluate the
 				   modes in  mode->CIC->mode->CIC-> loop
@@ -3007,11 +2954,11 @@ void cossimdaskr (double *told)
 			}
 		      /*-------------------------------------*/
 		      /* saving the previous modes */
-		      for (jj = 0; jj < nmod; ++jj)
+		      for (jj = 0; jj < sim_nmod; ++jj)
 			{
-			  Mode_save[jj] = mod[jj];
+			  Mode_save[jj] = sim_mod[jj];
 			}
-		      if (sim_ng > 0 && nmod > 0)
+		      if (sim_ng > 0 && sim_nmod > 0)
 			{
 			  phase = 1;
 			  zdoit (told, sim_x, sim_xd, sim_g);
@@ -3023,9 +2970,9 @@ void cossimdaskr (double *told)
 			}
 		      /*------------------------------------*/
 		      Mode_change = 0;
-		      for (jj = 0; jj < nmod; ++jj)
+		      for (jj = 0; jj < sim_nmod; ++jj)
 			{
-			  if (Mode_save[jj] != mod[jj])
+			  if (Mode_save[jj] != sim_mod[jj])
 			    {
 			      Mode_change = 1;
 			      break;
@@ -3424,7 +3371,7 @@ void cossimdaskr (double *told)
   if (*neq > 0) FREE (tmpneq);
   if (sim_ng > 0) FREE (jroot);
   if (sim_ng > 0) FREE (zcros);
-  if (nmod > 0) FREE (Mode_save);
+  if (sim_nmod > 0) FREE (Mode_save);
 }
 
 void cosend (double *told)
@@ -4188,7 +4135,7 @@ int simblkdaskr (realtype tres, N_Vector yy, N_Vector yp, N_Vector resval, void 
     }
   for (jj = 0; jj < *neq; jj++)
     {
-      beta[jj] = CJ;
+      sim_beta[jj] = CJ;
     }
 
   xc = (double *) NV_DATA_S (yy);
@@ -4367,7 +4314,7 @@ void addevs (double t, int *evtnb, int *ierr1)
     }
 }
 
-void putevs (double *t, int * evtnb, int *ierr1)
+void putevs (double *t, int *evtnb, int *ierr1)
 {
   *ierr1 = 0;
   if (sim_evtspt[*evtnb - 1] != -1)
@@ -5916,7 +5863,7 @@ void end_scicos_sim (void)
 
 int *get_pointer_xproperty (void)
 {
-  return &sim_xprop[sim_xptr[params_curblk- 1] - 1];
+  return &sim_xprop[sim_xptr[params_curblk - 1] - 1];
 }
 
 /* get_Npointer_xproperty */
@@ -5962,6 +5909,25 @@ double Get_Jacobian_cj (void)
 double Get_Scicos_SQUR (void)
 {
   return SQuround;
+}
+
+/* utilities for certain blocks (should be moved elsewhere) */
+
+double exp_(double x) 
+{
+  double Limit=16;
+  if (x<Limit) {return exp(x);} else {return exp(Limit)*(x+1-Limit);};
+}
+ 
+double log_(double x)
+{
+  double eps=1e-10;
+  if (abs(x)>eps) {return log(abs(x));} else {return (abs(x)/eps)+log(eps)-1;};
+}
+ 
+double pow_(double x, double y)
+{
+  return exp_(y*log_(x));
 }
 
 int Jacobians (long int Neq, realtype tt, N_Vector yy, N_Vector yp,
@@ -6013,7 +5979,7 @@ int Jacobians (long int Neq, realtype tt, N_Vector yy, N_Vector yp,
   CJ = (double) cj;
   for (j = 0; j < Neq; j++)
     {
-      beta[j] = CJ;
+      sim_beta[j] = CJ;
     }
 
   srur = (double) RSqrt (UNIT_ROUNDOFF);
@@ -6258,7 +6224,7 @@ int read_xml_initial_states (int nvar, const char *xmlfile, char **ids, double *
   if (model == NULL)
     {
       sciprint ("Error: cannot find '%s'  \n\r", xmlfile);
-      return -1;		/* file does not existe */
+      return -1;
     }
 
   elements = ezxml_child (model, "elements");
@@ -6530,7 +6496,7 @@ simblkKinsol (N_Vector yy, N_Vector resval, void *rdata)
   
   if (phase == 1)
     {
-      if (sim_ng > 0 && nmod > 0)
+      if (sim_ng > 0 && sim_nmod > 0)
 	zdoit (&t, xc, xcdot, sim_g);
     }
   *ierr = 0;
@@ -6582,9 +6548,9 @@ CallKinsol (double *told)
   /* abstol = (realtype) params_Atol; */
 
   Mode_save = NULL;
-  if (nmod > 0)
+  if (sim_nmod > 0)
     {
-      if ((Mode_save = MALLOC (sizeof (int) * nmod)) == NULL)
+      if ((Mode_save = MALLOC (sizeof (int) * sim_nmod)) == NULL)
 	{
 	  *ierr = 10000;
 	  return -1;
@@ -6695,7 +6661,7 @@ CallKinsol (double *told)
   /*========================================================*/
   phase = 2;	// modes are fixed
   status = -1;
-  N_iters = 10 + Min (nmod * 3, 30);
+  N_iters = 10 + Min (sim_nmod * 3, 30);
   for (k = 0; k <= N_iters; k++)
     {				/* loop for mode fixin */
       /*------------KINSOL calls-----------*/
@@ -6728,12 +6694,11 @@ CallKinsol (double *told)
       /*---------end of KINSOL calls-----------*/
       if (phase == 2)
 	{
-	  for (j = 0; j < nmod; ++j)
+	  for (j = 0; j < sim_nmod; ++j)
 	    {
-	      Mode_save[j] = mod[j];
+	      Mode_save[j] = sim_mod[j];
 	    }
-
-	  if (sim_ng > 0 && nmod > 0)
+	  if (sim_ng > 0 && sim_nmod > 0)
 	    {
 	      phase = 1;	// updating the modes
 	      zdoit (told, sim_x, sim_xd, sim_g);
@@ -6747,9 +6712,9 @@ CallKinsol (double *told)
 	    }
 
 	  Mode_change = 0;
-	  for (j = 0; j < nmod; ++j)
+	  for (j = 0; j < sim_nmod; ++j)
 	    {
-	      if (Mode_save[j] != mod[j])
+	      if (Mode_save[j] != sim_mod[j])
 		{
 		  Mode_change = 1;
 		  break;
@@ -6866,15 +6831,15 @@ KinJacobians1 (long int Neq, DenseMat Jacque, N_Vector yy, N_Vector resvec,
   CI = 1.0;
   for (j = 0; j < Neq; j++)
     {
-      alpha[j] = CI;
-      beta[j] = CJ;
+      sim_alpha[j] = CI;
+      sim_beta[j] = CJ;
     }
 
   srur = (double) RSqrt (UNIT_ROUNDOFF);
 
   if (AJacobian_block > 0)
     {
-      nx = Blocks[AJacobian_block - 1].nx;	/* quant on est là cela signifie que AJacobian_block>0 */
+      nx = Blocks[AJacobian_block - 1].nx;	/* quant on est la cela signifie que AJacobian_block>0 */
       no = Blocks[AJacobian_block - 1].nout;
       ni = Blocks[AJacobian_block - 1].nin;
       y = (double **) Blocks[AJacobian_block - 1].outptr;	/*for compatibility */
@@ -7036,10 +7001,10 @@ KinJacobians1 (long int Neq, DenseMat Jacque, N_Vector yy, N_Vector resvec,
 }
 
  
-void FREE_blocks (int n_blocks)
+void FREE_blocks ()
 {
   int kf;
-  for (kf = 0; kf < n_blocks; ++kf)
+  for (kf = 0; kf < sim_nblk; ++kf)
     {
       if (Blocks[kf].insz != NULL)
 	{
@@ -7111,8 +7076,8 @@ void FREE_blocks (int n_blocks)
   if (sim_nx > 0)
     FREE (sim_xprop);
   
-  if (nmod > 0)
-    FREE (mod);
+  if (sim_nmod > 0)
+    FREE (sim_mod);
 
   if (sim_ng > 0)
     FREE (sim_g);
