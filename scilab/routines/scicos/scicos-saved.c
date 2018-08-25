@@ -1569,6 +1569,7 @@ cossim (double *told)
   reltol = (realtype) rtol;
   abstol = (realtype) Atol;	/* Ith(abstol,1) = realtype) Atol; */
   hmax_auto = (hmax > 0) ? hmax : (*tf / 100.0);
+
   if (*(scs_imp->noord) == 0)
     hmax_auto = deltat;
 
@@ -1582,11 +1583,12 @@ cossim (double *told)
     case 3:
     case 4:			/* CVODE does not work with NEQ==0 */
       flag =
-	Setup_Cvode (&cvode_mem, C2F (cmsolver).solver, *neq, &y, &cv_data, reltol, &abstol, *told, x, ng, hmax_auto);
+	Setup_Cvode (&cvode_mem, C2F (cmsolver).solver, *neq,
+		     &y, &cv_data, reltol, &abstol, *told, x, ng, hmax_auto);
       break;
     case 5:			/* DOPRI5 initialization */
-      flag = Setup_dopri5 (&dopri5_mem, *neq, DP5simblk, *told, *tf, reltol, &abstol, 0, hmax_auto, ng, DP5grblk,
-			   &dopri5_udata);
+      flag = Setup_dopri5 (&dopri5_mem, *neq, DP5simblk, *told, *tf,
+			   reltol, &abstol, 0, hmax_auto, ng, DP5grblk, &dopri5_udata);
       break;
     }
 
@@ -1799,8 +1801,10 @@ cossim (double *told)
 		case 3:
 		case 4:
 		  if (hot == 0)
-		    {		/* hot==0 : cold restart */
-		      flag = CVodeSetStopTime (cvode_mem, (realtype) tstop);	/* Setting the stop time */
+		    {
+		      /* hot==0 : cold restart */
+		      /* Setting the stop time */
+		      flag = CVodeSetStopTime (cvode_mem, (realtype) tstop);
 		      if (check_flag (&flag, "CVodeSetStopTime", 1))
 			{
 			  *ierr = 300 + (-flag);
@@ -1926,8 +1930,9 @@ cossim (double *told)
 			      flag = dopri5_solve (dopri5_mem, told, t, x, hot);
 			      break;
 			    }
-			  if ((flag == LSODAR_ZERO_DETACH_RETURN) || (flag == LSODAR_ROOT_RETURN) ||
-			      (flag == CV_ZERO_DETACH_RETURN) || (flag == CV_ROOT_RETURN))
+			  if ((flag == LSODAR_ZERO_DETACH_RETURN)
+			      || (flag == LSODAR_ROOT_RETURN)
+			      || (flag == CV_ZERO_DETACH_RETURN) || (flag == CV_ROOT_RETURN))
 			    {
 			      tzero = *told;
 			      zcrossing_unhandeled = flag;
@@ -2109,24 +2114,25 @@ cossim (double *told)
 		      /*   */
 		      if (kev != 0)
 			{
-			  Blocks[C2F (curblk).kfun - 1].jroot = &jroot[zcptr[C2F (curblk).kfun] - 1];
+			  Blocks[C2F (curblk).kfun - 1].jroot =
+			    &jroot[zcptr[C2F (curblk).kfun] - 1];
 			  if (funtyp[C2F (curblk).kfun] > 0)
 			    {
 			      if (Blocks[C2F (curblk).kfun - 1].nevout > 0)
 				{
-
 				  /* initialize evout */
 				  for (j = 0; j < Blocks[C2F (curblk).kfun - 1].nevout; j++)
 				    {
 				      Blocks[C2F (curblk).kfun - 1].evout[j] = -1;
 				    }
 
-
 				  flag__ = 3;
 				  if (Blocks[C2F (curblk).kfun - 1].nx > 0)
 				    {
-				      Blocks[C2F (curblk).kfun - 1].x = &x[xptr[C2F (curblk).kfun] - 1];
-				      Blocks[C2F (curblk).kfun - 1].xd = &xd[xptr[C2F (curblk).kfun] - 1];
+				      Blocks[C2F (curblk).kfun - 1].x =
+					&x[xptr[C2F (curblk).kfun] - 1];
+				      Blocks[C2F (curblk).kfun - 1].xd =
+					&xd[xptr[C2F (curblk).kfun] - 1];
 				    }
 				  /* call corresponding block to determine output event (kev) */
 				  Blocks[C2F (curblk).kfun - 1].nevprt = -kev;
@@ -2141,7 +2147,6 @@ cossim (double *told)
 				  /*     .              update event agenda */
 				  for (k = 0; k < Blocks[C2F (curblk).kfun - 1].nevout; ++k)
 				    {
-
 				      if (isinf (Blocks[C2F (curblk).kfun - 1].evout[k]))
 					{
 					  i3 = k + clkptr[C2F (curblk).kfun];
@@ -2151,10 +2156,8 @@ cossim (double *told)
 					{
 					  i3 = k + clkptr[C2F (curblk).kfun];
 					  addevs (Blocks[C2F (curblk).kfun - 1].evout[k] + (*told), &i3, &ierr1);
-					}	/* else {
-						   i3 = k + clkptr[C2F(curblk).kfun] ;
-						   rmevs(&i3, pointi);
-						   } */
+					  /* check error ? */
+					}
 				    }
 				}
 			      /*     .              update state */
@@ -2202,7 +2205,6 @@ cossim (double *told)
 		}
 	    }
 	  /*--discrete zero crossings----dzero--------------------*/
-
 	  C2F (realtime) (told);
 	}
       else
@@ -2365,7 +2367,8 @@ Setup_IDA (void **ida_mem, int N, N_Vector * yy, double *x, N_Vector * yp, doubl
   /*--------*/
   /*Jacobian_Flag=0; */
   if (AJacobian_block > 0)
-    {				/* set by the block with A-Jac in flag-4 using Set_Jacobian_flag(1); */
+    {
+      /* set by the block with A-Jac in flag-4 using Set_Jacobian_flag(1); */
       Jn = *neq;
       Jnx = Blocks[AJacobian_block - 1].nx;
       Jno = Blocks[AJacobian_block - 1].nout;
@@ -2411,12 +2414,14 @@ Setup_IDA (void **ida_mem, int N, N_Vector * yy, double *x, N_Vector * yp, doubl
 	arret = 1;
     }
 
-  maxnj = 100;			/* setting the maximum number of Jacobian evaluation during a Newton step */
+  maxnj = 100;
+  /* setting the maximum number of Jacobian evaluation during a Newton step */
   flag = IDASetMaxNumJacsIC (*ida_mem, maxnj);
   if (check_flag (&flag, "IDASetMaxNumJacsIC", 1))
     arret = 1;
 
-  maxnit = 10;			/* setting the maximum number of Newton iterations in any one attemp to solve CIC */
+  maxnit = 10;
+  /* setting the maximum number of Newton iterations in any one attemp to solve CIC */
   flag = IDASetMaxNumItersIC (*ida_mem, maxnit);
   if (check_flag (&flag, "IDASetMaxNumItersIC", 1))
     arret = 1;
@@ -2447,12 +2452,8 @@ Setup_IDA (void **ida_mem, int N, N_Vector * yy, double *x, N_Vector * yp, doubl
 void
 cossimdaskr (double *told)
 {
-  /* Initialized data */
   static integer otimer = 0;
-  /* System generated locals */
   integer i3;
-
-  /* Local variables */
   static integer flag__;
   static integer ierr1;
   static integer j, k;
@@ -2593,7 +2594,6 @@ cossimdaskr (double *told)
   hot = 0;
 
   jt = 2;
-
   /*      stuck=.false. */
   C2F (xscion) (&inxsci);
   /*     initialization */
@@ -2737,7 +2737,8 @@ cossimdaskr (double *told)
 		    rhotmp = *tf + ttol;
 		  if (rhotmp < tstop - ttol)
 		    {
-		      hot = 0;	/* Do cold-restart the solver:if the new TSTOP isn't beyong the previous one */
+		      hot = 0;
+		      /* Do cold-restart the solver:if the new TSTOP isn't beyong the previous one */
 		    }
 		}
 	      tstop = rhotmp;
@@ -2786,8 +2787,8 @@ cossimdaskr (double *told)
 		      beta[jj] = CJ;
 		    }
 
-		  Jacobians (*neq, (realtype) (*told), yy, yp, bidon, (realtype) CJ, ida_data, TJacque, tempv1, tempv2,
-			     tempv3);
+		  Jacobians (*neq, (realtype) (*told), yy, yp, bidon, (realtype) CJ,
+			     ida_data, TJacque, tempv1, tempv2, tempv3);
 
 		  for (jj = 0; jj < *neq; jj++)
 		    {
@@ -2818,12 +2819,12 @@ cossimdaskr (double *told)
 			  fprintf (stderr, "\n\rWarinng! Xproperties are not match for i=%d!", jj);
 			}
 		    }
-		  /* printf("\n\r"); for(jj=0;jj<*neq;jj++) { printf("x%d=%g ",jj,scicos_xproperty[jj]); } */
 		  flag = IDASetId (ida_mem, IDx);
 		  if (check_flag (&flag, "IDASetId", 1))
 		    {
 		      *ierr = 200 + (-flag);
-		      freeallx return;
+		      freeallx;
+		      return;
 		    }
 		  CI = 1.0;
 		  for (jj = 0; jj < *neq; jj++)
@@ -2833,7 +2834,8 @@ cossimdaskr (double *told)
 		    }
 
 		  /*--------------------------------------------*/
-		  maxnj = 100;	/* setting the maximum number of Jacobian evaluation during a Newton step */
+		  maxnj = 100;
+		  /* setting the maximum number of Jacobian evaluation during a Newton step */
 		  flag = IDASetMaxNumJacsIC (ida_mem, maxnj);
 		  if (check_flag (&flag, "IDASetMaxNumItersIC", 1))
 		    {
@@ -2877,7 +2879,8 @@ cossimdaskr (double *told)
 			}
 
 		      /* yy->PH */
-		      flag = IDAReInit (ida_mem, simblkdaskr, (realtype) (*told), yy, yp, IDA_SS, reltol, &abstol);
+		      flag = IDAReInit (ida_mem, simblkdaskr, (realtype) (*told), yy, yp, IDA_SS, reltol,
+					&abstol);
 		      if (check_flag (&flag, "CVodeReInit", 1))
 			{
 			  *ierr = 200 + (-flag);
@@ -2893,7 +2896,8 @@ cossimdaskr (double *told)
 		      flag = IDAGetConsistentIC (ida_mem, yy, yp);	/* PHI->YY */
 
 		      if (*ierr > 5)
-			{	/* *ierr>5 => singularity in block */
+			{
+			  /* *ierr>5 => singularity in block */
 			  freeallx;
 			  return;
 			}
@@ -2939,7 +2943,8 @@ cossimdaskr (double *told)
 			{
 			  if (flagr >= 0)
 			    {
-			      break;	/*   if (flagr>=0) break;  else{ *ierr=200+(-flagr); freeallx;  return; } */
+			      break;
+			      /*   if (flagr>=0) break;  else{ *ierr=200+(-flagr); freeallx;  return; } */
 			    }
 			  else if (j >= (int) (N_iters / 2))
 			    {
@@ -3047,7 +3052,6 @@ cossimdaskr (double *told)
 			      zcrossing_unhandeled = flagr;
 			      flagr = 0;
 			    }
-
 			}
 		      X_contain_xn = 1;
 		    }
@@ -3162,7 +3166,8 @@ cossimdaskr (double *told)
 			  break;
 			}
 		      kev = 0;
-		      for (j = zcptr[C2F (curblk).kfun] - 1; j < zcptr[C2F (curblk).kfun + 1] - 1; ++j)
+		      for (j = zcptr[C2F (curblk).kfun] - 1;
+			   j < zcptr[C2F (curblk).kfun + 1] - 1; ++j)
 			{
 			  if (jroot[j] != 0)
 			    {
@@ -3172,12 +3177,12 @@ cossimdaskr (double *told)
 			}
 		      if (kev != 0)
 			{
-			  Blocks[C2F (curblk).kfun - 1].jroot = &jroot[zcptr[C2F (curblk).kfun] - 1];
+			  Blocks[C2F (curblk).kfun - 1].jroot =
+			    &jroot[zcptr[C2F (curblk).kfun] - 1];
 			  if (funtyp[C2F (curblk).kfun] > 0)
 			    {
 			      if (Blocks[C2F (curblk).kfun - 1].nevout > 0)
 				{
-
 				  /* initialize evout */
 				  for (j = 0; j < Blocks[C2F (curblk).kfun - 1].nevout; j++)
 				    {
@@ -3186,8 +3191,10 @@ cossimdaskr (double *told)
 				  flag__ = 3;
 				  if (Blocks[C2F (curblk).kfun - 1].nx > 0)
 				    {
-				      Blocks[C2F (curblk).kfun - 1].x = &x[xptr[C2F (curblk).kfun] - 1];
-				      Blocks[C2F (curblk).kfun - 1].xd = &xd[xptr[C2F (curblk).kfun] - 1];
+				      Blocks[C2F (curblk).kfun - 1].x =
+					&x[xptr[C2F (curblk).kfun] - 1];
+				      Blocks[C2F (curblk).kfun - 1].xd =
+					&xd[xptr[C2F (curblk).kfun] - 1];
 				    }
 				  /*     call corresponding block to determine output event (kev) */
 				  Blocks[C2F (curblk).kfun - 1].nevprt = -kev;
@@ -3214,7 +3221,8 @@ cossimdaskr (double *told)
 				    }
 				}
 			      /* update state */
-			      if ((Blocks[C2F (curblk).kfun - 1].nx > 0) || (Blocks[C2F (curblk).kfun - 1].nz > 0)
+			      if ((Blocks[C2F (curblk).kfun - 1].nx > 0)
+				  || (Blocks[C2F (curblk).kfun - 1].nz > 0)
 				  || (Blocks[C2F (curblk).kfun - 1].noz > 0)
 				  || (*Blocks[C2F (curblk).kfun - 1].work != NULL))
 				{
@@ -3222,11 +3230,14 @@ cossimdaskr (double *told)
 				  flag__ = 2;
 				  if (Blocks[C2F (curblk).kfun - 1].nx > 0)
 				    {
-				      Blocks[C2F (curblk).kfun - 1].x = &x[xptr[C2F (curblk).kfun] - 1];
-				      Blocks[C2F (curblk).kfun - 1].xd = &xd[xptr[C2F (curblk).kfun] - 1];
+				      Blocks[C2F (curblk).kfun - 1].x =
+					&x[xptr[C2F (curblk).kfun] - 1];
+				      Blocks[C2F (curblk).kfun - 1].xd =
+					&xd[xptr[C2F (curblk).kfun] - 1];
 				    }
 				  Blocks[C2F (curblk).kfun - 1].nevprt = -kev;
-				  Blocks[C2F (curblk).kfun - 1].xprop = &xprop[-1 + xptr[C2F (curblk).kfun]];
+				  Blocks[C2F (curblk).kfun - 1].xprop =
+				    &xprop[-1 + xptr[C2F (curblk).kfun]];
 				  callf (told, &Blocks[C2F (curblk).kfun - 1], &flag__);
 
 				  if (flag__ < 0)
@@ -3359,7 +3370,6 @@ callf (double *t, scicos_block * block, int *flag)
   voidf loc;
   ScicosF0 loc0;
   ScicosF loc1;
-  /*  ScicosFm1 loc3; */
   ScicosF2 loc2;
   ScicosF2z loc2z;
   ScicosFi loci1;
@@ -3399,16 +3409,23 @@ callf (double *t, scicos_block * block, int *flag)
       if (debug_block > -1)
 	{
 	  if (cosd != 3)
-	    sciprint ("Entering the block \r\n");
+	    {
+	      sciprint ("Entering the block \r\n");
+	    }
 	  fprintf (stderr, "Entering the block=%d  %d %d %p \r\n", debug_block, flagi, *flag, block);
 	  call_debug_scicos (block, flag, flagi, debug_block);
 	  if (*flag < 0)
-	    return;		/* error in debug block */
+	    {
+	      
+	      return;		/* error in debug block */
+	    }
 	}
     }
 
+  /* this parameters can be transmited with Scicos */
   C2F (scsptr).ptr = block->scsptr;
 
+  
   /* get pointer of the function */
   loc = block->funpt;
 
@@ -3528,7 +3545,8 @@ callf (double *t, scicos_block * block, int *flag)
       /* function type 1 */
       /*******************/
     case 1:
-      {				/* This is for compatibility */
+      {
+	/* This is for compatibility */
 	/* jroot is returned in g for old type */
 	if (block->nevprt < 0)
 	  {
@@ -3714,8 +3732,9 @@ callf (double *t, scicos_block * block, int *flag)
 		      block->xd, block->x, &block->nx,
 		      block->z, &block->nz,
 		      block->evout, &block->nevout, block->rpar, &block->nrpar,
-		      block->ipar, &block->nipar, (double **) block->inptr,
-		      block->insz, &block->nin, (double **) block->outptr, block->outsz, &block->nout);
+		      block->ipar, &block->nipar,
+		      (double **) block->inptr, block->insz, &block->nin,
+		      (double **) block->outptr, block->outsz, &block->nout);
 	  }
 	/* with zero crossing */
 	else
@@ -3788,9 +3807,10 @@ callf (double *t, scicos_block * block, int *flag)
 	  if (*flag < 0)
 	    return;		/* error in block */
 	  if (cosd != 3)
-	    sciprint ("Leaving block %d \r\n", C2F (curblk).kfun);
+	    {
+	      sciprint ("Leaving block %d \r\n", C2F (curblk).kfun);
+	    }
 	  call_debug_scicos (block, flag, flagi, debug_block);
-	  /*call_debug_scicos(flag,kf,flagi,debug_block); */
 	}
     }
 }
@@ -3840,12 +3860,18 @@ call_debug_scicos (scicos_block * block, int *flag, int flagi, int deb_blk)
 	    }
 	}
     }
-
+  /* Note that the value of *flag can have changed during the 
+   * call of previous code because flag is also transmited as 
+   * a global variable
+   */
   if (*flag < 0)
     sciprint ("Error in the Debug block \r\n");
 }
 
-int C2F (simblk) (int *neq1, double *t, double *xc, double *xcdot)
+/* simblk: used by lsodar2 */
+
+int
+C2F (simblk) (int *neq1, double *t, double *xc, double *xcdot)
 {
   int nantest = 0, i;
   C2F (dset) (neq1, &c_b14, xcdot, &c__1);
@@ -3871,8 +3897,6 @@ int C2F (simblk) (int *neq1, double *t, double *xc, double *xcdot)
 	  return 0;		/* recoverable error; */
 	}
     }
-
-
   return 0;
 }
 
@@ -3887,7 +3911,6 @@ DP5simblk (unsigned n, double t, double *x, double *y, void *udata)
   *ierr = 0;
   odoit (&t, x, y, y);
   C2F (ierode).iero = *ierr;
-
   return;
 }
 
@@ -3930,7 +3953,8 @@ CVsimblk (realtype t, N_Vector yy, N_Vector yp, void *f_data)
   return (abs (*ierr));		/* ierr>0 recoverable error; ierr>0 unrecoverable error; ierr=0: ok */
 }
 
-int C2F (grblk) (int *neq1, double *t, double *xc, int *ng1, double *g)
+int
+C2F (grblk) (int *neq1, double *t, double *xc, int *ng1, double *g)
 {
   C2F (ierode).iero = 0;
   *ierr = 0;
@@ -4108,11 +4132,6 @@ rmevs (integer * evtnb, integer * pointi)
   static integer i;
   if (evtspt[*evtnb] != -1)
     {
-      /*    if (TCritWarning==0){
-	    sciprint("\n\r Warning: a programmed output event at t=%g is deprogrammed by a block",tevts[*evtnb]);
-	    sciprint("\n\r Please check your model for possible error. This warning is reported once.\n\r");
-	    TCritWarning=1; 
-	    } */
       if ((evtspt[*evtnb] == 0) && (*pointi == *evtnb))
 	{
 	  evtspt[*evtnb] = -1;
@@ -4254,11 +4273,8 @@ idoit (double *told)
   int flag;
   int i, j;
   int ierr1;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = scs_imp = getscicosimportptr ();
 
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  idoit(): %f\r\n", *told);
@@ -4320,11 +4336,9 @@ doit (double *told)
   int flag, nord;
   int ierr1;
   int ii, kever;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
+  
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  doit(): %f\r\n", *told);
 
@@ -4397,11 +4411,9 @@ cdoit (double *told)
   int flag;
   int ierr1;
   int i, j;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
+  
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  cdoit(): %f\r\n", *told);
 
@@ -4464,11 +4476,9 @@ ddoit (double *told)
   int flag, kiwa;
   int i, i3, ierr1;
   int ii, keve;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp  = getscicosimportptr ();
+  
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  ddoit(): %f\r\n", *told);
 
@@ -4528,8 +4538,6 @@ ddoit (double *told)
 
 		  for (j = 0; j < scs_imp->blocks[*kf - 1].nevout; j++)
 		    {
-
-
 		      if (isinf (scs_imp->blocks[*kf - 1].evout[j]))
 			{
 			  i3 = j + scs_imp->clkptr[*kf - 1];
@@ -4546,8 +4554,8 @@ ddoit (double *told)
 
 	  if (scs_imp->blocks[*kf - 1].nevprt > 0)
 	    {
-	      if (scs_imp->blocks[*kf - 1].nx + scs_imp->blocks[*kf - 1].nz + scs_imp->blocks[*kf - 1].noz > 0 ||
-		  *scs_imp->blocks[*kf - 1].work != NULL)
+	      if (scs_imp->blocks[*kf - 1].nx + scs_imp->blocks[*kf - 1].nz + scs_imp->blocks[*kf - 1].noz > 0
+		  || *scs_imp->blocks[*kf - 1].work != NULL)
 		{
 		  /*  if a hidden state exists, must also call (for new scope eg)  */
 		  /*  to avoid calling non-real activations */
@@ -4587,12 +4595,9 @@ edoit (double *told, integer * kiwa)
   int flag;
   int ierr1, i;
   int kever, ii;
-
-  ScicosImport *scs_imp;
   int *kf;
   int nord;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  edoit(): %f\r\n", *told);
 
@@ -4670,11 +4675,8 @@ odoit (double *told, double *xt, double *xtd, double *residual)
   int flag, keve, kiwa;
   int ierr1, i;
   int ii, jj;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  odoit(): %f\r\n", *told);
 
@@ -4827,11 +4829,8 @@ reinitdoit (double *told)
   int flag, keve, kiwa;
   int ierr1, i;
   int ii, jj;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  reinitdoit(): %f\r\n", *told);
 
@@ -4942,11 +4941,8 @@ ozdoit (double *told, double *xt, double *xtd, integer * kiwa)
   int flag, nord;
   int ierr1, i;
   int ii, kever;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  ozdoit(): %f\r\n", *told);
 
@@ -5024,11 +5020,8 @@ zdoit (double *told, double *xt, double *xtd, double *g)
   int flag, keve, kiwa;
   int ierr1, i, j;
   int ii, jj;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  zdoit(): %f\r\n", *told);
 
@@ -5195,11 +5188,8 @@ Jdoit (double *told, double *xt, double *xtd, double *residual, int *job)
   int flag, keve, kiwa;
   int ierr1, i;
   int ii, jj;
-
-  ScicosImport *scs_imp;
   int *kf;
-
-  scs_imp = getscicosimportptr ();
+  ScicosImport *scs_imp = getscicosimportptr ();
   if ((C2F (cosdebug).cosd >= 1) && (C2F (cosdebug).cosd != 3))
     sciprint ("  Jdoit(): %f\r\n", *told);
 
@@ -5345,18 +5335,11 @@ synchro_nev (ScicosImport * scs_imp, int kf, int *ierr)
   int i = 0;			/* return 0 by default */
 
   /* variable for param */
-  int *outtbtyp;
-  void **outtbptr;
-  int *funtyp;
-  int *inplnk;
-  int *inpptr;
-
-  /* get param ptr */
-  outtbtyp = scs_imp->outtbtyp;
-  outtbptr = scs_imp->outtbptr;
-  funtyp = scs_imp->funtyp;
-  inplnk = scs_imp->inplnk;
-  inpptr = scs_imp->inpptr;
+  int *outtbtyp = scs_imp->outtbtyp;
+  void **outtbptr = scs_imp->outtbptr;
+  int *funtyp = scs_imp->funtyp;
+  int *inplnk = scs_imp->inplnk;
+  int *inpptr = scs_imp->inpptr;
 
   /* if-then-else blk */
   if (funtyp[kf - 1] == -1)
@@ -5489,20 +5472,12 @@ synchro_g_nev (ScicosImport * scs_imp, double *g, int kf, int *ierr)
   int jj = 0;
 
   /* variable for param */
-  int *outtbtyp;
-  void **outtbptr;
-  int *funtyp;
-  int *inplnk;
-  int *inpptr;
-  int *zcptr;
-
-  /* get param ptr */
-  outtbtyp = scs_imp->outtbtyp;
-  outtbptr = scs_imp->outtbptr;
-  funtyp = scs_imp->funtyp;
-  inplnk = scs_imp->inplnk;
-  inpptr = scs_imp->inpptr;
-  zcptr = scs_imp->zcptr;
+  int *outtbtyp = scs_imp->outtbtyp;
+  void **outtbptr = scs_imp->outtbptr;
+  int *funtyp = scs_imp->funtyp;
+  int *inplnk = scs_imp->inplnk;
+  int *inpptr = scs_imp->inpptr;
+  int *zcptr = scs_imp->zcptr;
 
   /* if-then-else blk */
   if (funtyp[kf - 1] == -1)
@@ -5717,6 +5692,7 @@ get_final_time ()
 /* get_block_number : return the current
  * block number
  */
+
 int
 get_block_number ()
 {
@@ -5726,6 +5702,7 @@ get_block_number ()
 /* set_block_number : set the current
  * block number
  */
+
 void
 set_block_number (int block_number)
 {
@@ -5735,6 +5712,7 @@ set_block_number (int block_number)
 /* set_block_error : set an error number
  * for block_error
  */
+
 void
 set_block_error (int err)
 {
@@ -5794,6 +5772,7 @@ Coserror (char *fmt, ...)
 /* get_block_error : get the block error
  * number
  */
+
 int
 get_block_error ()
 {
@@ -5808,6 +5787,7 @@ end_scicos_sim ()
 }
 
 /* get_pointer_xproperty */
+
 int *
 get_pointer_xproperty ()
 {
@@ -5815,6 +5795,7 @@ get_pointer_xproperty ()
 }
 
 /* get_Npointer_xproperty */
+
 int
 get_npointer_xproperty ()
 {
@@ -5822,6 +5803,7 @@ get_npointer_xproperty ()
 }
 
 /* set_pointer_xproperty */
+
 void
 set_pointer_xproperty (int *pointer)
 {
@@ -5954,11 +5936,14 @@ Jacobians (long int Neq, realtype tt, N_Vector yy, N_Vector yp,
 
   if (AJacobian_block > 0)
     {
-      nx = Blocks[AJacobian_block - 1].nx;	/* quant on est la cela signifie que AJacobian_block>0 */
+      nx = Blocks[AJacobian_block - 1].nx;
+      /* quand on est la cela signifie que AJacobian_block>0 */
       no = Blocks[AJacobian_block - 1].nout;
       ni = Blocks[AJacobian_block - 1].nin;
-      y = (double **) Blocks[AJacobian_block - 1].outptr;	/*for compatibility */
-      u = (double **) Blocks[AJacobian_block - 1].inptr;	/*warning pointer of y and u have changed to void ** */
+      y = (double **) Blocks[AJacobian_block - 1].outptr;
+      /*for compatibility */
+      u = (double **) Blocks[AJacobian_block - 1].inptr;
+      /*warning pointer of y and u have changed to void ** */
     }
   else
     {
@@ -6141,11 +6126,8 @@ Jacobians (long int Neq, realtype tt, N_Vector yy, N_Vector yp,
 
 }
 
-/*----------------------------------------------------*/
 void
-Multp (A, B, R, ra, ca, rb, cb)
-  double *A, *B, *R;
-int ra, rb, ca, cb;
+Multp (double *A, double *B, double *R, int ra, int ca, int rb, int cb)
 {
   int i, j, k;
   /*if (ca!=rb) sciprint("\n\r Error in matrix multiplication"); */
@@ -6176,12 +6158,11 @@ int
 read_xml_initial_states (int nvar, const char *xmlfile, char **ids, double *svars)
 {
   ezxml_t model, elements;
-  int result, i;
+  int result = 0, i;
   double vr;
 
   if (nvar == 0)
     return 0;
-  result = 0;
   for (i = 0; i < nvar; i++)
     {
       if (strcmp (ids[i], "") != 0)
@@ -6198,7 +6179,7 @@ read_xml_initial_states (int nvar, const char *xmlfile, char **ids, double *svar
   if (model == NULL)
     {
       sciprint ("Error: cannot find '%s'  \n\r", xmlfile);
-      return -1;		/* file does not existe */
+      return -1;
     }
 
   elements = ezxml_child (model, "elements");
@@ -6252,7 +6233,6 @@ read_id (ezxml_t * elements, char *id, double *value)
 	}
     }
 }
-
 
 int
 Convert_number (char *s, double *out)
@@ -6366,8 +6346,8 @@ static int fx_ (double *x, double *residual);
 #endif
 
 #if 0
-static int rho_ (double *a, double *L, double *x, double *rho, double *rpar,
-		 int *ipar)
+static int
+rho_ (double *a, double *L, double *x, double *rho, double *rpar, int *ipar)
 {
   int i, N = *neq;
   fx_ (x, rho);
@@ -6378,8 +6358,9 @@ static int rho_ (double *a, double *L, double *x, double *rho, double *rpar,
 #endif
 
 #if 0
-static int rhojac_ (double *a, double *lambda, double *x, double *jac, int *col,
-		    double *rpar, int *ipar)
+static int
+rhojac_ (double *a, double *lambda, double *x, double *jac, int *col,
+	 double *rpar, int *ipar)
 {
   /* MATRIX [d_RHO/d_LAMBDA, d_RHO/d_X_col] */
   int j, N;
@@ -6421,7 +6402,8 @@ static int rhojac_ (double *a, double *lambda, double *x, double *jac, int *col,
 #endif
 
 #if 0
-static int hfjac_ (double *x, double *jac, int *col)
+static int
+hfjac_ (double *x, double *jac, int *col)
 {
   int N, j;
   double *work;
@@ -6594,7 +6576,8 @@ CallKinsol (double *told)
 
   /*Jacobian_Flag=0; */
   if (AJacobian_block > 0)
-    {				/* set by the block with A-Jac in flag-4 using Set_Jacobian_flag(1); */
+    {
+      /* set by the block with A-Jac in flag-4 using Set_Jacobian_flag(1); */
       Jn = *neq;
       Jnx = Blocks[AJacobian_block - 1].nx;
       Jno = Blocks[AJacobian_block - 1].nout;
@@ -6608,8 +6591,8 @@ CallKinsol (double *told)
       Jni = 0;
     }
   Jactaille =
-    3 * Jn + (Jn + Jni) * (Jn + Jno) + Jnx * (Jni + 2 * Jn + Jno) + (Jn - Jnx) * (2 * (Jn - Jnx) + Jno + Jni) +
-    2 * Jni * Jno;
+    3 * Jn + (Jn + Jni) * (Jn + Jno) + Jnx * (Jni + 2 * Jn + Jno) + (Jn - Jnx) *
+    (2 * (Jn - Jnx) + Jno + Jni) + 2 * Jni * Jno;
 
   if ((kin_data->rwork = (double *) MALLOC (Jactaille * sizeof (double))) == NULL)
     {
@@ -6660,7 +6643,8 @@ CallKinsol (double *told)
 	    ysdata[j]=(5*ysdata[j]+1/abs(xi))/6;
 	    fsdata[j]=(5*fsdata[j]+1/abs(fi))/6;   
 	    } */
-	  status = KINSol (kin_mem, y, strategy, yscale, fscale);	/* Calling the Newton Solver */
+	  /* Calling the Newton Solver */
+	  status = KINSol (kin_mem, y, strategy, yscale, fscale);
 	  if (status >= 0)
 	    break;
 	  C2F (sxevents) ();
@@ -6724,10 +6708,11 @@ CallKinsol (double *told)
     }
   freekinsol;
   return status;
-}				/* CallKinSol_ */
+}
 
 int
-KinJacobians0 (long int n, DenseMat J, N_Vector u, N_Vector fu, void *jac_data, N_Vector tmp1, N_Vector tmp2)
+KinJacobians0 (long int n, DenseMat J, N_Vector u, N_Vector fu, void *jac_data,
+	       N_Vector tmp1, N_Vector tmp2)
 {
   realtype inc, inc_inv, ujsaved, ujscale, sign;
   realtype *tmp2_data, *u_data, *uscale_data;
@@ -6775,8 +6760,8 @@ KinJacobians0 (long int n, DenseMat J, N_Vector u, N_Vector fu, void *jac_data, 
 }
 
 int
-KinJacobians1 (long int Neq, DenseMat Jacque, N_Vector yy, N_Vector resvec, void *jac_data, N_Vector tmp1,
-	       N_Vector tmp2)
+KinJacobians1 (long int Neq, DenseMat Jacque, N_Vector yy,
+	       N_Vector resvec, void *jac_data, N_Vector tmp1, N_Vector tmp2)
 {
   double ttx;
   double *xc, *xcdot = NULL, *residual, *uscale_data, sign;
@@ -6812,11 +6797,14 @@ KinJacobians1 (long int Neq, DenseMat Jacque, N_Vector yy, N_Vector resvec, void
 
   if (AJacobian_block > 0)
     {
-      nx = Blocks[AJacobian_block - 1].nx;	/* quant on est là cela signifie que AJacobian_block>0 */
+      /* quand on est la cela signifie que AJacobian_block>0 */
+      nx = Blocks[AJacobian_block - 1].nx;	
       no = Blocks[AJacobian_block - 1].nout;
       ni = Blocks[AJacobian_block - 1].nin;
-      y = (double **) Blocks[AJacobian_block - 1].outptr;	/*for compatibility */
-      u = (double **) Blocks[AJacobian_block - 1].inptr;	/*warning pointer of y and u have changed to void ** */
+      y = (double **) Blocks[AJacobian_block - 1].outptr;
+      /*for compatibility */
+      u = (double **) Blocks[AJacobian_block - 1].inptr;
+      /*warning pointer of y and u have changed to void ** */
     }
   else
     {
