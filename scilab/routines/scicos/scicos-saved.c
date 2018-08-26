@@ -1,3 +1,10 @@
+/* This file is similar to scicos.c except that 
+ * it was re-organized and re-indented in order to 
+ * ease comparison with the same file in nsp 
+ * jpc August 2018
+ */
+
+
 #include <stdlib.h>
 #include <string.h>
 
