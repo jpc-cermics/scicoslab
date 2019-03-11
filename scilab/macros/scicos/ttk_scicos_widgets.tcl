@@ -1,12 +1,12 @@
 ## ttk_scicos_widgets : a set of tcl/ttk widgets
 ## author : Alan Layec, xx/08/09
 
-set BWpath [file dirname "$env(SCIPATH)/tcl/BWidget-1.7.0"]
+set BWpath [file dirname "$env(SCIPATH)/tcl/bwidget-1.9.13"]
 if {[lsearch $auto_path $BWpath]==-1} {
   set auto_path [linsert $auto_path 0 $BWpath]
 }
-package require BWidget 1.7.0
-lappend ::auto_path [file dirname  "$env(SCIPATH)/tcl/BWidget-1.7.0"]
+package require BWidget 1.9.13
+lappend ::auto_path [file dirname  "$env(SCIPATH)/tcl/bwidget-1.9.13"]
 namespace inscope :: package require BWidget
 
 global Gifpath
