@@ -11,7 +11,7 @@ cd $pwd
 
 variable DEMODIR
 
-lappend ::auto_path [file dirname  "$env(SCIPATH)/tcl/BWidget-1.7.0"]
+lappend ::auto_path [file dirname  "$env(SCIPATH)/tcl/bwidget-1.9.13"]
 namespace inscope :: package require BWidget
 package require BWidget
 

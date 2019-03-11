@@ -136,7 +136,8 @@ proc restorescipadgeometry {} {
 
     global Tkbug533519_shows_up
     global pad WMGEOMETRY WMSTATE
-
+    set WMGEOMETRY 600x480
+    
     # place the Scipad window where it was when Scipas was
     # last closed
     wm geometry $pad $WMGEOMETRY

@@ -23,15 +23,15 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-set BWpath [file dirname "$env(SCIPATH)/tcl/BWidget-1.7.0"]
+set BWpath [file dirname "$env(SCIPATH)/tcl/bwidget-1.9.13"]
  if {[lsearch $auto_path $BWpath]==-1} {
      set auto_path [linsert $auto_path 0 $BWpath]
  }
 
 set scilabpath $SciPath
-package require BWidget 1.7.0
+package require BWidget 1.9.13
 
-lappend ::auto_path [file dirname  "$env(SCIPATH)/tcl/BWidget-1.7.0"]
+lappend ::auto_path [file dirname  "$env(SCIPATH)/tcl/bwidget-1.9.13"]
 namespace inscope :: package require BWidget
 
 global Gifpath

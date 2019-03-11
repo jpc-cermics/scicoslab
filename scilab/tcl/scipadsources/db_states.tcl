@@ -87,6 +87,11 @@ proc setdbstate {state} {
 
 proc getdbstate {} {
     global debugstate
+    if { [info exists debugstate] } {
+	return $debugstate
+    }  else {
+        set debugstate "NoDebug"
+    }
     return $debugstate
 }
 
