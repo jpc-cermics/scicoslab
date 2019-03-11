@@ -58,32 +58,35 @@ function scipad(varargin)
     //      <anything else>                 ??       ??        ??
 
     if (whereis("scipad") == "scipadlib") then
-        // we're running aside of Scilab-5
-        Scilab5 = %t ; Scilab4 = %f ; Scicoslab = %f ;
+      // we're running aside of Scilab-5
+      Scilab5 = % ; Scilab4 = %f ; Scicoslab = %f ;
     else
-        // the environment is a Scilab-4-like code tree
-        env_version = getversion();
-        ierr = execstr("[env_version_ma,env_version_mi] = sscanf(env_version,""%d.%d"");","errcatch")
-        if ierr <> 0 then
-            // the environment is supposed to be Scilab-4.1.2
+      // the environment is a Scilab-4-like code tree
+      env_version = getversion();
+      ierr = execstr("[env_version_ma,env_version_mi] = sscanf(env_version,""%d.%d"");","errcatch")
+      if ierr <> 0 then
+        // the environment is supposed to be Scilab-4.1.2
+	if env_version == "svn" then
+	  Scilab5 = %f ;  Scilab4 = %f ;  Scicoslab = %t ;
+	else
+          Scilab5 = %f ;  Scilab4 = %t ;  Scicoslab = %f ;
+	end
+      else
+        if env_version_ma == 4 then
+          // we're running aside of Scicoslab
+          if env_version_mi > 3 then
+            // the environment is Scicoslab-4.4 or above
+            Scilab5 = %f ;  Scilab4 = %f ;  Scicoslab = %t ;
+          else
+            // the environment is Scicoslab-4.3 (only possible case)
+            // in this case let Scipad believe this is Scilab-4
             Scilab5 = %f ;  Scilab4 = %t ;  Scicoslab = %f ;
+          end
         else
-            if env_version_ma == 4 then
-                // we're running aside of Scicoslab
-                if env_version_mi > 3 then
-                    // the environment is Scicoslab-4.4 or above
-                    Scilab5 = %f ;  Scilab4 = %f ;  Scicoslab = %t ;
-                else
-                    // the environment is Scicoslab-4.3 (only possible case)
-                    // in this case let Scipad believe this is Scilab-4
-                    Scilab5 = %f ;  Scilab4 = %t ;  Scicoslab = %f ;
-                end
-            else
-                error(gettext("Unexpected Scicoslab version number."))
-            end
+          error(gettext("Unexpected Scicoslab version number."))
         end
+      end
     end
-
     // Find out the Scipad version
     // Convention: Scipad version numbers follow the "%d.%d-%s" format
     //             at least the "%d.%d" should be present
@@ -141,7 +144,7 @@ function scipad(varargin)
           end
         end
     else
-        // Scilab 4 or Scicoslab environment
+      // Scilab 4 or Scicoslab environment
         // Scipad version is set automatically here
         // when making the release for Scicoslab
         // Warning: don't change even a space here, or change
@@ -188,7 +191,7 @@ function scipad(varargin)
             //     http://forums.fedoraforum.org/showthread.php?p=1295845
             //     https://bugzilla.redhat.com/show_bug.cgi?id=540296
             if ~(getos()=="Windows") then
-                TCL_EvalStr("lappend ::auto_path /usr/lib/tk8.5","scipad")
+              //    TCL_EvalStr("lappend ::auto_path /usr/lib/tk8.5","scipad")
             end
             // end of horrible workaround
             // <TODO> remove this ASAP!
@@ -226,11 +229,11 @@ function scipad(varargin)
             TCL_EvalStr("set Scilab4 0","scipad")
         end
         if Scicoslab then
-            TCL_EvalStr("set Scicoslab 1","scipad")
+          TCL_EvalStr("set Scicoslab 1","scipad")
         else
-            TCL_EvalStr("set Scicoslab 0","scipad")
+          TCL_EvalStr("set Scicoslab 0","scipad")
         end
-
+	
         // ScipadVerString can be any string
         // ScipadVer_major and ScipadVer_minor are either the empty string
         // or a number (possibly with several digits), i.e. a  %d  scanf
@@ -244,9 +247,9 @@ function scipad(varargin)
 
         if exists("SCIHOME") then
             if getos() == "Windows" then
-                TCL_EvalStr("set env(SCIHOME) """+strsubst(SCIHOME,"\","/")+"""","scipad")
+                TCL_EvalStr("set env(SCIHOME) """ + strsubst(SCIHOME,"\","/") + """", "scipad" );
             else
-                TCL_EvalStr("set env(SCIHOME) """+pathconvert(SCIHOME,%f,%t)+"""","scipad")
+                TCL_EvalStr("set env(SCIHOME) """ + pathconvert(SCIHOME,%f,%t) + """", "scipad" )
             end
         else
             // SCIHOME must exist since the preferences file is saved there
@@ -284,9 +287,9 @@ function scipad(varargin)
           TCL_eval_str = "source """+SCI+"/tcl/scipadsources/scipad.tcl"""; 
           TCL_eval_str1 = "scipad";
           if execstr('TCL_EvalStr(TCL_eval_str, TCL_eval_str1)','errcatch') <> 0 then 
-             printf("first start failed for scipad, restart again\n");
+            // printf("first start failed for scipad, restart again\n");
+            TCL_EvalStr("source """+SCI+"/tcl/scipadsources/scipad.tcl""","scipad")
           end
-          //TCL_EvalStr("source """+SCI+"/tcl/scipadsources/scipad.tcl""","scipad")
         end
          
         // open the files specified on the command line that launched Scipad
