@@ -137,11 +137,11 @@ options=['Inherit bus signals names from input port';
     'Require input signals names to match signals below']
 origopt=options(evstr(exprs(4))+1)
 inputbusnb=eval(exprs(3))
-txt=['set BWpath [file dirname '"$env(SCIPATH)/tcl/BWidget-1.7.0'"]'
+txt=['set BWpath [file dirname '"$env(SCIPATH)/tcl/bwidget-1.9.13'"]'
      'if {[lsearch $auto_path $BWpath]==-1} {'+..
      'set auto_path [linsert $auto_path 0 $BWpath]'+..
      '}'
-     'package require BWidget 1.7.0'
+     'package require BWidget 1.9.13'
      'namespace inscope :: package require BWidget'
     'set www .buscreatorxx'
     'catch {destroy $www}'
