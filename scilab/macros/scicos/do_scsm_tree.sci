@@ -10,11 +10,11 @@ endfunction
 
 function tt=scs_m_TreeView(scs_m)
   x=[];y=0;
-tt=["set BWpath [file dirname '"$env(SCIPATH)/tcl/BWidget-1.7.0'"] "
+tt=["set BWpath [file dirname '"$env(SCIPATH)/tcl/bwidget-1.9.13'"] "
     "if {[lsearch $auto_path $BWpath]==-1} {"
     "    set auto_path [linsert $auto_path 0 $BWpath]"
     "}" 
-    "package require BWidget 1.7.0"
+    "package require BWidget 1.9.13"
     'set wyy .palettes'
     'proc ppxs {label} {global blko; set blko $label;ScilabEval '"Cmenu=''PlaceinDiagram'''"}'
     'proc qqxs {label} {global blko; set blko $label;ScilabEval '"Cmenu=''TkPopup'''"}'

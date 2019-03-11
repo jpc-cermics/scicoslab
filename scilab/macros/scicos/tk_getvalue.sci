@@ -287,9 +287,9 @@ function txt=create_txt(titlex,items,init)
    numy_tt=['set numy [winfo pointery $w]'
             'set numy [ expr $numy - 5 ]']
  end
-txt=[ "set BWpath [file dirname '"$env(SCIPATH)/tcl/BWidget-1.7.0'"] "
+txt=[ "set BWpath [file dirname '"$env(SCIPATH)/tcl/bwidget-1.9.13'"] "
      "if {[lsearch $auto_path $BWpath]==-1} {set auto_path [linsert $auto_path 0 $BWpath]}" 
-     "package require BWidget 1.7.0"
+     "package require BWidget 1.9.13"
      'namespace inscope :: package require BWidget'
      'set w .form'
      'catch {destroy $w}'
