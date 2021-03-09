@@ -97,7 +97,6 @@ void scig_deletegwin_handler_sci (int win)
     }
 }
 /*-----------------------------------------------------------------------------------*/
-
 Scig_deletegwin_handler scig_deletegwin_handler = scig_deletegwin_handler_sci;
 
 /*-----------------------------------------------------------------------------------*/
