@@ -2,7 +2,8 @@ function DefaultBrowser=loaddefaultbrowser()
 // Allan CORNET
 // INRIA 2005
   if with_gtk() then
-      DefaultBrowser="help widget";
+      //DefaultBrowser="help widget";
+      DefaultBrowser="Scilab Browser";
       return
   end
   if MSDOS then
@@ -22,10 +23,12 @@ function DefaultBrowser=loaddefaultbrowser()
 		     'Scilab Browser'];
     else
       KnownBrowsers=['Scilab Browser';
-		     'nautilus';
-		     'mozilla/netscape (gnome-moz-remote)';
+		     //'nautilus';
+		     //'mozilla/netscape (gnome-moz-remote)';
 		     'opera';
-		     'quanta (kde)']
+		     'firefox';
+		     //'quanta (kde)';
+		     ]
     end
     if ~or(DefaultBrowser==KnownBrowsers) then 
       //invalid DefaultBrowser in Browser.ini
