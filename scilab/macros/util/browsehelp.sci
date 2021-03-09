@@ -13,7 +13,7 @@ function browsehelp(path,key)
 	if or(sciargs()=="-nw") then // the no window case
 		if  with_gtk ()| ..
 			(with_tk()& or(%browsehelp==['Scilab Browser'])) | ..
-			or(%browsehelp==['nautilus','mozilla/netscape (gnome-moz-remote)','opera','quanta (kde)']) then
+			or(%browsehelp==['firefox','opera']) then
 			run_help(path,key);
 		else
 			write(%io(2),mgetl(path))
@@ -32,10 +32,11 @@ function  browsehelp_configure(job)
 		if job=='set' then oldbrowsehelp=%browsehelp;%browsehelp=[],end
 		
 		browse_modes=['firefox';
-			'nautilus';
-			'mozilla/netscape (gnome-moz-remote)';
+			//'nautilus';
+			//'mozilla/netscape (gnome-moz-remote)';
 			'opera'
-			'quanta (kde)'];
+			//'quanta (kde)';
+			];
 		
 		if with_tk() then
 			browse_modes=[browse_modes;
@@ -43,7 +44,8 @@ function  browsehelp_configure(job)
 		end
 		
 		if with_gtk() then
-			browse_modes=['help widget';browse_modes];
+			//browse_modes=['help widget';browse_modes];
+			browse_modes=[browse_modes];
 		end
 		
 		if %browsehelp<>[] then //help mode already selected
@@ -92,13 +94,13 @@ function run_help(path,key)
 		help_gtk(SCI+"/man/",LANGUAGE,path);
 	case 'firefox' then
 		unix_s("firefox "+path+" &");
-	case 'nautilus' then
+	//case 'nautilus' then
 		unix_s("nautilus --no-desktop "+path+ '&');
-	case 'mozilla/netscape (gnome-moz-remote)' then
+	//case 'mozilla/netscape (gnome-moz-remote)' then
 		unix_s("gnome-moz-remote --raise  file://"+path+ '&');
 	case 'opera' then
 		unix_s(%browsehelp + " file://" +path+ '&');
-	case 'quanta' then
+	//case 'quanta' then
 		unix_s(%browsehelp + " --unique file://" +path+ '&');
 	case 'Default Windows Browser' then
 		winopen(path);
