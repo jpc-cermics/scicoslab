@@ -27,6 +27,6 @@ extern int  get_delete_win_mode(void);
 extern void set_wait_click(int val);
 extern int  get_wait_click();
 
-Scig_deletegwin_handler scig_deletegwin_handler;
+extern Scig_deletegwin_handler scig_deletegwin_handler;
 
 #endif 
