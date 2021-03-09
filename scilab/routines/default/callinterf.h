@@ -59,7 +59,7 @@ extern void    /* 40  */ C2F(inttclsci)();
 extern void    /* 41  */ C2F(lstelmi)();
 #ifdef WITH_PVM
 extern void    /* 42  */ C2F(intpvm)();
-#define PVMINTERF C2F(intpvm)
+#define PVMINTERF C2F(Nopvm)
 #else 
 #define PVMINTERF C2F(NoPvm)
 #endif
