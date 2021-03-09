@@ -10,7 +10,7 @@
 
 int SWAP(char type[],integer *fd); /* Defined at the end of this file */
 
-struct soundstream ftf;
+extern struct soundstream ftf;
 extern FILE *GetFile();
 extern int GetSwap();
 extern void sciprint __PARAMS ((char *fmt,...));
