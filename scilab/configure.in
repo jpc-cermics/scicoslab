@@ -97,6 +97,8 @@ AC_ARG_WITH(fink,
     [  --with-fink            use /sw for searching packages instead of /opt/local (default=no) ])
 
 
+
+
 #########################
 # default enable values
 #########################
@@ -1198,6 +1200,10 @@ fi
 ## PVM
 #################
 
+
+with_pvm=no
+
+
 PVMTARGET=pvm_disabled
 PVMTARGET_DISTCLEAN=pvm_disabled
 
@@ -1218,6 +1224,7 @@ PVMHOSTERFILES=
 # compile hoster ?
 PVMHOSTER=
 
+with_pvm
 if test "$with_pvm" != no; then
 
         # check for a locally installed PVM
@@ -1596,6 +1603,23 @@ if test "$with_gtk2" = yes; then
     fi
   fi
 fi
+
+#--------------------
+# libtirpc 
+#---------------------
+
+HELP_OBJS="helpvoid.o"
+
+PKG_CHECK_MODULES(libtirpc, libtirpc , have_rpc=yes, have_rpc=no)
+if test "x${have_rpc}" = "xyes" ; then
+     GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS libtirpc"
+     GTK_PKGS_LIBS="$GTK_PKGS_LIBS libtirpc"
+     GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
+     GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
+else
+  AC_MSG_ERROR([Unable to configure: you need to install libtirpc])
+fi
+
 
 #--------------------
 # check for WebKit
