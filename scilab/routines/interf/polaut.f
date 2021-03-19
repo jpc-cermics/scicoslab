@@ -63,7 +63,8 @@ c
          return
       endif
       do 02 i=1,mn1
-   02 istk(id1+i-1)=i
+         istk(id1+i-1)=i
+ 02   continue
       istk(id1+mn1)=mn1+1
       vol1=mn1
 c
@@ -102,7 +103,8 @@ c
          return
       endif
       do 22 i=1,mn2
-   22 istk(id2+i-1)=i
+         istk(id2+i-1)=i
+ 22   continue
       istk(id2+mn2)=mn2+1
       vol2=mn2
 c
@@ -132,7 +134,8 @@ c
          return
       endif
       do 27 i=1,mn3
-   27 istk(id3+i-1)=i
+         istk(id3+i-1)=i
+ 27   continue
       istk(id3+mn3)=mn3+1
       vol3=mn3
 c
@@ -274,7 +277,8 @@ c
          return
       endif
       do 42 i=1,mn2
-   42 istk(id2+i-1)=i
+         istk(id2+i-1)=i
+ 42   continue
       istk(id2+mn2)=mn2+1
       vol2=mn2
 c

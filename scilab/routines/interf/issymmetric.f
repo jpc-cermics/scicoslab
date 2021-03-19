@@ -32,7 +32,7 @@ c
          return
       else
       if (n .eq. 1) goto 210
-      do 200 j = 2,n
+      do 201 j = 2,n
         j1 = j - 1
         do 200 i = 1,j1
           ls = l + (i-1) + j1*n
@@ -42,6 +42,7 @@ c
           if (stk(ll)+sr.gt.stk(ll) .or. stk(ll+nn)+si.gt.stk(ll+nn))
      &      goto 230
  200   continue
+ 201   continue
  210   do 220 j = 1,n
         ll = l + (j-1) + (j-1)*n
         if (stk(ll)+abs(stk(ll+nn)) .gt. stk(ll)) goto 230

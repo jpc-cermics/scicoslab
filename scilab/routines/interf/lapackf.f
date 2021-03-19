@@ -484,7 +484,8 @@ c
 c     SUBROUTINE DGEQRF( M, N, A, LDA, TAU, WORK, LWORK, INFO )
       else
          do 5 i = 1, N
- 5          istk(lJPVT+i-1) = 0     
+            istk(lJPVT+i-1) = 0
+ 5       continue
             call DGEQPF( M, N, stk(lA), M, istk(lJPVT), stk(lTAU),
      $           stk(lDWORK), INFO )
 c     SUBROUTINE DGEQPF( M, N, A, LDA, JPVT, TAU, WORK, INFO )

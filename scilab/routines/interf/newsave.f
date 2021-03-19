@@ -1,4 +1,3 @@
-      
       subroutine intsave
 c     Copyright INRIA
       include '../stack.h'
