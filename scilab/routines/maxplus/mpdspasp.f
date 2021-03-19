@@ -49,7 +49,7 @@ c     kf is number of control data in a,b or c.
 c     jb counts elements of b.
       jb     = 1
 c     i counts rows of a,b,c.
-      do 15 i=1,nr
+      do 25 i=1,nr
          kb      = kb+indb(i)
 c     nira is number in row i of a.
          nira    = inda(i)
@@ -62,7 +62,14 @@ c     ja counts elements of a.
 c     at end of b-row transfer rest of a-row.
             if (jb.gt.kb) go to 7
             j2     = indb(jb+kf)
-            if (j1-j2) 7,9,10
+c            if (j1-j2) 7,9,10
+            if ((j1-j2).lt.0) then
+               goto 7
+            elseif ((j1-j2).eq.0) then
+               goto 9
+            else
+               goto 10
+            end if
 c     if a-index less than b-index transfer a-element to c.
  7          if (jc.gt.nelmx) go to 16
             c(jc)  = a(ja)
@@ -104,6 +111,7 @@ c     nirc is number in row i of c.
  14      nirc   = jc-1-nold
          nold  = jc-1
  15      indc(i)=nirc
+ 25   continue
          nelc  = jc-1
          return
 c     error messages.

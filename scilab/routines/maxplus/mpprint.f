@@ -50,14 +50,15 @@ c
       if(m*n.eq.1) goto 10
       a2=abs(x(1))
       l=-nx
-      do 05 j=1,n
+      do 51 j=1,n
          l=l+nx
          do 05 i=1,m
             a=abs(x(l+i))
             if(a.eq.0.0d+0.or.a.gt.dlamch('o')) goto 05
             a1=max(a1,a)
             a2=min(a2,a)
- 05   continue
+ 05      continue
+ 51   continue
       imax=0
       imin=0
       if(a1.gt.0.0d+0) imax=int(log10(a1))

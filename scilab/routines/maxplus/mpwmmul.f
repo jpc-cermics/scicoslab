@@ -44,7 +44,8 @@ c
    10       continue
          ib=ib-m
          cr(ic+i)=tr
-   20    ci(ic+i)=ti
+         ci(ic+i)=ti
+ 20      continue
       ic=ic+nc
       ib=ib+nb
    30 continue

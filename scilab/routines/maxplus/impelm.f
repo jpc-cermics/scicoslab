@@ -112,12 +112,14 @@ c-------------------------------------------------------------
       l1=l-1
       if(it.eq.1) goto 12
       do 11 i=1,mn
-   11 stk(l1+i)=abs(stk(l1+i))
+         stk(l1+i)=abs(stk(l1+i))
+ 11   continue
       goto 999
    12 continue
       k1=l1+mn
       do 13 i=1,mn
-   13 stk(l1+i)=pythag(stk(l1+i),stk(k1+i))
+         stk(l1+i)=pythag(stk(l1+i),stk(k1+i))
+ 13   continue
       istk(il+3)=0
       lstk(top+1)=l+mn
       goto 999
@@ -923,7 +925,8 @@ c         write(*,*)"ici2"
          call error(27)
          return
       endif
-  112 stk(lk)=1.0d+0/stk(lk)
+      stk(lk)=1.0d+0/stk(lk)
+ 112  continue
       goto 115
   113 do 114 k=1,mn
       lk=l+k-1
@@ -935,7 +938,8 @@ c         write(*,*)"ici2"
          return
       endif
       stk(lk)=sr/s
-  114 stk(lk+mn)=-si/s
+      stk(lk+mn)=-si/s
+ 114  continue
 c
   115 istk(il+1)=mb*ma
       istk(il+2)=nb*na

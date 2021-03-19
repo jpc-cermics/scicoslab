@@ -29,7 +29,8 @@ c
 c
       do 30 j=1,n
          do 20 i=1,l
-   20    c(ic+i)=mnddot(m,a(i),na,b(ib),1)
+            c(ic+i)=mnddot(m,a(i),na,b(ib),1)
+ 20      continue
 c        write(*,*)'mndmmul'
 c        write(*,*)c(ic+i)
       ic=ic+nc
