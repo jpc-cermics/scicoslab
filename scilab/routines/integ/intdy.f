@@ -49,10 +49,12 @@ c
       if (k .eq. 0) go to 15
       jj1 = l - k
       do 10 jj = jj1,nq
- 10     ic = ic*jj
+         ic = ic*jj
+ 10   continue
  15   c = dble(ic)
       do 20 i = 1,n
- 20     dky(i) = c*yh(i,l)
+         dky(i) = c*yh(i,l)
+ 20   continue
       if (k .eq. nq) go to 55
       jb2 = nq - k
       do 50 jb = 1,jb2
@@ -62,15 +64,18 @@ c
         if (k .eq. 0) go to 35
         jj1 = jp1 - k
         do 30 jj = jj1,j
- 30       ic = ic*jj
+           ic = ic*jj
+ 30     continue
  35     c = dble(ic)
         do 40 i = 1,n
- 40       dky(i) = c*yh(i,jp1) + s*dky(i)
+           dky(i) = c*yh(i,jp1) + s*dky(i)
+ 40     continue
  50     continue
       if (k .eq. 0) return
  55   r = h**(-k)
       do 60 i = 1,n
- 60     dky(i) = r*dky(i)
+         dky(i) = r*dky(i)
+ 60   continue
       return
 c
  80   call xerrwv('intdy--  k (=i1) illegal      ',

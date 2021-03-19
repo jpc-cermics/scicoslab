@@ -63,7 +63,8 @@ c form coefficients of p(x)*(x+nq-1). ----------------------------------
         pc(nq) = 0.0d+0
         do 110 ib = 1,nqm1
           i = nqp1 - ib
- 110      pc(i) = pc(i-1) + fnqm1*pc(i)
+          pc(i) = pc(i-1) + fnqm1*pc(i)
+ 110   continue
         pc(1) = fnqm1*pc(1)
 c compute integral, -1 to 0, of p(x) and x*p(x). -----------------------
         pint = pc(1)
@@ -72,12 +73,14 @@ c compute integral, -1 to 0, of p(x) and x*p(x). -----------------------
         do 120 i = 2,nq
           tsign = -tsign
           pint = pint + tsign*pc(i)/dble(i)
- 120      xpin = xpin + tsign*pc(i)/dble(i+1)
+          xpin = xpin + tsign*pc(i)/dble(i+1)
+ 120   continue
 c store coefficients in elco and tesco. --------------------------------
         elco(1,nq) = pint*rq1fac
         elco(2,nq) = 1.0d+0
         do 130 i = 2,nq
- 130      elco(i+1,nq) = rq1fac*pc(i)/dble(i)
+           elco(i+1,nq) = rq1fac*pc(i)/dble(i)
+ 130    continue
         agamq = rqfac*xpin
         ragq = 1.0d+0/agamq
         tesco(2,nq) = ragq
@@ -100,11 +103,13 @@ c form coefficients of p(x)*(x+nq). ------------------------------------
         pc(nqp1) = 0.0d+0
         do 210 ib = 1,nq
           i = nq + 2 - ib
- 210      pc(i) = pc(i-1) + fnq*pc(i)
+          pc(i) = pc(i-1) + fnq*pc(i)
+ 210   continue
         pc(1) = fnq*pc(1)
 c store coefficients in elco and tesco. --------------------------------
         do 220 i = 1,nqp1
- 220      elco(i,nq) = pc(i)/pc(2)
+           elco(i,nq) = pc(i)/pc(2)
+ 220    continue
         elco(2,nq) = 1.0d+0
         tesco(1,nq) = rq1fac
         tesco(2,nq) = dble(nqp1)/elco(1,nq)

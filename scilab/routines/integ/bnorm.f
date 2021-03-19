@@ -24,7 +24,8 @@ c-----------------------------------------------------------------------
         jlo = max(i-ml,1)
         jhi = min(i+mu,n)
         do 10 j = jlo,jhi
- 10       sum = sum + abs(a(i1-j,j))/w(j)
+           sum = sum + abs(a(i1-j,j))/w(j)
+ 10     continue
         an = max(an,sum*w(i))
  20     continue
       bnorm = an

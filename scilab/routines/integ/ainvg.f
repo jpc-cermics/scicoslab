@@ -29,7 +29,8 @@ c full matrix case -----------------------------------------------------
 c
       lenpw = neq*neq
       do 10  i = 1, lenpw
-   10    pw(i) = 0.0d+0
+         pw(i) = 0.0d+0
+ 10      continue
 c
       ier = 1
       call res ( neq, t, y, pw, ydot, ier )
@@ -51,7 +52,8 @@ c
       nrowpw = 2*ml + mu + 1
       lenpw = neq * nrowpw
       do 110  i = 1, lenpw
-  110    pw(i) = 0.0d+0
+         pw(i) = 0.0d+0
+ 110  continue
 c
       ier = 1
       call res ( neq, t, y, pw, ydot, ier )

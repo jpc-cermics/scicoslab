@@ -16,7 +16,8 @@ c-----------------------------------------------------------------------
       do 20 i = 1,n
         sum = 0.0d+0
         do 10 j = 1,n
- 10       sum = sum + abs(a(i,j))/w(j)
+           sum = sum + abs(a(i,j))/w(j)
+ 10     continue
         an = max(an,sum*w(i))
  20     continue
       fnorm = an

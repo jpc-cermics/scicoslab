@@ -1094,7 +1094,8 @@ c if istate = 3, set flag to signal parameter changes to stode. --------
       if (nq .le. maxord) go to 90
 c maxord was reduced below nq.  copy yh(*,maxord+2) into savf. ---------
       do 80 i = 1,n
- 80     rwork(i+lsavf-1) = rwork(i+lwm-1)
+         rwork(i+lsavf-1) = rwork(i+lwm-1)
+ 80   continue
 c reload wm(1) = rwork(lwm), since lwm may have changed. ---------------
  90   if (miter .gt. 0) rwork(lwm) = sqrt(uround)
       if (n .eq. nyh) go to 200
@@ -1103,7 +1104,8 @@ c neq was reduced.  zero part of yh to avoid undefined references. -----
       i2 = lyh + (maxord + 1)*nyh - 1
       if (i1 .gt. i2) go to 200
       do 95 i = i1,i2
- 95     rwork(i) = 0.0d+0
+         rwork(i) = 0.0d+0
+ 95   continue
       go to 200
 c-----------------------------------------------------------------------
 c block c.
@@ -1138,14 +1140,16 @@ c initial call to f.  (lf0 points to yh(*,2).) -------------------------
       nfe = 1
 c load the initial value vector in yh. ---------------------------------
       do 115 i = 1,n
- 115    rwork(i+lyh-1) = y(i)
+         rwork(i+lyh-1) = y(i)
+ 115  continue
 c load and invert the ewt array.  (h is temporarily set to 1.0.) -------
       nq = 1
       h = 1.0d+0
       call ewset (n, itol, rtol, atol, rwork(lyh), rwork(lewt))
       do 120 i = 1,n
         if (rwork(i+lewt-1) .le. 0.0d+0) go to 621
- 120    rwork(i+lewt-1) = 1.0d+0/rwork(i+lewt-1)
+      rwork(i+lewt-1) = 1.0d+0/rwork(i+lewt-1)
+ 120  continue
 c-----------------------------------------------------------------------
 c the coding below computes the step size, h0, to be attempted on the
 c first step, unless the user has supplied a value for this.
@@ -1169,7 +1173,8 @@ c-----------------------------------------------------------------------
       tol = rtol(1)
       if (itol .le. 2) go to 140
       do 130 i = 1,n
- 130    tol = max(tol,rtol(i))
+         tol = max(tol,rtol(i))
+ 130  continue
  140  if (tol .gt. 0.0d+0) go to 160
       atoli = atol(1)
       do 150 i = 1,n
@@ -1190,7 +1195,8 @@ c adjust h0 if necessary to meet hmax bound. ---------------------------
 c load h with h0 and scale yh(*,2) by h0. ------------------------------
       h = h0
       do 190 i = 1,n
- 190    rwork(i+lf0-1) = h0*rwork(i+lf0-1)
+       rwork(i+lf0-1) = h0*rwork(i+lf0-1)
+ 190  continue
       go to 270
 c-----------------------------------------------------------------------
 c block d.
@@ -1241,7 +1247,8 @@ c-----------------------------------------------------------------------
       call ewset (n, itol, rtol, atol, rwork(lyh), rwork(lewt))
       do 260 i = 1,n
         if (rwork(i+lewt-1) .le. 0.0d+0) go to 510
- 260    rwork(i+lewt-1) = 1.0d+0/rwork(i+lewt-1)
+        rwork(i+lewt-1) = 1.0d+0/rwork(i+lewt-1)
+ 260  continue
  270  tolsf = uround*vnorm (n, rwork(lyh), rwork(lewt))
       if (tolsf .le. 1.0d+0) go to 280
       tolsf = tolsf*2.0d+0
@@ -1313,7 +1320,8 @@ c if istate = 1 and tout = t, there is a return with no action taken,
 c except that if this has happened repeatedly, the run is terminated.
 c-----------------------------------------------------------------------
  400  do 410 i = 1,n
- 410    y(i) = rwork(i+lyh-1)
+         y(i) = rwork(i+lyh-1)
+ 410  continue
       t = tn
       if (itask .ne. 4 .and. itask .ne. 5) go to 420
       if (ihit) t = tcrit
@@ -1392,7 +1400,8 @@ c compute imxer if relevant. -------------------------------------------
       iwork(16) = imxer
 c set y vector, t, illin, and optional outputs. ------------------------
  580  do 590 i = 1,n
- 590    y(i) = rwork(i+lyh-1)
+         y(i) = rwork(i+lyh-1)
+ 590  continue
       t = tn
       illin = 0
       rwork(11) = hu
