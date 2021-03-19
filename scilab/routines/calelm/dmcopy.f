@@ -23,21 +23,22 @@ c     Copyright INRIA
       integer na,nb,m,n
       integer ia,ib,i,j,mn
 c
-      if(na.eq.m .and. nb.eq.m) goto 20
+      if(na.eq.m .and. nb.eq.m) goto 40
       ia=-na
       ib=-nb
       do 10 j=1,n
       ia=ia+na
       ib=ib+nb
-      do 10 i=1,m
-      b(ib+i)=a(ia+i)
-   10 continue
+      do 20 i=1,m
+         b(ib+i)=a(ia+i)
+   20 enddo
+   10 enddo
       return
-   20 continue
+   40 continue
 c code pour des matrices compactes
       mn=m*n
       do 30 i=1,mn
       b(i)=a(i)
-   30 continue
+   30 enddo
       return
       end

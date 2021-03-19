@@ -37,11 +37,12 @@ c
    10 continue
    20 continue
       if(n.eq.2) return
-      do 40 l=3,n
+      do 41 l=3,n
       n1=l-2
       do 40 k=1,n1
       a(l,k)=0.0d+0
-   40 continue
+ 40   continue
+ 41   continue
       return
 c
    50 continue
@@ -62,10 +63,11 @@ c
    66 continue
 c
       if(n.lt.3) return
-      do 70 kcol=3,n
+      do 71 kcol=3,n
       n1=kcol-2
       do 70 klig=1,n1
       a(klig,kcol)=0.0d+0
-   70 continue
+ 70   continue
+ 71   continue
       return
       end

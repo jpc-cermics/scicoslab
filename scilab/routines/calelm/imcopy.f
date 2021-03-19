@@ -27,12 +27,13 @@ c
       if(na.eq.m .and. nb.eq.m) goto 20
       ia=-na
       ib=-nb
-      do 10 j=1,n
+      do 1 j=1,n
       ia=ia+na
       ib=ib+nb
       do 10 i=1,m
       b(ib+i)=a(ia+i)
-   10 continue
+ 10   continue
+ 1    continue
       return
    20 continue
 c code pour des matrices compactes

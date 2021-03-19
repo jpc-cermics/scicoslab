@@ -1107,7 +1107,7 @@ C  NEXT STATEMENT - RFB MOD
          IW = IZ + KZ
          KCOLZ = LEFTZ - KZ
          I = 0
-         DO 50 K=1,KZ
+         DO 51 K=1,KZ
             KCOLZ = KCOLZ + 1
             KCOLY = LEFTY - KY
             DO 50 J=1,KY
@@ -1115,7 +1115,8 @@ C  NEXT STATEMENT - RFB MOD
                KCOLY = KCOLY + 1
                WORK(I) = DBVALU(TX,BCOEF(1,KCOLY,KCOLZ),NX,KX,IDX,XVAL,
      *                           INBVX,WORK(IW))
-   50    CONTINUE
+ 50         CONTINUE
+ 51         CONTINUE
          INBV1 = 1
          IZM1 = IZ - 1
          KCOLY = LEFTY - KY + 1
@@ -1384,12 +1385,14 @@ C
 C
 C     COPY FCN TO WORK IN PACKED FOR DBTPCF
       LOC = 0
-      DO 510 K=1,NZ
-         DO 510 J=1,NY
+      DO 512 K=1,NZ
+         DO 511 J=1,NY
             DO 510 I=1,NX
                LOC = LOC + 1
                WORK(LOC) = FCN(I,J,K)
-  510 CONTINUE
+ 510        CONTINUE
+ 511     CONTINUE
+ 512  CONTINUE
 C
       CALL DBTPCF(X,NX,WORK,NX,NY*NZ,TX,KX,BCOEF,WORK(IW))
       CALL DBTPCF(Y,NY,BCOEF,NY,NX*NZ,TY,KY,WORK,WORK(IW))

@@ -27,7 +27,8 @@ c
       ic=0
       do 30 j=1,n
          do 20 i=1,l
-   20    c(ic+i)=c(ic+i)+ddot(m,a(i),na,b(ib),1)
+         c(ic+i)=c(ic+i)+ddot(m,a(i),na,b(ib),1)
+   20    continue
       ic=ic+nc
       ib=ib+nb
    30 continue
