@@ -9,7 +9,7 @@ c     Copyright INRIA
       external simul, prosca
       dimension iz(*), rz(*), dz(*), xn(n), g(n), izs(*), dzs(*)
       real rzs(*)
-      dimension i5(1), d3(1), d4(1)
+      dimension i5(1), d3(1), d4(1), ndz1(1)
 C
       if (n.gt.0 .and. df1.gt.0.d0 .and. epsf.ge.0.d0 .and. zero.ge.0.d0
      &    .and. iter.ge.0 .and. nsim.ge.0 .and. memax.ge.1 .and.
@@ -42,7 +42,8 @@ C
       niz = 2 * (memax+1)
       nrz = nq + n*memax - 1
       ndz = nw2 + memax
-      if (imp .gt. 0) call n1fc1o(io,2,n,memax,niz,nrz,ndz,d1,d2,d3,d4)
+      ndz1(1)=ndz
+      if (imp .gt. 0) call n1fc1o(io,2,n,memax,niz,nrz,ndz1,d1,d2,d3,d4)
       do 110 i = 1,niz
  110  iz(i) = 0
       do 120 i = 1,nrz
