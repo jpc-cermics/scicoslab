@@ -14,7 +14,7 @@ HTMLFLAGS=@HTMLFLAGS@
 # to correct a gtk bug (see configure.in) 
 
 OBJSC =	io.o menus.o  x_main.o \
-	about.o queue.o helpvoid.o @HELP_OBJS@   @ZZLEDT@  @GTKPLUGBUG@
+	about.o queue.o @HELP_OBJS@   @ZZLEDT@  @GTKPLUGBUG@
 
 OBJSF  = 
 
