@@ -33,17 +33,19 @@ C
       LDE=M
       LDQ=M
       LDZ=N
-      do 991 i=1,m
+      do 9911 i=1,m
       do 991 j=1,m
       q(i,j)=0.d0
  991  continue
+ 9911 continue
       do 992 i=1,m
       q(i,i)=1.0d0
  992  continue
-      do 993 i=1,n
+      do 9931 i=1,n
       do 993 j=1,n
       z(i,j)=0.d0
  993  continue
+ 9931 continue
       do 994 i=1,n
       z(i,i)=1.0d0
  994  continue

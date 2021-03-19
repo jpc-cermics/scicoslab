@@ -197,16 +197,19 @@ c
             tau = 0.0d+0
             do 60 i = l,nrowbl
                ia = ioff + i
- 60            tau = tau + (x(i,l) * a(ia,ja) )
+               tau = tau + (x(i,l) * a(ia,ja) )
+ 60         continue
             tau = tau / diag
             do 70 i = l,nrowbl
                ia = ioff + i
- 70            a(ia,ja) = a(ia,ja) - (tau * x(i,l) )
+               a(ia,ja) = a(ia,ja) - (tau * x(i,l) )
+ 70         continue
 c
  80         continue
 c
          x(l,l) = temp
- 90      l = l + lstep
+         l = l + lstep
+ 90   continue
       go to 150
 c
 c     post-multiply appropriate block of a by h(l) in correct order
@@ -225,16 +228,19 @@ c
             tau = 0.0d+0
             do 110 j = l,ncolbl
                ja = joff + j
- 110           tau = tau + (a(ia,ja) * x(j,l) )
+               tau = tau + (a(ia,ja) * x(j,l) )
+ 110        continue
             tau = tau / diag
             do 120 j = l,ncolbl
                ja = joff + j
- 120           a(ia,ja) = a(ia,ja) - (tau * x(j,l) )
+               a(ia,ja) = a(ia,ja) - (tau * x(j,l) )
+ 120        continue
 c
  130        continue
 c
          x(l,l) = temp
- 140     l = l + lstep
+         l = l + lstep
+ 140     continue
 c
  150  continue
 c

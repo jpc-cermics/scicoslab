@@ -35,13 +35,14 @@ c!
       double precision hr(nm,n),hi(nm,n),zr(nm,n),zi(nm,n),ortr(igh)
       double precision orti(igh),sr,si,norm
 c     .......... initialize eigenvector matrix ..........
-      do 100 i = 1, n
+      do 101 i = 1, n
 c
          do 100 j = 1, n
             zr(i,j) = 0.0d+0
             zi(i,j) = 0.0d+0
             if (i .eq. j) zr(i,j) = 1.0d+0
-  100 continue
+ 100     continue
+ 101  continue
 c     .......... form the matrix of accumulated transformations
 c                from the information left by corth ..........
       iend = igh - low - 1

@@ -140,7 +140,8 @@ c
   170 continue
 c     :::::::::: now balance the submatrix in rows k to l ::::::::::
       do 180 i = k, l
-  180 scale(i) = 1.0d+0
+         scale(i) = 1.0d+0
+ 180  continue
 c     :::::::::: iterative loop for norm reduction ::::::::::
   190 noconv = .false.
 c

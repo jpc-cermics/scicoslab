@@ -103,7 +103,7 @@ c
 c     compute right side vector in resulting linear equations
 c
       basl = dlog10(2.0d0)
-      do 240 i = low,igh
+      do 241 i = low,igh
          do 240 j = low,igh
             tb = b(i,j)
             ta = a(i,j)
@@ -115,7 +115,8 @@ c
   230       continue
             wk(i,5) = wk(i,5) - ta - tb
             wk(j,6) = wk(j,6) - ta - tb
-  240 continue
+ 240     continue
+ 241  continue
       nr = igh-low+1
       coef = 1.0d0/float(2*nr)
       coef2 = coef*coef
@@ -214,7 +215,7 @@ c
 c
 c     scale a and b
 c
-      do 400 i = 1,igh
+      do 401 i = 1,igh
          ir = wk(i,1)
          fi = 2.0d0**ir
          if (i .lt. low) fi = 1.0d0
@@ -227,7 +228,8 @@ c
   390       continue
             a(i,j) = a(i,j)*fi*fj
             b(i,j) = b(i,j)*fi*fj
-  400 continue
+ 400     continue
+ 401     continue
   410 continue
       return
 c

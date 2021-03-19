@@ -118,49 +118,55 @@ C
  15     continue
         x(j,j) = x(j,j) * 0.50d+0
  20   continue
-      do 40 i = 1,n
+      do 41 i = 1,n
         do 35 j = 1,n
           wrk(j) = ddot(n-i+1,x(i,i),na,u(i,j),1)
  35     continue
         do 40 j = 1,n
           x(i,j) = wrk(j)
- 40   continue
-      do 60 j = 1,n
+ 40    continue
+ 41    continue
+      do 61 j = 1,n
         do 55 i = 1,n
           wrk(i) = ddot(n,u(1,i),1,x(1,j),1)
  55     continue
         do 60 i = 1,n
           x(i,j) = wrk(i)
- 60   continue
-      do 70 i = 1,n
+ 60    continue
+ 61    continue
+      do 71 i = 1,n
         do 70 j = i,n
           x(i,j) = x(i,j) + x(j,i)
           x(j,i) = x(i,j)
- 70   continue
+ 70    continue
+ 71    continue
       call lydsr(n,a,na,x,ierr)
       if (ierr .ne. 0) return
       do 80 i = 1,n
         x(i,i) = x(i,i) * 0.50d+0
  80   continue
-      do 100 i = 1,n
+      do 101 i = 1,n
         do 95 j = 1,n
           wrk(j) = ddot(n-i+1,x(i,i),na,u(j,i),na)
  95     continue
         do 100 j = 1,n
           x(i,j) = wrk(j)
- 100  continue
-      do 120 j = 1,n
+ 100   continue
+ 101   continue
+      do 121 j = 1,n
         do 115 i = 1,n
           wrk(i) = ddot(n,u(i,1),na,x(1,j),1)
  115    continue
         do 120 i = 1,n
           x(i,j) = wrk(i)
- 120  continue
-      do 130 i = 1,n
+ 120   continue
+ 121   continue
+      do 131 i = 1,n
         do 130 j = i,n
           x(i,j) = x(i,j) + x(j,i)
           x(j,i) = x(i,j)
- 130  continue
+ 130   continue
+ 131  continue
 C
       goto 150
  140  ierr = 2

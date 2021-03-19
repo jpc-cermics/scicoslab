@@ -170,7 +170,8 @@ c
       do 20 i = 1, n
 c
          do 10 j = 1, n
-   10    z(i,j) = 0.0d+0
+          z(i,j) = 0.0d+0
+ 10    continue
 c
          z(i,i) = 1.0d+0
    20 continue
@@ -189,7 +190,8 @@ c
 c     qr decomposition with column pivoting
 c
       do 70 j = 1, mb
-   70 iwrk(j) = 0
+         iwrk(j) = 0
+ 70   continue
 c
       call dqrdc(wrka,n,nb,mb,wrk1,iwrk,wrk2,1)
 c
@@ -234,7 +236,8 @@ c
          im1 = i - 1
 c
          do 210 j = 1, im1
-  210    wrka(i,j) = 0.0d+0
+            wrka(i,j) = 0.0d+0
+ 210     continue
 c
   220 continue
 c
@@ -266,7 +269,8 @@ c
       do 290 i = 1, irnk
 c
          do 280 j = 1, m
-  280    b(i,j) = wrka(i,j)
+         b(i,j) = wrka(i,j)
+ 280  continue
 c
   290 continue
 c
@@ -279,7 +283,8 @@ c
 c
          do 310 j = 1, mb
             ja = nj + j
-  310    a(ia,ja) = wrka(i,j)
+            a(ia,ja) = wrka(i,j)
+ 310     continue
 c
   320 continue
 c

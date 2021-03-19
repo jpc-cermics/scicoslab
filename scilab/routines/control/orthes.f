@@ -60,7 +60,8 @@ c
          scale = 0.0d+0
 c     :::::::::: scale column (algol tol then not needed) ::::::::::
          do 90 i = m, igh
-   90    scale = scale + abs(a(i,m-1))
+          scale = scale + abs(a(i,m-1))
+ 90    continue
 c
          if (scale .eq. 0.0d+0) go to 180
          mp = m + igh
@@ -86,7 +87,8 @@ c
             f = f / h
 c
             do 120 i = m, igh
-  120       a(i,j) = a(i,j) - f * ort(i)
+               a(i,j) = a(i,j) - f * ort(i)
+ 120        continue
 c
   130    continue
 c     :::::::::: form (i-(u*ut)/h)*a*(i-(u*ut)/h) ::::::::::
@@ -101,7 +103,8 @@ c
             f = f / h
 c
             do 150 j = m, igh
-  150       a(i,j) = a(i,j) - f * ort(j)
+               a(i,j) = a(i,j) - f * ort(j)
+ 150        continue
 c
   160    continue
 c

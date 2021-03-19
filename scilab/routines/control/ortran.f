@@ -56,7 +56,8 @@ c     :::::::::: initialize z to identity matrix ::::::::::
       do 80 i = 1, n
 c
          do 60 j = 1, n
-   60    z(i,j) = 0.0d+0
+          z(i,j) = 0.0d+0
+ 60    continue
 c
          z(i,i) = 1.0d+0
    80 continue
@@ -70,19 +71,22 @@ c     :::::::::: for mp=igh-1 step -1 until low+1 do -- ::::::::::
          mp1 = mp + 1
 c
          do 100 i = mp1, igh
-  100    ort(i) = a(i,mp-1)
+            ort(i) = a(i,mp-1)
+ 100     continue
 c
          do 130 j = mp, igh
             g = 0.0d+0
 c
             do 110 i = mp, igh
-  110       g = g + ort(i) * z(i,j)
+            g = g + ort(i) * z(i,j)
+ 110     continue
 c     :::::::::: divisor below is negative of h formed in orthes.
 c                double division avoids possible underflow ::::::::::
             g = (g / ort(mp)) / a(mp,mp-1)
 c
             do 120 i = mp, igh
-  120       z(i,j) = z(i,j) + g * ort(i)
+               z(i,j) = z(i,j) + g * ort(i)
+ 120        continue
 c
   130    continue
 c

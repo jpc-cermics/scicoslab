@@ -43,7 +43,7 @@ C     - iw de taille 20+nq
 C!
 c     Copyright INRIA
       implicit double precision (a-h,o-y)
-      dimension q(*), w(*), iw(*), xx(1)
+      dimension q(*), w(*), iw(*), xx(1),dnr0(1)
       integer neq(*)
       double precision x,phi0,phi,gnrm
 C
@@ -144,8 +144,9 @@ C
         ti = t
         touti = tout
 C
-        if (info .gt. 1) call outl2(30,nq,nq,q,xx,t,tout)
-C
+        ifich=30
+        if (info .gt. 1) call outl2(ifich,nq,nq,q,xx,t,tout)
+C      subroutine outl2(ifich,neq,neqbac,tq,v,t,tout)
 
         call lsode(feq,neq,q,t,tout,itol,w(lrtol),w(latol),itask,
      &             istate,iopt,w(lwork),lrw,iw(liww),liw,jacl2,mf)
@@ -154,7 +155,9 @@ C
 C
         call feq(neq,t,q,w(lqdot))
         dnorm0 = dnrm2(nq,w(lqdot),1)
-        if (info .gt. 1) call outl2(31,nq,nbout,q,dnorm0,t,tout)
+        dnr0(1)=dnorm0
+        ifich=31
+        if (info .gt. 1) call outl2(ifich,nq,nbout,q,dnr0,t,tout)
 C
 C     -- test pour degre1 -----------
         if (nall1.gt.0 .and. nq.eq.1 .and. nbout.gt.0) return

@@ -26,24 +26,28 @@ c     Copyright INRIA
 c test d'overflow
       if(abs(tm1(it)).ge.tm) return
 c division
-   10 tm1(it)=tm1(it)/t(m)
+      tm1(it)=tm1(it)/t(m)
+ 10   continue
       if(n.le.m) goto 30
       nmm=n-m
       do 20 i=1,nmm
       it=it-1
       tm1(it)=-ddot(m-1,t,1,tm1(nmm-i+2),-1)
       if(abs(tm1(it)).ge.tm)return
-   20 tm1(it)=tm1(it)/t(m)
+      tm1(it)=tm1(it)/t(m)
+ 20   continue
 c normalisation
    30 do 40 i=1,n
       if(abs(tm1(i)).gt.tm) return
-   40 tm1(i)=tm1(i)/t(m)
+      tm1(i)=tm1(i)/t(m)
+ 40   continue
       ierr=0
       return
    50 continue
       if(t(m).eq.0.0d+0) return
       do 60 i=1,n
-   60 tm1(i)=0.0d+0
+         tm1(i)=0.0d+0
+ 60   continue
       tm1(1)=1.0d+0/t(m)
       ierr=0
       return

@@ -32,32 +32,36 @@ c%
             if (l1 .eq. 0) go to 70
             ii = 0
 c
-            do 50 i = k, kk
+            do 51 i = k, kk
                ii = ii + 1
                jj = 0
 c
                         do 50 j = l, ll
                                 jj = jj + 1
                                t(ii,jj)=ddot(l1,c(i,1),na,a(1,j),1)
-   50       continue
+ 50                         continue
+ 51                      continue
 c
-        do 60 i = k, kk
+        do 61 i = k, kk
                 jj = 0
 c
                 do 60 j = l, ll
                         jj = jj + 1
                         c(i,j)=c(i,j)-ddot(kk-k+1,a(k,i),1,t(1,jj),1)
-   60   continue
+ 60                  continue
+ 61               continue
 c
    70       if (km1 .eq. 0) go to 100
 c
-            do 90 j = l, ll
+            do 92 j = l, ll
 c
-               do 90 i = 1, km1
+               do 91 i = 1, km1
 c
                   do 90 ik = k, kk
                    c(ik,j)=c(ik,j)-a(i,ik)*ddot(ll,c(i,1),na,a(1,j),1)
-   90       continue
+ 90             continue
+ 91          continue
+ 92       continue
 c
   100       if (dl .eq. 2) go to 120
             if (dk .eq. 2) go to 110
@@ -144,11 +148,12 @@ c
             c(kk,ll) = p(4)
   150       if (k .eq. l) go to 170
 c
-            do 160 i = k, kk
+            do 161 i = k, kk
 c
                do 160 j = l, ll
                   c(j,i) = c(i,j)
-  160       continue
+ 160           continue
+ 161           continue
 c
   170    k = k + dk
          if (k .le. n) go to 30

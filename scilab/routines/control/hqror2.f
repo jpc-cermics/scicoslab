@@ -96,7 +96,8 @@ c                and compute matrix norm ..........
       do 50 i = 1, n
 c
          do 40 j = k, n
-   40    norm = norm + dabs(h(i,j))
+            norm = norm + dabs(h(i,j))
+ 40      continue
 c
          k = i
          if(jx .eq. 1) goto 50
@@ -136,7 +137,8 @@ c     .......... form exceptional shift ..........
       t = t + x
 c
       do 120 i = low, en
-  120 h(i,i) = h(i,i) - x
+         h(i,i) = h(i,i) - x
+ 120  continue
 c
       s = dabs(h(en,na)) + dabs(h(na,enm2))
       x = 0.75d0 * s
@@ -360,7 +362,8 @@ c     :::::::::: for i=en-1 step -1 until 1 do -- ::::::::::
             if (m .gt. na) go to 620
 c
             do 610 j = m, na
-  610       r = r + h(i,j) * h(j,en)
+               r = r + h(i,j) * h(j,en)
+ 610        continue
 c
   620       if (wi(i) .ge. 0.0d+0) go to 630
             zz = w
@@ -457,13 +460,14 @@ c                vectors of isolated roots ::::::::::
          if (i .ge. low .and. i .le. igh) go to 840
 c
          do 820 j = i, n
-  820    z(i,j) = h(i,j)
+            z(i,j) = h(i,j)
+ 820     continue
 c
   840 continue
 c     :::::::::: multiply by transformation matrix to give
 c                vectors of original full matrix.
 c                for j=n step -1 until low do -- ::::::::::
-      do 880 jj = low, n
+      do 881 jj = low, n
          j = n + low - jj
          m = min(j,igh)
 c
@@ -471,10 +475,12 @@ c
             zz = 0.0d+0
 c
             do 860 k = low, m
-  860       zz = zz + z(i,k) * h(k,j)
+               zz = zz + z(i,k) * h(k,j)
+ 860        continue
 c
             z(i,j) = zz
-  880 continue
+ 880     continue
+ 881  continue
 c
       go to 1001
 c     .......... set error -- all eigenvalues have not

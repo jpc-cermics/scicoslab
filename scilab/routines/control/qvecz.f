@@ -97,7 +97,8 @@ c     :::::::::: for i=en-1 step -1 until 1 do -- ::::::::::
             r = 0.0d+0
 c
             do 610 j = m, en
-  610       r = r + (betm * a(i,j) - alfm * b(i,j)) * b(j,en)
+            r = r + (betm * a(i,j) - alfm * b(i,j)) * b(j,en)
+ 610     continue
 c
             if (i .eq. 1 .or. isw .eq. 2) go to 630
             if (betm * a(i,i-1) .eq. 0.0d+0) go to 630
@@ -209,17 +210,19 @@ c     :::::::::: end complex vector ::::::::::
 c     :::::::::: end back substitution.
 c                transform to original coordinate system.
 c                for j=n step -1 until 1 do -- ::::::::::
-      do 880 jj = 1, n
+      do 881 jj = 1, n
          j = n + 1 - jj
 c
          do 880 i = 1, n
             zz = 0.0d+0
 c
             do 860 k = 1, j
-  860       zz = zz + z(i,k) * b(k,j)
+               zz = zz + z(i,k) * b(k,j)
+ 860        continue
 c
             z(i,j) = zz
-  880 continue
+ 880     continue
+ 881     continue
 c     :::::::::: normalize so that modulus of largest
 c                component of each vector is 1.
 c                (isw is 1 initially from before) ::::::::::
@@ -233,7 +236,8 @@ c
   890    continue
 c
          do 900 i = 1, n
-  900    z(i,j) = z(i,j) / d
+            z(i,j) = z(i,j) / d
+ 900     continue
 c
          go to 950
 c

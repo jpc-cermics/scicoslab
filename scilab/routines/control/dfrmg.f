@@ -155,7 +155,8 @@ c
       do 170 j=1,n
       j1=j1+n
       call dcopy(min(j+1,n),a(1,j),1,w(j1),1)
-  170 w(j1+j-1)=w(j1+j-1)-freqr
+      w(j1+j-1)=w(j1+j-1)-freqr
+ 170  continue
       call dset(n,-freqi,w(1+nn),n+1)
 c
 c     factor the complex hessenberg matrix and estimate its

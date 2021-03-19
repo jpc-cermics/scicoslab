@@ -134,7 +134,7 @@ C        the relative precision of realing point arithmetic.
 C
 C        initialise the hamiltonian matrix associated with the problem
 C
-      do 10 j = 1,n
+      do 11 j = 1,n
         nj = n + j
         do 10 i = 1,n
           ni = n + i
@@ -142,7 +142,8 @@ C
           w(ni,j) = -c(i,j)
           w(i,nj) = -d(i,j)
           w(ni,nj) = -a(j,i)
- 10   continue
+ 10    continue
+ 11   continue
 C
       call balanc(nnw,nn,w,low,igh,wrk1)
 C

@@ -63,7 +63,8 @@ c
       tau(2,n) = 0.0d+0
 c
       do 100 i = 1, n
-  100 d(i) = ar(i,i)
+         d(i) = ar(i,i)
+ 100  continue
 c     :::::::::: for i=n step -1 until 1 do -- ::::::::::
       do 300 ii = 1, n
          i = n + 1 - ii
@@ -73,7 +74,8 @@ c     :::::::::: for i=n step -1 until 1 do -- ::::::::::
          if (l .lt. 1) go to 130
 c     :::::::::: scale row (algol tol then not needed) ::::::::::
          do 120 k = 1, l
-  120    scale = scale + abs(ar(i,k)) + abs(ai(i,k))
+            scale = scale + abs(ar(i,k)) + abs(ai(i,k))
+ 120     continue
 c
          if (scale .ne. 0.0d+0) go to 140
          tau(1,l) = 1.0d+0
@@ -131,7 +133,7 @@ c     :::::::::: form element of p ::::::::::
 c
          hh = f / (h + h)
 c     :::::::::: form reduced a ::::::::::
-         do 260 j = 1, l
+         do 261 j = 1, l
             f = ar(i,j)
             g = e(j) - hh * f
             e(j) = g
@@ -144,7 +146,8 @@ c
      x                           + fi * tau(2,k) + gi * ai(i,k)
                ai(j,k) = ai(j,k) - f * tau(2,k) - g * ai(i,k)
      x                           - fi * e(k) - gi * ar(i,k)
-  260    continue
+ 260        continue
+ 261     continue
 c
   270    do 280 k = 1, l
             ar(i,k) = scale * ar(i,k)

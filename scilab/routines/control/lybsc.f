@@ -109,7 +109,7 @@ C
         x(i,i) = x(i,i) * 0.50d+0
  20   continue
 C
-      do 40 i = 1,n
+      do 41 i = 1,n
         do 30 j = 1,n
           dprec = 0.0d+0
           do 25 k = i,n
@@ -119,8 +119,9 @@ C
  30     continue
         do 40 j = 1,n
           x(i,j) = wrk(j)
- 40   continue
-      do 60 j = 1,n
+ 40    continue
+ 41    continue
+      do 61 j = 1,n
         do 50 i = 1,n
           dprec = 0.0d+0
           do 45 k = 1,n
@@ -130,13 +131,15 @@ C
  50     continue
         do 60 i = 1,n
           x(i,j) = wrk(i)
- 60   continue
+ 60    continue
+ 61    continue
 C
-      do 70 i = 1,n
+      do 71 i = 1,n
         do 70 j = i,n
           x(i,j) = x(i,j) + x(j,i)
           x(j,i) = x(i,j)
- 70   continue
+ 70    continue
+ 71    continue
 C
 C     call shrslv (c,a,x,n,n,na,na,na,0.0d+0,1.0d+20,fail)
       call lycsr(n,a,na,x,ierr)
@@ -146,7 +149,7 @@ C
         x(i,i) = x(i,i) * 0.50d+0
  80   continue
 C
-      do 100 i = 1,n
+      do 101 i = 1,n
         do 90 j = 1,n
           dprec = 0.0d+0
           do 85 k = i,n
@@ -156,9 +159,10 @@ C
  90     continue
         do 100 j = 1,n
           x(i,j) = wrk(j)
- 100  continue
+ 100   continue
+ 101  continue
 C
-      do 120 j = 1,n
+      do 121 j = 1,n
         do 110 i = 1,n
           dprec = 0.0d+0
           do 105 k = 1,n
@@ -168,13 +172,15 @@ C
  110    continue
         do 120 i = 1,n
           x(i,j) = wrk(i)
- 120  continue
+ 120   continue
+ 121   continue
 C
-      do 130 i = 1,n
+      do 131 i = 1,n
         do 130 j = i,n
           x(i,j) = x(i,j) + x(j,i)
           x(j,i) = x(i,j)
- 130  continue
+ 130   continue
+ 131   continue
 C
       goto 150
  140  ierr = 2
@@ -215,7 +221,7 @@ c%
    34       kk = k + dk - 1
             if (k .eq. l) go to 45
 c
-            do 40 i = k, kk
+            do 41 i = k, kk
 c
                do 40 j = l, ll
                 dprec = 0.0d+0
@@ -223,7 +229,8 @@ c
                      dprec = dprec + a(ia,i) * c(ia,j)
    35             continue
                 c(i,j) = c(i,j) - dprec
-   40       continue
+ 40          continue
+ 41          continue
 c
    45       if (dl .eq. 2) go to 60
             if (dk .eq. 2) go to 50
@@ -313,7 +320,7 @@ c
          ldl = l + dl
          if (ldl .gt. n) return
 c
-         do 120 j = ldl, n
+         do 121 j = ldl, n
 c
             do 100 i = l, ll
                c(i,j) = c(j,i)
@@ -327,7 +334,8 @@ c
   110          continue
                 c(i,j) = c(i,j) - dprec
                c(j,i) = c(i,j)
-  120    continue
+ 120        continue
+ 121        continue
 c
       l = ldl
       go to 10

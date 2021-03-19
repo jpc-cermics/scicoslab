@@ -136,13 +136,14 @@ C z11=f**-1
       if ((cond+1.0d+0) .le. 1.0d+0) goto 200
       call dgedi(z,nz,n,ipvt,det,wrk1,1)
 C z21=h*f**-1; z12=(f**-1)*g
-      do 90 j = 1,n
+      do 91 j = 1,n
         npj = n + j
         do 90 i = 1,n
           npi = n + i
           z(i,npj) = ddot(n,z(i,1),nz,g(1,j),1)
           z(npi,j) = ddot(n,h(i,1),nf,z(1,j),1)
- 90   continue
+ 90    continue
+ 91   continue
 C z22=transp(f)+h*(f**-1)*g
       do 140 j = 1,n
         npj = n + j
@@ -183,7 +184,8 @@ C resolution systeme lineaire
  150    continue
  160  continue
       do 165 i = 1,n
- 165  call dgesl(w,nz,n,ipvt,x(1,i),1)
+         call dgesl(w,nz,n,ipvt,x(1,i),1)
+ 165  continue
       return
  200  continue
 C systeme lineaire numeriquement singulier

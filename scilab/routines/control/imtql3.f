@@ -78,7 +78,8 @@ c
       if (n .eq. 1) go to 1001
 c
       do 100 i = 2, n
-  100 e(i-1) = e(i)
+         e(i-1) = e(i)
+ 100  continue
 c
       e(n) = 0.0d+0
 c

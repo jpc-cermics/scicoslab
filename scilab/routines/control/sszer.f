@@ -149,7 +149,7 @@ C                                     (d      c)
 C       (n + p) * (m + n)
 C
       sum = 0.0d+0
-      do 30 i = 1,n
+      do 31 i = 1,n
         do 10 j = 1,m
           bf(i,j) = b(i,j)
           sum = sum + (b(i,j)*b(i,j))
@@ -158,9 +158,10 @@ C
           mj = m + j
           bf(i,mj) = a(i,j)
           sum = sum + (a(i,j)*a(i,j))
- 30   continue
+ 30    continue
+ 31   continue
 C
-      do 60 i = 1,p
+      do 61 i = 1,p
         ni = n + i
         do 40 j = 1,m
           bf(ni,j) = d(i,j)
@@ -170,7 +171,8 @@ C
           mj = m + j
           bf(ni,mj) = c(i,j)
           sum = sum + (c(i,j)*c(i,j))
- 60   continue
+ 60    continue
+ 61   continue
 C
       heps = eps * sqrt(sum)
 C
@@ -192,12 +194,13 @@ C
       mnu = m + nu
       numu1 = numu + 1
       mnu1 = mnu + 1
-      do 70 i = 1,numu
+      do 707 i = 1,numu
         ni = numu1 - i
         do 70 j = 1,mnu
           mj = mnu1 - j
           af(mj,ni) = bf(i,j)
- 70   continue
+ 70    continue
+ 707  continue
 C
       mm = m
       nn = n
@@ -345,7 +348,7 @@ c
  55        continue
 c
  60     continue
-        do 100 icol = isigma,m
+        do 101 icol = isigma,m
 c
 c          pivot if necessary
 c
@@ -359,14 +362,16 @@ c
            do 70 i = 1,numu
               temp = abf(i,icol)
               abf(i,icol) = abf(i,ibar)
- 70           abf(i,ibar) = temp
+              abf(i,ibar) = temp
+ 70        continue
 c
 c          perform householder transformation
 c
  80        continue
            do 90 i = 1,iro1
               irj = irow + i
- 90           wrk2(i) = abf(irj,icol)
+              wrk2(i) = abf(irj,icol)
+ 90        continue
 c
            call house(wrk2,iro1,1,heps,zero,s)
 c
@@ -378,7 +383,9 @@ c
            irow = irow + 1
            iro1 = iro1 - 1
            do 100 j = icol,m
- 100          wrk1(j) = wrk1(j) - (abf(irow,j) * abf(irow,j) )
+              wrk1(j) = wrk1(j) - (abf(irow,j) * abf(irow,j) )
+ 100       continue
+ 101       continue
 c
  120    itau = iro1
         isigma = mu - itau
@@ -393,8 +400,10 @@ c
            irj = i1 + i
            sum = 0.0d+0
            do 130 j = mm1,mnu
- 130          sum = sum + (abf(irj,j) * abf(irj,j) )
- 135       wrk1(i) = sum
+              sum = sum + (abf(irj,j) * abf(irj,j) )
+ 130       continue
+              wrk1(i) = sum
+ 135       continue
 c
  140    continue
         do 200 iro1 = 1,itau
@@ -415,13 +424,15 @@ c
            do 150 j = mm1,mnu
               temp = abf(i2,j)
               abf(i2,j) = abf(irj,j)
- 150          abf(irj,j) = temp
+              abf(irj,j) = temp
+ 150       continue
 c
 c          perform householder transformation
 c
  160       do 170 j = 1,n1
               irj = m + j
- 170          wrk2(j) = abf(i2,irj)
+              wrk2(j) = abf(i2,irj)
+ 170       continue
 c
            call house(wrk2,n1,n1,heps,zero,s)
 c
@@ -436,9 +447,11 @@ c
 c
            do 190 j = 1,i
               irj = i1 + j
- 190          wrk1(j) = wrk1(j) - (abf(irj,mn1) * abf(irj,mn1) )
+              wrk1(j) = wrk1(j) - (abf(irj,mn1) * abf(irj,mn1) )
+ 190       continue
            mnu = mnu - 1
- 200       n1 = n1 - 1
+           n1 = n1 - 1
+ 200    continue
 c
         iro = itau
  210    nu = nu - iro
@@ -481,7 +494,8 @@ c
         zero = .true.
         sum = 0.0d+0
         do 10 i = 1,k
- 10        sum = sum + (wrk2(i) * wrk2(i) )
+           sum = sum + (wrk2(i) * wrk2(i) )
+ 10     continue
 c
         alfa = sqrt(sum)
         if (alfa .le. heps) return
@@ -524,17 +538,20 @@ c
         double precision sum
 c
 c
-        do 20 j = j1,j2
+        do 21 j = j1,j2
            sum = 0.0d+0
            do 10 i = 1,i2
               irj = i1 + i
- 10           sum = sum + (u(i) * a(irj,j) )
+              sum = sum + (u(i) * a(irj,j) )
+ 10        continue
 c
            y = sum * s
 c
            do 20 i = 1,i2
               irj = i1 + i
- 20           a(irj,j) = a(irj,j) - (u(i) * y)
+              a(irj,j) = a(irj,j) - (u(i) * y)
+ 20        continue
+ 21     continue
 c
         return
         end
@@ -566,17 +583,20 @@ c
         double precision sum
 c
 c
-        do 20 i = i1,i2
+        do 21 i = i1,i2
           sum = 0.0d+0
            do 10 j = 1,j2
               irj = j1 + j
- 10           sum = sum + (u(j) * a(i,irj) )
+              sum = sum + (u(j) * a(i,irj) )
+ 10        continue
 c
            y = sum * s
 c
            do 20 j = 1,j2
               irj = j1 + j
- 20           a(i,irj) = a(i,irj) - (u(j) * y)
+              a(i,irj) = a(i,irj) - (u(j) * y)
+ 20        continue
+ 21     continue
 c
         return
         end

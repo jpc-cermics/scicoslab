@@ -61,12 +61,13 @@ c
 c     :::::::::: transform the eigenvectors of the real symmetric
 c                tridiagonal matrix to those of the hermitian
 c                tridiagonal matrix. ::::::::::
-      do 50 k = 1, n
+      do 51 k = 1, n
 c
          do 50 j = 1, m
             zi(k,j) = -zr(k,j) * tau(2,k)
             zr(k,j) = zr(k,j) * tau(1,k)
-   50 continue
+ 50      continue
+ 51   continue
 c
       if (n .eq. 1) go to 200
 c     :::::::::: recover and apply the householder matrices ::::::::::

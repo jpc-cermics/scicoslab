@@ -67,7 +67,8 @@ c
          scale = 0.0d+0
 c     :::::::::: scale column (algol tol then not needed) ::::::::::
          do 90 i = m, igh
-   90    scale = scale + abs(ar(i,m-1)) + abs(ai(i,m-1))
+            scale = scale + abs(ar(i,m-1)) + abs(ai(i,m-1))
+ 90      continue
 c
          if (scale .eq. 0.0d+0) go to 180
          mp = m + igh

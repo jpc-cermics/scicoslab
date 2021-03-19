@@ -124,12 +124,13 @@ C
       double precision ddot,t,eps,tt(1)
 C
       if (mode .eq. 1) goto 30
-      do 10 i = 1,n
+      do 11 i = 1,n
         do 10 j = 1,i
           t = a(i,j)
           a(i,j) = a(j,i)
           a(j,i) = t
- 10   continue
+ 10    continue
+ 11   continue
       call orthes(na,n,1,n,a,wrk)
       call ortran(na,n,1,n,a,wrk,u)
       call hqror2(na,n,1,n,a,tt,tt,u,ierr,11)
@@ -139,38 +140,42 @@ C
       call hqror2(nb,m,1,m,b,tt,tt,v,ierr,11)
       if (ierr .ne. 0) goto 140
 C
- 30   do 40 i = 1,n
+ 30   do 41 i = 1,n
         do 35 j = 1,m
           wrk(j) = ddot(m,c(i,1),nc,v(1,j),1)
  35     continue
         do 40 j = 1,m
           c(i,j) = wrk(j)
- 40   continue
-      do 60 j = 1,m
+ 40    continue
+ 41   continue
+      do 61 j = 1,m
         do 55 i = 1,n
           wrk(i) = ddot(n,u(1,i),1,c(1,j),1)
  55     continue
         do 60 i = 1,n
           c(i,j) = wrk(i)
- 60   continue
+ 60    continue
+ 61   continue
 C
       call sydsr(n,m,a,na,b,nb,c,nc,ierr)
       if (ierr .ne. 0) return
 C
-      do 100 i = 1,n
+      do 101 i = 1,n
         do 95 j = 1,m
           wrk(j) = ddot(m,c(i,1),nc,v(j,1),nb)
  95     continue
         do 100 j = 1,m
           c(i,j) = wrk(j)
- 100  continue
-      do 120 j = 1,m
+ 100   continue
+ 101  continue
+      do 121 j = 1,m
         do 115 i = 1,n
           wrk(i) = ddot(n,u(i,1),na,c(1,j),1)
  115    continue
         do 120 i = 1,n
           c(i,j) = wrk(i)
- 120  continue
+ 120   continue
+ 121  continue
 C
       goto 150
  140  ierr = 2

@@ -319,7 +319,8 @@ c
             i = l + ii
 c
             do 210 j = 1, m
-  210       rm1(ii,j) = b(i,j)
+               rm1(ii,j) = b(i,j)
+ 210        continue
 c
             rm2(ii,1) = a(i,l)
   220    continue
@@ -330,7 +331,8 @@ c
          do 240 i = 1, lp1
 c
             do 230 j = 1, m
-  230       a(i,l) = a(i,l) - b(i,j) * g(j,l)
+               a(i,l) = a(i,l) - b(i,j) * g(j,l)
+ 230        continue
 c
   240    continue
 c
@@ -348,7 +350,8 @@ c
 c la ligne suivante a ete rajoutee par mes soins
               do 260 j = 1 , m
 cxxx        if(abs(b(i,j)).le.abs(b(l,j))) i=i-1
-  260         rm1(ii,j) = b(i,j)
+                 rm1(ii,j) = b(i,j)
+ 260          continue
 c
               p = a(i,l-1)
               if (i .eq. l) p = p - (rv2(i) / rv1(i-1)) * wi(i)
@@ -376,7 +379,8 @@ c
                  j = l + jj - 2
 c
                  do 300 k = 1, m
-  300            a(i,j) = a(i,j) - b(i,k)*g(k,j)
+                    a(i,j) = a(i,j) - b(i,k)*g(k,j)
+ 300             continue
 c
   310         continue
 c
@@ -395,7 +399,8 @@ c
            i = l + ii - 1
 c
            do 360 j = 1, m
-  360   rm1(ii,j) = b(i,j)
+              rm1(ii,j) = b(i,j)
+ 360       continue
 c
   370 continue
 c
@@ -441,7 +446,8 @@ c
          do 470 j = l, n
 c
             do 460 k = 1, m
-  460       a(i,j) = a(i,j) - b(i,k) * g(k,j)
+               a(i,j) = a(i,j) - b(i,k) * g(k,j)
+ 460        continue
 c
   470    continue
 c
@@ -455,13 +461,15 @@ c
             s = 0.0d+0
 c
             do 510 k = 1, n
-  510       s = s + g(i,k) * z(j,k)
+               s = s + g(i,k) * z(j,k)
+ 510        continue
 c
             rv1(j) = s
   520    continue
 c
          do 530 j = 1, n
-  530    g(i,j) = rv1(j)
+            g(i,j) = rv1(j)
+ 530     continue
 c
   540 continue
 c

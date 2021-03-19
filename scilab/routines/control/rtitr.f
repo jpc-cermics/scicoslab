@@ -125,8 +125,9 @@ c
 c
       if(nout.eq.1) goto 40
 c     initialisation de la reponse
-      do 01 k=1,nout
- 01   call dset(nt,0.0d+0,y(k,1),iy)
+      do 1 k=1,nout
+       call dset(nt,0.0d+0,y(k,1),iy)
+ 1    continue
       if(job.gt.0) then
 c
 c     normalisation

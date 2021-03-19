@@ -79,7 +79,8 @@ c  here a 1x1  block is checked *
         if(iero.gt.0) return
  30     num=num+1
         if(is.eq.1) ndim=ndim+ls
- 40     ind(num)=ls*is
+        ind(num)=ls*is
+ 40   continue
 c **  reorder blocks such that those with positive value
 c **    of ind(.) appear first.
  50   l2i=1
@@ -91,7 +92,8 @@ c  positive ind(k) following on it
         do 60 k=i,num
           if(ind(k).lt.0) go to 60
           go to 70
- 60       l2k=l2k-ind(k)
+          l2k=l2k-ind(k)
+ 60    continue
 c  if there are no positive indices following on a negative one
 c  then stop
         go to 100
@@ -106,9 +108,11 @@ c  interchange block k before block i by performing k-i swaps
           l=l-ls1
           call exchqz (nmax,n,a,b,z,l,ls1,ls2,eps,fail)
           if (fail) return
- 80       ind(ifirst+1)=ind(ifirst)
+          ind(ifirst+1)=ind(ifirst)
+ 80    continue
         ind(i)=ls2
- 90     l2i=l2i+ind(i)
+        l2i=l2i+ind(i)
+ 90   continue
  100  fail=.false.
       return
       end

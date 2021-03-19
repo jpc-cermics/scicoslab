@@ -19,14 +19,16 @@ c
       km1=k-1
       tamp=0.0d+0
       do 10 i=1,km1
-   10 tamp=tamp+a(n1-i)*c(k-i)
+         tamp=tamp+a(n1-i)*c(k-i)
+ 10   continue
       c(k)=(q(n1-k)-tamp)/an
    20 continue
       if(k1.gt.kmax) return
    25 do 40 k=n1,kmax
       tamp=0.0d+0
       do 30 i=1,n
-   30 tamp=tamp+a(n1-i)*c(k-i)
+         tamp=tamp+a(n1-i)*c(k-i)
+ 30   continue
       c(k)=-tamp/an
    40 continue
       return
