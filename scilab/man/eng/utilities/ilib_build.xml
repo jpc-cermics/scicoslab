@@ -95,7 +95,7 @@ mputl(i,'intfun1.c')
 //generated. 
 
 files=['fun1.o','fun2.o','intfun1.o'];
-ilib_build('foo',['scifun1','intfun1'],files,[]);
+ilib_build('libfoo',['scifun1','intfun1'],files,[]);
 
 // load the shared library 
 
