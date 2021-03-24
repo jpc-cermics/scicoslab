@@ -17,6 +17,8 @@ distclean::
 	@$(RM) Lib.o Name.o Gengatsce.o Gensosce.o Gesomex.o Tomake.o Forwin.o
 	@find . -name '*.bin' -exec rm -f {} \;
 	@find . -name '*.moc' -exec rm -f {} \;
+	@find . -name 'names' -exec rm -f {} \;
+	@find . -name 'lib' -exec rm -f {} \;
 
 Progs : Lib Name Gengatsce Gensosce Gensomex Tomake Forwin
 
