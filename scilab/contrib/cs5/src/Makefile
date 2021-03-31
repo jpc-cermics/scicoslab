@@ -14,6 +14,7 @@ Makelib : builder.sce
 
 job	: 
 	make -f Makelib
+	@$(RM) -f -r .libs
 
 tests	: all
 	make -f Makelib tests 
