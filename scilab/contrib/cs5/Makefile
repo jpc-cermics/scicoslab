@@ -10,6 +10,7 @@ all	:: builder.sce
 	@echo "At prompt, enter:";
 	@echo "-->exec loader.sce";
 	@echo "----------------------------------------------------";
+	@$(RM) -r -f src/.libs
 
 clean	::
 	cd src; make clean 
