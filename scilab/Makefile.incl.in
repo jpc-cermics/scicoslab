@@ -48,7 +48,7 @@ CC_PICFLAGS = @CC_PICFLAGS@
 # and for linking: $(FC) -o $(PROGRAM) $(OBJS) $(FC_LDFLAGS)
 ##################
 FC = @FC@
-FCPLUS = -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -Wno-unused-but-set-variable
+FCPLUS = -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -Wno-unused-but-set-variable -fallow-argument-mismatch -std=legacy
 # -fallow-argument-mismatch
 FC_OPTIONS = @FC_OPTIONS@ @FC_OPTIONS_PLUS@
 FC_OPTIONS1 = @FC_OPTIONS1@ @FC_OPTIONS_PLUS@
