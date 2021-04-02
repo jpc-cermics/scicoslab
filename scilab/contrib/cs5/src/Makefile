@@ -21,7 +21,7 @@ tests	: all
 
 clean	::
 	@echo Cleaning 
-	@$(RM) -f -r *.o *.lo  *.so .libs
+	@$(RM) -f -r *.o *.lo *.la *.so .libs
 
 distclean:: clean 
 	@$(RM) -f Makelib 
