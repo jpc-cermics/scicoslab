@@ -2011,7 +2011,7 @@ AC_OUTPUT(Makefile
           Makemex
           Makefile.OBJ
           Makefile.incl
-          scicoslab.iss
+          config/scicoslab.iss
           config/configuration
           config/Makefile.aix
           config/Makefile.ultrix
