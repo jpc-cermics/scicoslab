@@ -49,11 +49,17 @@ CC_PICFLAGS = @CC_PICFLAGS@
 ##################
 FC = @FC@
 FCPLUS = -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -Wno-unused-but-set-variable -fallow-argument-mismatch -std=legacy
-# -fallow-argument-mismatch
 FC_OPTIONS = @FC_OPTIONS@ @FC_OPTIONS_PLUS@
 FC_OPTIONS1 = @FC_OPTIONS1@ @FC_OPTIONS_PLUS@
 FC_LDFLAGS = @FC_LDFLAGS@
 FC_PICFLAGS = @FC_PICFLAGS@
+
+#
+# blas/lapack
+#
+BLAS_LIBS = @BLAS_LIBS@
+LAPACK_LIBS = @LAPACK_LIBS@
+#
 
 ########
 # Linker
@@ -93,6 +99,7 @@ X_EXTRA_LIBS = @X_EXTRA_LIBS@
 XXTXEXT= @XXTXEXT@
 XX11 = @XX11@
 XLIBS = @GTKLIBS@ @X_LIBS@ $(XAWLIB) $(XMULIB) $(XXTXEXT) @X_PRE_LIBS@ $(XX11) $(X_EXTRA_LIBS) @EXPAT_LIBS@
+EXTERNLIBS = @BLAS_LIBS@ @LAPACK_LIBS@
 
 #####################
 # TCL/TK
