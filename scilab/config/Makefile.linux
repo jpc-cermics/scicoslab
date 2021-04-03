@@ -1,4 +1,4 @@
-# Copyright INRIA
+# Copyright INRIA/ENPC
 
 FFLAGS = $(FC_OPTIONS)
 
