@@ -138,13 +138,11 @@ INSTPVMBINDISTFILES = \
 INSTBINDISTFILES = \
 	.pvmd.conf \
 	ACKNOWLEDGEMENTS \
-	CHANGES \
 	Makefile \
 	Makefile.OBJ \
 	Makefile.incl \
 	Makemex \
 	Path.incl \
-	README_Unix \
 	configure \
 	libtool \
 	license.txt \
@@ -202,7 +200,7 @@ install:
 	fi
 	@echo "postinstall done"
 	@install -d $(PREFIX)/share/doc/$(DOCNAME)/
-	@install ACKNOWLEDGEMENTS CHANGES README_Unix config/Version.incl \
+	@install ACKNOWLEDGEMENTS  config/Version.incl \
 		licence.txt license.txt  $(PREFIX)/share/doc/$(DOCNAME)
 	@install -d $(PREFIX)/bin
 	@$(RM)  $(PREFIX)/bin/scilab
