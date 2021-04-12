@@ -2,17 +2,23 @@ SHELL = /bin/sh
 
 include ../Makefile.incl
 
-SCIDIRS = graphics calelm blas  control default integ interf intersci \
-	lapack slicot arpack \
+SCIDIRS = graphics calelm @BLAS_LOCAL@  control default integ interf intersci \
+	@LAPACK_LOCAL@ slicot arpack \
 	metanet optim poly signal sparse os_specific system system2 console\
 	menusX @SCICOS@ fileio dcd randlib slicot arpack wintools\
-	gd int maxplus @GUILIB@ @XDRLIB@ @TCLSCIDIR@ @PVMSCIDIR@ @GZVT@ @F2C_DIR@\
+	gd int maxplus @GUILIB@ @XDRLIB@ @TCLSCIDIR@ @GZVT@ @F2C_DIR@\
         @EXPATSCIDIR@
 
+ALL_SCIDIRS = graphics calelm blas control default integ interf intersci \
+	lapack slicot arpack \
+	metanet optim poly signal sparse os_specific system system2 console\
+	menusX scicos fileio dcd randlib slicot arpack wintools\
+	gd int maxplus gtksci  tclsci  gzvt2 \
+        expatsci
 
 SUBDIRS = $(XAW_LOCAL_SUBDIR) $(DLD_SUBDIR) $(SCIDIRS) @F2C_SUBDIR@
 
-all clean distclean f2cclean ::
+all ::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
 	for i in $(SUBDIRS) ;\
 	do \
@@ -26,9 +32,9 @@ all clean distclean f2cclean ::
 	   	esac;\
 	done
 
-distclean::
+clean distclean ::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in X11 dld ;\
+	for i in $(ALL_SCIDIRS) ;\
 	do \
 		(cd $$i ; echo "making distclean in routines/$$i..."; \
 		$(MAKE) $(MFLAGS)  distclean); \

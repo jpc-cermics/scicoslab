@@ -104,12 +104,6 @@ if MSDOS then
   SCI=strsubst(getshortpathname(SCI),'\','/');
   // path of scilab main directory for Windows
   WSCI=getlongpathname(pathconvert(SCI,%f,%f,'w'))
-  if with_pvm() then
-    setenv("PVM_ROOT",pathconvert(SCI,%f,%f,'w')+"\pvm3")
-    setenv("PVM_ARCH","WIN32")
-    setenv("PVM_TMP",getenv("TEMP"))
-  end
-  clear pathconvert with_pvm
 else
   if getenv('PRINTERS','ndef')=="ndef" then
     setenv("PRINTERS","lp")
