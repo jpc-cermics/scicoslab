@@ -4,22 +4,13 @@ SCIDIR1=.
 
 include Makefile.incl.mak 
 
-minimum :: routines-pvm bin\scilex.exe macros bin\Wscilex.exe imp intersci
-standard:: routines-pvm bin\scilex.exe macros bin\Wscilex.exe imp intersci 
-all ::  modelicac routines-pvm bin\scilex.exe macros bin\Wscilex.exe MakeMexLib imp intersci Javasci man
-allVC7 ::  modelicac routines-pvm bin\scilex.exe macros bin\Wscilex.exe MakeMexLib imp intersci Javasci xmlint check man
-
-!IF "$(DLPVM)" == "YES"
-routines-pvm :: routines pvm 
-!ELSE 
-routines-pvm :: routines 
-!ENDIF
+minimum :: bin\scilex.exe macros bin\Wscilex.exe imp intersci
+standard:: bin\scilex.exe macros bin\Wscilex.exe imp intersci 
+all ::  modelicac bin\scilex.exe macros bin\Wscilex.exe MakeMexLib imp intersci Javasci man
+allVC7 ::  modelicac bin\scilex.exe macros bin\Wscilex.exe MakeMexLib imp intersci Javasci xmlint check man
 
 modelicac:
   Makesubdirs.bat modelicac
-
-pvm	:
-	Makesubdirs.bat pvm
 
 routines:: 
 	Makesubdirs.bat dumpexts
@@ -94,7 +85,7 @@ LIBRSCI = libs/system.lib libs/console.lib libs/interf.lib \
 	libs/fileio.lib libs/dcd.lib \
 	libs/rand.lib libs/blas.lib libs/xdr.lib  \
 	libs/gd.lib libs/int.lib libs/arpack.lib \
-	libs/libf2c.lib libs/wintools.lib $(TCLSCI) $(PVM)
+	libs/libf2c.lib libs/wintools.lib $(TCLSCI) 
 
 LIBR = $(XAW_LOCAL_LIB) $(LIBRSCI) $(DLDLIB)
 
