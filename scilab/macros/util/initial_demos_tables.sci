@@ -24,10 +24,6 @@ function demolist=initial_demos_tables()
 		demolist = cat(1,demolist,['TK/TCL demos','tk/tk.dem']);
 	end
 	
-	if with_pvm() then
-		demolist = cat(1,demolist,['Communications with PVM','pvm/pvm.dem']);
-	end
-		
 	demolist(:,2)='SCI/demos/'+demolist(:,2);
 	
 endfunction
