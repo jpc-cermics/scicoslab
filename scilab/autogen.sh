@@ -1,11 +1,10 @@
 #!/bin/sh
 # Run this to generate all the initial makefiles, etc.
+#
 
 ACLOCAL_FLAGS="-I config"
 srcdir=`dirname $0`
 test -z "$srcdir" && srcdir=.
-
-# libtool is named glibtool on mac osX 
 
 if test `uname -s` = Darwin ; then
     LIBTOOL=glibtool
@@ -17,7 +16,7 @@ fi
 
 DIE=0
 
-(test -f $srcdir/configure.in) || {
+(test -f $srcdir/configure.ac) || {
     echo -n "**Error**: Directory "\'$srcdir\'" does not look like the"
     echo " top-level package directory"
     exit 1
@@ -34,9 +33,9 @@ DIE=0
   DIE=1
 }
 
-(grep "^A[CM]_PROG_INTLTOOL" $srcdir/configure.in >/dev/null) && {
+(grep "^AC_PROG_INTLTOOL" $srcdir/configure.ac >/dev/null) && {
   (intltoolize --version) < /dev/null > /dev/null 2>&1 || {
-    echo
+    echo 
     echo "**Error**: You must have \`intltool' installed."
     echo "You can get it from:"
     echo "  ftp://ftp.gnome.org/pub/GNOME/"
@@ -44,7 +43,7 @@ DIE=0
   }
 }
 
-(grep "^A[CM]_PROG_XML_I18N_TOOLS" $srcdir/configure.in >/dev/null) && {
+(grep "^AM_PROG_XML_I18N_TOOLS" $srcdir/configure.ac >/dev/null) && {
   (xml-i18n-toolize --version) < /dev/null > /dev/null 2>&1 || {
     echo
     echo "**Error**: You must have \`xml-i18n-toolize' installed."
@@ -54,8 +53,8 @@ DIE=0
   }
 }
 
-(grep "^A[CM]_PROG_LIBTOOL" $srcdir/configure.in >/dev/null) && {
-  ($LIBTOOL --version) < /dev/null > /dev/null 2>&1 || {
+(grep "^A[CM]_PROG_LIBTOOL" $srcdir/configure.ac >/dev/null) && {
+  ("$LIBTOOL" --version) < /dev/null > /dev/null 2>&1  || {
     echo
     echo "**Error**: You must have \`libtool' installed."
     echo "You can get it from: ftp://ftp.gnu.org/pub/gnu/"
@@ -63,8 +62,8 @@ DIE=0
   }
 }
 
-(grep "^A[CM]_GLIB_GNU_GETTEXT" $srcdir/configure.in >/dev/null) && {
-  (grep "sed.*POTFILES" $srcdir/configure.in) > /dev/null || \
+(grep "^AM_GLIB_GNU_GETTEXT" $srcdir/configure.ac >/dev/null) && {
+  (grep "sed.*POTFILES" $srcdir/configure.ac) > /dev/null || \
   (glib-gettextize --version) < /dev/null > /dev/null 2>&1 || {
     echo
     echo "**Error**: You must have \`glib' installed."
@@ -81,7 +80,7 @@ DIE=0
   NO_AUTOMAKE=yes
 }
 
-($LIBTOOLIZE --version) < /dev/null > /dev/null 2>&1 || {
+("$LIBTOOLIZE" --version) < /dev/null > /dev/null 2>&1 || {
   echo
   echo "**Error**: You must have \`libtoolize' installed."
   DIE=1
@@ -94,7 +93,7 @@ test -n "$NO_AUTOMAKE" || (aclocal --version) < /dev/null > /dev/null 2>&1 || {
   echo
   echo "**Error**: Missing \`aclocal'.  The version of \`automake'"
   echo "installed doesn't appear recent enough."
-  echo "You can get automake from ftp://ftp.gnu.org/pub/gnu/"
+  echo "You can get automake from ftp://ftp.gnu.org/pub/gnu/" 
   DIE=1
 }
 
@@ -114,14 +113,16 @@ xlc )
   am_opt=--include-deps;;
 esac
 
-# recursive search of  configure.in
-# for coin in `find $srcdir -path $srcdir/CVS -prune -o -name configure.in -print`
+# recursive search of  configure.ac
+# for coin in `find $srcdir -path $srcdir/CVS -prune -o -name configure.ac -print`
 
 echo Cleaning files...
 find . -type d -name autom4te.cache -print0 | xargs -0 rm -rf \;
-rm config/ltmain.sh
+if test -f config/ltmain.sh; then
+    rm config/ltmain.sh
+fi
 
-for coin in  configure.in
+for coin in  configure.ac
 do
   dr=`dirname $coin`
   if test -f $dr/NO-AUTO-GEN; then
@@ -132,41 +133,43 @@ do
 
       aclocalinclude="$ACLOCAL_FLAGS"
 
-      if grep "^A[CM]_GLIB_GNU_GETTEXT" configure.in >/dev/null; then
-        echo "Creating $dr/aclocal.m4 ..."
-        test -r $dr/aclocal.m4 || touch $dr/aclocal.m4
-        echo "Running glib-gettextize...  Ignore non-fatal messages."
-        echo "no" | glib-gettextize --force --copy
-        echo "Making $dr/aclocal.m4 writable ..."
-        test -r $dr/aclocal.m4 && chmod u+w $dr/aclocal.m4
+      if grep "^AM_GLIB_GNU_GETTEXT" configure.ac >/dev/null; then
+	echo "Creating $dr/aclocal.m4 ..."
+	test -r $dr/aclocal.m4 || touch $dr/aclocal.m4
+	echo "Running glib-gettextize...  Ignore non-fatal messages."
+	echo "no" | glib-gettextize --force --copy
+	echo "Making $dr/aclocal.m4 writable ..."
+	test -r $dr/aclocal.m4 && chmod u+w $dr/aclocal.m4
       fi
-      if grep "^A[CM]_PROG_INTLTOOL" configure.in >/dev/null; then
+      if grep "^AC_PROG_INTLTOOL" configure.ac >/dev/null; then
         echo "Running intltoolize..."
-        intltoolize --copy --force --automake
+	intltoolize --copy --force --automake
       fi
-      if grep "^A[CM]_PROG_XML_I18N_TOOLS" configure.in >/dev/null; then
+      if grep "^AM_PROG_XML_I18N_TOOLS" configure.ac >/dev/null; then
         echo "Running xml-i18n-toolize..."
-        xml-i18n-toolize --copy --force --automake
+	xml-i18n-toolize --copy --force --automake
       fi
-      if grep "^A[CM]_PROG_LIBTOOL" configure.in >/dev/null; then
-          echo "Running libtoolize --force --copy"
-          $LIBTOOLIZE --force --copy
+      if grep "^A[CM]_PROG_LIBTOOL" configure.ac >/dev/null; then
+	  echo "Running $LIBTOOLIZE --force --copy"
+	  "$LIBTOOLIZE" --force --copy
       fi
-      # old versions of libtoolize do not copy libtool.m4
+      # old versions of libtoolize do not copy libtool.m4 
       if test -f  config/libtool.m4 ; then
           echo "using config/libtool.m4"
-      else
-          echo "Putting libtool.m4 to config/"
-          cp `aclocal --print-ac-dir`/libtool.m4  config/
-      fi
+      else 
+	  echo "Putting libtool.m4 to config/"
+	  cp `aclocal --print-ac-dir`/libtool.m4  config/
+      fi 
       echo "Running aclocal $aclocalinclude ..."
       aclocal $aclocalinclude
-      if grep "^A[CM]_CONFIG_HEADER" configure.in >/dev/null; then
-        echo "Running autoheader..."
-        autoheader
+      if grep "^A[CM]_CONFIG_HEADER" configure.ac >/dev/null; then
+	echo "Running autoheader..."
+	autoheader
       fi
       echo "Running automake --gnu $am_opt ..."
-      automake --add-missing --gnu $am_opt
+      if test -f Makefile.am ; then
+	  automake --add-missing -c --gnu $am_opt
+      fi
       echo "Running autoconf ..."
       autoconf
     )
@@ -174,7 +177,7 @@ do
 done
 
 #conf_flags="--enable-maintainer-mode"
-#conf_flags="--disable-optimize"
+#conf_flags="--disable-optimize" 
 
 if test x$NOCONFIGURE = x; then
   echo Running $srcdir/configure $conf_flags "$@" ...
