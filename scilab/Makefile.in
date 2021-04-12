@@ -41,9 +41,6 @@ scilex-lib::
 	cd routines; echo "making all in routines..."; \
 		$(MAKE) $(MFLAGS) all;
 
-@PVMTARGET@::
-	@cd pvm3; echo "making all in pvm3..."; $(MAKE) $(MFLAGS) "CC=$(CC)";
-
 
 @JAVASCITARGET@::
 	@cd routines/Javasci; echo "making all in routines/Javasci..."; $(MAKE) $(MFLAGS) ;
@@ -65,10 +62,6 @@ distclean::
 		(cd $$i ; echo "making distclean in $$i..."; \
 			$(MAKE) $(MFLAGS)  distclean); \
 	done
-
-@PVMTARGET_DISTCLEAN@::
-	@cd pvm3; echo "making distclean in pvm3..."; \
-	$(MAKE) $(MFLAGS) super_distclean;
 
 
 distclean::
@@ -124,19 +117,7 @@ distclean::
 SCIBASE=@PACKAGE_TARNAME@-@PACKAGE_VERSION@
 PREFIX=@prefix@
 
-INSTPVMBINDISTFILES = \
-	pvm3/Readme \
-	pvm3/lib/pvm \
-	pvm3/lib/pvmd \
-	pvm3/lib/pvmtmparch \
-	pvm3/lib/pvmgetarch \
-	pvm3/lib/@PVMARCH@/pvmd3 \
-	pvm3/lib/@PVMARCH@/pvmgs \
-	pvm3/lib/@PVMARCH@/pvm \
-	pvm3/bin/@PVMARCH@/*
-
 INSTBINDISTFILES = \
-	.pvmd.conf \
 	ACKNOWLEDGEMENTS \
 	Makefile \
 	Makefile.OBJ \
@@ -191,7 +172,7 @@ install:
 	@echo "make a tar of files to be installed"
 	@if test `pwd`/..  != $(PREFIX)/lib ; then \
 	  install -d $(PREFIX)/lib/$(SCIBASE); \
-	   ( for file in $(INSTBINDISTFILES) $(INSTPVMBINDISTFILES); do tar cf - --exclude=.svn $${file}  | (cd $(PREFIX)/lib/$(SCIBASE); tar xf -); done); \
+	   ( for file in $(INSTBINDISTFILES); do tar cf - --exclude=.svn $${file}  | (cd $(PREFIX)/lib/$(SCIBASE); tar xf -); done); \
 	 fi
 	@echo "tar file extracted in $(PREFIX)/lib/$(SCIBASE)"
 	@echo "make postinstall with PREFIX=$(PREFIX) performed"
@@ -215,7 +196,7 @@ tarbindist:
 	@echo -n "build $(SCIBASE)-bin.tar "
 	@$(RM) -r /tmp/$(SCIBASE);
 	@install -d /tmp/$(SCIBASE); \
-		( for file in $(INSTBINDISTFILES) @PVMINST1@; do tar cf - --exclude=.svn $${file}  | (cd /tmp/$(SCIBASE); tar xf -); done); \
+		( for file in $(INSTBINDISTFILES); do tar cf - --exclude=.svn $${file}  | (cd /tmp/$(SCIBASE); tar xf -); done); \
 		(cd /tmp/$(SCIBASE);touch .binary;make postinstall PREFIX=/tmp/$(SCIBASE) DESTDIR="" > /dev/null )
 	@echo -n "..."
 	@@STRIP@ /tmp/$(SCIBASE)/bin/scilex
@@ -245,7 +226,7 @@ uninstall:
 
 cvsclean::
 	@$(RM) -f -r geci xless wless xmetanet routines/comm routines/libcomm
-	@cd man; $(RM) -f -r arma comm control dcd elementary fileio functions graphics gui identification linear metanet nonlinear polynomials programming pvm robust scicos signal sound strings tdcs time-date tclsci translation utilities maxplus
+	@cd man; $(RM) -f -r arma comm control dcd elementary fileio functions graphics gui identification linear metanet nonlinear polynomials programming robust scicos signal sound strings tdcs time-date tclsci translation utilities maxplus
 
 # clean and run auto install
 # windows stuffs
