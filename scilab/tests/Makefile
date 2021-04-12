@@ -48,7 +48,7 @@ TESTS= algebra.dia arma.dia  auto.dia    basiclink.dia \
 	   maxi.dia    metanet.dia    mfprintf.dia    mfscanf.dia \
 	   msprintf.dia    msscanf.dia    norm.dia \
 	   odedc.dia    odedi.dia    opcode.dia    pause.dia \
-	   polelm.dia    polops.dia    pvm.dia \
+	   polelm.dia    polops.dia \
 	   resume.dia    saveload.dia    scicos.dia  scilab.dia \
 	   slicot.dia    sound.dia    sparse.dia  specfun.dia \
 	   sprintf.dia    sscanf.dia    strelm.dia \

@@ -19,7 +19,7 @@ function tests=testslist()
 	   'maxi.tst';   'metanet.tst';   'mfprintf.tst';   'mfscanf.tst'; 
 	   'msprintf.tst';   'msscanf.tst';   'norm.tst';
 	   'odedc.tst';   'odedi.tst';   'opcode.tst';   'pause.tst';   
-	   'polelm.tst';   'polops.tst';   'pvm.tst';
+	   'polelm.tst';   'polops.tst'; 
 	   'resume.tst';   'saveload.tst';   'scicos.tst'; 'scilab.tst';
 	   'slicot.tst';   'sound.tst';   'sparse.tst'; 'specfun.tst'; 
 	   'sprintf.tst';   'sscanf.tst';   'strelm.tst'; 
@@ -32,16 +32,11 @@ function tests=testslist()
     tests(find(tests=='filesassocation.tst'))=[];
   end
   
-  if ~with_pvm() then
-    tests(find(tests=='pvm.tst'))=[];
-  end
-  
   if MSDOS then
     comp_target = getenv('COMPILER','NO');
     if comp_target == 'gcc ' then 
       tests(find(tests=='links.tst'))=[]
     end
-    tests(find(tests=='pvm.tst'))=[]
   end
 endfunction
 
