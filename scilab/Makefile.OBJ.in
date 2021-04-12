@@ -1,54 +1,35 @@
 
 ATLASDIR=@ATLAS_DIR@
 
-STD_BLAS=$(SCIDIR)/libs/blas.a  
+#STD_BLAS=$(SCIDIR)/libs/blas.a
+#STD_LAPACK=$(SCIDIR)/libs/lapack.a
+
 ATLAS_LAPACKBLAS= $(ATLASDIR)/liblapack.a $(ATLASDIR)/libcblas.a $(ATLASDIR)/libf77blas.a $(ATLASDIR)/libatlas.a
 
-BLAS=$(@WHICH_BLAS@) 
+#BLAS=$(@WHICH_BLAS@)
+#LAPACK=$(@WHICH_LAPACK@) 
 
-LIBRSCI = $(SCIDIR)/libs/system.a $(SCIDIR)/libs/console.a \
+LIBRW = $(SCIDIR)/libs/system.a $(SCIDIR)/libs/console.a \
 	$(SCIDIR)/libs/interf.a \
 	$(SCIDIR)/libs/system2.a $(SCIDIR)/libs/optim.a $(SCIDIR)/libs/scicos.a \
         $(SCIDIR)/libs/integ.a $(SCIDIR)/libs/control.a \
 	$(SCIDIR)/libs/signal.a \
         $(SCIDIR)/libs/poly.a $(SCIDIR)/libs/calelm.a \
-	$(SCIDIR)/libs/lapack.a $(SCIDIR)/libs/graphics.a \
+	$(SCIDIR)/libs/graphics.a \
         $(SCIDIR)/libs/sparse.a $(SCIDIR)/libs/metanet.a \
 	$(SCIDIR)/libs/os_specific.a $(SCIDIR)/libs/gd.a  \
         $(SCIDIR)/libs/intersci.a  $(SCIDIR)/libs/@GUILIB@.a \
 	$(SCIDIR)/libs/graphics.a $(SCIDIR)/libs/menusX.a \
 	$(SCIDIR)/libs/fileio.a $(SCIDIR)/libs/dcd.a $(SCIDIR)/libs/rand.a \
-        $(BLAS) \
 	$(SCIDIR)/libs/int.a \
 	$(SCIDIR)/libs/maxplus.a \
         $(SCIDIR)/libs/slicot.a  $(SCIDIR)/libs/arpack.a \
-        $(SCIDIR)/libs/wintools.a @PVMSCILIB@ @XDRLIBNAME@ @TCLSCILIB@ @F2C_LIB@ \
-        @EXPATSCILIB@
-
-#the same but without duplicates 
-
-LIBRSCI_U = $(SCIDIR)/libs/system.a $(SCIDIR)/libs/console.a \
-	$(SCIDIR)/libs/interf.a \
-	$(SCIDIR)/libs/system2.a $(SCIDIR)/libs/optim.a $(SCIDIR)/libs/scicos.a \
-        $(SCIDIR)/libs/integ.a $(SCIDIR)/libs/control.a \
-	$(SCIDIR)/libs/signal.a \
-        $(SCIDIR)/libs/poly.a $(SCIDIR)/libs/calelm.a \
-	$(SCIDIR)/libs/lapack.a \
-        $(SCIDIR)/libs/sparse.a $(SCIDIR)/libs/metanet.a \
-	$(SCIDIR)/libs/os_specific.a $(SCIDIR)/libs/gd.a  \
-        $(SCIDIR)/libs/intersci.a  $(SCIDIR)/libs/@GUILIB@.a \
-	$(SCIDIR)/libs/graphics.a $(SCIDIR)/libs/menusX.a \
-	$(SCIDIR)/libs/fileio.a $(SCIDIR)/libs/dcd.a $(SCIDIR)/libs/rand.a \
-        $(BLAS) \
-	$(SCIDIR)/libs/int.a \
-	$(SCIDIR)/libs/maxplus.a \
-        $(SCIDIR)/libs/slicot.a  $(SCIDIR)/libs/arpack.a \
-        $(SCIDIR)/libs/wintools.a @PVMSCILIB@ @XDRLIBNAME@ @TCLSCILIB@  @F2C_LIB@ \
+        $(SCIDIR)/libs/wintools.a  @XDRLIBNAME@ @TCLSCILIB@ @F2C_LIB@ \
         @EXPATSCILIB@
 
 
-LIBR = $(XAW_LOCAL_LIB) $(LIBRSCI) $(DLDLIB) $(PVMGLIB) $(PVMLIB) 
-LIBR_U = $(XAW_LOCAL_LIB) $(LIBRSCI_U) $(DLDLIB) $(PVMGLIB) $(PVMLIB)
+LIBR = $(XAW_LOCAL_LIB) $(LIBW) $(BLAS) $(LAPACK)  $(DLDLIB)  
+#LIBR_U = $(XAW_LOCAL_LIB) $(LIBRSCI_U) $(DLDLIB) 
 
 DEFAULTS = \
         $(SCIDIR)/routines/default/FTables.o \
