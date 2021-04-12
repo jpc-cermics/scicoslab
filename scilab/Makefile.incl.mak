@@ -20,7 +20,7 @@ DTK=-DWITH_TK
 !ENDIF
 
 !IF "$(DTK)" == "-DWITH_TK"
-# -MT can be added here (note that DPVM=-DWITH_PVM will remove it)
+# -MT can be added here 
 USE_MT=-MT 
 # SCIDIR1 is set to . in Makefile.mak for compilation 
 # and to scilab full path when used after compilation 
@@ -31,52 +31,6 @@ TKLIBS="$(SCIDIR1)\bin\tcl84.lib" "$(SCIDIR1)\bin\tk84.lib"
 TKLIBSBIN=$(TKLIBS)
 TCL_INCLUDES=-I"$(TCLTK)\include" -I"$(TCLTK)\include\X11"
 !ENDIF
-
-#---------------------
-# Scilab pvm library
-#---------------------
-# To compile with PVM interface, uncomment the following lines and give
-# the good pathname for PVM_ROOT.
-#
-
-!IF "$(DPVM)"==""
-DPVM=
-!ELSE
-DPVM=-DWITH_PVM
-!ENDIF 
-
-!IF "$(DPVM)" == "-DWITH_PVM"
-# compiler flags: -MT should be removed for pvm 
-USE_MT=
-PVM=libs/pvm.lib 
-# SCIDIR1 is set to . in Makefile.mak for compilation 
-# and to scilab full path when used after compilation 
-# for dynamic linking
-
-!IF "$(DPVM)"==""
-PVM_ROOT=$(SCIDIR1)\pvm3
-!ELSE
-#modify this path to compile scilab with PVM
-PVM_ROOT=D:\scilab\pvm3
-!ENDIF
-
-PVM_ARCH=WIN32
-PVMLIB="$(PVM_ROOT)\lib\WIN32\libpvm3.lib" "$(PVM_ROOT)\lib\WIN32\libgpvm3.lib" 
-PVM_CINCLUDE="."
-PVM_INCLUDES=-I"$(PVM_ROOT)\include" -I"$(PVM_ROOT)\src"
-PVM_CCOMPILER=VISUALC++
-!ENDIF 
-
-#
-# YES if we compile the PVM given with Scilab else NO
-# If you use DLPVM=YES you will have to edit and customize
-# pvm3/conf/WIN32.def 
-!IF "$(DPVM)"==""
-DLPVM=NO
-!ELSE
-DLPVM=YES
-!ENDIF
-
 
 #--------------------------
 # to generate blas symbols compatible with 
@@ -100,7 +54,7 @@ LINKER_FLAGS=/NOLOGO /machine:ix86 /RELEASE
 # include options 
 INCLUDES=-I"$(SCIDIR)/routines/f2c" $(TCL_INCLUDES) 
 
-CC_COMMON=-D__MSC__ -DWIN32 -c -DSTRICT -D__MAKEFILEVC__ -nologo $(INCLUDES) $(DTK) $(DPVM) $(DMKL) $(USE_MT)
+CC_COMMON=-D__MSC__ -DWIN32 -c -DSTRICT -D__MAKEFILEVC__ -nologo $(INCLUDES) $(DTK)  $(DMKL) $(USE_MT)
 
 # standard option for C compiler
 CC_OPTIONS = $(CC_COMMON) -Z7 -W3 -O2 -G5 -Gd
@@ -143,11 +97,11 @@ GUILIBS= $(GUI)
 !ENDIF
 
 # XLIBS is used for linking Scilab
-XLIBS=$(TKLIBS) $(PVMLIB) $(GUILIBS)
+XLIBS=$(TKLIBS)  $(GUILIBS)
 # XLIBSBIN is used by the binary version of Scilab for linking examples
-XLIBSBIN=$(TKLIBSBIN) $(PVMLIB) $(GUILIBS)
+XLIBSBIN=$(TKLIBSBIN)  $(GUILIBS)
 # if you use ATLAS library (dll)
-#XLIBSBIN=$(TKLIBSBIN) $(PVMLIB) $(GUILIBS) "$(SCIDIR1)\bin\atlas.lib" "$(SCIDIR1)\bin\libf2c.lib" "$(SCIDIR1)\bin\lapack.lib" "$(SCIDIR1)\bin\arpack.lib"
+#XLIBSBIN=$(TKLIBSBIN)  $(GUILIBS) "$(SCIDIR1)\bin\atlas.lib" "$(SCIDIR1)\bin\libf2c.lib" "$(SCIDIR1)\bin\lapack.lib" "$(SCIDIR1)\bin\arpack.lib"
 
 .c.obj	:
 	@echo ------------- Compile file $< --------------
