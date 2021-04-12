@@ -34,7 +34,6 @@ clean::
 	-del eng\nonlinear\*.htm /s
 	-del eng\polynomials\*.htm /s
 	-del eng\programming\*.htm /s
-	-del eng\pvm\*.htm /s
 	-del eng\robust\*.htm /s
 	-del eng\signal\*.htm /s
 	-del eng\sound\*.htm /s
@@ -62,7 +61,6 @@ clean::
 	-del fr\nonlinear\*.htm /s
 	-del fr\polynomials\*.htm /s
 	-del fr\programming\*.htm /s
-	-del fr\pvm\*.htm /s
 	-del fr\robust\*.htm /s
 	-del fr\signal\*.htm /s
 	-del fr\sound\*.htm /s
