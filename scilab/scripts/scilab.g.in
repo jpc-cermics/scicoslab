@@ -18,16 +18,6 @@ if test "$DISPLAY" = ""; then
 fi
 export DISPLAY
 
-if test "$PVM_ROOT" = ""; then
-  PVM_ROOT="@PVMROOTR@"
-fi
-export PVM_ROOT
-
-if test "$PVM_ARCH" = ""; then
-  PVM_ARCH=`$PVM_ROOT/lib/pvmgetarch`
-fi
-export PVM_ARCH
-
 if test "$LD_LIBRARY_PATH" = ""; then
 	LD_LIBRARY_PATH=$SCI/bin:$SCI/libs
 else
