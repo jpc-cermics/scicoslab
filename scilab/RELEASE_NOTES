@@ -3,9 +3,15 @@ ScicosLab 4.4 Release Notes
 
      ScicosLab (formerly Scilabgtk) 4.4 is released by the 
 Metalau Project-team and ENPC. ScicosLab 4.4 ("Legacy Scilab") is primarily 
-used to distribute the latest versions of Scicos and Scipad. 
-     
+used to distribute the latest versions of Scicos and Scipad.
+
 The Scicos version included in this release is Scicos 4.4. 
+
+See
+https://cermics.enpc.fr/~jpc/scilab-gtk-tiddly/mine.html
+and
+https://cermics.enpc.fr/~jpc/nsp-tiddly/mine.html
+
 
 - The binary versions are built:
     - for Linux and MacOSX:   with gcc/gfortran compilers.
