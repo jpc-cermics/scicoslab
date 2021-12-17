@@ -184,9 +184,6 @@
 /* objective caml */
 #undef WITH_OCAML
 
-/* pvm support */
-#undef WITH_PVM
-
 /* with readline */
 #undef WITH_READLINE
 
