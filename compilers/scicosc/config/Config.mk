@@ -22,29 +22,29 @@
 
 # $Id: Config.mk.in 5925 2013-09-14 18:30:37Z weis $
 
-SRC_ROOT_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers/modelicac"
+SRC_ROOT_DIR="/home/delebecq/scicoslab-svn-ok/scicoslab/trunk/compilers"
 PREFIX_INSTALL_DIR="/usr/local"
-SRC_INSTALL_DIR="/usr/local/src/scicoslab-svnrepos/scicoslab-sosie/compilers/modelicac"
+SRC_INSTALL_DIR="/home/delebecq/scicoslab-svn-ok/scicoslab/trunk/compilers"
 
 OCAMLC="ocamlc"
 OCAMLOPT="ocamlopt"
 CAML_BYT_COMP_FLAGS=-strict-sequence -warn-error Ae -annot -g
 CAML_BIN_COMP_FLAGS=-strict-sequence -w Ae -unsafe -noassert -inline 10000
-OCAMLLIB="/usr/lib/ocaml"
+OCAMLLIB="/home/delebecq/.opam/default/lib/ocaml"
 OCAMLLEX="ocamllex"
 OCAMLYACC="ocamlyacc"
 OCAMLDEP="ocamldep"
 OCAMLDEP_FLAGS=-slash
-OCAMLPRINTC="ocamlprintc"
+OCAMLPRINTC="touch"
 OCAMLPRINTC_FLAGS=-c
 HTMLC_CONF_INCLUDES=
 HTMLC_CONF_ENV=
-HTMLC_FLAGS=-lang en -honor_line_continuation true
-HTMLC_COMMAND="htmlc"
+HTMLC_FLAGS=-c
+HTMLC_COMMAND="touch"
 
-OCAMLVERSION="4.01.0"
+OCAMLVERSION="4.09.0"
 OCAML_VERSION_MAJOR="4"
-OCAML_VERSION_MINOR="01"
+OCAML_VERSION_MINOR="09"
 
 # To be done 
 # ocaml_moca
