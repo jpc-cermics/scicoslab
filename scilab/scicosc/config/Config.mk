@@ -22,15 +22,15 @@
 
 # $Id: Config.mk.in 5925 2013-09-14 18:30:37Z weis $
 
-SRC_ROOT_DIR="/home/delebecq/scicoslab-gtk-4.4-ok/scicoslab-gtk-4.4/scicosc"
+SRC_ROOT_DIR="/home/delebecq/scicoslab-svn-ok/scicoslab/trunk/scilab/scicosc"
 PREFIX_INSTALL_DIR="/usr/local"
-SRC_INSTALL_DIR="/home/delebecq/scicoslab-gtk-4.4-ok/scicoslab-gtk-4.4/scicosc"
+SRC_INSTALL_DIR="/home/delebecq/scicoslab-svn-ok/scicoslab/trunk/scilab/scicosc"
 
 OCAMLC="ocamlc"
 OCAMLOPT="ocamlopt"
 CAML_BYT_COMP_FLAGS=-strict-sequence -warn-error Ae -annot -g
 CAML_BIN_COMP_FLAGS=-strict-sequence -w Ae -unsafe -noassert -inline 10000
-OCAMLLIB="/home/delebecq/.opam/default/lib/ocaml"
+OCAMLLIB="/usr/lib64/ocaml"
 OCAMLLEX="ocamllex"
 OCAMLYACC="ocamlyacc"
 OCAMLDEP="ocamldep"
@@ -42,9 +42,9 @@ HTMLC_CONF_ENV=
 HTMLC_FLAGS=-c
 HTMLC_COMMAND="touch"
 
-OCAMLVERSION="4.09.0"
+OCAMLVERSION="4.12.0"
 OCAML_VERSION_MAJOR="4"
-OCAML_VERSION_MINOR="09"
+OCAML_VERSION_MINOR="12"
 
 # To be done 
 # ocaml_moca
