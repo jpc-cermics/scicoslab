@@ -17,7 +17,7 @@ void banner(void)
   BANNER_SEP;
   sciprint("                     %s\r\n",SCILAB_VERSION);
   sciprint("                    %s\r\n\n",SCILAB_VERSION_ALIAS);
-  sciprint("           Copyright (c) 1989-2011 (INRIA, ENPC)\r\n");
+  sciprint("           Copyright (c) 1989-2021 (INRIA, ENPC)\r\n");
   sciprint("              (@DATE@)\r\n");
   BANNER_SEP;
 }
