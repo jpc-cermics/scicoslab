@@ -4,7 +4,6 @@ if "%1" == "all" goto all
 if "%1" == "clean" goto all
 if "%1" == "distclean" goto all
 if "%1" == "tclsci" goto tclsci 
-if "%1" == "pvm" goto pvm 
 
 echo Unknown target %1 
 goto end
@@ -165,13 +164,6 @@ echo Making %1 in directory  tclsci
  nmake /C /f Makefile.mak all
 cd ..
 goto end 
-
-:pvm 
-cd pvm 
-echo Making %1 in directory  pvm 
- nmake /C /f Makefile.mak all
-cd ..
-goto end
 
 :end 
 
