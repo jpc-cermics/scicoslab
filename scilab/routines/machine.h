@@ -21,7 +21,6 @@
 /* Define if have values.h header:  used in routines/default/scimem.c */
 /* Define if have finite */
 /* Define if have and use TCLTK */
-/* Define if have and use PVM */
 /* Define if have and use ocaml */
 /* Define if have and use GTK */
 /* Define if have and use READLINE */
