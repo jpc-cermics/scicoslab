@@ -21,11 +21,6 @@ all::
 	Makesubdirs.bat tclsci
 !ENDIF
 
-!IF "$(DPVM)" == "-DWITH_PVM"
-all::
-	Makesubdirs.bat pvm
-!ENDIF
-
 
 clean::
 	Makesubdirs.bat clean
