@@ -1,9 +1,9 @@
-#!/bin/sh
+#!/bin/sh -e
 #
-
 cd scicosc;
 ./configure
 make
-cp ./bin/paksazi ../bin/paksazi.exe
+cp -p ./bin/paksazi ../bin/paksazi.exe
+
 
 
