@@ -3,7 +3,7 @@
 cd scicosc;
 ./configure
 make
-cp -p ./bin/paksazi ../bin/paksazi.exe
+cp -p ./bin/paksazi.bin ../bin/paksazi.exe
 make clean
 
 
