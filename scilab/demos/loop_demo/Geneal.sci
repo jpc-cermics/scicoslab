@@ -1,20 +1,9 @@
-//  PROGRAMME GENEAL
-//  Version 5.4 20051103
-//  Copyright Jacques-Deric Rouault
-//  Designed for Scilab 3.1.1 & 4.0 under Windows XP & Linux
-
 function demo_geneal()
-
-demo_help demo_geneal
-
-
 //SetPosition();
-
-mprintf ("\nPROGRAMME GENEAL : TRACE D''UN ARBRE GENEALOGIQUE POLAIRE\n");
-mprintf ("PROGRAM GENEAL : DRAWING A POLAR GENEALOGICAL TREE\n");
-racine_prog = "Geneal";
-
-// ETAPE/STEP 01 : REPERTOIRE DE TRAVAIL / WORKING DIRECTORY
+path=get_absolute_file_path("loop.sce");
+mprintf ("DRAWING A POLAR GENEALOGICAL TREE\n");
+racine_prog = path+"Geneal";
+// STEP 01 : WORKING DIRECTORY
 [fsci,erreur] = mopen (racine_prog + ".sci","r");
 repertoire_prog = getcwd ();
 if erreur<>0 then
@@ -22,42 +11,37 @@ if erreur<>0 then
   chdir (repertoire_prog);
   [fsci,erreur] = mopen (racine_prog + ".sci","r");
   if erreur<>0 then 
-    mprintf ("\nLE REPERTOIRE COURANT NE CONTIENT PAS LE FICHIER " + racine_prog + ".sci\n");
     mprintf ("THE CURRENT DIRECTORY DOES NOT CONTAIN THE FILE " + racine_prog + ".sci\n\n");
     abort; 
   end;  
 end;
 mclose (fsci);
 
-// ETAPE/STEP 02 : RECHERCHE DU FICHIER GENEAL.TXT / LOOKING FOR THE FILE GENEAL.TXT
-//nom_fichier=tk_getfile("*.txt",title="RECHERCHE DU FICHIER GENEAL - LOOKING FOR THE FILE GENEAL");
-nom_fichier = 'Geneal.txt';
+// STEP 02 : LOOKING FOR FILE GENEAL.TXT
+nom_fichier = path+'Geneal.txt';
 
-// ETAPE/STEP 03 : OUVERTURE DU FICHIER GENEAL.TXT / OPENING THE FILE GENEAL.TXT
+// STEP 03 : OPENING FILE GENEAL.TXT
 [fg,err] = mopen (nom_fichier,"r");
 if err<>0 then
-  mprintf ("LE FICHIER " + nom_fichier + " N''A PAS PU ETRE OUVERT\n");
   mprintf ("THE FILE " + nom_fichier + " CANNOT BE OPEN\n");
   abort; 
 end;
 
-// ETAPE/STEP 04 : LECTURE DE L''ENTETE / READING HEADER
+// STEP 04 : READING HEADER
 str = mgetl (fg,1);
 if str == "GENEAL-V5" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;   
 str = mgetl (fg,1);
 
-// ETAPE/STEP 05 : LECTURE DE LA SECTION PHYSIC / READING SECTION PHYSIC
+// STEP 05 : READING SECTION "PHYSIC"
 str = mgetl (fg,1);
 if str == "PHYSIC" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;   
@@ -67,7 +51,7 @@ str = mgetl (fg,1);
 str = mgetl (fg,1);
 npixels = sscanf (str,"%i");
 
-// ETAPE/STEP 06 : CREATION DE LA FENETRE GRAPHIQUE / CREATING THE GRAPHIC WINDOW
+// STEP 06 : CREATING GRAPHIC WINDOW
 hf = scf (1);
 SetPosition();
 hf.figure_position = [xd,yd];
@@ -92,12 +76,11 @@ hh = gce ();
 hh.foreground = 4;
 drawlater;
 
-// ETAPE/STEP 07 : LECTURE DE LA SECTION DATES / READING SECTION DATES
+// STEP 07 : READING SECTION DATES
 str = mgetl (fg,1);
 if str == "DATES" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;   
@@ -153,26 +136,24 @@ SetPosition();
 drawnow;
 drawlater;
 
-// ETAPE/STEP 08 : LECTURE DE LA SECTION PERSONNES / READING SECTION PERSONNES
+// STEP 08 : READING SECTION
 str = mgetl (fg,1);
 if str == "PERSONNES" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;   
 str = mgetl (fg,1);
 npersonnes = sscanf (str,"%i");
 
-// ETAPE/STEP 9 : ANALYSE DES PERSONNES / ANALYSING PERSONS
+// STEP 9 :  ANALYZING PERSONS
 tpers = [];
 for np = 1:npersonnes do
   str = mgetl (fg,1);
   [rang1,s,ddeb,dfin,rang2,nom1] = sscanf (str,"%i %i %i %i %i %s");
   if s<1 or s>2 then
     mclose (fg);  
-    mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
     mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
     abort;
   end;
@@ -187,12 +168,11 @@ for np = 1:npersonnes do
 end;
 n1 = size (tpers,1);
 
-// ETAPE/STEP 10 : LECTURE DE LA SECTION SECTEURS / READING SECTION SECTORS
+// STEP 10 : READING SECTION SECTORS
 str = mgetl (fg,1);
 if str == "SECTEURS" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;   
@@ -200,7 +180,7 @@ str = mgetl (fg,1);
 nsecteurs = sscanf (str,"%i");
 pasangle = 23040/nsecteurs;
 
-// ETAPE/STEP 11 : ANALYSE DES SECTEURS / ANALYSING SECTORS
+//STEP 11 : ANALYZING SECTORS
 for ns = 1:nsecteurs do
   str = mgetl (fg,1);
   [rang,typsect]= sscanf (str,"%i %i");
@@ -255,7 +235,6 @@ for ns = 1:nsecteurs do
    end;
   if (typsect<0) | (typsect>4) then
     mclose (fg);  
-    mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
     mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
     abort;
   end;  
@@ -263,7 +242,7 @@ end;
 drawnow;
 drawlater;
 
-// ETAPE/STEP 12 : RACCORDS PARALLELES / PARALLELIC LINKS
+//STEP 12 :  PARALLEL LINKS
 for np = 1:n1 do
  if tpers(np,5)>0 then
    pers1 = np;
@@ -293,26 +272,24 @@ end;
 drawnow;
 drawlater;
 
-// ETAPE/STEP 13 : LECTURE DE LA SECTION EVENEMENTS / READING SECTION EVENTS
+// STEP 13 : READING SECTION EVENTS
 str = mgetl (fg,1);
 if str == "EVENTS" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;   
 str = mgetl (fg,1);
 nevents = sscanf (str,"%i");
 
-// ETAPE/STEP 14 : ANALYSE DES EVENEMENTS / ANALYSING EVENTS
+// STEP 14 :  EVENTS
 drawlater;
 for ne = 1:nevents do
   str = mgetl (fg,1);
   [rang,typevent]= sscanf (str,"%i %i");
   if (typevent<1) | (typevent>6) then
     mclose (fg);  
-    mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
     mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
     abort;
   end;  
@@ -441,7 +418,7 @@ end;
 drawnow;
 drawlater;
 
-// ETAPE/STEP 15 : LECTURE DE LA SECTION FAMILLES / READING SECTION FAMILLES
+// STEP 15 :  READING SECTION FAMILLES
 str = mgetl (fg,1); 
 str = mgetl (fg,1);
 nfams = sscanf (str,"%i");
@@ -504,12 +481,11 @@ for nf = 1:nfams do
 end;
 drawnow;
 
-// ETAPE/STEP 17 : FERMETURE DES FICHIERS / CLOSING THE FILES
+// STEP 17 :  CLOSING  FILES
 str = mgetl (fg,1);
 if str == "FINEND" then 
 else
   mclose (fg);  
-  mprintf ("PROBLEME DE SYNTAXE : VOIR LE FICHIER MOUCHARD fichier.MCS\n");
   mprintf ("SYNTAX ERROR: SEE THE SNEAK FILE fichier.MCS\n");
   abort;
 end;              
@@ -534,7 +510,7 @@ for i=1:10
 end;
 
 mclose (fg);
-mprintf ("\nFin normale d''exécution du programme / Correct end of running\n");
+mprintf ("\n Correct end of running\n");
 
 xdel() ;
 
