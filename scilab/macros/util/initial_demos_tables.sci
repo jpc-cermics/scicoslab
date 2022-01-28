@@ -1,14 +1,13 @@
 //================================
 //
-// Copyright INRIA 2005
+// Copyright INRIA/ENPC
 // Scilab team
-// Date : December 8th 2005
 // 
 //================================
 
 function demolist=initial_demos_tables()
 	demolist=[
-		'Introduction to SCILAB','basic/intro/dem01.dem';
+		'Introduction to SCICOSLAB','basic/intro/dem01.dem';
 		'Graphics','graphics/graphics.dem';
 		'Simulation','simulation/simulation.dem'
 		'Control','control/control.dem'
@@ -18,6 +17,10 @@ function demolist=initial_demos_tables()
 		'Scicos','scicos/scicos.dem';
 		'Random','random/random.dem';
 	    	'Maxplus demos','maxplus/maxplus.dem';
+		'Examples of graphic functions','graphics/dessin.dem';
+		'Misc plots','graphics/xdemo.dem';
+		'Dialogs ...','dialog/dialog.dem';
+		'A big tour','loop_demo/loop.sce';
 	];
 	
 	if with_tk() then
