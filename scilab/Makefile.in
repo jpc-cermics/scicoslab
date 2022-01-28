@@ -34,7 +34,7 @@ include config/@MAKEFILE_TARGET@
 distclean::
 	$(RM) bin/scilex
 
-SUBDIRS = scripts macros imp intersci tcl examples contrib
+SUBDIRS = scripts macros imp intersci tcl examples contrib compilers
 
 scilex-lib::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
