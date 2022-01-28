@@ -1,6 +1,6 @@
 function [x,y,typ]=PDE(job,arg1,arg2)
 // Copyright INRIA
-// développé par EADS-CCR
+// developpe par EADS-CCR
 // fonction graphic du bloc, elle permet le dessin et l'initialisation du bloc                //
 // Reference: "Scicos user guid", http://www.scicos.org                                       //
 //--------------------------------------------------------------------------------------------//
