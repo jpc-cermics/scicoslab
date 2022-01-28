@@ -1,5 +1,5 @@
 function demo_truck()
-  demo_help demo_truck
+ // demo_help demo_truck
   initial = [-2;3;0.5235988;0;0;1]
   final   = [0;0;0;0;0;0]
   state = truck_solve(initial,final);
