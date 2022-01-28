@@ -1,11 +1,6 @@
-//------------------------------------------------------------
-// Authors Serge Steer, Jean-Baptiste Silvy Copyright INRIA
-// Update 16/11/2005
-//------------------------------------------------------------
-
 // Default language
 global lang
-lang='FR'
+lang='EN'
 
 // default window size;
 wSize = [850,920];
@@ -14,42 +9,59 @@ wSize = [850,920];
 wSize_Small = [850,492] ;
 
 // set firefox has help viewer
-global %browsehelp
-%browsehelp = 'firefox'
+//global %browsehelp
+//%browsehelp = 'firefox'
 
-global INDEX
-INDEX = make_help_index()
+//global INDEX
+//INDEX = make_help_index()
 
-titles=['Scilab','Arbre genealogique', ..
-	'Visualisation scientifique',..
-	'Visualisation de surface Riemann','Surfaces 3D',..
-        'Traitement d''image','Complex Functions', ..
-        'Traitement du signal','Stationnement d''une voiture', ..
-        'Stationnement d''un semi remorque',..
-	'Modelisation et simulation d''une chaine', ..
-        'Modelisation et simulation d''un pendule glissant', ..
-        'Programmation lineaire 2', ..
-        'Optimisation non lineaire','Spline'];
+titles=[' Scicoslab',..
+        ' FamilyTree', ..
+	' Visualization',..
+	' Riemann surfaces',..
+	' 3D Surfaces',..
+	' Complex Functions',..
+        ' Signal processing',..
+	' Car parking',..
+        ' Truck parking',..
+	' Multi-flow example',..
+	' Chain simulation',..
+        ' Sliding pendulum',..
+        ' Linear Programming',...
+        ' Data fit optimization',..
+	' Spline'];
 
-demos=['demo_scilab();','demo_geneal();',..
+demos=['demo_scilab();',..
+       'demo_geneal();',..
        'demo_isoSurf()',..
-       'demo_riemann();','demo_3dplot()',..
-       'demo_image()','demo_cmplxfun();', ..
-       'demo_signal();','demo_car();', ..
-       'demo_truck();','demo_pendulum();', ..
+       'demo_riemann();',..
+       'demo_3dplot()',..
+       'demo_cmplxfun();', ..
+       'demo_signal();',..
+       'demo_car();', ..
+       'demo_truck();',..
+       'demo_multiflot();'..
+       'demo_pendulum();', ..
        'demo_sliding_pendulum();', ..
        'demo_optloc();', ..
-       'demo_datafit();','demo_spline();'];
+       'demo_datafit();',..
+       'demo_spline();'];
 
-filesdemos=['demo_scilab.sci','Geneal.sci', ..
+filesdemos=['demo_scilab.sci',..
+            'Geneal.sci',..
 	    'demo_isoSurf.sci',..
-	    'riemann.sci','demo_3dplot.sci',..
-            'demo_image.sci','cmplxfun.sci', ..
-            'demo_signal.sci','car.sci', ..
-            'truck.sci','n_pendulum.sci', ..
+	    'riemann.sci',..
+	    'demo_3dplot.sci',..
+	    'cmplxfun.sci', ..
+            'demo_signal.sci',..
+	    'car.sci', ..
+            'truck.sci',..
+	    'multiflot.sci',..
+	    'n_pendulum.sci', ..
 	    'sliding_pendulum.sci', ..
 	    'optloc.sci', ..
-            'datafit.sci','spline.sci'];
+            'datafit.sci',..
+	    'spline.sci'];
 
 nbDemos = size(filesdemos);
 nbDemos = nbDemos(2) ;
@@ -73,7 +85,7 @@ endfunction
 //------------------------------------------------------------
 function demotodo(demoname,title)
   clc();
-  printf('Demo '+title+' \n');
+  printf('    Demo: '+title+' \n');
   execstr(demoname);
   xdel();
   clear ;
@@ -124,23 +136,22 @@ f.figure_position= [0,0];
 f.figure_size = wSize ;
 
 path=get_absolute_file_path("loop.sce")
-global %browsehelp;
-if MSDOS then
-  %browsehelp='Default Windows Browser';
-else
-  //%browsehelp='mozilla/netscape (gnome-moz-remote)';
-end
-%helps=[%helps;path "Demos"];
+//global %browsehelp;
+//if MSDOS then
+//  %browsehelp='Default Windows Browser';
+//else
+  //%browsehelp=' ';
+//end
 
+//%helps=[%helps;path "Demos"];
 
 Maxfiles=size(filesdemos);
-
  for i=1:1:Maxfiles(2) do
-   exec(filesdemos(i));
+   exec(path+filesdemos(i));
  end
 
 //while %t
   loopdemos(nbDemos);
 //  loopnumber=loopnumber+1;
 //end
-exit
+//exit

@@ -1,13 +1,13 @@
 function demo_multiflot()
 //              The Graph
-  demo_help demo_multiflot
+  //demo_help demo_multiflot
   win=edit_graph(editgraph_diagram(),1,[700,616]);
   toolbar(0,'off');
   //xset("wpos",500,16);xset("wdim",600*0.9,400*0.9);
   ge_set_nodes_id('Label')
   ge_set_arcs_id('Label')
-  
-  G=load_graph('ex3');
+  path=get_absolute_file_path("loop.sce");
+  G=load_graph(path+'ex3.graph');
   G.default_font_size=14;
   As=full(graph_2_mat(G));  //Node-Edge incidence Matrix
   p=size(As,1);       //Number of nodes
@@ -39,7 +39,7 @@ function demo_multiflot()
   show_graph(G)
 
   //add a title
-  xstringb(50,600,'Le graphe orienté avec les sources et les puits',600, ...
+  xstringb(50,600,'Oriented Graph with Sources and Sinks',600, ...
 	   80,'fill')
   realtimeinit(0.1);for k=1:50,realtime(k),end // wait a little
   //              Definition of the LP problem (As,B,c,U)
@@ -117,7 +117,7 @@ function demo_multiflot()
   G.edge_label=G.edge_label';
   ge_set_arcs_id('Label')
   show_graph(G);
-  xstringb(50,600,'Les flots calculé sur les arcs',600, ...
+  xstringb(50,600,'Calculated Flows by Linear Programming',600, ...
 	   80,'fill')
   realtimeinit(0.1);for k=1:50,realtime(k),end // wait a little
   ge_do_quit(%f)
