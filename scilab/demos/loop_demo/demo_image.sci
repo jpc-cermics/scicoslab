@@ -1,6 +1,6 @@
 function demo_image()
 
-demo_help demo_image
+//demo_help demo_image
 xdel() ;
 
 // read image
@@ -274,7 +274,7 @@ if or(ftyp==[1 2 3]) then //ascii files
     m(l:l+step-1)=uint8(read(u,1,step))
     if iserror(62)<>0 then
       errcatch(-1);errclear(-1)
-      pause
+//      pause
       error('End of file reached, check for carriage return at the file end')
     end
     l=l+step
@@ -284,7 +284,7 @@ if or(ftyp==[1 2 3]) then //ascii files
     m(l:nv)=uint8(read(u,1,nv-l+1))
     if iserror(62)<>0 then
       errcatch(-1);errclear(-1)
-      pause
+//      pause
       error('End of file reached, check for carriage return at the file end')
     end
     l=l+r
