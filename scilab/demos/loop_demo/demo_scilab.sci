@@ -1,5 +1,6 @@
 function demo_scilab()
-  demo_help demo_scilab
+  //demo_help
+  //demo_scilab
   // Définition des variables
 
 x=[1 2 3 4 5 6 7 8 9 10 11 12];
@@ -30,7 +31,7 @@ axes.x_ticks.labels = ['Jan';'Feb';'Mar';'Apr';'May';'Jun';'Jul';'Aug';'Sep';'Oc
 axes.grid=[-1 0];
 axes.y_label.text = "Number of downloads" ;
 t = axes.title ;
-t.text = "Scilab download statistics" ;
+t.text = "Download statistics example" ;
 t.font_size = 5 ;
 
 years = axes.children.children;
@@ -46,7 +47,7 @@ year2003.bar_width = 0.25;
 year2004.bar_width = 0.25;
 year2005.bar_width = 0.25;
 
-legends(['Year 2003';'Year 2004';'Year 2005'],[32;5;33],[9.5;19500]);
+legends(['Year 2013';'Year 2014';'Year 2015'],[32;5;33],[9.5;19500]);
 
 histogramme = gcf();
 histogramme.background = 17;
@@ -91,7 +92,7 @@ axes.x_ticks.labels = ['Jan';'Feb';'Mar';'Apr';'May';'Jun';'Jul';'Aug';'Sep';'Oc
 axes.grid=[-1 0];
 axes.y_label.text = "Number of downloads" ;
 t = axes.title ;
-t.text = "Scilab download statistics" ;
+t.text = "Download statistics example" ;
 t.font_size = 5 ;
 
 years = axes.children.children;
@@ -107,7 +108,7 @@ year2003.bar_width = 0.25;
 year2004.bar_width = 0.25;
 year2005.bar_width = 0.25;
 
-legends(['Year 2003';'Year 2004';'Year 2005'],[32;5;33],[9.5;19500]);
+legends(['Year 2013';'Year 2014';'Year 2015'],[32;5;33],[9.5;19500]);
 
 histogramme = gcf();
 histogramme.background = 17;
@@ -152,7 +153,7 @@ axes.x_ticks.labels = ['Jan';'Feb';'Mar';'Apr';'May';'Jun';'Jul';'Aug';'Sep';'Oc
 axes.grid=[-1 0];
 axes.y_label.text = "Number of downloads" ;
 t = axes.title ;
-t.text = "Scilab download statistics" ;
+t.text = "Download statistics example" ;
 t.font_size = 5 ;
 
 years = axes.children.children;
