@@ -21,7 +21,7 @@ function demo_scicos()
 
   //recompile some Scilab function not to use builtins
   tobe_recompiled=['x_matrix';'getvalue';'scicos';'choosefile';
-		   'do_addnew';'do_block';'do_color';'do_copy';
+		   'do_addnew';'do_block';'do_color';
 		   'do_copy_region';'do_delete';'do_delete_region';
 		   'do_help';'do_move';'do_palettes';'do_replace';
 		   'do_run';'do_tild';'do_view';'do_exit';'getlink';

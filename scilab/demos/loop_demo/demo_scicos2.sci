@@ -1,5 +1,5 @@
 function demo_scicos2()
-  demo_help demo_scicos2
+//  demo_help demo_scicos2
   getf Bounce/BOUNCE4_f.sci
   getf Bounce/BOUNCEXY_f.sci
   if ~c_link('bouncexy') then
