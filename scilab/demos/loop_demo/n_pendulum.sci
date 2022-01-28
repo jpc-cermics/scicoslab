@@ -1,5 +1,5 @@
 function demo_pendulum()
-  demo_help demo_pendulum
+//  demo_help demo_pendulum
   npend_build_and_load() ;
   n=np();
   r=ones(1,n);
@@ -13,21 +13,17 @@ function demo_pendulum()
   xdel()
 endfunction
 
-
-
-
 function []=npend_build_and_load() 
 // since this demo can be run by someone 
 // who has no write access in this directory 
 // we use TMPDIR 
-
   if ~c_link('npend') then
     curdir = getcwd(); 
     chdir(TMPDIR); 
-    fcode=mgetl(curdir+'/npend/Maple/dlslv.f');mputl(fcode,'dlslv.f')
-    fcode=mgetl(curdir+'/npend/Maple/ener.f');mputl(fcode,'ener.f')
-    fcode=mgetl(curdir+'/npend/Maple/np.f');mputl(fcode,'np.f')
-    fcode=mgetl(curdir+'/npend/Maple/npend.f');mputl(fcode,'npend.f')
+    fcode=mgetl(SCI+'/demos/loop_demo/npend/Maple/dlslv.f');mputl(fcode,'dlslv.f')
+    fcode=mgetl(SCI+'/demos/loop_demo/npend/Maple/ener.f');mputl(fcode,'ener.f')
+    fcode=mgetl(SCI+'/demos/loop_demo/npend/Maple/np.f');mputl(fcode,'np.f')
+    fcode=mgetl(SCI+'/demos/loop_demo/npend/Maple/npend.f');mputl(fcode,'npend.f')
     files = ['npend.o','np.o','ener.o','dlslv.o' ];
     ilib_for_link(['npend';'np';'ener'],files,[],"f");
     exec loader.sce 
