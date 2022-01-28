@@ -127,7 +127,7 @@ function [wft,wfm,fr]=wfir(ftype,forder,cfreq,wtype,fpar)
   end,
   
   //Calculate window coefficients
-  pause
+//  pause
   [win_l,cwp]=window(wtype,forder,fpar);
   [dummy,forder]=size(win_l);
   
