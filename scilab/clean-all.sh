@@ -51,17 +51,109 @@ rm -f	  routines/system/storeglobal.f
 rm -f	  routines/interf/matsys.f
 rm -f	  routines/stack.h
 rm -f	  routines/system/inisci.f
-#           remove other generated file by configure
+rm -f     man/eng/Makefile
+rm -f     man/fr/Makefile
+#           remove other generated file by configure or make
 rm -f libtool aclocal.m4 config.log config.status Path.incl
 rm -rf autom4te.cache
-rm -f macros/lib macros/names macros/*.bin
+rm -f macros/*/lib macros/*/names
+rm -f macros/*/*/lib macros/*/*/names
+rm -f macros/*/*/*/lib macros/*/*/*/names
+rm -f macros/Forwin macros/Gengatsce macros/Gensomex macros/Gensosce
+rm -f macros/Lib macros/Name
+rm -f macros/Tomake
 rm -f .binary
+rm -f routines/*/*.o routines/*/*/*.o
+rm -f macros/*/*.bin macros/*/*/*.bin macros/*/*/*/*.bin
+rm -f routines/config.h routines/scicos/blocks.h routines/stamp-h1
+rm -f routines/scicos/Cblocknames routines/scicos/Fblocknames
+rm -f util/Blatdoc util/Blatdocs util/Slatdoc util/Slatdocs
+
 #           clean 
-find . \( -name .libs \) -exec \rm -f -r {} \;
+find . \( -name '*.libs' \) -exec \rm -f -r {} \;
+find . \( -name '*.la' \) -exec \rm -f -r {} \;
+find . \( -name '*.lo' \) -exec \rm -f -r {} \;
+find . \( -name '*.annot' \) -exec \rm -f -r {} \;
+find . \( -name '*.cmi' \) -exec \rm -f -r {} \;
+find . \( -name '*.cmo' \) -exec \rm -f -r {} \;
+find . \( -name '*.cmx' \) -exec \rm -f -r {} \;
 find . \( -name '*.o' -o -name '*.so' -o -name '*.a' \)  -exec \rm -f {} \;
 find . \( -name '*.bin' -o -name '.scilab_history' \)  -exec \rm -f  {} \;
 find . \( -name '*.X' -o -name '*.save' \)  -exec \rm -f  {} \;
 find . \( -name 'TAGS' -o -name '.#*' \)  -exec \rm -f  {} \;
 find . \( -name 'gmon.out'  \)  -exec \rm -f  {} \;
 
+rm -f bin/BEpsf bin/Blatexpr bin/Blatexpr2 bin/Blatexprs bin/Blpr bin/intersci
+rm -f bin/intersci-n bin/modelicac.exe bin/paksazi.exe
+rm -f bin/scilab bin/scilex bin/zterm
+rm -f bin/SEpsf bin/Slatexpr bin/Slatexpr2 bin/Slatexprs
+rm -f bin/Slpr bin/translator.exe bin/XML2Modelica.exe
 
+rm -f man/eng/arma/*.htm
+rm -f man/eng/control/*.htm
+rm -f man/eng/dcd/*.htm
+rm -f man/eng/elementary/*.htm
+rm -f man/eng/expatsci/*.htm
+rm -f man/eng/fileio/*.htm
+rm -f man/eng/functions/*.htm
+rm -f man/eng/graphics/*.htm
+rm -f man/eng/gui/*.htm
+rm -f man/eng/identification/*.htm
+rm -f man/eng/java/*.htm
+rm -f man/eng/linear/*.htm
+rm -f man/eng/maxplus/*.htm
+rm -f man/eng/metanet/*.htm
+rm -f man/eng/mtlb/*.htm
+rm -f man/eng/nonlinear/*.htm
+rm -f man/eng/polynomials/*.htm
+rm -f man/eng/programming/*.htm
+rm -f man/eng/robust/*.htm
+rm -f man/eng/signal/*.htm
+rm -f man/eng/sound/*.htm
+rm -f man/eng/sparse/*.htm
+rm -f man/eng/statistics/*.htm
+rm -f man/eng/strings/*.htm
+rm -f man/eng/tdcs/*.htm
+rm -f man/eng/tksci/*.htm
+rm -f man/eng/translation/*.htm
+rm -f man/eng/utilities/*.htm
+
+rm -f man/fr/arma/*.htm
+rm -f man/fr/control/*.htm
+rm -f man/fr/dcd/*.htm
+rm -f man/fr/elementary/*.htm
+rm -f man/fr/expatsci/*.htm
+rm -f man/fr/fileio/*.htm
+rm -f man/fr/functions/*.htm
+rm -f man/fr/graphics/*.htm
+rm -f man/fr/gui/*.htm
+rm -f man/fr/identification/*.htm
+rm -f man/fr/java/*.htm
+rm -f man/fr/linear/*.htm
+rm -f man/fr/maxplus/*.htm
+rm -f man/fr/metanet/*.htm
+rm -f man/fr/mtlb/*.htm
+rm -f man/fr/nonlinear/*.htm
+rm -f man/fr/polynomials/*.htm
+rm -f man/fr/programming/*.htm
+rm -f man/fr/robust/*.htm
+rm -f man/fr/signal/*.htm
+rm -f man/fr/sound/*.htm
+rm -f man/fr/sparse/*.htm
+rm -f man/fr/statistics/*.htm
+rm -f man/fr/strings/*.htm
+rm -f man/fr/tdcs/*.htm
+rm -f man/fr/tksci/*.htm
+rm -f man/fr/translation/*.htm
+rm -f man/fr/utilities/*.htm
+
+rm -f contrib/cs5/macros/lib contrib/cs5/macros/names
+rm -f contrib/cs5/src/loader.sce
+rm -f contrib/cs5/src/Makelib
+rm -f contrib/cs5/Path.incl
+rm -f contrib/cs5/metanet/lib contrib/cs5/metanet/names
+
+rm -f contrib/COSELICA/macros/*/names
+rm -f contrib/COSELICA/macros/*/*/names
+rm -f contrib/COSELICA/macros/*/lib
+rm -f contrib/COSELICA/macros/*/*/lib
