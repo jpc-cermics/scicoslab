@@ -1,6 +1,6 @@
 function demo_riemann()
   set('old_style','on');
-  demo_help demo_riemann
+  //demo_help demo_riemann
   xbasc();
   xselect();
   C=hotcolormap(200);C=C(1:$-40,:); 
