@@ -1,5 +1,5 @@
 function demo_3dplot()
-demo_help demo_3dplot
+//demo_help demo_3dplot
 
 // exemple of colorbar
 x = linspace(0,1,41);
