@@ -1,7 +1,27 @@
-This directory contains the material for an animated demo (french version)
+This directory contains the material for an animated demo
 to start it execute
-exec loop_demo.sce
+../../bin/scilab
+exec loop.sce
 
-The size of the graphic window can ba changed by modifying the values at the beginning of the loop.sce file
+The size of the graphic window can ba changed by modifying the values
+at the beginning of the loop.sce file
 
 A compiler must be installed to run some of the demos.
+
+Individual demos:
+
+-->exec 'demo_scilab.sci';
+-->exec 'init.sce';
+-->demo_scilab();
+
+
+-->exec  'Geneal.sci';
+-->exec 'init.sce';
+-->demo_geneal();
+
+-->exec 'demo_isoSurf.sci';
+-->exec 'init.sce';
+-->exec 'demo_isoSurf();
+
+etc... (see loop.dem)
+
