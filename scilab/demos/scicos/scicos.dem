@@ -13,7 +13,7 @@ demos_name=[
     'Cont.Disc-Observer.cosf'
     'Controller.cosf'
     'System-Observer.cosf'
-	'bouncing balls'	
+    'bouncing balls'	
     'Synchro Block demo'
     'Kalman filter'
     'Discrete-Kalman Filter'
@@ -41,7 +41,7 @@ if with_modelica_compiler() then
               'Regulated Thermo Hydraulic plant'];
 end
 
-//    demos_name=[demos_name;'Live tutorials']        
+    demos_name=[demos_name;'Live tutorials']        
 
 while %t do
   n=tk_choose(demos_name,'Choose a demo')
@@ -91,7 +91,7 @@ while %t do
     scicos('SCI/demos/scicos/Table_Lookup.cosf');	
   case 'Threshold' then  
     scicos('SCI/demos/scicos/Threshold_ZeroCrossing.cosf');	
-  case 'Scilab Block' then  
+  case 'Scicoslab/Scilab Block' then  
     scicos('SCI/demos/scicos/Scilab_Block.cosf');	
   case 'Thermostat' then  
     scicos('SCI/demos/scicos/Temp.cosf');	
