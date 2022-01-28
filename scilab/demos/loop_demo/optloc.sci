@@ -1,5 +1,5 @@
 function demo_optloc()
-  demo_help demo_optloc
+ // demo_help demo_optloc
   stacksize(1D7)
   n=20; //le nombre de points
 
@@ -15,7 +15,7 @@ function demo_optloc()
   xset('mark size',4)
   plot2d(Alpha,Beta,style=-10,rect=[1 1 100 100])
   xset("font size", 5 ) ;
-  xtitle('Position des consommateurs et des services potentiels')
+  xtitle('Consumers locations and potential services locations')
   realtimeinit(0.1);for k=1:10,realtime(k),end
   xset("font size", 1 ) 
 
@@ -26,7 +26,7 @@ function demo_optloc()
 
   kf=find(Y1>0);
   xset('color',5)
-  plot2d(Alpha(kf),Beta(kf),style=[-10,1],leg='Ressources 1')
+  plot2d(Alpha(kf),Beta(kf),style=[-10,1],leg='Resources 1')
   xset('color',1)
   [ic,jc]=find(X1>0);
   xsegs([Alpha(ic) Alpha(jc)]',[Beta(ic),Beta(jc)]',12)
@@ -38,7 +38,7 @@ function demo_optloc()
   disp(timer())
   kf=find(Y1>0);
   xset('color',9)
-  plot2d(Alpha(kf),Beta(kf),style=[-10,2],leg='Ressources 2')
+  plot2d(Alpha(kf),Beta(kf),style=[-10,2],leg='Resources 2')
   xset('color',1)
   [ic,jc]=find(X1>0);
   xsegs([Alpha(ic) Alpha(jc)]',[Beta(ic),Beta(jc)]',15)
@@ -83,7 +83,7 @@ function [X,Y]=optloc(Alpha,Beta,C)
   cs=[ones(n*n,1)    //X(i,j)<=1
       ones(n,1)  ];  //Y(j)<=1
 
-  // contraintes lineaires d'inegalites
+  // Inequality constraints
   //  X(i,j)<=Y(j)   ==>  X(i,j)-Y(j)<=0
 
   // c*x<=b
@@ -91,7 +91,7 @@ function [X,Y]=optloc(Alpha,Beta,C)
   A2=[eye(n*n,n*n),-eye(n,n).*.ones(n,1)];  // X(i,j)-Y(j)
   
   printf("2\n");
-  //contraintes d'egalites
+  //Equalites
   //  ---           
   //  \		  
   //   > X(i,j) = 1 
@@ -106,7 +106,7 @@ function [X,Y]=optloc(Alpha,Beta,C)
   timer();
   [x,lagr,f]=linpro(p,[A1;A2],[b1;b2],ci,cs,n)//,x0)
   disp(timer())
-  if max(abs(x-round(x)))>1.d-6 then warning('solution non entiere'),end
+  if max(abs(x-round(x)))>1.d-6 then warning('Non integer solution'),end
 
   printf("3\n");
 
