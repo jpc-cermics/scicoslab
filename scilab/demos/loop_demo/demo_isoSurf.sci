@@ -1,5 +1,5 @@
 function demo_isoSurf()
-demo_help demo_isoSurf
+//demo_help demo_isoSurf
 
 
 //display an isosurface with Gouraud shaded triangles
