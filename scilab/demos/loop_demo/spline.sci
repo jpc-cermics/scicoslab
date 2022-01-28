@@ -1,6 +1,6 @@
 function demo_spline()
 clear;lines(0);
-demo_help demo_scilab
+//demo_help demo_scilab
 set('old_style','off');
 set("figure_style","new");
 //xset("wpos",600,16);xset("wdim",600*0.9,400*0.9);
@@ -50,7 +50,7 @@ t.font_size = 3 ;
 //xselect();
 drawnow();
  realtimeinit(1.0) ;
- for i=1:20
+ for i=1:10
    realtime(i);
  end
 
