@@ -1,7 +1,8 @@
 function demo_cmplxfun()
-  demo_help demo_cmplxfun
-  pathcur=pwd();
-  getf(pathcur+"/cmplxfunc/MacCmplx.sci")
+ // demo_help demo_cmplxfun
+//  pathcur=pwd();
+  path=get_absolute_file_path("loop.sce");
+  getf(path+"/cmplxfunc/MacCmplx.sci")
   SetPosition();
   set figure_style old;//xset("wpos",550,30);xset("wdim",640,480)
   R = 4;  e = 0.001; theta = 30; alpha = 60;
