@@ -1,7 +1,7 @@
 mode(-1);
 // Copyright ENPC
 
-path="SCI/demos/npend";
+path="SCI/demos/loop_demo/npend";
 
 getf(path+'/macros.sci');
 getf(path+'/dessin.sci');
