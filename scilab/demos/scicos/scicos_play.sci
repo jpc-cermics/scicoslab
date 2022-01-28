@@ -22,10 +22,7 @@ names=[
     'do_addnew';
     'do_block';
     'do_color';
-    'do_copy';
-    'do_copy_region';
     'do_delete';
-    'do_delete_region';
     'do_help';
     'do_move';
     'do_stupidmove';
