@@ -171,6 +171,9 @@ str_l(30)=['fac3d();'];
 
 str_l(31)=['fac3d1();'];
 
+str_l(32)=['exec(''SCI/demos/graphics/bike.dem'');';
+           'bike();'];
+
 info_l=['plot2d';
 	'plot2d1';     
 	'plot2d3';
@@ -201,6 +204,7 @@ info_l=['plot2d';
 	'plot3d+gr_menu';
 	'subplot';
 	'fac3d';
-	'fac3d1'];
+	'fac3d1';
+	'A Bike...';];
 
 x=90;
