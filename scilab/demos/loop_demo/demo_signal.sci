@@ -1,5 +1,5 @@
 function demo_signal()
-  demo_help demo_signal
+  //demo_help demo_signal
   SetPosition();
   
   set figure_style old; //xselect();xbasc();
