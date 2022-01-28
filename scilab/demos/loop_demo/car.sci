@@ -1,5 +1,5 @@
 function demo_car()
-  demo_help demo_car
+//  demo_help demo_car
   initial=[3;3;0;0]
   final=[0;0;0;0]
   f = gcf() ;
@@ -21,8 +21,7 @@ function state=car_solve(initial,final)
 // :         pierre ROUCHON  <rouchon@cas.ensmp.fr>           :
 // : Centre Automatique et Systemes, Ecole des Mines de Paris :
 // : 60, bd Saint Michel -- 75272 PARIS CEDEX 06, France      :
-// :    Telephone: (1) 40 51 91 15 --- Fax: (1) 43 54 18 93   :
-// :..........................................................:
+//// :..........................................................:
 //
 // initial: initial position [x,y,theta,phi]
 // final  :   final position [x,y,theta,phi]
