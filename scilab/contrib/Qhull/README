@@ -1,0 +1,9 @@
+#Qhull-Scilab interface
+#based on mex interface to qhull V2.2 by R. Schreier 95.12.21
+#-----------------------------------------------------------
+#1-Define in Path.incl the variable 
+SCIDIR = The-path-of-the-Scilab-directory
+#(usually "which scilab" will give it to you).
+#2-"make" => generation of libqhull.so
+#3- -->exec libqhull.sce at Scilab prompt
+#4- -->exec demo.sce for a simple test

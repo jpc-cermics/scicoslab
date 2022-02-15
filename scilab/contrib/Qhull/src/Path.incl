@@ -1,0 +1,8 @@
+# Enter here the path-names
+# SCIDIR = Main Scilab directory
+# LIBPATH = path of Qhull .so library
+SCIDIR=../../..
+SCIDIR1=..\..\..
+LIBPATH=./
+LIBPATH1=./
+
