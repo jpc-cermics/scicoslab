@@ -1,0 +1,51 @@
+This demo is to show have to defined and handle a user-defined object.
+Two simple Scilab functions are built and used to show the mechanism.
+See the C file create133.c. 
+To create a user-defined object, use CreateData(k,n) where n is the     
+byte size of the newly created object with number k.
+Then fill header = (int *) GetData(k) by your stuff.                    
+You can, e.g., define values = (double *) header; and fill values[l+1], 
+values[l+2],  by double with l=size of header expressed in bytes.       
+header[0]=t defines the type t (integer) of the newly created object     
+At the scilab prompt, you can use typename(name,t) to associate a name to the   
+newly created object, and allows overloaded operations on objects of type t.
+
+Function create133:
+1/Creating variable X  : size = 4 int + 3 double with type=133.
+CreateData(1, 4*sizeof(int) + 3*sizeof(double));
+2/Defining a variable of type 133 : header =[133,1,3,0];
+header[0]=133;  header[1]=1;  header[2]=3;  header[3]=0;  
+data = (double *) &header[4];
+data[0]=33; data[1]=44; data[2]=55; 
+Apart from header[0] (133) this is a standard real matrix 
+with header[1]=1 row  and header[2]=3 columns populated with the double
+33.,44.,55.
+(header[3]=0 for real matrices) 
+header[0]=133  means that we create an object with type 133
+The Scilab command 
+X=create133()
+return X, an object of type 133 populated by 33.,44.,55..
+This object cannot be displayed. This is done by function show.
+
+Function show:
+Transforming a variable of type 133 into a standard matrix.
+Standard matrices have type=1, so
+  header = GetData(1);
+  header[0]=1;
+will turn X into a standard matrix.
+
+To run the demo, enter
+-->exec('builder.sce')
+at Scilab prompt.
+This will compile the function create133, build an interface libcreate.c,
+a dynamic library, a makefile "Makelib", and a loader file "loader.sce".
+Then 
+-->exec(loader.sce')
+will load the functions create133 ans show into Scilab.
+Then enter
+-->X=create133()
+-->Y=show(X)
+
+
+
+
