@@ -1,7 +1,7 @@
 mode(-1);
 lines(0);
 
-cd(SCI+'/contrib/COSELICA');
+cd(SCI+'/contrib/Coselica');
 mainpathB=get_absolute_file_path('builder.sce');
 
 chdir(mainpathB);
