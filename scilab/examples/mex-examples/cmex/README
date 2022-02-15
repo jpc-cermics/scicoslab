@@ -15,8 +15,6 @@ To load the shared library enter
 	--> exec loader.sce 
 	at scilab prompt 
 
-To run a test just exec the libmex.tst file 
-
 You can also build and run all the tests with 
 	make tests (Unix) 
 	nmake /f Makefile.mak tests (visual C++) 

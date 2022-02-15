@@ -1,0 +1,2 @@
+w=mexputarray()
+Fibs

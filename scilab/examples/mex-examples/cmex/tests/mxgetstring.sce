@@ -1,0 +1,1 @@
+mxgetstring("pipo")

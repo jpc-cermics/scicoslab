@@ -1,0 +1,4 @@
+z='azertyuiop';z=z+z;z=z+z;z=z+z;z=z+z;z=z+z;
+zz="qsdfghjklm";zz=zz+zz+zz+zz;zz=zz+zz+zz+zz;
+w=mlist(["hm","dims","entries"],[3,80,2],z+zz);
+

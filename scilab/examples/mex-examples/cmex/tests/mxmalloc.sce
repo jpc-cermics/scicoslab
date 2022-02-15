@@ -1,0 +1,1 @@
+mxmalloc("qwerty")

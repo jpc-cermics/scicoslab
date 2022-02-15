@@ -1,0 +1,52 @@
+The (simplest!) C mexfunction in file  mexfct.c receives as unique input
+parameter a 3D scilab array, say X=rand(2,3,4).
+The file mexfct.c contains C code compatible with Matlab mexfile (i.e. uses
+mxArray, mxGetDimensions etc) functions which are emulated by scilab.
+This C function is called by scilab (scicoslab) through the scilab function
+scimex. The command
+-->X=rand(2,3,4);   //builds a random 2x3x4 array.
+Then
+-->scimex(X)  //sends X to mexfct which just displays the dimensions of X.
+
+This example uses the "builder" file builder.sce which builds the interface
+between scilab and the mexfunction by building the dynamic library libmex.so.
+
+The file builder.sce is a scilab script which must be executed by scilab by
+the command:
+-->exec builder.sce
+
+This command generates the Makelib script file and a "loader" file loader.sce.
+A utility function "libmex.c" (for creating the dynamic library "libmex.so")
+is also generated.
+
+The command:
+-->exec loader.sce
+then loads the newly created function scimex.
+
+Summing up, the user should provide
+--A mexfile (similar to Matlab mexfile) including if necessary additional
+C functions.
+--A file builder.sce similar to the builder file provided here which
+gives the name of the associated library (here 'libmex', prefix lib compulsory)
+the name given to the associated scilab function (here 'scimex'), the name
+of the mexfunction (here mexfct), the name of the makefile script
+(here 'Makelib'). See the given template to create builder.sce.
+A minimal builder file is given as short-builder.sce file.
+
+Once the library is built, the builder file should not be re-run, but only
+the loader file (-->exec loader.sce)
+
+*****
+To run the demo:
+-->exec builder.sce
+-->exec loader.sce
+-->exec test.sce
+*****
+To run the makefile (unuseful!)
+make -f Makelib
+******
+To clean the directory (remove generated files)
+sh clean.sh
+*******
+
+
