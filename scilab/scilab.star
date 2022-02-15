@@ -153,7 +153,9 @@ if grep(args,'scilex')<>[] then
   if (args<>"-nw")&(args<>"-nwni")&(args<>"--texmacs")&(args<>"-nogui") then
 
     if ~MSDOS then
-    	delmenu("Help")
+      delmenu("Scicos demos");
+      addmenu("Scicos demos",["Standard blocks","Modelica blocks"],list(2,'scicosdem'));
+      delmenu("Help")
       addmenu("Help",["Help browser","Apropos","Configure"],list(2,"help_menu")),
     end
     if with_tk() then

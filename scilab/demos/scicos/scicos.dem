@@ -33,15 +33,15 @@ demos_name=[
 
 // disabled problem with .au file
 //if ~MSDOS then demos_name=[demos_name;'sound demo'];end
-if with_modelica_compiler() then
-  demos_name=[demos_name;
-              'Colpitts oscillator'
-	      'Electrical circuit: RLC'
-	      'Electrical circuit: Rectifier'
-              'Regulated Thermo Hydraulic plant'];
-end
+//if with_modelica_compiler() then
+//  demos_name=[demos_name;
+//              'Colpitts oscillator'
+//	      'Electrical circuit: RLC'
+//	      'Electrical circuit: Rectifier'
+//              'Regulated Thermo Hydraulic plant'];
+//end
 
-    demos_name=[demos_name;'Live tutorials']        
+ //   demos_name=[demos_name;'Live tutorials']        
 
 while %t do
   n=tk_choose(demos_name,'Choose a demo')

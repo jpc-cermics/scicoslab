@@ -56,7 +56,7 @@ function [scs_m,newparameters,needcompile,edited] = scicos(scs_m,menus)
         verscicos=verscicos+'.'+minver
       end
       ttxxtt=['Scicos version '+verscicos
-              'Copyright (c) 1992-2011 Metalau project INRIA'
+              'Copyright (c) Metalau project INRIA/ENPC'
               '']
       write(%io(2),ttxxtt)
     end
