@@ -18,12 +18,6 @@ else
   exec builder.sce 
 end 
 
-// [3] generate Path.incl 
-
-F=mopen(DIR+'/Path.incl','w');
-mfprintf(F,'SCIDIR='+SCI+'\n');
-mfprintf(F,'SCIDIR1='+strsubst(SCI,'/','\\')+'\n');
-mclose(F);
 
 clear DIR libname genlib get_file_path F
 
