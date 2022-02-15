@@ -1,9 +1,0 @@
-
-
-
-
-all:
-
-clean:
-
-distclean:
