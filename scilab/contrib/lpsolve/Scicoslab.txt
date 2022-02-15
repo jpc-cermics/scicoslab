@@ -1,0 +1,16 @@
+A port of lpsolve for scicoslab-gtk.
+This is essentially the same as Scilab.
+USAGE:
+Run scicoslab.
+At Scilab prompt --> enter:
+-->exec builder.sce
+This builds the dynamic library libsclpsolve55.so
+in the "src" directory with a copy in "bin/ux64".
+The scilab function used to interact with lpsolve is "sclpsolve".
+This function is loaded into scicoslab by:
+-->exec loader.sce
+The linear programming function is lp_solve which calls sclpsolve.
+To run the simplest example:
+-->exec simple.sce
+Examples are given in the "examples" directory.
+
