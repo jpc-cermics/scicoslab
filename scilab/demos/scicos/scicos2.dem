@@ -1,0 +1,76 @@
+mode(-1)
+// Copyright INRIA
+demos_name=[
+    'Simple Thermostat'
+    'Continuous Plant discrete controller'
+    'Simple demo'
+    'Bouncing ball'
+    'Table lookup example'
+    'Threshold'
+    'Scilab Block'
+    'Thermostat'
+    'Fibonacci'
+    'Cont.Disc-Observer.cosf'
+    'Controller.cosf'
+    'System-Observer.cosf'
+    'bouncing balls'	
+    'Synchro Block demo'
+    'Kalman filter'
+    'Discrete-Kalman Filter'
+    'Inverted Pendulum'
+    'Pendulum Control System'
+    'Lorentz attractor'
+    'Datatype'
+    'Digital Pulse Generator'
+    'WaterTank'
+    'Goto/From Demonstration'
+    'For Iterator Demo1'
+    'For Iterator Demo2'
+    'For Iterator Demo3'
+    'While Iterator Demo1'
+    'While Iterator Demo2'
+    'Example Enable'];
+
+// disabled problem with .au file
+//if ~MSDOS then demos_name=[demos_name;'sound demo'];end
+demos_name=[];
+if with_modelica_compiler() then
+  demos_name=[demos_name;
+              'Colpitts oscillator'
+	      'Electrical circuit: RLC'
+	      'Electrical circuit: Rectifier'
+              'Regulated Thermo Hydraulic plant'];
+end
+
+//    demos_name=[demos_name;'Live tutorials']        
+
+while %t do
+  n=tk_choose(demos_name,'Choose a demo')
+  if n ==0 then break,end
+  select demos_name(n)
+  case 'Colpitts oscillator' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/Colpitts_Oscillator.cosf');
+    end
+  case 'Electrical circuit: RLC' then  
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/RLC_circuit.cosf');
+    end
+  case 'Electrical circuit: Rectifier' then  
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+     scicos('SCI/demos/scicos/Electrical/Bridge_Rectifier.cosf');
+    end
+  case 'Regulated Thermo Hydraulic plant' then  
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Hydraulics.cosf');
+    end
+  end
+end
