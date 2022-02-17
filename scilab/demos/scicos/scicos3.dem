@@ -1,0 +1,87 @@
+mode(-1);
+
+if execstr('cos_path','errcatch')==4 then message('Coselica should be loaded before running the demo: use Toolboxes menu');return;end
+
+// Copyright INRIA/ENPC
+all_coselica_names=[
+'AirResistance'
+'ArcTangent'
+'Arithmetics'
+'BearingFriction'
+'CartWithPendulum'
+'ClutchAndBrake'
+'CMOS_NAND'
+'ColpittsOscillator'
+'ContinuousBlocks'
+'ControlledTemperature'
+'DoublePendulum'
+'ElastoBacklash'
+'ElastoGap'
+'ElectricalPowerSensor'
+'ElectricalRectifier'
+'FreeFlanges'
+'HeatTransfer_Radiation'
+'HeatTransfer_TwoMasses'
+'HyperbolicFunctions'
+'Hysteresis'
+'IdealFreewheel'
+'IdealGear'
+'IdealGearR2T'
+'IdealSwitch'
+'MassWithFrictionAndStop'
+'MassWithFriction'
+'MathFunctions'
+'MathVectors'
+'MinMax'
+'NMOS_NAND'
+'OvervoltageProtection'
+'Pendulum'
+'PlanarActuatedRollingWheel'
+'PlanarBicycle'
+'PlanarCrankshaft'
+'PlanarFixed'
+'PlanarFourbar'
+'PlanarLineForceWithMass'
+'PlanarRollingWheel'
+'PlanarSensors'
+'PlanarSpringDamper'
+'RateLimiter'
+'RotationalBrake'
+'RotationalClutch'
+'RotationalCVT'
+'RotationalForcedMovement'
+'RotationalIdealDifferential'
+'RotationalOneWayClutch'
+'RoutingReplicatorExtractor'
+'RoutingSimpleThings'
+'SignalSources'
+'StickSlipOscillation'
+'Thyristor'
+'ThyristorCrowbar'
+'TranslationalAtwoodMachine'
+'TranslationalDoublePulley'
+'TranslationalEMF'
+'TranslationalForcedMovement'
+'TranslationalForceSources'
+'TranslationalLever'
+'VariableInductor'];
+
+demos_name=[];
+if with_modelica_compiler() then
+  demos_name=[demos_name;
+              all_coselica_names;
+	      ];
+end
+
+while %t do
+  n=tk_choose(demos_name,'Choose a demo')
+  if n ==0 then break,end
+  select demos_name(n)
+  case demos_name(n) then        //Lazyness...
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos(SCI+'/contrib/Coselica/examples/'+demos_name(n)+'.cosf');
+    end
+  end
+end
