@@ -39,7 +39,15 @@ if with_modelica_compiler() then
               'Colpitts oscillator'
 	      'Electrical circuit: RLC'
 	      'Electrical circuit: Rectifier'
-              'Regulated Thermo Hydraulic plant'];
+              'Regulated Thermo Hydraulic plant'
+	      'Boost Converter';
+      	      'DC-DC Buck Converter'
+	      'Difference Amplifier'
+	      'Op-Amp Amplifier'
+	      'Voltage Multiplier'
+	      'Transformer'
+	      'NOR Gate';
+	      ];
 end
 
 //    demos_name=[demos_name;'Live tutorials']        
@@ -72,5 +80,47 @@ while %t do
     else
       scicos('SCI/demos/scicos/Hydraulics.cosf');
     end
+  case 'Boost Converter' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/Boost_Converter.cosf');
+    end
+  case 'DC-DC Buck Converter' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/DC_DC_Buck_Converter.cosf');
+    end
+  case 'Difference Amplifier' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/Difference_amplifier.cosf');
+    end
+  case 'Op-Amp Amplifier' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/Opamp_Amplifier.cosf');
+    end
+  case 'Voltage Multiplier' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/Voltage_Multiplier.cosf');  //9
+    end
+  case 'Transformer' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/Transformer.cosf');  //10
+    end
+  case 'NOR Gate' then
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos('SCI/demos/scicos/Electrical/NOR_Gate.cosf');   //11
+    end    
   end
 end
