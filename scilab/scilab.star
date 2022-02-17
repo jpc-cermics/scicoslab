@@ -154,7 +154,7 @@ if grep(args,'scilex')<>[] then
 
     if ~MSDOS then
       delmenu("Scicos demos");
-      addmenu("Scicos demos",["Standard blocks","Modelica blocks"],list(2,'scicosdem'));
+      addmenu("Scicos demos",["Standard blocks","Modelica blocks","Coselica"],list(2,'scicosdem'));
       delmenu("Help")
       addmenu("Help",["Help browser","Apropos","Configure"],list(2,"help_menu")),
     end

@@ -68,6 +68,7 @@ rm -f macros/*/*.bin macros/*/*/*.bin macros/*/*/*/*.bin
 rm -f routines/config.h routines/scicos/blocks.h routines/stamp-h1
 rm -f routines/scicos/Cblocknames routines/scicos/Fblocknames
 rm -f util/Blatdoc util/Blatdocs util/Slatdoc util/Slatdocs
+rm -f config/Make.ocaml
 
 #           clean 
 find . \( -name '*.libs' \) -exec \rm -f -r {} \;
@@ -82,6 +83,7 @@ find . \( -name '*.bin' -o -name '.scilab_history' \)  -exec \rm -f  {} \;
 find . \( -name '*.X' -o -name '*.save' \)  -exec \rm -f  {} \;
 find . \( -name 'TAGS' -o -name '.#*' \)  -exec \rm -f  {} \;
 find . \( -name 'gmon.out'  \)  -exec \rm -f  {} \;
+find . \( -name '*~'  \)  -exec \rm -f  {} \;
 
 rm -f bin/BEpsf bin/Blatexpr bin/Blatexpr2 bin/Blatexprs bin/Blpr bin/intersci
 rm -f bin/intersci-n bin/modelicac.exe bin/paksazi.exe
@@ -153,7 +155,34 @@ rm -f contrib/cs5/src/Makelib
 rm -f contrib/cs5/Path.incl
 rm -f contrib/cs5/metanet/lib contrib/cs5/metanet/names
 
-rm -f contrib/COSELICA/macros/*/names
-rm -f contrib/COSELICA/macros/*/*/names
-rm -f contrib/COSELICA/macros/*/lib
-rm -f contrib/COSELICA/macros/*/*/lib
+rm -f contrib/Coselica/macros/*/names
+rm -f contrib/Coselica/macros/*/*/names
+rm -f contrib/Coselica/macros/*/lib
+rm -f contrib/Coselica/macros/*/*/lib
+
+rm -f contrib/cddmex/src/libcdd/loader.sce
+rm -f contrib/cddmex/src/libcdd/Makelib
+rm -f contrib/cddmex/src/libcddmex.c
+rm -f contrib/cddmex/src/loader.sce
+rm -f contrib/cddmex/src/Makelib
+
+rm -rf contrib/lpsolve/bin
+rm -f contrib/lpsolve/macros/lib
+rm -f contrib/lpsolve/src/Makelib
+rm -f contrib/lpsolve/src/mexscilab.c
+
+rm -f contrib/Qhull/src/libqhull_gateway.c
+
+rm -f  compilers/modelicac/bin/modelicac
+rm -f  compilers/modelicac/bin/modelicac.byt
+rm -f  compilers/modelicac/src/parser.output
+rm -f  compilers/paksazi/bin/paksazi
+rm -f  compilers/paksazi/bin/paksazi.byt
+rm -f  compilers/translator/bin/translator
+rm -f  compilers/translator/bin/translator.byt
+rm -f  compilers/translator/parsing/parser.output
+rm -f  compilers/XML2Modelica/bin/XML2Modelica
+rm -f  compilers/XML2Modelica/bin/XML2Modelica.byt
+rm -f  compilers/XML2Modelica/src/stringParser.output
+rm -f  compilers/XML2Modelica/src/xMLParser.output
+
