@@ -4,6 +4,7 @@ rm -f     Makefile
 rm -f     Makemex
 rm -f     Makefile.OBJ
 rm -f     Makefile.incl
+rm -f     configure
 rm -f     config/scicoslab.iss
 rm -f	  config/configuration
 rm -f	  config/Makefile.linux
