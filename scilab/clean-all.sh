@@ -4,7 +4,6 @@ rm -f     Makefile
 rm -f     Makemex
 rm -f     Makefile.OBJ
 rm -f     Makefile.incl
-rm -f     configure
 rm -f     config/scicoslab.iss
 rm -f	  config/configuration
 rm -f	  config/Makefile.linux
@@ -166,6 +165,10 @@ rm -f contrib/cddmex/src/libcdd/Makelib
 rm -f contrib/cddmex/src/libcddmex.c
 rm -f contrib/cddmex/src/loader.sce
 rm -f contrib/cddmex/src/Makelib
+
+rm -f contrib/glpk/src/libglpkmex.c
+rm -f contrib/glpk/src/loader.sce
+rm -f contrib/glpk/src/Makelib
 
 rm -rf contrib/lpsolve/bin
 rm -f contrib/lpsolve/macros/lib

@@ -1,6 +1,6 @@
 // -*- Mode: scilab -*-
 // Main ScicosLab initialisation file
-// Copyright INRIA
+// Copyright INRIA/ENPC
 mode(-1);  // silent execution mode
 
 // clean database when restarted ======================================
@@ -154,7 +154,7 @@ if grep(args,'scilex')<>[] then
 
     if ~MSDOS then
       delmenu("Scicos demos");
-      addmenu("Scicos demos",["Standard blocks","Modelica blocks","Coselica"],list(2,'scicosdem'));
+      addmenu("Scicos demos",["Standard blocks","With Modelica blocks","Coselica"],list(2,'scicosdem'));
       delmenu("Help")
       addmenu("Help",["Help browser","Apropos","Configure"],list(2,"help_menu")),
     end
