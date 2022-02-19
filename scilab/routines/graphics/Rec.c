@@ -24,7 +24,7 @@
 static void GReplay __PARAMS((char *type,char *plot));
 static void ShowPlot __PARAMS((char *type,char *plot));
 static void SCPlot __PARAMS((char *type,char * plot,integer * flag,double * bbox,integer * aaint,
-			    int undo,int *bbox1,double *subwin,int win_num));
+			     int undo,int *bbox1,double *subwin,int win_num));
 static void UnSCPlot __PARAMS(( char *type, char *plot));
 static void CleanPlot __PARAMS(( char *type, char *plot));
 static void NAPlot __PARAMS(( char *type, char *plot, double *alpha,double *theta,integer *iflag,integer *flag,double *bbox));
@@ -81,7 +81,7 @@ void StoreXcall1(char *fname, char *string, integer *x1, integer n1, integer *x2
   if (lplot != NULL)
     {
       /** On initialise les champs a zero car CopyVect peut ne rien faire 
-	si certains champs sont vides **/
+	  si certains champs sont vides **/
       lplot->x1=(integer *) 0;
       lplot->x2=(integer *) 0;
       lplot->x3=(integer *) 0;
@@ -144,7 +144,7 @@ void StoreEch(char *name, double *WRect, double *FRect, char *logflag)
 	  CopyVectF(&(lplot->Wrect),WRect,4L) &&
 	  CopyVectF(&(lplot->Frect),FRect,4L) &&
 	  CopyVectF(&(lplot->Frect_kp),FRect,4L) 
-	  ) 
+	   ) 
 	{
 	  Store("scale",(char *) lplot);
 	  return;}
@@ -167,7 +167,7 @@ void StoreNEch(char *name, char *flag, double *WRect, double *ARect, double *FRe
 	  CopyVectF(&(lplot->Frect),FRect,4L) &&
 	  CopyVectF(&(lplot->Arect),ARect,4L) &&
 	  CopyVectF(&(lplot->Frect_kp),FRect,4L) 
-	  ) 
+	   ) 
 	{
 	  Store("nscale",(char *) lplot);
 	  return;}
@@ -213,7 +213,7 @@ void StorePlot(char *name, char *xf, double *x, double *y, integer *n1, integer 
 	  CopyVectF(&(lplot->brect_kp),brect,4L) &&
 	  CopyVectLI(&(lplot->aint),aint,4) &&
 	  CopyVectLI(&(lplot->aint_kp),aint,4) 
-	  ) 
+	   ) 
 	{
 	  Store("plot2d",(char *) lplot);
 	  return;}
@@ -297,7 +297,7 @@ void StoreParam3D(char *name, double *x, double *y, double *z, integer *n, doubl
 	  CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
 	  CopyVectLI(&(lplot->flag), flag,3) &&
 	  CopyVectF(&(lplot->bbox), bbox,6L)
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -325,7 +325,7 @@ void StoreParam3D1(char *name, double *x, double *y, double *z, integer *m, inte
 	  CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
 	  CopyVectLI(&(lplot->flag), flag,3) &&
 	  CopyVectF(&(lplot->bbox), bbox,6L)
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;
@@ -356,7 +356,7 @@ void StorePlot3D(char *name, double *x, double *y, double *z, integer *p, intege
 	  CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
 	  CopyVectLI(&(lplot->flag), flag,3) &&
 	  CopyVectF(&(lplot->bbox), bbox,6L)
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -382,36 +382,36 @@ void StoreFac3D(char *name, double *x, double *y, double *z, integer *cvect, int
       /********* Beginning of added code by polpoth 4/5/2000 *********/
       
       if ( strcmp(name,"fac3d3")==0) {
-          if ( 
-	  CopyVectC(&(lplot->name), name,((int)strlen(name))+1) &&
-	  CopyVectF(&(lplot->x), x,(*p)*(*q)) &&
-	  CopyVectF(&(lplot->y), y,(*p)*(*q)) &&
-	  CopyVectF(&(lplot->z), z,(*p)*(*q)) &&
-	  CopyVectLI(&(lplot->cvect),cvect,(*p)*(*q)) &&
-	  CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
-	  CopyVectLI(&(lplot->flag), flag,3) &&
-	  CopyVectF(&(lplot->bbox), bbox,6L) 
-	  ) 
-	{
-	  Store(name,(char *) lplot);
-	  return;
-	 }
+	if ( 
+	    CopyVectC(&(lplot->name), name,((int)strlen(name))+1) &&
+	    CopyVectF(&(lplot->x), x,(*p)*(*q)) &&
+	    CopyVectF(&(lplot->y), y,(*p)*(*q)) &&
+	    CopyVectF(&(lplot->z), z,(*p)*(*q)) &&
+	    CopyVectLI(&(lplot->cvect),cvect,(*p)*(*q)) &&
+	    CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
+	    CopyVectLI(&(lplot->flag), flag,3) &&
+	    CopyVectF(&(lplot->bbox), bbox,6L) 
+	     ) 
+	  {
+	    Store(name,(char *) lplot);
+	    return;
+	  }
       
       } else /**************** End of added code  *******************/
 
-      if ( 
-	  CopyVectC(&(lplot->name), name,((int)strlen(name))+1) &&
-	  CopyVectF(&(lplot->x), x,(*p)*(*q)) &&
-	  CopyVectF(&(lplot->y), y,(*p)*(*q)) &&
-	  CopyVectF(&(lplot->z), z,(*p)*(*q)) &&
-	  MaybeCopyVectLI(name,&(lplot->cvect),cvect,(*q)) &&
-	  CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
-	  CopyVectLI(&(lplot->flag), flag,3) &&
-	  CopyVectF(&(lplot->bbox), bbox,6L)
-	  ) 
-	{
-	  Store(name,(char *) lplot);
-	  return;}
+	if ( 
+	    CopyVectC(&(lplot->name), name,((int)strlen(name))+1) &&
+	    CopyVectF(&(lplot->x), x,(*p)*(*q)) &&
+	    CopyVectF(&(lplot->y), y,(*p)*(*q)) &&
+	    CopyVectF(&(lplot->z), z,(*p)*(*q)) &&
+	    MaybeCopyVectLI(name,&(lplot->cvect),cvect,(*q)) &&
+	    CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
+	    CopyVectLI(&(lplot->flag), flag,3) &&
+	    CopyVectF(&(lplot->bbox), bbox,6L)
+	     ) 
+	  {
+	    Store(name,(char *) lplot);
+	    return;}
     }
   Scistring("\n Store Plot (storefac3d): No more place \n");
 }
@@ -445,7 +445,7 @@ void StoreFec(char *name, double *x, double *y, double *triangles, double *func,
 	  CopyVectC(&(lplot->strflag),strflag,((int)strlen(strflag))+1) &&
 	  CopyVectC(&(lplot->strflag_kp),strflag,((int)strlen(strflag))+1) &&
 	  CopyVectC(&(lplot->legend),legend,((int)strlen(legend))+1)  
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -484,7 +484,7 @@ void StoreContour(char *name, double *x, double *y, double *z, integer *n1, inte
 	  CopyVectC(&(lplot->legend), legend, ((int)strlen(legend))+1) && 
 	  CopyVectLI(&(lplot->flag), flag,3) &&
 	  CopyVectF(&(lplot->bbox), bbox,6L)
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -522,7 +522,7 @@ void StoreContour2D(char *name, double *x, double *y, double *z, integer *n1, in
 	  CopyVectF(&(lplot->brect_kp),brect,4L) &&
 	  CopyVectLI(&(lplot->aint),aint,4) &&
 	  CopyVectLI(&(lplot->aint_kp),aint,4) 
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -554,7 +554,7 @@ void StoreGray(char *name, double *x, double *y, double *z, integer *n1, integer
 	  CopyVectF(&(lplot->brect_kp),brect,4L) &&
 	  CopyVectLI(&(lplot->aaint),aaint,4)  &&
 	  CopyVectLI(&(lplot->aaint_kp),aaint,4) 
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -583,7 +583,7 @@ void StoreGray1(char *name, double *z, integer *n1, integer *n2, char *strflag, 
 	  CopyVectF(&(lplot->brect_kp),brect,4L) &&
 	  CopyVectLI(&(lplot->aaint),aaint,4)  &&
 	  CopyVectLI(&(lplot->aaint_kp),aaint,4) 
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -605,7 +605,7 @@ void StoreGray2(char *name, double *z, integer *n1, integer *n2, double *xrect)
 	  CopyVectC(&(lplot->name), name,((int)strlen(name))+1) &&
 	  CopyVectF(&(lplot->z), z,(*n1)*(*n2)) &&
 	  CopyVectF(&(lplot->xrect),xrect,4L) 
-	  ) 
+	   ) 
 	{
 	  Store(name,(char *) lplot);
 	  return;}
@@ -637,7 +637,7 @@ void StoreChamp(char *name, double *x, double *y, double *fx, double *fy, intege
 	  CopyVectC(&(lplot->strflag_kp),strflag,((int)strlen(strflag))+1) &&
 	  CopyVectF(&(lplot->vrect),vrect,4L) &&
 	  CopyVectF(&(lplot->vrect_kp),vrect,4L)
-	  ) 
+	   ) 
 	{
 	  Store("champ",(char *) lplot);
 	  return;}
@@ -650,20 +650,20 @@ void StoreChamp(char *name, double *x, double *y, double *fx, double *fy, intege
  *   for object copy 
  *---------------------------------------------------------------------------*/
 /*
-static int CopyVectI(nx, x, l)
-     int **nx;
-     int *x;
-     integer l;
-{ 
+  static int CopyVectI(nx, x, l)
+  int **nx;
+  int *x;
+  integer l;
+  { 
   int i;
   if ( x != ( int *) 0) 
-    {
-      *nx = (int *)  MALLOC(l*sizeof(int));
-      if ( *nx == NULL) return(0);
-      for ( i=0 ; i < l ; i++) (*nx)[i]= x[i];
-    }
+  {
+  *nx = (int *)  MALLOC(l*sizeof(int));
+  if ( *nx == NULL) return(0);
+  for ( i=0 ; i < l ; i++) (*nx)[i]= x[i];
+  }
   return(1);
-}
+  }
 */
 static int CopyVectLI(integer **nx, integer *x, int l)
 { 
@@ -694,7 +694,7 @@ static int CopyVectF(double **nx, double *x, integer l)
 	return(1);
       }
       if ( *nx == NULL) return(0);
-	  for ( i=0 ; i < l ; i++) { (*nx)[i]= x[i]; }
+      for ( i=0 ; i < l ; i++) { (*nx)[i]= x[i]; }
     }
   return(1);
 }
@@ -739,22 +739,22 @@ static int CopyVectS(char ***hstr, char **str)
   return(1);
 }
 /*
-static int CopyVectG(pstr, str, n, type)
-     char **pstr;
-     char *str;
-     integer n;
-     char type;
-{
+  static int CopyVectG(pstr, str, n, type)
+  char **pstr;
+  char *str;
+  integer n;
+  char type;
+  {
   if ( str != (char *) 0)
-    {
-      switch ( type)
-	{
-	case 'f' : return(CopyVectF((double **) pstr,(double *)str,n));
-	case 'i' : return(CopyVectI((int **) pstr,(int *)str,n));
-	}
-    }
+  {
+  switch ( type)
+  {
+  case 'f' : return(CopyVectF((double **) pstr,(double *)str,n));
+  case 'i' : return(CopyVectI((int **) pstr,(int *)str,n));
+  }
+  }
   return(1);
-}
+  }
 */
 
 static int MaybeCopyVect3dPLI(integer *iflag, integer **nx, integer *x, int l)
@@ -840,7 +840,7 @@ void Tape_Replay_Show(char *unused, integer *winnumber, integer *v3, integer *v4
   while (list)
     {
       if (list->window == *winnumber && list->theplot != NULL) 
-	    ShowPlot(list->type,list->theplot);
+	ShowPlot(list->type,list->theplot);
       list =list->ptrplot;
     }
 }
@@ -990,22 +990,22 @@ static void ShowPlot(char *type, char *plot)
 {
   int i=0;
   while ( ShTable[i].name != (char *) NULL)
-     {
-       int j;
-       j = strcmp(type,ShTable[i].name);
-       if ( j == 0 ) 
-	 { 
-	   (*(ShTable[i].Show))(plot);
-	   return;}
-       else 
-	 { if ( j <= 0)
-	     {
-	       sciprint("Unknown Plot type <%s>\r\n",type);
-	       return;
-	     }
-	   else i++;
-	 }
-     }
+    {
+      int j;
+      j = strcmp(type,ShTable[i].name);
+      if ( j == 0 ) 
+	{ 
+	  (*(ShTable[i].Show))(plot);
+	  return;}
+      else 
+	{ if ( j <= 0)
+	    {
+	      sciprint("Unknown Plot type <%s>\r\n",type);
+	      return;
+	    }
+	  else i++;
+	}
+    }
   sciprint("Unknown Plot type <%s>\r\n",type);
 }
 
@@ -1271,22 +1271,22 @@ static void CleanPlot(char *type, char *plot)
 {
   int i=0;
   while ( CTable[i].name != (char *) NULL)
-     {
-       int j;
-       j = strcmp(type,CTable[i].name);
-       if ( j == 0 ) 
-	 { 
-	   (*(CTable[i].clean))(plot);
-	   return;}
-       else 
-	 { if ( j <= 0)
-	     {
-	       sciprint("Unknown Plot type <%s>\r\n",type);
-	       return;
-	     }
-	   else i++;
-	 }
-     }
+    {
+      int j;
+      j = strcmp(type,CTable[i].name);
+      if ( j == 0 ) 
+	{ 
+	  (*(CTable[i].clean))(plot);
+	  return;}
+      else 
+	{ if ( j <= 0)
+	    {
+	      sciprint("Unknown Plot type <%s>\r\n",type);
+	      return;
+	    }
+	  else i++;
+	}
+    }
   sciprint("Unknown Plot type <%s>\r\n",type);
 }
 
@@ -1308,7 +1308,7 @@ static void NAPlots(char *unused, integer *winnumber, double *theta, double *alp
   while (list)
     {
       if (list->window == *winnumber && list->theplot != NULL) 
-	    NAPlot(list->type,list->theplot,theta,alpha,iflag,flag,bbox);
+	NAPlot(list->type,list->theplot,theta,alpha,iflag,flag,bbox);
       list =list->ptrplot;
     }
 }
@@ -1321,10 +1321,10 @@ static void NA3D(char *plot, double *theta, double *alpha, integer *iflag, integ
   theplot->teta=*theta;
   theplot->alpha=*alpha;
   for (i=0 ; i< 3 ; i++) 
-      if (iflag[i]!=0) theplot->flag[i] = flag[i];
+    if (iflag[i]!=0) theplot->flag[i] = flag[i];
   if ( iflag[3] != 0) 
     for ( i= 0 ; i < 6 ; i++ ) 
-            theplot->bbox[i] = bbox[i];
+      theplot->bbox[i] = bbox[i];
 }
 
 static void NAFac3D(char *plot, double *theta, double *alpha, integer *iflag, integer *flag, double *bbox)
@@ -1335,10 +1335,10 @@ static void NAFac3D(char *plot, double *theta, double *alpha, integer *iflag, in
   theplot->teta=*theta;
   theplot->alpha=*alpha;
   for (i=0 ; i< 3 ; i++) 
-      if (iflag[i]!=0) theplot->flag[i] = flag[i];
+    if (iflag[i]!=0) theplot->flag[i] = flag[i];
   if ( iflag[3] != 0) 
     for ( i= 0 ; i < 6 ; i++ ) 
-            theplot->bbox[i] = bbox[i];
+      theplot->bbox[i] = bbox[i];
 }
 
 static void NAContour(char *plot, double *theta, double *alpha, integer *iflag, integer *flag, double *bbox)
@@ -1349,10 +1349,10 @@ static void NAContour(char *plot, double *theta, double *alpha, integer *iflag, 
   theplot->teta=*theta;
   theplot->alpha=*alpha;
   for (i=0 ; i< 3 ; i++) 
-      if (iflag[i]!=0) theplot->flag[i] = flag[i];
+    if (iflag[i]!=0) theplot->flag[i] = flag[i];
   if ( iflag[3] != 0) 
     for ( i= 0 ; i < 6 ; i++ ) 
-            theplot->bbox[i] = bbox[i];
+      theplot->bbox[i] = bbox[i];
 }
 
 static void NAParam3D(char *plot, double *theta, double *alpha, integer *iflag, integer *flag, double *bbox)
@@ -1363,10 +1363,10 @@ static void NAParam3D(char *plot, double *theta, double *alpha, integer *iflag, 
   theplot->teta=*theta;
   theplot->alpha=*alpha;
   for (i=0 ; i< 3 ; i++) 
-      if (iflag[i]!=0) theplot->flag[i] = flag[i];
+    if (iflag[i]!=0) theplot->flag[i] = flag[i];
   if ( iflag[3] != 0) 
     for ( i= 0 ; i < 6 ; i++ ) 
-            theplot->bbox[i] = bbox[i];
+      theplot->bbox[i] = bbox[i];
 }
 
 static void NAParam3D1(char *plot, double *theta, double *alpha, integer *iflag, integer *flag, double *bbox)
@@ -1377,10 +1377,10 @@ static void NAParam3D1(char *plot, double *theta, double *alpha, integer *iflag,
   theplot->teta=*theta;
   theplot->alpha=*alpha;
   for (i=0 ; i< 3 ; i++) 
-      if (iflag[i]!=0) theplot->flag[i] = flag[i];
+    if (iflag[i]!=0) theplot->flag[i] = flag[i];
   if ( iflag[3] != 0) 
     for ( i= 0 ; i < 6 ; i++ ) 
-            theplot->bbox[i] = bbox[i];
+      theplot->bbox[i] = bbox[i];
 }
 
 
@@ -1392,19 +1392,19 @@ typedef  struct  {
   char *name;
   void (*NA) __PARAMS((char *,double *,double *,integer *,integer*,double *));
 }
-NATable;
+  NATable;
 
 static NATable NACTable[] ={
-    {"contour",NAContour},
-    {"fac3d",NAFac3D},
-    {"fac3d1",NAFac3D},
-    {"fac3d2",NAFac3D},
-    {"fac3d3",NAFac3D}, /****** entry added by polpoth 4/5/2000 ******/
-    {"param3d",NAParam3D},
-    {"param3d1",NAParam3D1},
-    {"plot3d",NA3D},
-    {"plot3d1",NA3D},
-    {(char *)NULL,navoid}};
+  {"contour",NAContour},
+  {"fac3d",NAFac3D},
+  {"fac3d1",NAFac3D},
+  {"fac3d2",NAFac3D},
+  {"fac3d3",NAFac3D}, /****** entry added by polpoth 4/5/2000 ******/
+  {"param3d",NAParam3D},
+  {"param3d1",NAParam3D1},
+  {"plot3d",NA3D},
+  {"plot3d1",NA3D},
+  {(char *)NULL,navoid}};
 
 static void NAPlot(char *type, char *plot, double *alpha, double *theta, integer *iflag, integer *flag, double *bbox)
 {
@@ -1419,11 +1419,11 @@ static void NAPlot(char *type, char *plot, double *alpha, double *theta, integer
 	  return;}
       else 
 	{ if ( j <= 0)
-	  {
-	    /** sciprint("Unknown Plot type <%s>\r\n",type); **/
-	    return;
-	  }
-	else i++;
+	    {
+	      /** sciprint("Unknown Plot type <%s>\r\n",type); **/
+	      return;
+	    }
+	  else i++;
 	}
     }
 }
@@ -1589,20 +1589,20 @@ static void SCEch(char *plot, integer *flag, double *bbox, integer *aaint, integ
   else if ( subwin != NULL) 
     {
       if (    Abs(theplot->Wrect[0] - subwin[0]) < 1.e-8
-	   && Abs(theplot->Wrect[1] - subwin[1]) < 1.e-8
-	   && Abs(theplot->Wrect[2] - subwin[2]) < 1.e-8
-	   && Abs(theplot->Wrect[3] - subwin[3]) < 1.e-8 )
+	      && Abs(theplot->Wrect[1] - subwin[1]) < 1.e-8
+	      && Abs(theplot->Wrect[2] - subwin[2]) < 1.e-8
+	      && Abs(theplot->Wrect[3] - subwin[3]) < 1.e-8 )
 	{
 	  /* we are switching to the good subwindow */
 	  /* sciprint("ech : je suis ds la bonne subwin [%f,%f,%f,%f]\r\n",
-		   subwin[0],subwin[1],subwin[2],subwin[3]);
+	     subwin[0],subwin[1],subwin[2],subwin[3]);
 	  */
 	  flag[0] = 1;
 	}
       else 
 	{
 	  /* sciprint("ech : je suis pas ds la bonne subwin [%f,%f,%f,%f]\r\n",
-		   subwin[0],subwin[1],subwin[2],subwin[3]);
+	     subwin[0],subwin[1],subwin[2],subwin[3]);
 	  */
 	  flag[0] = 0;
 	}
@@ -1647,9 +1647,9 @@ static void SCNEch(char *plot, integer *flag, double *bbox, integer *aaint, inte
 	      bbox[2] = XPixel2Double(bbox1[2]);
 	      bbox[3] = YPixel2Double(bbox1[3]);
 	      /* sciprint("je trouve un bbox ds [%f %f %f %f ] ds [%f,%f,%f,%f] log=[%c,%c]\r\n",
-		       bbox[0],bbox[1],bbox[2],bbox[3],
-		       theplot->Wrect[0],theplot->Wrect[1],theplot->Wrect[2],theplot->Wrect[3],
-		       Cscale.logflag[0],		       Cscale.logflag[1]);
+		 bbox[0],bbox[1],bbox[2],bbox[3],
+		 theplot->Wrect[0],theplot->Wrect[1],theplot->Wrect[2],theplot->Wrect[3],
+		 Cscale.logflag[0],		       Cscale.logflag[1]);
 	      */
 	      /* flag is changed ==> next recorded plots will use bbox **/
 	      flag[0]=1;
@@ -1683,49 +1683,52 @@ static void SCNEch(char *plot, integer *flag, double *bbox, integer *aaint, inte
     }
   if (flag[0]==1) 
     for ( i = 0 ; i < 4 ; i++)
-    {
-      theplot->Frect[i]=bbox[i];
-      if (undo == 0)   theplot->Frect_kp[i]=bbox[i];
-    }
+      {
+	theplot->Frect[i]=bbox[i];
+	if (undo == 0)   theplot->Frect_kp[i]=bbox[i];
+      }
 }
 
 /*** code added by ES 21/5/2002 ****/
 static void SCContour(char *plot, integer *flag, double *b1, integer *aaint,
-                       integer undo, int *bbox1, double *subwin, int win_num)
+		      integer undo, int *bbox1, double *subwin, int win_num)
 {
   int i, j;
   double xmin, xmax, ymin, ymax, zmin, zmax, xp, yp, x,y,z;
   struct contour_rec *theplot;
   theplot =   (struct contour_rec *) plot;
   if (bbox1 != NULL) 
-  {
-   b1[0] = XPixel2Double(bbox1[0]);
-   b1[1] = YPixel2Double(bbox1[1]);
-   b1[2] = XPixel2Double(bbox1[2]);
-   b1[3] = YPixel2Double(bbox1[3]);
-/*   sciprint("I'm trying to zoom a 3d contour \r\n"); */
-/*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
-   xmin=Maxi(theplot->x,theplot->n1); xmax=Mini(theplot->x,theplot->n1);
-   ymin=Maxi(theplot->y,theplot->n1); ymax=Mini(theplot->y,theplot->n2);
-   zmin=Maxi(theplot->z,theplot->n1*theplot->n2);
-   zmax=Mini(theplot->z,theplot->n1*theplot->n2);
-   for (i=0; i < theplot->n1; i++)
-    for (j=0; j < theplot->n2; j++)
-     {
-      x=theplot->x[i]; y=theplot->y[j]; z=theplot->z[j*theplot->n1 + i]; 
-      xp=TRX(x,y,z); yp=TRY(x,y,z); 
-      if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
-       {
-        if(x < xmin) xmin=x; if(x > xmax) xmax=x;
-        if(y < ymin) ymin=y; if(y > ymax) ymax=y;
-        if(z < zmin) zmin=z; if(z > zmax) zmax=z;
-       }
-     }
-   if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
-   if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
-   if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
-   if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1;
-  }
+    {
+      b1[0] = XPixel2Double(bbox1[0]);
+      b1[1] = YPixel2Double(bbox1[1]);
+      b1[2] = XPixel2Double(bbox1[2]);
+      b1[3] = YPixel2Double(bbox1[3]);
+      /*   sciprint("I'm trying to zoom a 3d contour \r\n"); */
+      /*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
+      xmin=Maxi(theplot->x,theplot->n1); xmax=Mini(theplot->x,theplot->n1);
+      ymin=Maxi(theplot->y,theplot->n1); ymax=Mini(theplot->y,theplot->n2);
+      zmin=Maxi(theplot->z,theplot->n1*theplot->n2);
+      zmax=Mini(theplot->z,theplot->n1*theplot->n2);
+      for (i=0; i < theplot->n1; i++)
+	for (j=0; j < theplot->n2; j++)
+	  {
+	    x=theplot->x[i]; y=theplot->y[j]; z=theplot->z[j*theplot->n1 + i]; 
+	    xp=TRX(x,y,z); yp=TRY(x,y,z); 
+	    if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
+	      {
+		if(x < xmin) xmin=x;
+		if(x > xmax) xmax=x;
+		if(y < ymin) ymin=y;
+		if(y > ymax) ymax=y;
+		if(z < zmin) zmin=z;
+		if(z > zmax) zmax=z;
+	      }
+	  }
+      if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
+      if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
+      if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
+      if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1;
+    }
 }
 
 static void SCFac3d(char *plot, integer *flag, double *b1, integer *aaint,
@@ -1736,77 +1739,83 @@ static void SCFac3d(char *plot, integer *flag, double *b1, integer *aaint,
   struct fac3d_rec *theplot;
   theplot =   (struct fac3d_rec *) plot;
   if (bbox1 != NULL) 
-  {
-   b1[0] = XPixel2Double(bbox1[0]);
-   b1[1] = YPixel2Double(bbox1[1]);
-   b1[2] = XPixel2Double(bbox1[2]);
-   b1[3] = YPixel2Double(bbox1[3]);
-/*   sciprint("I'm trying to zoom a 3d fac-plot \r\n");*/
-/*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
-   xmin=Maxi(theplot->x,theplot->p*theplot->q);
-   xmax=Mini(theplot->x,theplot->p*theplot->q);
-   ymin=Maxi(theplot->y,theplot->p*theplot->q);
-   ymax=Mini(theplot->y,theplot->p*theplot->q);
-   zmin=Maxi(theplot->z,theplot->p*theplot->q);
-   zmax=Mini(theplot->z,theplot->p*theplot->q);
-   for (i=0; i < theplot->p*theplot->q; i++)
-     {
-      x=theplot->x[i]; y=theplot->y[i]; z=theplot->z[i]; 
-      xp=TRX(x,y,z); yp=TRY(x,y,z); 
-      if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
-       {
-        if(x < xmin) xmin=x; if(x > xmax) xmax=x;
-        if(y < ymin) ymin=y; if(y > ymax) ymax=y;
-        if(z < zmin) zmin=z; if(z > zmax) zmax=z;
-       }
-     }
-   if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
-   if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
-   if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
-   if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; 
-  }
+    {
+      b1[0] = XPixel2Double(bbox1[0]);
+      b1[1] = YPixel2Double(bbox1[1]);
+      b1[2] = XPixel2Double(bbox1[2]);
+      b1[3] = YPixel2Double(bbox1[3]);
+      /*   sciprint("I'm trying to zoom a 3d fac-plot \r\n");*/
+      /*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
+      xmin=Maxi(theplot->x,theplot->p*theplot->q);
+      xmax=Mini(theplot->x,theplot->p*theplot->q);
+      ymin=Maxi(theplot->y,theplot->p*theplot->q);
+      ymax=Mini(theplot->y,theplot->p*theplot->q);
+      zmin=Maxi(theplot->z,theplot->p*theplot->q);
+      zmax=Mini(theplot->z,theplot->p*theplot->q);
+      for (i=0; i < theplot->p*theplot->q; i++)
+	{
+	  x=theplot->x[i]; y=theplot->y[i]; z=theplot->z[i]; 
+	  xp=TRX(x,y,z); yp=TRY(x,y,z); 
+	  if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
+	    {
+	      if(x < xmin) xmin=x;
+	      if(x > xmax) xmax=x;
+	      if(y < ymin) ymin=y;
+	      if(y > ymax) ymax=y;
+	      if(z < zmin) zmin=z;
+	      if(z > zmax) zmax=z;
+	    }
+	}
+      if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
+      if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
+      if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
+      if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; 
+    }
 }
 
 static void SCParam3d(char *plot, integer *flag, double *b1, integer *aaint,
-                       integer undo, int *bbox1, double *subwin, int win_num)
+		      integer undo, int *bbox1, double *subwin, int win_num)
 {
   int i; double xmin, xmax, ymin, ymax, zmin, zmax, xp, yp, x,y,z;
   struct param3d_rec *theplot;
   theplot =   (struct param3d_rec *) plot;
   if (bbox1 != NULL) 
-  {
-   b1[0] = XPixel2Double(bbox1[0]);
-   b1[1] = YPixel2Double(bbox1[1]);
-   b1[2] = XPixel2Double(bbox1[2]);
-   b1[3] = YPixel2Double(bbox1[3]);
-/*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
-   xmin=Maxi(theplot->x,theplot->n); xmax=Mini(theplot->x,theplot->n);
-   ymin=Maxi(theplot->y,theplot->n); ymax=Mini(theplot->y,theplot->n);
-   zmin=Maxi(theplot->z,theplot->n); zmax=Mini(theplot->z,theplot->n);
-/* search the min and max x, y, z of the points which got projected into the bbox1 */
-   xmin=theplot->bbox[1]; xmax=theplot->bbox[0];
-   ymin=theplot->bbox[3]; ymax=theplot->bbox[2];
-   zmin=theplot->bbox[5]; zmax=theplot->bbox[4];
-   for (i=0; i < theplot->n; i++)
-     {
-      x=theplot->x[i]; y=theplot->y[i]; z=theplot->z[i]; 
-      xp=TRX(x,y,z); yp=TRY(x,y,z); 
-/*      sciprint("%f %f \r\n",xp,yp); */
-      if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
-       {
-/*        sciprint("**\r\n");  */
-        if(x < xmin) xmin=x; if(x > xmax) xmax=x;
-        if(y < ymin) ymin=y; if(y > ymax) ymax=y;
-        if(z < zmin) zmin=z; if(z > zmax) zmax=z;
-       }
-     }
-   if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
-   if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
-   if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
-/*   sciprint("trying to zoom a 3d param3d plot: x= [%f:%f], y=[%f:%f], z=[%f:%f]\r\n",xmin, xmax, ymin, ymax, zmin, zmax);
-*/
-   if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; 
-   }
+    {
+      b1[0] = XPixel2Double(bbox1[0]);
+      b1[1] = YPixel2Double(bbox1[1]);
+      b1[2] = XPixel2Double(bbox1[2]);
+      b1[3] = YPixel2Double(bbox1[3]);
+      /*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
+      xmin=Maxi(theplot->x,theplot->n); xmax=Mini(theplot->x,theplot->n);
+      ymin=Maxi(theplot->y,theplot->n); ymax=Mini(theplot->y,theplot->n);
+      zmin=Maxi(theplot->z,theplot->n); zmax=Mini(theplot->z,theplot->n);
+      /* search the min and max x, y, z of the points which got projected into the bbox1 */
+      xmin=theplot->bbox[1]; xmax=theplot->bbox[0];
+      ymin=theplot->bbox[3]; ymax=theplot->bbox[2];
+      zmin=theplot->bbox[5]; zmax=theplot->bbox[4];
+      for (i=0; i < theplot->n; i++)
+	{
+	  x=theplot->x[i]; y=theplot->y[i]; z=theplot->z[i]; 
+	  xp=TRX(x,y,z); yp=TRY(x,y,z); 
+	  /*      sciprint("%f %f \r\n",xp,yp); */
+	  if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
+	    {
+	      /*        sciprint("**\r\n");  */
+	      if(x < xmin) xmin=x;
+	      if(x > xmax) xmax=x;
+	      if(y < ymin) ymin=y;
+	      if(y > ymax) ymax=y;
+	      if(z < zmin) zmin=z;
+	      if(z > zmax) zmax=z;
+	    }
+	}
+      if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
+      if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
+      if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
+      /*   sciprint("trying to zoom a 3d param3d plot: x= [%f:%f], y=[%f:%f], z=[%f:%f]\r\n",xmin, xmax, ymin, ymax, zmin, zmax);
+       */
+      if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; 
+    }
 }
 
 static void SCParam3d1(char *plot, integer *flag, double *b1, integer *aaint, 
@@ -1817,36 +1826,39 @@ static void SCParam3d1(char *plot, integer *flag, double *b1, integer *aaint,
   struct param3d1_rec *theplot;
   theplot =   (struct param3d1_rec *) plot;
   if (bbox1 != NULL) 
-  {
-   b1[0] = XPixel2Double(bbox1[0]);
-   b1[1] = YPixel2Double(bbox1[1]);
-   b1[2] = XPixel2Double(bbox1[2]);
-   b1[3] = YPixel2Double(bbox1[3]);
-/*   sciprint("I'm trying to zoom a param3d-1 plot  \r\n");*/
-/*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
-   xmin=Maxi(theplot->x,theplot->n*theplot->m);
-   xmax=Mini(theplot->x,theplot->n*theplot->m);
-   ymin=Maxi(theplot->y,theplot->n*theplot->m);
-   ymax=Mini(theplot->y,theplot->n*theplot->m);
-   zmin=Maxi(theplot->z,theplot->n*theplot->m);
-   zmax=Mini(theplot->z,theplot->n*theplot->m);
-   for (i=0; i < theplot->n*theplot->m; i++)
-     {
-      x=theplot->x[i]; y=theplot->y[i]; z=theplot->z[i]; 
-      xp=TRX(x,y,z); yp=TRY(x,y,z); 
-      if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
-       {
-        if(x < xmin) xmin=x; if(x > xmax) xmax=x;
-        if(y < ymin) ymin=y; if(y > ymax) ymax=y;
-        if(z < zmin) zmin=z; if(z > zmax) zmax=z;
-       }
-     }
-   if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
-   if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
-   if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
-   if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1;
-/*   sciprint("I'm trying to zoom a 3d param3d1 plot \r\n"); */
-  } 
+    {
+      b1[0] = XPixel2Double(bbox1[0]);
+      b1[1] = YPixel2Double(bbox1[1]);
+      b1[2] = XPixel2Double(bbox1[2]);
+      b1[3] = YPixel2Double(bbox1[3]);
+      /*   sciprint("I'm trying to zoom a param3d-1 plot  \r\n");*/
+      /*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
+      xmin=Maxi(theplot->x,theplot->n*theplot->m);
+      xmax=Mini(theplot->x,theplot->n*theplot->m);
+      ymin=Maxi(theplot->y,theplot->n*theplot->m);
+      ymax=Mini(theplot->y,theplot->n*theplot->m);
+      zmin=Maxi(theplot->z,theplot->n*theplot->m);
+      zmax=Mini(theplot->z,theplot->n*theplot->m);
+      for (i=0; i < theplot->n*theplot->m; i++)
+	{
+	  x=theplot->x[i]; y=theplot->y[i]; z=theplot->z[i]; 
+	  xp=TRX(x,y,z); yp=TRY(x,y,z); 
+	  if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
+	    {
+	      if(x < xmin) xmin=x;
+	      if(x > xmax) xmax=x;
+	      if(y < ymin) ymin=y;
+	      if(y > ymax) ymax=y;
+	      if(z < zmin) zmin=z;
+	      if(z > zmax) zmax=z;
+	    }
+	}
+      if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
+      if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
+      if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
+      if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1;
+      /*   sciprint("I'm trying to zoom a 3d param3d1 plot \r\n"); */
+    } 
 }
 
 static void SCPlot3d(char *plot, integer *flag, double *b1, integer *aaint, 
@@ -1857,41 +1869,44 @@ static void SCPlot3d(char *plot, integer *flag, double *b1, integer *aaint,
   struct plot3d_rec *theplot;
   theplot =   (struct plot3d_rec *) plot;
   if (bbox1 != NULL) 
-  {
-/*   sciprint("I'm trying to zoom a 3d plot\r\n"); */
-   b1[0] = XPixel2Double(bbox1[0]);
-   b1[1] = YPixel2Double(bbox1[1]);
-   b1[2] = XPixel2Double(bbox1[2]);
-   b1[3] = YPixel2Double(bbox1[3]);
-/*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
-   xmin=Maxi(theplot->x,theplot->p); xmax=Mini(theplot->x,theplot->p);
-   ymin=Maxi(theplot->y,theplot->q); ymax=Mini(theplot->y,theplot->q);
-   zmin=Maxi(theplot->z,theplot->q*theplot->p);
-   zmax=Mini(theplot->z,theplot->q*theplot->p);
-   for (i=0; i < theplot->p; i++)
-    for (j=0; j < theplot->q; j++)
-     {
-      x=theplot->x[i]; y=theplot->y[j]; z=theplot->z[j*theplot->p + i]; 
-      xp=TRX(x,y,z); yp=TRY(x,y,z); 
-      if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
-       {
-        if(x < xmin) xmin=x; if(x > xmax) xmax=x;
-        if(y < ymin) ymin=y; if(y > ymax) ymax=y;
-        if(z < zmin) zmin=z; if(z > zmax) zmax=z;
-/*        sciprint("%i,%i  (%f,%f,%f)-->(%f,%f)\r\n",i,j,x,y,z,xp,yp); */
-       }
-     }
-   if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
-   if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
-   if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
-   if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; 
-/*   sciprint("theplotflags: %i %i %i\r\n", theplot->flag[0], theplot->flag[1],
-             theplot->flag[2]);
-   sciprint("flags: %i %i %\r\n", flag[0], flag[1],flag[2]); */
-/*   sciprint(" new bbox:: x=%f:%f; y=%f:%f; z=%f:%f\r\n",
-              theplot->bbox[0],theplot->bbox[1],theplot->bbox[2],
-              theplot->bbox[3],theplot->bbox[4],theplot->bbox[5]); */ 
-  }
+    {
+      /*   sciprint("I'm trying to zoom a 3d plot\r\n"); */
+      b1[0] = XPixel2Double(bbox1[0]);
+      b1[1] = YPixel2Double(bbox1[1]);
+      b1[2] = XPixel2Double(bbox1[2]);
+      b1[3] = YPixel2Double(bbox1[3]);
+      /*  sciprint(" zoom area: x={%f:%f};  y={%f:%f}\r\n",b1[0],b1[2],b1[1],b1[3]); */
+      xmin=Maxi(theplot->x,theplot->p); xmax=Mini(theplot->x,theplot->p);
+      ymin=Maxi(theplot->y,theplot->q); ymax=Mini(theplot->y,theplot->q);
+      zmin=Maxi(theplot->z,theplot->q*theplot->p);
+      zmax=Mini(theplot->z,theplot->q*theplot->p);
+      for (i=0; i < theplot->p; i++)
+	for (j=0; j < theplot->q; j++)
+	  {
+	    x=theplot->x[i]; y=theplot->y[j]; z=theplot->z[j*theplot->p + i]; 
+	    xp=TRX(x,y,z); yp=TRY(x,y,z); 
+	    if(xp >= b1[0] && xp <= b1[2] && yp >= b1[1] && yp <= b1[3])
+	      {
+		if(x < xmin) xmin=x;
+		if(x > xmax) xmax=x;
+		if(y < ymin) ymin=y;
+		if(y > ymax) ymax=y;
+		if(z < zmin) zmin=z;
+		if(z > zmax) zmax=z;
+		/*        sciprint("%i,%i  (%f,%f,%f)-->(%f,%f)\r\n",i,j,x,y,z,xp,yp); */
+	      }
+	  }
+      if (xmax > xmin) {theplot->bbox[0]=xmin; theplot->bbox[1]=xmax;}
+      if (ymax > ymin) {theplot->bbox[2]=ymin; theplot->bbox[3]=ymax;}
+      if (zmax > zmin) {theplot->bbox[4]=zmin; theplot->bbox[5]=zmax;}
+      if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; 
+      /*   sciprint("theplotflags: %i %i %i\r\n", theplot->flag[0], theplot->flag[1],
+	   theplot->flag[2]);
+	   sciprint("flags: %i %i %\r\n", flag[0], flag[1],flag[2]); */
+      /*   sciprint(" new bbox:: x=%f:%f; y=%f:%f; z=%f:%f\r\n",
+	   theplot->bbox[0],theplot->bbox[1],theplot->bbox[2],
+	   theplot->bbox[3],theplot->bbox[4],theplot->bbox[5]); */ 
+    }
 }
 /*** end code added by ES ****/
 
@@ -1933,23 +1948,23 @@ static void SCPlot(char *type, char *plot, integer *flag, double *bbox, integer 
 {
   int i=0;
   while ( SCCTable[i].name != (char *) NULL)
-     {
-       int j;
-       j = strcmp(type,SCCTable[i].name);
-       if ( j == 0 ) 
-	 { 
-	   (*(SCCTable[i].SC))(plot,flag,bbox,aaint,undo,bbox1,subwin,win_num);
-	   return;
-	 }
-       else 
-	 { if ( j <= 0)
-	     {
-	       sciprint("Unknow Plot type <%s>\r\n",type);
-	       return;
-	     }
-	   else i++;
-	 }
-     }
+    {
+      int j;
+      j = strcmp(type,SCCTable[i].name);
+      if ( j == 0 ) 
+	{ 
+	  (*(SCCTable[i].SC))(plot,flag,bbox,aaint,undo,bbox1,subwin,win_num);
+	  return;
+	}
+      else 
+	{ if ( j <= 0)
+	    {
+	      sciprint("Unknow Plot type <%s>\r\n",type);
+	      return;
+	    }
+	  else i++;
+	}
+    }
   sciprint("Unknow Plot type <%s>\r\n",type);
 }
 
@@ -1967,7 +1982,7 @@ static void UnSCPlots(char *unused, integer *winnumber)
   while (list)
     {
       if (list->window == *winnumber && list->theplot != NULL) 
-	    UnSCPlot(list->type,list->theplot);
+	UnSCPlot(list->type,list->theplot);
       list =list->ptrplot;
     }
 }
@@ -2064,11 +2079,11 @@ static void UnSCContour(char *plot)
   struct contour_rec *theplot;
   theplot =   (struct contour_rec *) plot;
   {
-   theplot->bbox[0]=Mini(theplot->x,theplot->n1); theplot->bbox[1]=Maxi(theplot->x,theplot->n1); 
-   theplot->bbox[2]=Mini(theplot->y,theplot->n2); theplot->bbox[3]=Maxi(theplot->y,theplot->n2); 
-   theplot->bbox[4]=Mini(theplot->z,theplot->n1*theplot->n2); 
-   theplot->bbox[5]=Maxi(theplot->z,theplot->n1*theplot->n2); 
-/*   sciprint("I'm trying to unzoom a 3d contour plot \r\n");*/
+    theplot->bbox[0]=Mini(theplot->x,theplot->n1); theplot->bbox[1]=Maxi(theplot->x,theplot->n1); 
+    theplot->bbox[2]=Mini(theplot->y,theplot->n2); theplot->bbox[3]=Maxi(theplot->y,theplot->n2); 
+    theplot->bbox[4]=Mini(theplot->z,theplot->n1*theplot->n2); 
+    theplot->bbox[5]=Maxi(theplot->z,theplot->n1*theplot->n2); 
+    /*   sciprint("I'm trying to unzoom a 3d contour plot \r\n");*/
   }
 }
 
@@ -2078,13 +2093,13 @@ static void UnSCFac3D(char *plot)
   struct fac3d_rec *theplot;
   theplot =   (struct fac3d_rec *) plot;
   {
-   theplot->bbox[0]=Mini(theplot->x,theplot->p*theplot->q); 
-   theplot->bbox[1]=Maxi(theplot->x,theplot->p*theplot->q); 
-   theplot->bbox[2]=Mini(theplot->y,theplot->p*theplot->q); 
-   theplot->bbox[3]=Maxi(theplot->y,theplot->p*theplot->q); 
-   theplot->bbox[4]=Mini(theplot->z,theplot->p*theplot->q); 
-   theplot->bbox[5]=Maxi(theplot->z,theplot->p*theplot->q); 
-/*   sciprint("I'm trying to unzoom a 3d fac plot \r\n"); */
+    theplot->bbox[0]=Mini(theplot->x,theplot->p*theplot->q); 
+    theplot->bbox[1]=Maxi(theplot->x,theplot->p*theplot->q); 
+    theplot->bbox[2]=Mini(theplot->y,theplot->p*theplot->q); 
+    theplot->bbox[3]=Maxi(theplot->y,theplot->p*theplot->q); 
+    theplot->bbox[4]=Mini(theplot->z,theplot->p*theplot->q); 
+    theplot->bbox[5]=Maxi(theplot->z,theplot->p*theplot->q); 
+    /*   sciprint("I'm trying to unzoom a 3d fac plot \r\n"); */
   }
 }
 
@@ -2094,10 +2109,10 @@ static void UnSCParam3D(char *plot)
   struct param3d_rec *theplot;
   theplot =   (struct param3d_rec *) plot;
   {
-   theplot->bbox[0]=Mini(theplot->x,theplot->n); theplot->bbox[1]=Maxi(theplot->x,theplot->n); 
-   theplot->bbox[2]=Mini(theplot->y,theplot->n); theplot->bbox[3]=Maxi(theplot->y,theplot->n); 
-   theplot->bbox[4]=Mini(theplot->z,theplot->n); theplot->bbox[5]=Maxi(theplot->z,theplot->n); 
-/*   sciprint("I'm trying to unzoom a 3d param3d plot \r\n");*/
+    theplot->bbox[0]=Mini(theplot->x,theplot->n); theplot->bbox[1]=Maxi(theplot->x,theplot->n); 
+    theplot->bbox[2]=Mini(theplot->y,theplot->n); theplot->bbox[3]=Maxi(theplot->y,theplot->n); 
+    theplot->bbox[4]=Mini(theplot->z,theplot->n); theplot->bbox[5]=Maxi(theplot->z,theplot->n); 
+    /*   sciprint("I'm trying to unzoom a 3d param3d plot \r\n");*/
   }
 }
 
@@ -2107,13 +2122,13 @@ static void UnSCParam3D1(char *plot)
   struct param3d1_rec *theplot;
   theplot =   (struct param3d1_rec *) plot;
   {
-   theplot->bbox[0]=Mini(theplot->x,theplot->n*theplot->m); 
-   theplot->bbox[1]=Maxi(theplot->x,theplot->n*theplot->m); 
-   theplot->bbox[2]=Mini(theplot->y,theplot->n*theplot->m); 
-   theplot->bbox[3]=Maxi(theplot->y,theplot->n*theplot->m); 
-   theplot->bbox[4]=Mini(theplot->z,theplot->n*theplot->m); 
-   theplot->bbox[5]=Maxi(theplot->z,theplot->n*theplot->m); 
-/*   sciprint("I'm trying to unzoom a 3d param3d1 plot \r\n");*/
+    theplot->bbox[0]=Mini(theplot->x,theplot->n*theplot->m); 
+    theplot->bbox[1]=Maxi(theplot->x,theplot->n*theplot->m); 
+    theplot->bbox[2]=Mini(theplot->y,theplot->n*theplot->m); 
+    theplot->bbox[3]=Maxi(theplot->y,theplot->n*theplot->m); 
+    theplot->bbox[4]=Mini(theplot->z,theplot->n*theplot->m); 
+    theplot->bbox[5]=Maxi(theplot->z,theplot->n*theplot->m); 
+    /*   sciprint("I'm trying to unzoom a 3d param3d1 plot \r\n");*/
   }
 }
 
@@ -2124,15 +2139,15 @@ static void UnSCPlot3D(char *plot)
   theplot =   (struct plot3d_rec *) plot;
   {
 
-   theplot->bbox[0]=Mini(theplot->x,theplot->p); theplot->bbox[1]=Maxi(theplot->x,theplot->p); 
-   theplot->bbox[2]=Mini(theplot->y,theplot->q); theplot->bbox[3]=Maxi(theplot->y,theplot->q); 
-   theplot->bbox[4]=Mini(theplot->z,theplot->p*theplot->q); 
-   theplot->bbox[5]=Maxi(theplot->z,theplot->p*theplot->q); 
-/*   sciprint("I'm trying to unzoom a 3d plot \r\n"); */
-/*  for ( i = 0 ; i < 6 ; i++)  theplot->bbox[i] =  Cscale.bbox1[i]; */
-/*  if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; */
-/*   sciprint("theplotflags: %i %i %i\r\n", theplot->flag[0], theplot->flag[1],
-             theplot->flag[2]); */
+    theplot->bbox[0]=Mini(theplot->x,theplot->p); theplot->bbox[1]=Maxi(theplot->x,theplot->p); 
+    theplot->bbox[2]=Mini(theplot->y,theplot->q); theplot->bbox[3]=Maxi(theplot->y,theplot->q); 
+    theplot->bbox[4]=Mini(theplot->z,theplot->p*theplot->q); 
+    theplot->bbox[5]=Maxi(theplot->z,theplot->p*theplot->q); 
+    /*   sciprint("I'm trying to unzoom a 3d plot \r\n"); */
+    /*  for ( i = 0 ; i < 6 ; i++)  theplot->bbox[i] =  Cscale.bbox1[i]; */
+    /*  if (theplot->flag[1]>0) theplot->flag[1]=2*Cscale.metric3d-1; */
+    /*   sciprint("theplotflags: %i %i %i\r\n", theplot->flag[0], theplot->flag[1],
+	 theplot->flag[2]); */
   }
 }
 /*** end code added by ES ****/
@@ -2175,22 +2190,22 @@ static void UnSCPlot(char *type, char *plot)
 {
   int i=0;
   while ( UnSCCTable[i].name != (char *) NULL)
-     {
-       int j;
-       j = strcmp(type,UnSCCTable[i].name);
-       if ( j == 0 ) 
-	 { 
-	   (*(UnSCCTable[i].UnSC))(plot);
-	   return;}
-       else 
-	 { if ( j <= 0)
-	     {
-	       sciprint("Unknow Plot type <%s>\r\n",type);
-	       return;
-	     }
-	   else i++;
-	 }
-     }
+    {
+      int j;
+      j = strcmp(type,UnSCCTable[i].name);
+      if ( j == 0 ) 
+	{ 
+	  (*(UnSCCTable[i].UnSC))(plot);
+	  return;}
+      else 
+	{ if ( j <= 0)
+	    {
+	      sciprint("Unknow Plot type <%s>\r\n",type);
+	      return;
+	    }
+	  else i++;
+	}
+    }
   sciprint("Unknow Plot type <%s>\r\n",type);
 }
 
@@ -2210,11 +2225,11 @@ int Check3DPlots(char *unused, integer *winnumber)
       if (list->window == *winnumber && list->theplot != NULL) 
 	{
 	  if ( strcmp(list->type,"fac3d") == 0 || strcmp(list->type,"fac3d1")==0 
-	      || strcmp(list->type,"fac3d2")==0 
-	      || strcmp(list->type,"contour")==0 || strcmp(list->type,"param3d")==0
+	       || strcmp(list->type,"fac3d2")==0 
+	       || strcmp(list->type,"contour")==0 || strcmp(list->type,"param3d")==0
 	       || strcmp(list->type,"param3d1")==0 
-	      || strcmp(list->type,"plot3d")==0 || strcmp(list->type,"plot3d1")==0 
-	      ||  strcmp(list->type,"fac3d3")==0)  /******  added by polpoth 4/5/2000 ******/
+	       || strcmp(list->type,"plot3d")==0 || strcmp(list->type,"plot3d1")==0 
+	       ||  strcmp(list->type,"fac3d3")==0)  /******  added by polpoth 4/5/2000 ******/
 	    return(1);
 	}
       list =list->ptrplot;
@@ -2321,7 +2336,7 @@ void Tape_Replay(char *unused, integer *winnumber, integer *v3, integer *v4, int
 	{
 #ifdef WIN32
 	  /** win32 : we dont't want to use dr because it will 
-	  change the hdc **/
+	      change the hdc **/
 	  C2F(SetDriver)("Int",PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
 #else
 	  C2F(dr)("xsetdr","X11",PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
@@ -2341,11 +2356,11 @@ void Tape_Replay(char *unused, integer *winnumber, integer *v3, integer *v4, int
 
 /* old version : we can reach the recursion stack limit 
 
-static void Tape_Replay1(struct listplot *list, integer winnumber)
-{
-  if (list->window == winnumber) GReplay(list->type,list->theplot);
-  if (list->ptrplot != NULL) Tape_Replay1(list->ptrplot,winnumber);
-}
+   static void Tape_Replay1(struct listplot *list, integer winnumber)
+   {
+   if (list->window == winnumber) GReplay(list->type,list->theplot);
+   if (list->ptrplot != NULL) Tape_Replay1(list->ptrplot,winnumber);
+   }
 
 */
 
@@ -2363,7 +2378,7 @@ static void Replay3D(char *theplot)
   struct plot3d_rec *pl3d;
   pl3d= (struct plot3d_rec *)theplot;
   C2F(plot3d)(pl3d->x,pl3d->y,pl3d->z,&pl3d->p,&pl3d->q,&pl3d->teta,
-	  &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
+	      &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
 }
 
 static void ReplayFac3D(char *theplot)
@@ -2421,8 +2436,8 @@ static void ReplayContour(char *theplot)
   struct contour_rec *pl3d;
   pl3d= (struct contour_rec *)theplot;
   C2F(contour)(pl3d->x,pl3d->y,pl3d->z,&pl3d->n1,&pl3d->n2,&pl3d->flagnz,&pl3d->nz,
-	   pl3d->zz,&pl3d->teta,
-	  &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,&pl3d->zlev,0L);
+	       pl3d->zz,&pl3d->teta,
+	       &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,&pl3d->zlev,0L);
 }
 
 static void ReplayContour2D(char *theplot)
@@ -2430,8 +2445,8 @@ static void ReplayContour2D(char *theplot)
   struct contour2d_rec *pl3d;
   pl3d= (struct contour2d_rec *)theplot;
   C2F(contour2)(pl3d->x,pl3d->y,pl3d->z,&pl3d->n1,&pl3d->n2,&pl3d->flagnz,&pl3d->nz,
-	       pl3d->zz, pl3d->style,pl3d->strflag,pl3d->legend,
-	       pl3d->brect,pl3d->aint,0L,0L);
+		pl3d->zz, pl3d->style,pl3d->strflag,pl3d->legend,
+		pl3d->brect,pl3d->aint,0L,0L);
 }
 
 
@@ -2450,7 +2465,7 @@ static void ReplayGray1(char *theplot)
   struct gray_rec *pl3d;
   pl3d= (struct gray_rec *)theplot;
   C2F(xgray1)(pl3d->z,&pl3d->n1,&pl3d->n2,
-	     pl3d->strflag,pl3d->brect,pl3d->aaint,0,0L);
+	      pl3d->strflag,pl3d->brect,pl3d->aaint,0,0L);
 }
 
 
@@ -2460,7 +2475,7 @@ static void ReplayGray2(char *theplot)
   struct gray_rec_2 *pl3d;
   pl3d= (struct gray_rec_2 *)theplot;
   C2F(xgray2)(pl3d->z,&pl3d->n1,&pl3d->n2,
-	     pl3d->xrect);
+	      pl3d->xrect);
 }
 
 
@@ -2469,7 +2484,7 @@ static void ReplayParam3D(char *theplot)
   struct param3d_rec *pl3d;
   pl3d= (struct param3d_rec *)theplot;
   C2F(param3d)(pl3d->x,pl3d->y,pl3d->z,&pl3d->n,&pl3d->teta,
-	  &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
+	       &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
 }
 
 static void ReplayParam3D1(char *theplot)
@@ -2477,8 +2492,8 @@ static void ReplayParam3D1(char *theplot)
   struct param3d1_rec *pl3d;
   pl3d= (struct param3d1_rec *)theplot;
   C2F(param3d1)(pl3d->x,pl3d->y,pl3d->z,&pl3d->m,&pl3d->n,&pl3d->iflag,
-	       pl3d->colors, &pl3d->teta,
-	       &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
+		pl3d->colors, &pl3d->teta,
+		&pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
 }
 
 static void Replay3D1(char *theplot)
@@ -2486,7 +2501,7 @@ static void Replay3D1(char *theplot)
   struct plot3d_rec *pl3d;
   pl3d= (struct plot3d_rec *)theplot;
   C2F(plot3d1)(pl3d->x,pl3d->y,pl3d->z,&pl3d->p,&pl3d->q,&pl3d->teta,
-	  &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
+	       &pl3d->alpha,pl3d->legend,pl3d->flag,pl3d->bbox,0L);
 }
 
 
@@ -2512,27 +2527,27 @@ static void Replay2D(char *theplot)
   int i=0;
   struct plot2d_rec *pl2d;
   pl2d= (struct plot2d_rec *)theplot;
-      while ( plottab[i].name != (char *) NULL)
-      {
-       int j;
-       j = strcmp(pl2d->name,plottab[i].name);
-       if ( j == 0 ) 
-	 { 
-	   (*(plottab[i].fonc))(pl2d->xf,
-		    pl2d->x,pl2d->y,&(pl2d->n1),&(pl2d->n2),
-		    pl2d->style,pl2d->strflag,pl2d->legend,
-		    pl2d->brect,pl2d->aint,0L,0L,0L);
-	   return;}
-       else 
-	 { if ( j <= 0)
-	     {
-	       sciprint("\nUnknow operator <%s>\r\n",pl2d->name);
-	       return;
-	     }
-	   else i++;
-	 }
-     }
-      sciprint("\n Unknow  operator <%s>\r\n",pl2d->name);
+  while ( plottab[i].name != (char *) NULL)
+    {
+      int j;
+      j = strcmp(pl2d->name,plottab[i].name);
+      if ( j == 0 ) 
+	{ 
+	  (*(plottab[i].fonc))(pl2d->xf,
+			       pl2d->x,pl2d->y,&(pl2d->n1),&(pl2d->n2),
+			       pl2d->style,pl2d->strflag,pl2d->legend,
+			       pl2d->brect,pl2d->aint,0L,0L,0L);
+	  return;}
+      else 
+	{ if ( j <= 0)
+	    {
+	      sciprint("\nUnknow operator <%s>\r\n",pl2d->name);
+	      return;
+	    }
+	  else i++;
+	}
+    }
+  sciprint("\n Unknow  operator <%s>\r\n",pl2d->name);
 }
 
 static void ReplaySciAxis(char *theplot)
@@ -2574,15 +2589,15 @@ static void ReplayChamp(char *theplot)
 	       plch->strflag,plch->vrect,&(plch->arfact),0L);
   else 
     C2F(champ1)(plch->x,plch->y,plch->fx,plch->fy,&(plch->n1),&(plch->n2),
-	       plch->strflag,plch->vrect,&(plch->arfact),0L);
+		plch->strflag,plch->vrect,&(plch->arfact),0L);
 }
 
 /** 
-  This function set a flag for color behaviour : 
-  when this flag is set, the "xset","use color" 
-  events are not replayed by the graphic recorder 
-  this is used in Actions.c to force color or b&w 
-  when sending file to Postscript 
+    This function set a flag for color behaviour : 
+    when this flag is set, the "xset","use color" 
+    events are not replayed by the graphic recorder 
+    this is used in Actions.c to force color or b&w 
+    when sending file to Postscript 
 **/
 
 static int special_color=0;
@@ -2648,23 +2663,23 @@ static void GReplay(char *type, char *plot)
 {
   int i=0;
   while ( RTable[i].name != (char *) NULL)
-     {
-       int j;
-       j = strcmp(type,RTable[i].name);
-       if ( j == 0 ) 
-	 { 
-	   (*(RTable[i].replay))(plot);
-	   return;
-	 }
-       else 
-	 { if ( j <= 0)
-	     {
-	       sciprint("\nUnknow Plot type <%s>\r\n",type);
-	       return;
-	     }
-	   else i++;
-	 }
-     }
+    {
+      int j;
+      j = strcmp(type,RTable[i].name);
+      if ( j == 0 ) 
+	{ 
+	  (*(RTable[i].replay))(plot);
+	  return;
+	}
+      else 
+	{ if ( j <= 0)
+	    {
+	      sciprint("\nUnknow Plot type <%s>\r\n",type);
+	      return;
+	    }
+	  else i++;
+	}
+    }
   sciprint("\n Unknow Plot type <%s>\r\n",type);
 }
 
@@ -2676,27 +2691,27 @@ static void GReplay(char *type, char *plot)
 int Store(char *type, char *plot)
 {
   if (ListPFirst == NULL)
-      {
-	ListPFirst = (struct listplot *)MALLOC(sizeof(struct listplot));
-	if (ListPFirst != NULL)
-	  {
-	    if (CopyVectC(&(ListPFirst->type),type,((int)strlen(type))+1)==0)
-	      { ListPFirst=NULL;
-		Scistring("Store : No more Place \n");
-		return(0);
-	      }
-	    ListPFirst->theplot=plot;
-	    ListPFirst->window=curwin();
-	    ListPFirst->ptrplot=NULL;
-	    ListPFirst->previous=NULL;
-	    List_last = ListPFirst;
-	  }
-	else
-	  {
-	    Scistring("Store (store-1): malloc No more Place");
-	    return(0);
-	  }
-      }
+    {
+      ListPFirst = (struct listplot *)MALLOC(sizeof(struct listplot));
+      if (ListPFirst != NULL)
+	{
+	  if (CopyVectC(&(ListPFirst->type),type,((int)strlen(type))+1)==0)
+	    { ListPFirst=NULL;
+	      Scistring("Store : No more Place \n");
+	      return(0);
+	    }
+	  ListPFirst->theplot=plot;
+	  ListPFirst->window=curwin();
+	  ListPFirst->ptrplot=NULL;
+	  ListPFirst->previous=NULL;
+	  List_last = ListPFirst;
+	}
+      else
+	{
+	  Scistring("Store (store-1): malloc No more Place");
+	  return(0);
+	}
+    }
   else 
     {
       struct listplot *list;
