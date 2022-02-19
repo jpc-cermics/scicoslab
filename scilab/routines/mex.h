@@ -11,6 +11,8 @@ extern "C" {
 
 #include "stack-c.h"
 
+typedef int mWSize;
+typedef int mwIndex;
 typedef int Matrix;
 typedef unsigned long int vraiptrst;
 typedef int mxArray;
