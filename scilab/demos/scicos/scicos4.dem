@@ -1,0 +1,64 @@
+mode(-1);
+
+// Copyright INRIA/ENPC
+all_scicos_names=[
+'3bodySimulation'
+'absvalue'
+'bounce'
+'Bouncing_ball'
+'Cont.Disc-Observer'
+'Controller'
+'CoupledPendulum'
+'delay'
+'delay_time_variable'
+'demo_Datatype'
+'demo_flipflop'
+'demo_watertank'
+'Discrete-KalmanFilter'
+'fibo'
+'Finite_state_Buck'
+'Finite_state_SwingUp'
+'goto_demo'
+'Hydraulics'
+'Ifsub'
+'InteractivePID'
+'Inverted_pendulum'
+'Kalman_1'
+'LinearModelica'
+'Lorentz'
+'matrix3d'
+'Plant_DiscreteController'
+'Scilab_Block'
+'Signal_Builder'
+'Simple_Demo'
+'Simple_Thermostat'
+'Sinusoid'
+'sound'
+'Sticky_masses'
+'Sticky_masses_decay'
+'switch2'
+'System-Observer'
+'Table_Lookup'
+'Temp'
+'Thermique_bloc'
+'Threshold_ZeroCrossing'];
+
+demos_name=[];
+if with_modelica_compiler() then
+  demos_name=[demos_name;
+              all_scicos_names;
+	      ];
+end
+
+while %t do
+  n=tk_choose(demos_name,'Choose a demo')
+  if n ==0 then break,end
+  select demos_name(n)
+  case demos_name(n) then        //Lazyness...
+    if ~(haveacompiler()) then
+      x_message(['Scilab doesn''t find a C compiler','This demo is disabled'])
+    else
+      scicos(SCI+'/demos/scicos/'+demos_name(n)+'.cosf');
+    end
+  end
+end
