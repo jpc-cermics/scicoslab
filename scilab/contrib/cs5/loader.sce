@@ -1,9 +1,7 @@
 // loader for CiudadSim
 mode(-1);
 
-libname='CSlib'
-DIRCS4=SCI+'/contrib/cs5'
-
+//libname='CSlib'
 mess=[' --------------------------------------------';
       ' CiudadSim toolbox loaded, help menu updated.';
       '     Standard edit_graph has been modified   '; 
@@ -11,8 +9,6 @@ mess=[' --------------------------------------------';
       ' --------------------------------------------'];
 libtitle=['Traffic Assignment algorithms and graphic interface'];
 
-// macros from macros are explicitely loaded 
-// with getf.
 
 CS_DIR=SCI+'/contrib/cs5';
 exec(CS_DIR+'/macros/loader.sce')
@@ -37,10 +33,6 @@ default_font_size=14
 clear libtitle mess get_file_path 
 global %net
 global %VERBOSE
-
-
-
-
 
 
 

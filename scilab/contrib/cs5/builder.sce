@@ -1,6 +1,6 @@
 mode(-1);
 
-// [1] macros directory 
+// [1] macros directories 
 
 libname='CSlib'
 DIR=SCI+'/contrib/cs5';
