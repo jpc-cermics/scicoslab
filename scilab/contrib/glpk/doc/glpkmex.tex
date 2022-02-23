@@ -1,0 +1,157 @@
+% -*- mode: latex -*-
+
+\mansection{grand}
+\begin{mandesc}
+  \short{f}{short description for f} \\
+  \short{g}{short description for g} \\
+\end{mandesc}
+
+% -- Calling sequence section
+\begin{calling_sequence}
+\begin{verbatim}
+[xmin,fmin,status,extra]=glpkmex(sense,c,a,b [,ctype,lb,ub,...
+                                 vartype,param,lpsolver,save])
+\end{verbatim}
+\end{calling_sequence}
+\begin{parameters}
+  \begin{varlist}
+    \vname{SENSE}: indicates whether the problem is a minimization
+    or maximization problem. \verb+SENSE = 1+ minimize and 
+    \verb+SENSE = -1+ maximize.
+    \vname{C}:  A column array containing the objective function     coefficients.
+    \vname{A}:         A matrix containing the constraints coefficients. @A
+    may be a sparse matrix. 
+    \vname{B}:         A column array containing the right-hand side value for
+    each constraint in the constraint matrix.
+    \vname{CTYPE}:      A column array containing the sense of each constraint
+    in the constraint matrix. This is case sensitive.
+    \begin{itemize}
+    \item \verb+CTYPE(i) = 'F'+ Free (unbounded) variable
+    \item \verb+CTYPE(i) = 'U'+  "<=" Variable with upper bound
+    \item \verb+CTYPE(i) = 'S'+  "="  Fixed Variable
+    \item \verb+CTYPE(i) = 'L'+  ">=" Variable with lower bound
+    \item \verb+CTYPE(i) = 'D'+  Double-bounded variable
+    \end{itemize}
+    \vname{LB}:         An array of at least length numcols containing the lower
+    bound on each of the variables.
+    \vname{UB}:         An array of at least length numcols containing the upper
+    bound on each of the variables.
+    \vname{VARTYPE}:    A column array containing the types of the variables.
+    \verb+VARTYPE(i) = 'C'+ continuous variable
+    \verb+VARTYPE(i) = 'I'+ Integer variable
+    (This is case sensitive).
+    \vname{PARAM}:      A structure containing some parameters used to define
+    the behavior of solver. For more details type \verb+HELP GLPKPARAMS+.
+    \vname{LPSOLVER}:   Selects which solver using to solve LP problems.
+    \verb+LPSOLVER=1+  Revised Simplex Method and \verb+LPSOLVER=2+  Interior Point Method
+    If the problem is a MIP problem this flag will be ignored.
+    \vname{SAVE}:       Saves a copy of the problem if \verb+SAVE<>0+.
+    The file name can not be specified and defaults to "outpb.lp".
+    The output file is CPLEX LP format.
+    \vname{XMIN}:       The optimizer.
+    \vname{FMIN}:       The optimum.
+    \vname{STATUS}:     Status of the optimization. 
+    \begin{itemize} 
+      \item Simplex Method
+	\begin{verbatim}
+               Value   Code     
+               180     LPX_OPT     solution is optimal   
+               181     LPX_FEAS    solution is feasible
+               182     LPX_INFEAS  solution is infeasible
+               183     LPX_NOFEAS  problem has no feasible solution
+               184     LPX_UNBND   problem has no unbounded solution
+               185     LPX_UNDEF   solution status is undefined
+	\end{verbatim}
+      \item  Interior Point Method 
+	\begin{verbatim}
+               Value   Code
+               150     LPX_T_UNDEF the interior point method is undefined
+               151     LPX_T_OPT   the interior point method is optimal
+               *  Note that additional status codes may appear in
+               the future versions of this routine *
+	\end{verbatim}
+      \item  Mixed Integer Method 
+     	\begin{verbatim}
+               Value   Code
+               170     LPX_I_UNDEF  the status is undefined
+               171     LPX_I_OPT    the solution is integer optimal
+               172     LPX_I_FEAS   solution integer feasible but
+                                    its optimality has not been proven
+               173     LPX_I_NOFEAS no integer feasible solution
+        \end{verbatim}
+    \end{itemize}
+    \vname{EXTRA}     A data structure containing the following fields:
+    \begin{varlist}
+      \vname{LAMBDA}    Dual variables
+      \vname{REDCOSTS}  Reduced Costs
+      \vname{TIME} Time (in seconds) used for solving LP/MIP problem in seconds.
+      \vname{MEM}        Memory (in bytes) used for solving LP/MIP problem.
+    \end{varlist}
+     In case of error the glpkmex returns one of the
+     following codes (these codes are in STATUS). For more informations on
+     the causes of these codes refer to the GLPK reference manual.
+     \begin{verbatim}
+         Value  Code
+	 204    LPX_E_FAULT  unable to start the search
+	 205    LPX_E_OBJLL  objective function lower limit reached
+	 206    LPX_E_OBJUL  objective function upper limit reached
+	 207    LPX_E_ITLIM  iterations limit exhausted
+	 208    LPX_E_TMLIM  time limit exhausted
+	 209    LPX_E_NOFEAS no feasible solution
+	 210    LPX_E_INSTAB numerical instability
+	 211    LPX_E_SING   problems with basis matrix
+	 212    LPX_E_NOCONV no convergence (interior)
+	 213    LPX_E_NOPFS  no primal feas. sol. (LP presolver)
+	 214    LPX_E_NODFS  no dual feas. sol.   (LP presolver)
+     \end{verbatim}
+  \end{varlist}
+\end{parameters}
+
+
+% The minimum number of input arguments is 4 (SENSE,C,A,B). In this case we
+% assume all the constraints are '<=' and all the variables are continuous.
+
+\begin{mandescription}
+ This routine calls the glpk library to solve a LP/MIP problem. A typical
+ LP problem has following structure:
+ \begin{verbatim}
+            [min|max] C'x
+             s.t.
+                  Ax ["="|"<="|">="] b
+                  {x <= UB}
+                  {x >= LB}
+ \end{verbatim}
+\end{mandescription}
+
+\begin{examples}
+\begin{program}
+  \HCode{s=-1;\Hnewline
+    c=[10,6,4]';\Hnewline
+    a=[1,1,1;...\Hnewline
+      10,4,5;...\Hnewline
+      2,2,6];\Hnewline
+    b=[100,600,300]';\Hnewline
+    ctype=['U','U','U']';\Hnewline
+    lb=[0,0,0]';\Hnewline
+    ub=[];\Hnewline
+    vartype=['C','C','C']';\Hnewline
+    //param.msglev=3;\Hnewline
+    param=hash_create(msglev=3);\Hnewline
+    lpsolver=1;\Hnewline
+    save_pb=0;\Hnewline
+    [xmin,fmin,status,extra]=glpkmex(s,c,a,b,ctype,lb,ub,...\Hnewline
+    vartype,param,lpsolver,save_pb);  }
+\end{program}
+\end{examples}
+
+\begin{manseealso}
+  \manlink{lpsolve}{qld}  
+\end{manseealso}
+
+% -- Authors
+\begin{authors}
+  This interface to \verb+glpk+ (GNU Linear Programming Kit) uses the 
+  Matlab mex file by Nicolo' Giorgetti (GPL). 
+  Adapted to Nsp by jpc.
+\end{authors}
+

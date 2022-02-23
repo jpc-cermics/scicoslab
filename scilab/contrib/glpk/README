@@ -1,0 +1,24 @@
+
+glpkmex MEX Interface for the GNU GLPK library
+        Copyright (C) 2001-2005  Nicolo' Giorgetti
+	See file COPYING 
+	Nicolo' Giorgetti (giorgetti@dii.unisi.it)
+	DII, University of Siena, Italy
+
+Copyright (C) 2001-2007 Nicolo' Giorgetti.
+
+Last updated by Niels Klitgord Sept 2011
+
+lpx.c (old GLPK API) was written by Andrew Makhorin <mao@gnu.org>, August 2013.
+
+lpx.c file contains routines that implement the old GLPK API as it
+was defined in GLPK 4.48.
+
+Adapted for nsp or scicoslab. This contrib suppose that  glpk library is
+installed.
+
+
+
+
+
+	
