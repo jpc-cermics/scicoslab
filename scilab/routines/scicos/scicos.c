@@ -5307,7 +5307,11 @@ int read_id(ezxml_t *elements,char *id,double *value){
     if (Convert_number(V1,value)!=0) {
       ln=(int)(strlen(V1));
       if (ln>2){
-	for(i=1;i<=ln-2;i++) V2[i-1]=V1[i];V2[ln-2]='\0';
+	for(i=1;i<=ln-2;i++)
+	  {
+	    V2[i-1]=V1[i];
+	  }
+	V2[ln-2]='\0';
 	ok= read_id(elements,V2,value);
 	return ok;
       }else return 0;

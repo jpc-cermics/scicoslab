@@ -1267,9 +1267,12 @@ int zoom_box(double *bbox,int *x_pixel, int *y_pixel)
 		      if(xp >= section3d[0] && xp <= section3d[2] && yp >= section3d[1] && yp <= section3d[3])
 			{
 /* 			  printf("ICI => xp = %d \t yp = %d et x = %lf \t y = %lf \t z = %lf\n",xp,yp,x,y,z); */
-			  if(x < xmin) xmin=x; if(x > xmax) xmax=x;
-			  if(y < ymin) ymin=y; if(y > ymax) ymax=y;
-			  if(z < zmin) zmin=z; if(z > zmax) zmax=z;
+			  if(x < xmin) xmin=x;
+			  if(x > xmax) xmax=x;
+			  if(y < ymin) ymin=y;
+			  if(y > ymax) ymax=y;
+			  if(z < zmin) zmin=z;
+			  if(z > zmax) zmax=z;
 			}
 		    }
 		    	

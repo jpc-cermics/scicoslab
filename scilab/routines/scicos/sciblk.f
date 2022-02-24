@@ -44,15 +44,15 @@ C
       if (err .gt. 0) goto 9999
       call dtosci(t,1,1)
       if (err .gt. 0) goto 9999
-      call dtosci(x,nx,1)
+      call dtosci(x(1),nx,1)
       if (err .gt. 0) goto 9999
-      call dtosci(z,nz,1)
+      call dtosci(z(1),nz,1)
       if (err .gt. 0) goto 9999
-      call dtosci(rpar,nrpar,1)
+      call dtosci(rpar(1),nrpar,1)
       if (err .gt. 0) goto 9999
-      call itosci(ipar,nipar,1)
+      call itosci(ipar(1),nipar,1)
       if (err .gt. 0) goto 9999
-      call dtosci(u,nu,1)
+      call dtosci(u(1),nu,1)
       if (err .gt. 0) goto 9999
 C     
 C     macro execution 

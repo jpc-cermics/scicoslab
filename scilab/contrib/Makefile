@@ -1,6 +1,6 @@
 SHELL = /bin/sh
 
-SUBDIRS = cs5 Coselica cddmex lpsolve Qhull
+SUBDIRS = cs5 Coselica cddmex lpsolve Qhull glpk
 
 all::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \

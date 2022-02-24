@@ -3866,12 +3866,12 @@ static void MyDraw(integer iib, integer iif, integer *vx, integer *vy)
   integer x1n,y1n,x11n,y11n,x2n,y2n,flag2=0,flag1=0;
   integer npts;
   npts= ( iib > 0) ? iif-iib+2  : iif-iib+1;
-  if ( iib > 0) 
+  if ( iib > 0)
     {
       clip_line(vx[iib-1],vy[iib-1],vx[iib],vy[iib],&x1n,&y1n,&x2n,&y2n,&flag1);
     }
   clip_line(vx[iif-1],vy[iif-1],vx[iif],vy[iif],&x11n,&y11n,&x2n,&y2n,&flag2);
-  if (gtk_store_points(npts, &vx[Max(0,iib-1)], &vy[Max(0,iib-1)],(integer)0L));
+  if (gtk_store_points(npts, &vx[Max(0,iib-1)], &vy[Max(0,iib-1)],(integer)0L))
   {
     if (iib > 0 && (flag1==1||flag1==3)) change_points((integer)0L,x1n,y1n);
     if (flag2==2 || flag2==3) change_points(npts-1,x2n,y2n);
