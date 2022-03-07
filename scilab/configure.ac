@@ -1257,13 +1257,13 @@ AC_MSG_CHECKING([checking for tcl/tk.],)
    TCLTK_INC_PATH="$TCL_INCLUDE_SPEC $TK_INCLUDE_SPEC"
   fi
   TCLTK_LIBS="$TK_LIB_SPEC $TCL_LIB_SPEC"
-  GETLIBTK_WIN=tk85.dll
+  GETLIBTK_WIN=tk86.dll
   GETLIBTK=libtk$TK_MAJOR_VERSION.$TK_MINOR_VERSION.$SONAME
   case "$host" in
    *-*-mingw32*)
         TKBASE=$SCIDIR
         TCLTK_INC_PATH=""
-        TCLTK_LIBS="-ltk85 -ltcl85"
+        TCLTK_LIBS="-ltk86 -ltcl86"
           GETLIBTK=tk$TK_MAJOR_VERSION$TK_MINOR_VERSION.dll
     ;;
    *-*-darwin*)
