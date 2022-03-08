@@ -810,7 +810,7 @@ main(int argc, char **argv)
     }
   else
     {
-      vte_terminal_set_font_from_string(VTE_TERMINAL(widget), "monospace 10");
+      vte_terminal_set_font_from_string(VTE_TERMINAL(widget), "monospace 12");
     }
 
   gtk_widget_grab_focus (widget);
