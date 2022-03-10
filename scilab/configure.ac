@@ -1893,9 +1893,9 @@ fi
 ## is scicos present
 #########################
 
-SCICOS=scicos-v
+SCICOS=scicos
 
-AC_CHECK_FILE(routines/scicos/scicos.c,[SCICOS=scicos],[SCICOS=scicos-v])
+#AC_CHECK_FILE(routines/scicos/scicos.c,[SCICOS=scicos],[SCICOS=scicos-v])
 
 #################
 ## libtirpc
