@@ -1,5 +1,5 @@
 #include <mex.h> 
-static int direct_gateway(char *fname,void F(void)) { F();return 0;};
+
 extern Gatefunc intfun1;
 static GenericTable Tab[]={
   {(Myinterfun)sci_gateway,intfun1,"scifun1"},
