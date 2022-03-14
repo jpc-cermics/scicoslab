@@ -13,9 +13,3 @@ include $(SCIDIR)/Makefile.incl
 
 include $(SCIDIR)/Makemex
 
-clean::
-	rm -f libqhull.la
-	rm -f libqhull.so
-	rm -f ./libs
-
-
