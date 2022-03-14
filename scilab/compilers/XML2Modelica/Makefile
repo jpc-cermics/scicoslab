@@ -119,3 +119,7 @@ src/linenum.mli : src/linenum.ml
 
 src/xMLLexer.mli : src/xMLLexer.ml src/xMLParser.cmi
 	@$(OCAMLC) -i -I src $< > $*.mli
+
+ignore:
+	cd bin; make ignore
+	cd src; make ignore

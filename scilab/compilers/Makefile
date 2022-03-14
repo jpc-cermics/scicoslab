@@ -47,6 +47,8 @@ $(DESTDIR)/XML2Modelica.exe: XML2Modelica/bin/XML2Modelica.bin
 	@chmod +x $(DESTDIR)/XML2Modelica.exe
 
 
+ignore:
+	svn propset svn:ignore -F .cvsignore .
 
 
 

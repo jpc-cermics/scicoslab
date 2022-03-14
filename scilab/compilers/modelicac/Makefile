@@ -142,3 +142,7 @@ src/lexer.mli : src/lexer.ml src/parser.cmi
 
 src/linenum.mli : src/linenum.ml 
 	@$(OCAMLC) -i -I src $< > $*.mli
+
+ignore:
+	cd bin; make ignore
+	cd src; make ignore
