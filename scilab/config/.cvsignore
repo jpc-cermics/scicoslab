@@ -1,0 +1,10 @@
+configuration
+Makefile.linux
+Make.ocaml
+scicoslab-deb.desktop
+Version.incl
+Makefile.aix
+Makefile.ultrix
+Makeso.incl
+scicoslab.iss
+
