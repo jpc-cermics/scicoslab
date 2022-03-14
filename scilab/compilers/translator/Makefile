@@ -216,3 +216,13 @@ parsing/lexer.mli : parsing/lexer.ml  parsing/config.cmi  parsing/parser.cmi par
 
 parsing/parse.mli: parsing/parse.ml parsing/config.cmi parsing/parser.cmi parsing/parse_error.cmi
 	@$(OCAMLC) -i $(CAML_INCLUDES) $< > $*.mli
+
+ignore:
+	cd translation; make ignore
+	cd compilation;make ignore
+	cd exceptionHandling;make ignore
+	cd instantiation;make ignore
+	cd parsing; make ignore
+	cd bin; make ignore
+
+
