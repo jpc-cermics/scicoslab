@@ -84,3 +84,7 @@ depend:: $(CAML_FILES)
 include .depend
 
 include ../Makefile.incl
+
+ignore:
+	cd bin; make ignore
+	cd src; make ignore
