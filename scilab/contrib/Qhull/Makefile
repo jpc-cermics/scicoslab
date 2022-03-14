@@ -4,7 +4,10 @@ all::
 distclean::
 	cd src;	make distclean;
 
-clean::	distclean
+clean::
+	cd src;	make clean;
+
+
 
 
 
