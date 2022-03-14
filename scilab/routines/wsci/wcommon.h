@@ -23,6 +23,16 @@
 
 #ifndef SCI_WCOMMON
 #define SCI_WCOMMON
+
+/* name changed for 64 bits version */
+#if !defined(DWL_MSGRESULT) && defined(_WIN64)
+#define DWL_MSGRESULT DWLP_MSGRESULT
+#define GCL_HICON GCLP_HICON
+#define GWL_WNDPROC GWLP_WNDPROC
+#define GCL_HCURSOR GCLP_HCURSOR
+#define GCL_HBRBACKGROUND GCLP_HBRBACKGROUND
+#endif
+
 /*-----------------------------------------------------------------------------------*/
 #include <stdio.h>
 #include "../graphics/Math.h" /* Scilab graphic window */

@@ -57,6 +57,11 @@ static void ON_ABOUT_WM_DESTROY(HWND hwnd)
   EndDialog (hwnd,0L);
 }
 /*-----------------------------------------------------------------------------------*/
+
+#if defined(__x86_64)
+#  define _M_IX86 600
+#endif /* if defined(_X86_) && !defined(_M_IX86) && !defined(_M_IA64) ... */
+
 static BOOL ON_ABOUT_WM_INITDIALOG(HWND hDlg,HWND hwndFocus, LPARAM lParam)
 {
   char buffer[MAX_PATH];

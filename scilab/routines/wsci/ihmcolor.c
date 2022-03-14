@@ -5,6 +5,7 @@
 #include "ihmcolor.h"
 #include "../os_specific/win_mem_alloc.h" /* MALLOC */
 #include "wgnuplib.h"
+#include "wcommon.h"
 /*-----------------------------------------------------------------------------------*/
 static DWORD CurrentIHMTextColor=0;
 static DWORD CurrentIHMTextBackgroundColor=16777215;

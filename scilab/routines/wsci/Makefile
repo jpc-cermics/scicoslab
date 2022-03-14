@@ -334,9 +334,16 @@ Transparency.o: Transparency.c Transparency.h wgnuplib.h resource.h \
  ../os_specific/win_mem_alloc.h
 
 ./evu/evpr.o: ./evu/evpr.c ./evu/evu.h
+	@$(CC) $(CFLAGS) -o ./evu/evpr.o -c ./evu/evpr.c
+
 ./evu/evpa.o: ./evu/evpa.c ./evu/evu.h
+	@$(CC) $(CFLAGS) -o ./evu/evpa.o -c ./evu/evpa.c
+
 ./evu/evpp.o: ./evu/evpp.c ./evu/evu.h
+	@$(CC) $(CFLAGS) -o ./evu/evpp.o -c ./evu/evpp.c
+
 ./evu/wevu.o: ./evu/wevu.c ./evu/evu.h
+	@$(CC) $(CFLAGS) -o ./evu/wevu.o -c ./evu/wevu.c
 
 wgmenu.o: wgmenu.c wgmenu.h wresource.h wcommon.h ../graphics/Math.h \
  ../graphics/../machine.h ../graphics/../config.h \

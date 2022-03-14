@@ -1,3 +1,4 @@
+#/* -*- Mode: Makefile -*- */
 # CFLAGS IS CHANGED LOCALLY FOR EACH SUBDIR
 # CFLAGS = $(CC_OPTIONS)
 # or
@@ -50,3 +51,8 @@ distclean::
 .f.o:
 	@echo "compiling $<"
 	@$(FC) $(FFLAGS) -c $<
+
+
+ignore:
+	svn propset svn:ignore -F .cvsignore .
+
