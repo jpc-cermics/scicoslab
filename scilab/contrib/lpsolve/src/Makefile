@@ -9,6 +9,9 @@ clean	::
 
 distclean:: clean 
 
+ignore:
+	svn propset svn:ignore -F .cvsignore .
+
 
 
 
