@@ -1,0 +1,12 @@
+#!/bin/bash
+./configure --host=i686-64-pc-linux
+
+
+
+
+
+
+
+
+
+
