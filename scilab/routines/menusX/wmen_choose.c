@@ -78,7 +78,7 @@ ChooseDlgProc(HWND hdlg, UINT wmsg, WPARAM wparam, LPARAM lparam)
     {
       LPDRAWITEMSTRUCT lpdis = (LPDRAWITEMSTRUCT)lparam;
       DrawIcon(lpdis->hDC, 0, 0, 
-	       (HICON)GetClassLong(GetParent(hdlg), GCL_HICON));
+	       (HICON)GetClassLong(GetParent(hdlg), GCLP_HICON));
       Ch->choice = (UINT)SendDlgItemMessage(hdlg, CHOOSE_LINENUM, LB_GETCURSEL,
 					    (WPARAM)0, (LPARAM)0);
     }

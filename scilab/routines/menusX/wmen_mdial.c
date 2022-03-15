@@ -55,12 +55,12 @@ BOOL APIENTRY MDialogPage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
       switch (((NMHDR FAR *) lParam)->code) 
 	{
 	case PSN_KILLACTIVE:
-	  SetWindowLong(hDlg,	DWL_MSGRESULT, FALSE);
+	  SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
 	  return 1;
 	  break;
 	case PSN_RESET:
 	  /** cancel **/
-	  SetWindowLong(hDlg,	DWL_MSGRESULT, FALSE);
+	  SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
 	  break;
 	case PSN_SETACTIVE:
 	  if ( SciMDialog.CPage == 0 ) 
@@ -87,7 +87,7 @@ BOOL APIENTRY MDialogPage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	  for ( i =0 ; i < SciMDialog.NItPg[SciMDialog.CPage] ; i++) 
 	    {
 	      if ( GetVal(hDlg,i, SciMDialog.CPage*NITEMMAXPAGE+i) == 0) 
-		SetWindowLong(hDlg,	DWL_MSGRESULT, FALSE);
+		SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
 	    }
 	  SciMDialog.CPage--;
 	  break;
@@ -95,7 +95,7 @@ BOOL APIENTRY MDialogPage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	  for ( i =0 ; i < SciMDialog.NItPg[SciMDialog.CPage] ; i++) 
 	    {
 	      if ( GetVal(hDlg,i, SciMDialog.CPage*NITEMMAXPAGE+i) == 0) 
-		SetWindowLong(hDlg,	DWL_MSGRESULT, FALSE);
+		SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
 	    }
 	  SciMDialog.CPage++;
 	  break;
@@ -103,7 +103,7 @@ BOOL APIENTRY MDialogPage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	  for ( i =0 ; i < SciMDialog.NItPg[SciMDialog.CPage] ; i++) 
 	    {
 	      if ( GetVal(hDlg,i, SciMDialog.CPage*NITEMMAXPAGE+i) == 0) 
-		SetWindowLong(hDlg,	DWL_MSGRESULT, FALSE);
+		SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
 	    }
 	  break;
 	default:
