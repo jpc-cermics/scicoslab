@@ -1587,8 +1587,8 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 	    CreateMyTooltip (lpmw->hButton[index], NameButton);
 
 
-	    lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWL_WNDPROC);
-	    SetWindowLong(lpmw->hButton[index], GWL_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
+	    lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWLP_WNDPROC);
+	    SetWindowLong(lpmw->hButton[index], GWLP_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
 
 	    /*Associe icone */
 	    SendMessage(lpmw->hButton[index],BM_SETIMAGE, IMAGE_ICON, (LPARAM)IconButton);
@@ -1612,8 +1612,8 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 					     lptw->hInstance, lptw);
 	/* Associe une infobulle */
 	CreateMyTooltip (lpmw->hButton[index], ButtonText[index]);
-	lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWL_WNDPROC);
-	SetWindowLong (lpmw->hButton[index], GWL_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
+	lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWLP_WNDPROC);
+	SetWindowLong (lpmw->hButton[index], GWLP_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
 
       }
 }
@@ -1647,7 +1647,7 @@ EXPORT LRESULT CALLBACK MenuButtonProc (HWND hwnd, UINT message, WPARAM wParam, 
 {
   LPTW lptw;
   LPMW lpmw;
-  LONG n = GetWindowLong (hwnd, GWL_ID);
+  LONG n = GetWindowLong (hwnd, GWLP_ID);
 
   lptw = (LPTW) GetWindowLong (GetParent (hwnd), 0);
   lpmw = lptw->lpmw;
