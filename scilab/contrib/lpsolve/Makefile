@@ -21,5 +21,7 @@ message:
 	@echo "-->exec loader.sce";
 	@echo "------------------------------------------";
 
+ignore:
+	svn propset svn:ignore -F .cvsignore .
 
 
