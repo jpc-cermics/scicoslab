@@ -65,7 +65,8 @@ static void ON_ABOUT_WM_DESTROY(HWND hwnd)
 static BOOL ON_ABOUT_WM_INITDIALOG(HWND hDlg,HWND hwndFocus, LPARAM lParam)
 {
   char buffer[MAX_PATH];
-  int cpubuild=_M_IX86;
+  /*  int cpubuild=_M_IX86; MSVC predefined processor macro */
+  int cpubuild=600;   /*     */
   wsprintf(buffer,"%s %s",MSG_SCIMSG31,DEFAULT_MES);
   SetDlgItemText(hDlg,IDC_VERSION_SPLASH,SCILAB_VERSION);
   SetDlgItemText(hDlg,IDC_COPYRIGHT_SPLASH,buffer);
