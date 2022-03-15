@@ -463,7 +463,7 @@ int WINAPI Windows_Main (HINSTANCE hInstance, HINSTANCE hPrevInstance,PSTR szCmd
   if (TextInit (&textwin)) exit (1);
 
   textwin.hIcon = LoadIcon (hInstance, "texticon");
-  SetClassLong (textwin.hWndParent, GCL_HICON, (DWORD) textwin.hIcon);
+  SetClassLong (textwin.hWndParent, GCLP_HICON, (DWORD) textwin.hIcon);
   SetXsciOn ();
 
   ShowWindow (textwin.hWndParent, SW_SHOWNORMAL);
