@@ -1,8 +1,0 @@
- .libs
- .nsp_history
-  Makelib
- *.lo
- *.la 
- libmexglpk.c
- loader.sce
-
