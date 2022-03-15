@@ -4,7 +4,7 @@ include ../../Path.incl
 
 include $(SCIDIR)/Makefile.incl
 
-all	:: 
+all	::
 	@echo running builder 
 	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit" 
 
@@ -12,8 +12,8 @@ clean	::
 	@cd src; make clean
 	@rm -f -r bin
 
-distclean::
-	clean
+distclean:: clean
+
 
 message:
 	@echo "------------------------------------------";

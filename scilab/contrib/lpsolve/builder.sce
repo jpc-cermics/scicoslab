@@ -14,7 +14,7 @@ chdir(p);
     mputl([
     '#include <stdlib.h>'
     '#include <stdio.h>'
-    'main(){printf(""' + bindir + '%d"", (int) (sizeof(void *)*8));}'
+    'int main(int argc, char *argv){printf(""' + bindir + '%d"", (int) (sizeof(void *)*8));return 0;}'
     ],'/tmp/platform.c');
     unix('cc /tmp/platform.c -o /tmp/platform; /tmp/platform > /tmp/machine');
     bindir = read('/tmp/machine', 1, 1, '(a)');

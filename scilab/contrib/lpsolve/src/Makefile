@@ -1,3 +1,6 @@
+
+all	:
+
 clean	::
 	@echo Cleaning 
 	@$(RM) -f -r *.o *.lo *.la *.so *.sl *.a *.dia *~
