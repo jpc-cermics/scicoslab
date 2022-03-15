@@ -9,7 +9,7 @@ bin/scilex: scilex-lib
 	fi;\
 	if test $$x -ne 0; then \
 		$(RM) $@; \
-		echo "linking"; echo $(LIBRW); echo $(EXTERNLIBS); \
+		echo "linking"; \
 		$(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS)  $(LIBRW)\
 			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) \
 			@LAPACK_LIBS@ @BLAS_LIBS@ $(FC_LDFLAGS); \
@@ -18,6 +18,15 @@ bin/scilex: scilex-lib
 	fi
 
 
-show:	@echo $(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS) \
-	$(LIBRW) $(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) \
-	@LAPACK_LIBS@ @BLAS_LIBS@ $(FC_LDFLAGS);
+show-link:   $(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS FC_LDFLAGS with ...)
+	$(info FC = $(FC))
+	$(info FFLAGS = $(FFLAGS))
+	$(info MAINSCI = $(MAINSCI))
+	$(info DEFAULTS = $(DEFAULTS))
+	$(info LIBRW = $(LIBRW))
+	$(info TCLTK_LIBS = $(TCLTK_LIBS))
+	$(info XLIBS = $(XLIBS))
+	$(info TERMCAPLIB = $(TERMCAPLIB))
+	$(info EXTERNLIBS = @LAPACK_LIBS@ @BLAS_LIBS@)
+	$(info FC_LDFLAGS = $(FC_LDFLAGS))
+	
