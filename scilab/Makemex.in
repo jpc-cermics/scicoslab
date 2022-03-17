@@ -103,18 +103,17 @@ message:
 	@echo "------------------------------------------";
 
 clean	::
-	@echo "Cleaning"
-	@$(RM) *.o *.lo
-	@$(RM) $(LIBRARY).sce
-	@$(RM) $(LIBRARY)_gateway.c
-	@$(RM) $(LIBRARY).la
-	@$(RM) $(LIBRARY).so
-	@$(RM) -r .libs
+	$(RM) *.o *.lo
+	$(RM) $(LIBRARY).sce
+	$(RM) $(LIBRARY)_gateway.c
+	$(RM) $(LIBRARY).la
+	$(RM) $(LIBRARY).so
+	$(RM) -r .libs
 
-distclean:: clean
-	@$(RM) -f -r .libs  $(LIBRARY).*
-	@$(RM) $(LIBRARY).sce
-	@$(RM) $(LIBRARY)_gateway.c
+distclean:: clean 
+	$(RM) -f -r .libs  $(LIBRARY).*
+	$(RM) $(LIBRARY).sce
+	$(RM) $(LIBRARY)_gateway.c
 
 $(LIBRARY)_gateway.lo: $(LIBRARY)_gateway.c
 	@$(LTCOMPILE) -c $(LIBRARY)_gateway.c
