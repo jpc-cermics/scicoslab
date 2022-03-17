@@ -8,10 +8,11 @@ function help_menu(i)
   elseif  i==2 then
     key=x_dialog('Select a keyword','')
     if key==[] then return,end
-    key=stripblanks(key(1))
+    key=stripblanks(key($))
     if key=='' then return,end
     apropos(key)
   elseif   i==3 then
     browsehelp_configure('set')
   end
 endfunction
+
