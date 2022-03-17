@@ -16,9 +16,11 @@ all	::  ../../bin/zterm
 clean :: 
 	@$(RM) zterm gtkplug 
 
-../../bin/zterm :  $(TERM_NAME).c 
-	@echo compiling vte.c
-	@$(CC) -o ../../bin/zterm $(TERM_NAME).c  $(LDFLAGS) 
+../../bin/zterm :  @TERM_NAME@.c 
+	@echo compiling @TERM_NAME@.c with target ../bin/zterm using command:
+	@echo $(CC) -o ../bin/zterm 
+	@echo $(LDFLAGS)
+	@$(CC) -o ../../bin/zterm @TERM_NAME@.c  $(LDFLAGS)
 
 distclean::
 	@$(RM)  ../../bin/zterm gtkplug

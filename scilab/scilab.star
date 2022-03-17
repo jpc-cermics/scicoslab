@@ -161,7 +161,7 @@ if grep(args,'scilex')<>[] then
     if with_tk() then
       if ~MSDOS then
       	delmenu("Editor");
-        addmenu("Editor",list(2,"scipad();"));
+        addmenu("Editor",["Scipad","Emacs"],list(2,"select_editor"));
       end
     end
   end

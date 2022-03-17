@@ -64,8 +64,8 @@ int  sci_get_file_window(char *filemask,char **file,char *dirname,
   static int last_choice = 1;
   GList *cbitems = NULL;
   GtkWidget *combo = NULL;
-  static const int n_actions = 5 ;
-  static char *actions[]={ "getf","exec","load","chdir","scipad",NULL };
+  static const int n_actions = 4 ;
+  static char *actions[]={ "getf","exec","load","chdir",NULL };
   guint signals[3];
   static state rep;
   GtkWidget *window;

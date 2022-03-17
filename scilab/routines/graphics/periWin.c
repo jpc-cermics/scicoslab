@@ -205,7 +205,7 @@ static void C2F(loadfamily_n)();
 static void CreateGraphClass();
 static BOOL RegisterParentWindowGraphClass (void);
 static BOOL RegisterWindowGraphClass (void);
-static void XDrawPoints();
+static void X_DrawPoints();
 static BOOL SciPalette(int iNumClr);
 static void set_current_clip (void);
 /* static void set_clip_after_scroll (void) ; */
@@ -3615,7 +3615,7 @@ void C2F(drawpolymark)(str, n, vx, vy, v5, v6, v7, dv1, dv2, dv3, dv4)
     {
       if (C2F(store_points)(*n, vx, vy,0L))		
 	{
-	  XDrawPoints (hdc,C2F(ReturnPoints)(), *n);
+	  X_DrawPoints (hdc,C2F(ReturnPoints)(), *n);
 	}
     }
   else 
@@ -3631,7 +3631,7 @@ void C2F(drawpolymark)(str, n, vx, vy, v5, v6, v7, dv1, dv2, dv3, dv4)
     }
 }
 /*-----------------------------------------------------------------------------------*/
-static void XDrawPoints(lhdc, points, Npoints)
+static void X_DrawPoints(lhdc, points, Npoints)
      HDC lhdc;
      POINT *points;
      integer Npoints;
