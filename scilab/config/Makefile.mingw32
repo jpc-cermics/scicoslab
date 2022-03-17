@@ -14,7 +14,7 @@ CFLAGS = $(CC_OPTIONS)
 RES= routines/wsci/Rscilab.o
 DLL_NAME =LibScilab
 DLL_NAME1 =bin/LibScilab
-LIBS=-Wl,--whole-archive $(LIBRW) -Wl,--no-whole-archive 
+LIBS=-Wl,--whole-archive $(LIBR_U) -Wl,--no-whole-archive 
 MAINSCI_WIN=routines/wsci/wscilex.o
 MAINSCI_CONSOLE=routines/wsci/cscilex.o
 #unused on cross compilation
@@ -32,12 +32,39 @@ bin/wscilex.exe: scilex-lib shared-win32
 		bin/LibScilab.dll.a $(EXTERNLIBS) $(FC_LDFLAGS) $(WINLIBS) -lwinmm -lshlwapi
 	@echo "done"	
 
+show-link-wscilex:
+	@$(info "In config/Makefile.mingw32, target bin/wscilex,exe")
+	@$(info "----- link command is: CC MNOCYGWIN -mwindows FFLAGS -o bin/wscilex MAINSCI_WIN RES -Wl, --enable-auto-import bin/LibScilab.dll.a EXTERNLIBS FC_FDFLAGS WINLIBS -lwinmm -lshlwapi with ...")
+	@$(info CC = $(CC))
+	@$(info MNOCYGWIN = $(MNOCYGWIN))
+	@$(info FFLAGS = $(FFLAGS))
+	@@$(info MAINSCI_WIN = $(MAINSCI_WIN))
+	@$(info RES = $(RES))
+	@$(info EXTERNLIBS = $(EXTERNLIBS))
+	@$(info FC_LDFLAGS = $(FC_LDFLAGS))
+	@$(info WINLIBS = $(WINLIBS))
+	@echo "------ end link command"
+#	@echo $(SCIDIR)
+
 bin/cscilex.exe : scilex-lib shared-win32 
 	@$(RM) $@;
 	@echo -n "linking $@..."; 
 	@$(CC) $(MNOCYGWIN) -mconsole $(CFLAGS) -o $@ $(MAINSCI_CONSOLE) $(RES)  -Wl,--enable-auto-import \
 		bin/LibScilab.dll.a  $(EXTERNLIBS) $(FC_LDFLAGS) $(WINLIBS) -lwinmm -lshlwapi
 	@echo "done"	
+
+show-link-cscilex:
+	@$(info "In config/Makefile.mingw32, target bin/cscilex,exe")
+	@$(info "----- link command is: CC MNOCYGWIN -mwindows -o bin/cscilex MAINSCI_CONSOLE RES -Wl, --enable-auto-import bin/LibScilab.dll.a EXTERNLIBS FC_FDFLAGS WINLIBS -lwinmm -lshlwapi with ...")
+	@$(info CC = $(CC))
+	@$(info MNOCYGWIN =$(MNOCYGWIN))
+	@$(info CFLAGS = $(CFLAGS))
+	@$(info MAINSCI_CONSOLE = $(MAINSCI_CONSOLE))
+	@$(info RES = $(RES))
+	@$(info EXTERNLIBS = $(EXTERNLIBS))
+	@$(info FC_LDFLAGS = $(FC_LDFLAGS))
+	@$(info WINLIBS = $(WINLIBS))
+	@echo "------ end link command"
 
 shared-win32 : 
 	@echo -n "creation of bin/LibScilab.dll ..."	
@@ -47,12 +74,43 @@ shared-win32 :
 		-lgfortran $(EXTERNLIBS) $(FC_LDFLAGS) $(WINLIBS) -lwinmm -lshlwapi
 	@echo "done"	
 
+show-shared-win32:
+	@$(info "In config/Makefile.mingw32, target bin/shared-win32")
+	@$(info "----- command for LibScilab.dll : CC MNOCYGWIN -shared -o bin/LibScilab.dll DEFAULTS RES -Wl, --output-def,bin/LibScilab.def -Wl,--export-all-symbols -Wl,--allow-multiple-definition -Wl,--enable-auto-import LIBS -Xlinker --out-implib -Xlinker bin/LibScilab.dll.a -lgfortran EXTERNLIBS FC_LDFLAGS WINLIBS -lwinmm -lshlwapi  with ")
+	@$(info CC = $(CC))
+	@$(info MNOCYGWIN = $(MNOCYGWIN))
+	@$(info DEFAULTS = $(DEFAULTS))
+	@$(info RES = $(RES))
+	@$(info LIBS = $(LIBS))
+	@$(info EXTERNLIBS = $(EXTERNLIBS))
+	@$(info FC_LDFLAGS = $(FC_LDFLAGS))
+	@$(info WINLIBS = $(WINLIBS))
+	@echo "----- end of shared-win32 target"
+
 bin/scilex-static.exe:
 	@$(RM) $@;
 	@echo "linking bin/scilex-static"; 
 	$(FC)  $(MNOCYGWIN) -mwindows  $(FFLAGS) -o $@ $(RES) $(DEFAULTS) -Wl,--allow-multiple-definition \
 		-Wl,--export-all-symbols $(LIBS)  \
 		-lgfortran $(EXTERNLIBS) $(FC_LDFLAGS) $(WINLIBS) -lwinmm -lshlwapi
+
+show-scilex-static:
+	@$(info "In config/Makefile.mingw32, target bin/scilex-static.exe")
+	@$(info "----- command for static link : FC MNOCYGWIN -mwindows -o bin/scilex-static RES DEFAULTS  -Wl, --allow-multiple-definition -Wl,--export-all-symbols LIBS -lgfortran EXTERNLIBS FC_LDFLAGS WINLIBS -lwinmm -lshlwapi with ")
+	@$(info FC = $(FC))
+	@$(info MNOCYGWIN = $(MNOCYGWIN))
+	@$(info RES = $(RES))
+	@$(info DEFAULTS = $(DEFAULTS))
+	@$(info LIBS = $(LIBS))
+	@$(info EXTERNLIBS = $(EXTERNLIBS))
+	@$(info FC_LDFLAGS = $(FC_LDFLAGS))
+	@$(info WINLIBS = $(WINLIBS))
+	@echo "----- end of bin/scilex-static target"
+
+
+
+
+
 
 
 
