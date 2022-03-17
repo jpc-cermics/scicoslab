@@ -24,11 +24,6 @@
 #include "../stack-def.h" /* for IMPORT */
 #include <prsht.h>      /* includes the property sheet functionality*/
 
-#if !defined(DWL_MSGRESULT) && defined(_WIN64)
-#define DWL_MSGRESULT DWLP_MSGRESULT
-#define GCL_HICON GCLP_HICON
-#endif
-
 extern TW textwin;
 
 /*********************************
