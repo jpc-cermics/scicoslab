@@ -1,3 +1,4 @@
+#/* -*- Mode: Makefile -*- */
 
 ATLASDIR=@ATLAS_DIR@
 
@@ -26,7 +27,6 @@ LIBRW = $(SCIDIR)/libs/system.a $(SCIDIR)/libs/console.a \
         $(SCIDIR)/libs/slicot.a  $(SCIDIR)/libs/arpack.a \
         $(SCIDIR)/libs/wintools.a  @XDRLIBNAME@ @TCLSCILIB@ @F2C_LIB@ \
         @EXPATSCILIB@
-
 
 LIBR = $(XAW_LOCAL_LIB) $(LIBW) $(BLAS) $(LAPACK)  $(DLDLIB)  
 #LIBR_U = $(XAW_LOCAL_LIB) $(LIBRSCI_U) $(DLDLIB) 

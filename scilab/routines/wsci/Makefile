@@ -64,7 +64,7 @@ all:: ../../bin/wevu.exe
 	@echo Creation of $@
 	@$(CC) -mconsole -o $@ ./evu/evpr.o ./evu/evpp.o ./evu/evpa.o ./evu/wevu.o
 
-clean	::
+distclean clean	::
 	@$(RM)  ./evu/evpr.o ./evu/evpp.o ./evu/evpa.o ./evu/wevu.o
 
 Rscilab-ming.rc : icons/3DROT.ico \
