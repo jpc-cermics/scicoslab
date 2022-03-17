@@ -1,4 +1,3 @@
-#/* -*- Mode: Makefile -*- */
 # CFLAGS IS CHANGED LOCALLY FOR EACH SUBDIR
 # CFLAGS = $(CC_OPTIONS)
 # or
@@ -20,7 +19,7 @@ $(LIBRARY): $(OBJS)
 	@$(RANLIB) $@
 
 clean::
-	@$(RM) *.o
+	$(RM) *.o
 
 cleanC :
 	$(RM) $(OBJSC)
@@ -34,7 +33,7 @@ f2cclean	:
 	$(RM) $(F2CFILES)
 
 distclean::
-	@$(RM) *.o $(LIBRARY)
+	$(RM) *.o $(LIBRARY)
 
 .c.o:
 	@echo "compiling $<"
@@ -51,8 +50,3 @@ distclean::
 .f.o:
 	@echo "compiling $<"
 	@$(FC) $(FFLAGS) -c $<
-
-
-ignore:
-	svn propset svn:ignore -F .cvsignore .
-
