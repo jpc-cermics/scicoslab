@@ -272,8 +272,9 @@ UNSFDCOPY=unsfdcopy
 # For old Hp computer (9.x), used in "routines/os_specific/Makefile.in"
 #   for choosing the good file between link_std.c and link_SYSV.c
 HPPA_OLD=
-# Scilab main file: default is "mainsci.o" for UNIX
-MAIN='mainsci.o'
+# Scilab main file: default is "fmainsci.o"  or "cmainsci.o" for UNIX
+FMAINSCI='fmainsci.o'
+CMAINSCI='cmainsci.o'
 # for graphics: default is X11
 #   different for Win32
 PERIFILE=periX11.o
@@ -1968,7 +1969,8 @@ AC_SUBST(GTKCFLAGS)
 AC_SUBST(GTKLIBS)
 AC_SUBST(GNOMECFLAGS)
 AC_SUBST(TERMCAPLIB)
-AC_SUBST(MAIN)
+AC_SUBST(FMAINSCI)
+AC_SUBST(CMAINSCI)
 AC_SUBST(MAKEFILE_TARGET)
 AC_SUBST(PERIFILE)
 AC_SUBST(GUILIB)
@@ -2152,6 +2154,7 @@ AC_OUTPUT(Makefile
           config/scicoslab.iss
 	  config/configuration
 	  config/Makefile.linux
+  	  config/Makefile.C.linux
           config/Makefile.aix
           config/Makefile.ultrix
           config/Makeso.incl
