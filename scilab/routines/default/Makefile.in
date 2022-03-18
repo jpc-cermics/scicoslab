@@ -15,8 +15,8 @@ EXAMPLES= Ex-colnew.o Ex-corr.o  Ex-feval.o  Ex-fsolve.o  Ex-impl.o  \
 	Ex-dasrt.o  Ex-dassl.o  Ex-fbutn.o Ex-int2d.o Ex-int3d.o \
 	Ex-lsqrsolve.o 
 
-OBJSC=  FTables.o  Funtab.o  scimem.o callinterf.o mexlib.o @CMAINSCI@
-OBJSF=  $(EXAMPLES)  matusr.o matus2.o  msgstxt.o   @FMAINSCI@
+OBJSC=  FTables.o  Funtab.o  scimem.o callinterf.o mexlib.o
+OBJSF=  $(EXAMPLES)  matusr.o matus2.o  msgstxt.o   @MAINSCI@
 
 all:: $(OBJSC) $(OBJSF)
 
@@ -56,7 +56,6 @@ mexlib.o: mexlib.c ../mex.h ../stack-c.h ../graphics/Math.h ../machine.h \
 	../graphics/Graphics.h ../stack-def.h ../interf/stack1.h \
 	../interf/stack2.h ../interf/stack3.h
 scimem.o: scimem.c ../machine.h
-@CMAINSCI@.o: cmainsci.c ../machine.h ../stack-c.h ../interf/stack1.h ../interf/stack2.h ../interf/stack3.h \
-	../os_specific/link.h ../stack-def.h ../graphics/Math.h FTables.h
-@FMAINSCI@.o: fmainsci.f ../stack.h
+
+@MAINSCI@.o: mainsci.f ../stack.h
 
