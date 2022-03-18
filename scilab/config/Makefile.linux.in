@@ -12,13 +12,13 @@ bin/scilex: scilex-lib
 		echo "linking"; \
 		$(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS)  $(LIBRW)\
 			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) \
-			@LAPACK_LIBS@ @BLAS_LIBS@ -lm -lgfortran $(FC_LDFLAGS); \
+			@LAPACK_LIBS@ @BLAS_LIBS@ $(FC_LDFLAGS); \
 	else \
 		echo bin/scilex is up to date ; \
 	fi
 
 
-show-link:   $(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS -lm -lgfortran FC_LDFLAGS with ...)
+show-link:   $(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS FC_LDFLAGS with ...)
 	$(info FC = $(FC))
 	$(info FFLAGS = $(FFLAGS))
 	$(info MAINSCI = $(MAINSCI))
@@ -29,4 +29,3 @@ show-link:   $(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LI
 	$(info TERMCAPLIB = $(TERMCAPLIB))
 	$(info EXTERNLIBS = @LAPACK_LIBS@ @BLAS_LIBS@)
 	$(info FC_LDFLAGS = $(FC_LDFLAGS))
-	
