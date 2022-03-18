@@ -4,6 +4,8 @@ rm -f     Makefile
 rm -f     Makemex
 rm -f     Makefile.OBJ
 rm -f     Makefile.incl
+rm -f     config/libtool.m4
+rm -f     config/ltmain.sh
 rm -f     config/scicoslab.iss
 rm -f	  config/configuration
 rm -f	  config/Makefile.linux
