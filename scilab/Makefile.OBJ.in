@@ -59,4 +59,4 @@ DEFAULTS = \
         $(SCIDIR)/routines/default/callinterf.o \
         $(SCIDIR)/routines/default/mexlib.o
 
-MAINSCI= $(SCIDIR)/routines/default/@FMAINSCI@ 
+MAINSCI= $(SCIDIR)/routines/default/@MAINSCI@ 
