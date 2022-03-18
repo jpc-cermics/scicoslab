@@ -14,7 +14,7 @@ CFLAGS = $(CC_OPTIONS)
 RES= routines/wsci/Rscilab.o
 DLL_NAME =LibScilab
 DLL_NAME1 =bin/LibScilab
-LIBS=-Wl,--whole-archive $(LIBR_U) -Wl,--no-whole-archive 
+LIBS=-Wl,--whole-archive $(LIBRW) -Wl,--no-whole-archive 
 MAINSCI_WIN=routines/wsci/wscilex.o
 MAINSCI_CONSOLE=routines/wsci/cscilex.o
 #unused on cross compilation
