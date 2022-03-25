@@ -26,4 +26,10 @@ distclean::
 	@$(RM)  ../../bin/zterm gtkplug
 
 
+ignore:
+	@svn propset svn:ignore -F .cvsignore .
+
+show-ignore:
+	@svn proplist -v
+
 

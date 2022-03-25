@@ -1,3 +1,5 @@
 fundef
 Makefile
 *.o
+Makefile
+fundef

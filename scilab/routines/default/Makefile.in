@@ -24,11 +24,9 @@ FTables.h : Flist
 	./FCreate
 
 clean::
-	@echo cleaning
 	@$(RM) *.o *.obj 
 
 distclean::
-	@echo distcleaning
 	@$(RM) *.o *.obj 
 
 .c.o:
@@ -58,4 +56,12 @@ mexlib.o: mexlib.c ../mex.h ../stack-c.h ../graphics/Math.h ../machine.h \
 scimem.o: scimem.c ../machine.h
 
 @MAINSCI@.o: mainsci.f ../stack.h
+
+
+ignore:
+	@svn propset svn:ignore -F .cvsignore .
+
+show-ignore:
+	@svn proplist -v
+
 

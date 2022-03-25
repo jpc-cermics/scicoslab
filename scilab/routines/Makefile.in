@@ -13,7 +13,7 @@ ALL_SCIDIRS = graphics calelm blas control default integ interf intersci \
 	lapack slicot arpack \
 	metanet optim poly signal sparse os_specific system system2 console\
 	menusX scicos fileio dcd randlib slicot arpack wintools\
-	gd int maxplus gtksci  tclsci  gzvt2 \
+	gd int maxplus wsci xdr f2c/libf2c f2c/src gtksci  tclsci  gzvt2 \
         expatsci
 
 SUBDIRS = $(XAW_LOCAL_SUBDIR) $(DLD_SUBDIR) $(SCIDIRS) @F2C_SUBDIR@
@@ -36,6 +36,14 @@ clean distclean ::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
 	for i in $(ALL_SCIDIRS) ;\
 	do \
-		(cd $$i ; echo "making distclean in routines/$$i..."; \
-		$(MAKE) $(MFLAGS)  distclean); \
+		(cd $$i ; echo "making silent $@ in routines/$$i"; \
+		$(MAKE) -s $(MFLAGS)  $@); \
+	done
+
+ignore ::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(ALL_SCIDIRS) ;\
+	do \
+		(cd $$i ; echo "making $@ in routines/$$i"; \
+		$(MAKE) -s $(MFLAGS)  $@); \
 	done
