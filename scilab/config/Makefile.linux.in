@@ -19,7 +19,8 @@ bin/scilex: scilex-lib
 	fi
 
 
-show-link:   $(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS FC_LDFLAGS with ...)
+show-link:
+	$(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS FC_LDFLAGS with ...)
 	$(info FC = $(FC))
 	$(info FFLAGS = $(FFLAGS))
 	$(info MAINSCI = $(MAINSCI))
