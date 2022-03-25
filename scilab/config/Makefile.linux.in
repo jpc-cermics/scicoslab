@@ -1,3 +1,4 @@
+#/* -*- Mode: Makefile -*- */
 # Copyright INRIA
 
 FFLAGS = $(FC_OPTIONS)
