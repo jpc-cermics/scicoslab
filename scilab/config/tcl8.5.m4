@@ -31,7 +31,7 @@ AC_DEFUN([SC_PATH_TCLCONFIG], [
 	    AC_HELP_STRING([--with-tcl],
 		[directory containing tcl configuration (tclConfig.sh)]),
 	    with_tclconfig="${withval}")
-	AC_MSG_CHECKING([for Tcl configuration])
+	AC_MSG_CHECKING([for argument --with-tcl])
 	AC_CACHE_VAL(ac_cv_c_tclconfig,[
 
 	    # First check to see if --with-tcl was specified.
@@ -49,8 +49,9 @@ AC_DEFUN([SC_PATH_TCLCONFIG], [
 		    AC_MSG_ERROR([${with_tclconfig} directory doesn't contain tclConfig.sh])
 		fi
 	    fi
-
+	    AC_MSG_RESULT([])
 	    # then check for a private Tcl installation
+	    AC_MSG_CHECKING([for private tcl configuration])
 	    if test x"${ac_cv_c_tclconfig}" = x ; then
 		for i in \
 			../tcl \
@@ -67,9 +68,10 @@ AC_DEFUN([SC_PATH_TCLCONFIG], [
 			`ls -dr ../../../tcl[[8-9]].[[0-9]]* 2>/dev/null` ; do
 		    if test -f "$i/unix/tclConfig.sh" ; then
 			ac_cv_c_tclconfig="`(cd $i/unix; pwd)`"
+			AC_MSG_RESULT([$ac_cv_c_tclconfig])
 			break
-		    else 
-		    	echo "check private $i/unix/tclConfig.sh" 
+		    # else
+		    	#echo "check private $i/unix/tclConfig.sh" 
 		    fi
 		done
 	    fi
@@ -87,12 +89,14 @@ AC_DEFUN([SC_PATH_TCLCONFIG], [
 		    fi
 		done
 	    fi
-
+	    AC_MSG_RESULT([])
+	    AC_MSG_CHECKING([for tcl common install locations])
 	    # check in a few common install locations
 	    if test x"${ac_cv_c_tclconfig}" = x ; then
 		for i in `ls -d ${libdir} 2>/dev/null` \
 			`ls -d ${exec_prefix}/lib 2>/dev/null` \
 			`ls -d ${prefix}/lib 2>/dev/null` \
+			`ls -d /usr/${host}/lib 2>/dev/null` \
 			`ls -d /usr/local/lib 2>/dev/null` \
 			`ls -d /usr/contrib/lib 2>/dev/null` \
 			`ls -d /usr/share/tcltk/tcl8.5 2>/dev/null` \
@@ -106,8 +110,8 @@ AC_DEFUN([SC_PATH_TCLCONFIG], [
 			ac_cv_c_tclconfig="`(cd $i; pwd)`"
 			#echo "found $i/tclConfig.sh"
 			break
-		    #else	
-		        #echo "check common $i/tclConfig.sh"
+		    else	
+		        echo "check common $i/tclConfig.sh"
 		    fi
 		done
 	    fi
@@ -234,6 +238,7 @@ AC_DEFUN([SC_PATH_TKCONFIG], [
 		for i in `ls -d ${libdir} 2>/dev/null` \
 			`ls -d ${exec_prefix}/lib 2>/dev/null` \
 			`ls -d ${prefix}/lib 2>/dev/null` \
+			`ls -d /usr/${host}/lib 2>/dev/null` \
 			`ls -d /usr/local/lib 2>/dev/null` \
 			`ls -d /usr/contrib/lib 2>/dev/null` \
 			`ls -d /usr/share/tcltk/tk8.5 2>/dev/null` \

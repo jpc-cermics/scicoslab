@@ -1216,8 +1216,7 @@ builtin(include,config/tcl8.5.m4)
 builtin(include,config/tcltkversion.m4)
 
 if test "$with_tcltk" != "yes"; then
-#AC_MSG_WARN([Use tcl/tk],)
-with_tcltk=yes
+ with_tcltk=yes
 fi
 
 TCLTK_INC_PATH=
@@ -1235,9 +1234,9 @@ AC_MSG_CHECKING([checking for tcl/tk.],)
 
  SC_PATH_TKCONFIG()
  SC_LOAD_TKCONFIG()
-
- AC_CHECK_TCL_VERSION(8,4)
- AC_CHECK_TK_VERSION(8,4)
+ 
+ AC_CHECK_TCL_VERSION(8,5)
+ AC_CHECK_TK_VERSION(8,5)
 
  WITH_TKSCI=0
  if test $TCL_VERSION_OK == 1;then
@@ -1257,14 +1256,15 @@ AC_MSG_CHECKING([checking for tcl/tk.],)
    TCLTK_INC_PATH="$TCL_INCLUDE_SPEC $TK_INCLUDE_SPEC"
   fi
   TCLTK_LIBS="$TK_LIB_SPEC $TCL_LIB_SPEC"
-  GETLIBTK_WIN=tk86.dll
+  GETLIBTK_WIN=$TK_DLL_FILE
   GETLIBTK=libtk$TK_MAJOR_VERSION.$TK_MINOR_VERSION.$SONAME
   case "$host" in
    *-*-mingw32*)
         TKBASE=$SCIDIR
         TCLTK_INC_PATH=""
-        TCLTK_LIBS="-ltk86 -ltcl86"
-          GETLIBTK=tk$TK_MAJOR_VERSION$TK_MINOR_VERSION.dll
+        TCLTK_LIBS="$TK_LIB_FLAG $TCL_LIB_FLAG"
+        GETLIBTK=tk$TK_MAJOR_VERSION$TK_MINOR_VERSION.dll
+        GETLIBTK_WIN=$TK_DLL_FILE
     ;;
    *-*-darwin*)
         GETLIBTK=${LIBPATH_PREFIX}/lib/libtk$TK_MAJOR_VERSION.$TK_MINOR_VERSION.dylib
@@ -1638,7 +1638,7 @@ GTKHTML=no
 
 if test "x${have_webkit}" = "xno" ; then
    ac_save_LIBS="$LIBS"
-   LIBS=`$PKG_CONFIG libgtkhtml-2.0 --cflags --libs`
+   LIBS="\`$PKG_CONFIG libgtkhtml-2.0 --cflags --libs\`"
    AC_CHECK_LIB(gtkhtml-2,html_document_open_stream,[GTKHTML=yes])
    if test "$GTKHTML" = no; then
       AC_MSG_WARN([Will not use webkit or libgtkhtml-2.0 package.],)
@@ -2206,6 +2206,7 @@ echo "*******************"
 echo
 echo "Managed by pkg-config..:" $GTK_PKGS_CFLAGS
 echo "Lapack and Blas........:" $LAPACK_LIBS $BLAS_LIBS
+echo "tcltk..................:" $TCLTK_LIBS
 echo "Terminal...............:" $TERMCAPLIB
 echo "C compiler.............:" $CC
 echo "C options..............:" $CC_OPTIONS
