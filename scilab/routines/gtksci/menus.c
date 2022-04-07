@@ -29,9 +29,12 @@
 extern char *sci_convert_to_utf8(char *str, int *alloc);
 
 void menu_entry_show(menu_entry *m);  /* only used for debug */ 
-extern void create_scilab_about(void); 
+/* extern void create_scilab_about(void); */
 extern int prtdlg  __PARAMS((integer *flag, char *printer, integer *colored, integer *orientation, char *file, integer *ok));
 extern int sci_get_file_window __PARAMS((char *, char **, char *, int,int, int *,char *));
+extern int sci_get_file_window_exec __PARAMS((char *, char **, char *, int,int, int *,char *));
+extern int sci_get_file_window_load __PARAMS((char *, char **, char *, int,int, int *,char *));
+extern int sci_get_file_window_chdir __PARAMS((char *, char **, char *, int,int, int *,char *));
 
 extern char GetDriver();
 static void *sci_window_initial_menu() ;
@@ -887,9 +890,19 @@ static void * sci_window_initial_menu()
 {
   menu_entry *m = NULL;
   int winid = -1;
-  char *file_entries[] = { "File _Operations||$fileops",
+ /*  char *file_entries[] = { "File _Operations||$fileops",
 			   "_Kill||$kill",
-			   "_Quit|<control>Q|$quit" } ;
+			   "_Quit|<control>Q|$quit" };   */
+
+
+    char *file_entries[] = { "Exec File||$fileops_exec",
+			   "Load File||$fileops_load",
+			   "Change directory||$fileops_chdir",
+			   "Print current directory||$pwd",
+			   "Clear history||$clear_history",
+			   "_Kill||$kill",
+			   "_Quit||$quit" };
+
   char *control_entries[] = { "Resume||$resume",
 			      "Abort||$abort",
 			      /* "Restart||$restart", */
@@ -901,13 +914,14 @@ static void * sci_window_initial_menu()
 			      "+||$gwplus" ,
 			      "-||$gwminus" } ;
 
-  char *help_entries[] = { PACKAGE_NAME" Help||$help",
-			   "About||$about"};
-  sci_menu_add(&m,winid,"_File",file_entries,3,0,"$file");
+  /*  char *help_entries[] = { PACKAGE_NAME" Help||$help",
+      "_About||$about"}; */
+  
+  sci_menu_add(&m,winid,"_File",file_entries,7,0,"$file");
   sci_menu_add(&m,winid,"_Control",control_entries,4,0,"$zoom");
   sci_menu_add(&m,winid,"_Demos",NULL,0,0,"$demos");
   sci_menu_add(&m,winid,"Graphic Window 0",graphic_entries,5,0,"$graphic_window");
-  sci_menu_add(&m,winid,"Help",help_entries,2,0,"$help");
+  /*  sci_menu_add(&m,winid,"Help",help_entries,2,0,"$help"); */
   return m;
 }
 
@@ -1077,11 +1091,37 @@ static void scig_menu_load(int winid)
  * file operations 
  *-----------------------------------------------------------------*/
 
-static void sci_menu_fileops()
+static void sci_menu_exec()
 {
   static char * file = NULL ;
   int rep,ierr;
-  rep = sci_get_file_window(NULL,&file,".",0,1,&ierr,"File operations");
+  rep = sci_get_file_window_exec(NULL,&file,".",0,1,&ierr,"File operations");
+  if ( ierr == 0 && rep == TRUE ) 
+    { 
+      StoreCommand1(file,1);  /* we want the command to appear in the window */
+      free(file); 
+      file =NULL; 
+    }
+}
+
+static void sci_menu_load()
+{
+  static char * file = NULL ;
+  int rep,ierr;
+  rep = sci_get_file_window_load(NULL,&file,".",0,1,&ierr,"File operations");
+  if ( ierr == 0 && rep == TRUE ) 
+    { 
+      StoreCommand1(file,1);  /* we want the command to appear in the window */
+      free(file); 
+      file =NULL; 
+    }
+}
+
+static void sci_menu_chdir()
+{
+  static char * file = NULL ;
+  int rep,ierr;
+  rep = sci_get_file_window_chdir(NULL,&file,".",0,1,&ierr,"File operations");
   if ( ierr == 0 && rep == TRUE ) 
     { 
       StoreCommand1(file,1);  /* we want the command to appear in the window */
@@ -1244,14 +1284,18 @@ static int call_predefined_callbacks(char *name, int winid)
   else if (strcmp(name,"$stop")== 0)   sci_menu_stop();
   else if (strcmp(name,"$kill")== 0)   sci_menu_kill();
   else if (strcmp(name,"$demos")== 0)  sci_menu_demos();
-  else if (strcmp(name,"$fileops")== 0) sci_menu_fileops();
+  else if (strcmp(name,"$fileops_exec")== 0) sci_menu_exec();
+  else if (strcmp(name,"$fileops_load")== 0) sci_menu_load();
+  else if (strcmp(name,"$fileops_chdir")== 0) sci_menu_chdir();  
   else if (strcmp(name,"$gwselect")== 0) sci_menu_gwcreate_or_select();
   else if (strcmp(name,"$gwraise")== 0) sci_menu_gwraise();
   else if (strcmp(name,"$gwdelete")== 0) sci_menu_gwdelete();
   else if (strcmp(name,"$gwplus")== 0)  sci_menu_gwplus();
   else if (strcmp(name,"$gwminus")== 0)  sci_menu_gwminus();
-  else if (strcmp(name,"$about")== 0)  create_scilab_about ();
+  /*  else if (strcmp(name,"$about")== 0)  create_scilab_about ();*/
   else if (strcmp(name,"$resume")== 0) StoreCommand1("resume",1);
+  else if (strcmp(name,"$pwd")== 0) StoreCommand1("pwd",1);
+  else if (strcmp(name,"$quit")== 0) StoreCommand1("quit",1);  
   else if (strcmp(name,"$abort")== 0)  StoreCommand1("abort",1); 
   else if (strcmp(name,"$restart")== 0) StoreCommand1("exec SCI/scilab.star;",1);
   else if (strcmp(name,"$quit")== 0)  StoreCommand1("quit;",1);
