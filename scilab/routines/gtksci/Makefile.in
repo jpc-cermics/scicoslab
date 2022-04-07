@@ -14,7 +14,7 @@ HTMLFLAGS=@HTMLFLAGS@
 # to correct a gtk bug (see configure.in) 
 
 OBJSC =	io.o menus.o  x_main.o \
-	about.o queue.o @HELP_OBJS@   @ZZLEDT@  @GTKPLUGBUG@
+	queue.o @HELP_OBJS@   @ZZLEDT@  @GTKPLUGBUG@ #about.o
 
 OBJSF  = 
 
@@ -48,7 +48,7 @@ distclean::
 	$(RM) $(OBJTEST) test
 
 # generated with gcc -MMD 
-about.o: about.c 
+# about.o: about.c 
 
 command.o: command.c ../graphics/Math.h ../machine.h \
 	../graphics/Graphics.h All-extern.h ../os_specific/Os_specific.h
