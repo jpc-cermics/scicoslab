@@ -56,6 +56,347 @@ int GetFileWindow(char *filemask,char **file,char *dirname,
     
 extern char *sci_convert_to_utf8(char *str, int *alloc);
 
+int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
+			 int flag,int action,int *ierr,char *title)
+{
+  char *title_utf8;
+  int title_alloc;
+  static int last_choice = 1;
+  GList *cbitems = NULL;
+  GtkWidget *combo = NULL;
+  static const int n_actions = 1;
+  static char *actions[]={ "exec", NULL };
+  guint signals[3];
+  static state rep;
+  GtkWidget *window;
+  rep =RESET ;
+
+  start_sci_gtk(); /* in case gtk was not initialized */
+
+  title_utf8 = sci_convert_to_utf8(title,&title_alloc);
+  window = gtk_file_selection_new (title_utf8);
+  if ( title_alloc == TRUE) g_free (title_utf8);
+
+  if ( strcmp(dirname,".") == 0) 
+    gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),"./");
+  else 
+    gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),dirname);
+    gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+
+  if ( action == 1 ) 
+    {
+      int j;
+      for (j = 0; j < n_actions  ; ++j) 
+	cbitems = g_list_append(cbitems, actions[j]);
+      combo =  gtk_combo_new ();
+      gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
+      gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
+	    actions[0]); 
+      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      
+      gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
+			  combo, FALSE, FALSE, 0);
+      /*   gtk_widget_show (combo); */
+    }
+
+  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
+		      GTK_SIGNAL_FUNC(file_selection_destroy),
+		      &rep);
+
+  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+		      &rep);
+  
+  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
+		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+		      &rep);
+  gtk_widget_show (window);
+  while (1) 
+    {
+      gtk_main();
+      /* want to quit the gtk_main only when this getfile is achieved 
+       */
+      if ( rep != RESET ) break;
+    }
+
+
+  if ( rep == OK ) 
+    {
+      int action_length=0;
+      const char *loc = gtk_file_selection_get_filename(GTK_FILE_SELECTION(window));
+      if ( action == 1 ) 
+	{
+	  int j;
+	  const gchar *entry_text;
+	  entry_text = gtk_entry_get_text(GTK_ENTRY(GTK_COMBO(combo)->entry));
+	  for (j = 0; j < n_actions ; ++j) 
+	    { 
+	      if ( strcmp(entry_text, actions[j]) == 0) 
+		{
+		  last_choice = j ;
+		  action_length = strlen(actions[j])+3;
+		  break;
+		}
+	    }
+	}
+      /* Attention la taille doit correspondre à "%s('%s');" */
+      if (( *file = (char *) MALLOC((strlen(loc)+6+action_length)*sizeof(char))) == NULL) 
+	{
+	  Scistring("Malloc : running out of memory");
+	  *ierr = 1;
+	}
+      else 
+	{ 
+	  if ( action == 1)
+	    {
+	      sprintf(*file,"%s('%s');",actions[0],loc);
+	    }
+	  else 
+	    strcpy(*file,loc);
+	  *ierr=0;
+	}
+
+    }
+  /* since here we are no more in a gtk_main we must disconnect signals 
+   * before destroying widget window 
+   */
+  if ( rep != DESTROY ) 
+    {
+      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
+      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      gtk_widget_destroy(window);
+    }
+  return (rep == OK) ? TRUE : FALSE ; 
+}
+
+
+int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
+			 int flag,int action,int *ierr,char *title)
+{
+  char *title_utf8;
+  int title_alloc;
+  static int last_choice = 1;
+  GList *cbitems = NULL;
+  GtkWidget *combo = NULL;
+  static const int n_actions = 1 ;
+  static char *actions[]={ "load", NULL };
+  guint signals[3];
+  static state rep;
+  GtkWidget *window;
+  rep =RESET ;
+
+  start_sci_gtk(); /* in case gtk was not initialized */
+
+  title_utf8 = sci_convert_to_utf8(title,&title_alloc);
+  window = gtk_file_selection_new (title_utf8);
+  if ( title_alloc == TRUE) g_free (title_utf8);
+
+
+  if ( strcmp(dirname,".") == 0) 
+    gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),"./");
+  else 
+    gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),dirname);
+    gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+
+  if ( action == 1 ) 
+    {
+      int j;
+      for (j = 0; j < n_actions  ; ++j) 
+	cbitems = g_list_append(cbitems, actions[j]);
+      combo =  gtk_combo_new ();
+      gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
+      gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
+	    actions[0]); 
+      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      
+      gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
+			  combo, FALSE, FALSE, 0);
+      /*   gtk_widget_show (combo); */
+    }
+
+  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
+		      GTK_SIGNAL_FUNC(file_selection_destroy),
+		      &rep);
+
+  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+		      &rep);
+  
+  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
+		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+		      &rep);
+  gtk_widget_show (window);
+  while (1) 
+    {
+      gtk_main();
+      /* want to quit the gtk_main only when this getfile is achieved 
+       */
+      if ( rep != RESET ) break;
+    }
+
+
+  if ( rep == OK ) 
+    {
+      int action_length=0;
+      const char *loc = gtk_file_selection_get_filename(GTK_FILE_SELECTION(window));
+      if ( action == 1 ) 
+	{
+	  int j;
+	  const gchar *entry_text;
+	  entry_text = gtk_entry_get_text(GTK_ENTRY(GTK_COMBO(combo)->entry));
+	  for (j = 0; j < n_actions ; ++j) 
+	    { 
+	      if ( strcmp(entry_text, actions[j]) == 0) 
+		{
+		  last_choice = j ;
+		  action_length = strlen(actions[j])+3;
+		  break;
+		}
+	    }
+	}
+      /* Attention la taille doit correspondre à "%s('%s');" */
+      if (( *file = (char *) MALLOC((strlen(loc)+6+action_length)*sizeof(char))) == NULL) 
+	{
+	  Scistring("Malloc : running out of memory");
+	  *ierr = 1;
+	}
+      else 
+	{ 
+	  if ( action == 1)
+	    {
+	      sprintf(*file,"%s('%s');",actions[0],loc);
+	    }
+	  else 
+	    strcpy(*file,loc);
+	  *ierr=0;
+	}
+
+    }
+  /* since here we are no more in a gtk_main we must disconnect signals 
+   * before destroying widget window 
+   */
+  if ( rep != DESTROY ) 
+    {
+      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
+      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      gtk_widget_destroy(window);
+    }
+  return (rep == OK) ? TRUE : FALSE ; 
+}
+
+int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
+			 int flag,int action,int *ierr,char *title)
+{
+  char *title_utf8;
+  int title_alloc;
+  static int last_choice = 1;
+  GList *cbitems = NULL;
+  GtkWidget *combo = NULL;
+  static const int n_actions = 1 ;
+  static char *actions[]={ "chdir", NULL };
+  guint signals[3];
+  static state rep;
+  GtkWidget *window;
+  rep =RESET ;
+  start_sci_gtk(); /* in case gtk was not initialized */
+
+  title_utf8 = sci_convert_to_utf8(title,&title_alloc);
+  window = gtk_file_selection_new (title_utf8);
+  if ( title_alloc == TRUE) g_free (title_utf8);
+
+
+  if ( strcmp(dirname,".") == 0) 
+    gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),"./");
+  else 
+    gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),dirname);
+    gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+
+  if ( action == 1 ) 
+    {
+      int j;
+      for (j = 0; j < n_actions  ; ++j) 
+	cbitems = g_list_append(cbitems, actions[j]);
+      combo =  gtk_combo_new ();
+      gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
+      gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
+	    actions[0]); 
+      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      
+      gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
+			  combo, FALSE, FALSE, 0);
+      /*   gtk_widget_show (combo); */
+    }
+
+  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
+		      GTK_SIGNAL_FUNC(file_selection_destroy),
+		      &rep);
+
+  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+		      &rep);
+  
+  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
+		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+		      &rep);
+  gtk_widget_show (window);
+  while (1) 
+    {
+      gtk_main();
+      /* want to quit the gtk_main only when this getfile is achieved 
+       */
+      if ( rep != RESET ) break;
+    }
+
+
+  if ( rep == OK ) 
+    {
+      int action_length=0;
+      const char *loc = gtk_file_selection_get_filename(GTK_FILE_SELECTION(window));
+      if ( action == 1 ) 
+	{
+	  int j;
+	  const gchar *entry_text;
+	  entry_text = gtk_entry_get_text(GTK_ENTRY(GTK_COMBO(combo)->entry));
+	  for (j = 0; j < n_actions ; ++j) 
+	    { 
+	      if ( strcmp(entry_text, actions[j]) == 0) 
+		{
+		  last_choice = j ;
+		  action_length = strlen(actions[j])+3;
+		  break;
+		}
+	    }
+	}
+      /* Attention la taille doit correspondre à "%s('%s');" */
+      if (( *file = (char *) MALLOC((strlen(loc)+6+action_length)*sizeof(char))) == NULL) 
+	{
+	  Scistring("Malloc : running out of memory");
+	  *ierr = 1;
+	}
+      else 
+	{ 
+	  if ( action == 1)
+	    {
+	      sprintf(*file,"%s('%s');",actions[0],loc);
+	    }
+	  else 
+	    strcpy(*file,loc);
+	  *ierr=0;
+	}
+
+    }
+  /* since here we are no more in a gtk_main we must disconnect signals 
+   * before destroying widget window 
+   */
+  if ( rep != DESTROY ) 
+    {
+      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
+      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      gtk_widget_destroy(window);
+    }
+  return (rep == OK) ? TRUE : FALSE ; 
+}
+
 int  sci_get_file_window(char *filemask,char **file,char *dirname,
 			 int flag,int action,int *ierr,char *title)
 {
@@ -148,8 +489,10 @@ int  sci_get_file_window(char *filemask,char **file,char *dirname,
 	}
       else 
 	{ 
-	  if ( action == 1) 
-	    sprintf(*file,"%s('%s');",actions[last_choice],loc);
+	  if ( action == 1)
+	    {
+	      sprintf(*file,"%s('%s');",actions[0],loc);
+	    }
 	  else 
 	    strcpy(*file,loc);
 	  *ierr=0;
