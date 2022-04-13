@@ -1,0 +1,89 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>lp_maker</title>
+</head>
+<body bgcolor="#FFFFFF">
+<center>Scilab Function  </center>
+<div align="right">Last update : 13/04/2022</div>
+<p><b>lp_maker</b> -   Makes mixed integer linear programming problems  </p>
+<p></p>
+<h3><font color="blue">Calling Sequence</font></h3>
+<dl>
+<dd><tt> [lp_handle] = lp_maker(f,a,b,e)  </tt></dd>
+<dd><tt> [lp_handle] = lp_maker(f,a,b,e,vlb)  </tt></dd>
+<dd><tt> [lp_handle] = lp_maker(f,a,b,e,vlb,vub)  </tt></dd>
+<dd><tt> [lp_handle] = lp_maker(f,a,b,e,vlb,vub,xint)  </tt></dd>
+<dd><tt> [lp_handle] = lp_maker(f,a,b,e,vlb,vub,xint,scalemode)  </tt></dd>
+<dd><tt> [lp_handle] = lp_maker(f,a,b,e,vlb,vub,xint,scalemode,setminim)  </tt></dd>
+</dl>
+<p></p>
+<h3><font color="blue">Parameters</font></h3>
+<ul>
+<li>
+<tt><b>f  </b></tt>
+    : full column vector (objective), size n
+  </li>
+<li>
+<tt><b>a  </b></tt>
+    : sparse or full real matrix, m x n (constraints)
+  </li>
+<li>
+<tt><b>b  </b></tt>
+    : full column vector (RHS), size m
+  </li>
+<li>
+<tt><b>e  </b></tt>
+    : full column vector of row status (integer -1, 0, 1), size m
+  </li>
+<li>
+<tt><b>vlb  </b></tt>
+    : full column vector of lower bounds, size n
+  </li>
+<li>
+<tt><b>vub  </b></tt>
+    : full column vector of upper bounds, size n
+  </li>
+<li>
+<tt><b>xint  </b></tt>
+    : vector of integer variables. May be omitted or empty.
+  </li>
+<li>
+<tt><b>scalemode  </b></tt>
+    : integer, scale flag. Off when 0 or omitted.
+  </li>
+<li>
+<tt><b>setminim  </b></tt>
+    : Set maximum lp when this flag equals 0 or omitted
+  </li>
+<li>
+<tt><b>lp_handle  </b></tt>
+    : integer handle to the lp created
+  </li>
+<li><tt><b>.SH DESCRIPTION  </b></tt></li>
+</ul>
+<h3><font color="blue">Description</font></h3>
+<pre>
+Makes mixed integer linear programming problems.
+          max v = f'*x
+          s.t. a*x ~ b
+                 x between vlb and vub
+                 x(int) are integer
+
+   </pre>
+<h3><font color="blue">Examples</font></h3>
+<pre>
+
+f = [  2.00     3.00    -2.00     3.00 ];
+a = sparse( [ 3.00     2.00     2.00     1.00;
+              0.00     4.00     3.00     1.00]);
+b = [ 4; 3];
+e = [-1;1];
+
+[lp_handle] = lp_maker(f,a,b,e);
+
+ </pre>
+<h3><font color="blue">See Also</font></h3>
+<p><a href="../../../../../../../../tmp/SD_10461_/man30/sclpsolve.htm"><tt><b>sclpsolve</b></tt></a>,&nbsp;&nbsp;<a href="../../../../../../../../tmp/SD_10461_/man30/lp_solve.htm"><tt><b>lp_solve</b></tt></a>,&nbsp;&nbsp;</p>
+</body>
+</html>
