@@ -1,4 +1,4 @@
-The purpose of this contribution is to emulate the Matlab mexfile
+ The purpose of this contribution is to emulate the Matlab mexfile
 mechanism for people too lazy/busy to learn the Scilab dynamic
 link interfacing mechanism...
 
