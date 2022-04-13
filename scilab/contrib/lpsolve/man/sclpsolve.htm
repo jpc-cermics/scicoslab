@@ -1,0 +1,44 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>sclpsolve</title>
+</head>
+<body bgcolor="#FFFFFF">
+<center>Scilab Function  </center>
+<div align="right">Last update : 13/04/2022</div>
+<p><b>sclpsolve</b> -  Interface to the lp_solve 5.5 toolkit.  </p>
+<p><b></b> - </p>
+<p></p>
+<h3><font color="blue">Description</font></h3>
+<p>
+    sclpsolve is a low-level interface to the lp_solve toolkit. It may be called
+    directly, or may be used to build higher level functions for solving
+    various kinds of linear and mixed-integer linear programs. It uses a
+    integer handle to point to a linear program.
+  </p>
+<p></p>
+<pre>
+       Usage: [ret1, ret2, ...] = sclpsolve('functionname', arg1, arg2, ...)
+   </pre>
+<p></p>
+<p></p>
+<h3><font color="blue">Examples</font></h3>
+<pre>
+lp=sclpsolve('make_lp',0,4);
+sclpsolve('add_constraint',lp,[3 2 2 1],1,4);
+sclpsolve('add_constraint',lp,[0 4 3 1],2,3);
+sclpsolve('set_obj_fn',lp,[2 3 -2 3]);
+result = sclpsolve('solve',lp);
+[obj,x,duals] = sclpsolve('get_solution',lp);
+// Change a single element, and maximize
+sclpsolve('set_mat',lp,2,1,0.5);
+sclpsolve('set_maxim',lp);
+sclpsolve('solve',lp)
+[obj,x,duals] = sclpsolve('get_solution',lp)
+ </pre>
+<p></p>
+<h3><font color="blue">See Also</font></h3>
+<p><a href="../../../../../../../../tmp/SD_10461_/man30/lp_solve.htm"><tt><b>lp_solve</b></tt></a>,&nbsp;&nbsp;<a href="../../../../../../../../tmp/SD_10461_/man30/lp_maker.htm"><tt><b>lp_maker</b></tt></a>,&nbsp;&nbsp;</p>
+<p></p>
+</body>
+</html>

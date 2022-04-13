@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?> 
+<!DOCTYPE MAN SYSTEM "/home/delebecq/scicoslab-gtk-4.4-ok/clone/scicoslab-gtk-4.4/man/man.dtd">
+<MAN>
+  <LANGUAGE>eng</LANGUAGE>
+  <TITLE>sclpsolve  </TITLE>
+  <TYPE>Scilab Function  </TYPE>
+  <DATE>JAN 2005  </DATE>
+  <P>  </P>
+  <SHORT_DESCRIPTION name="sclpsolve"> Interface to the lp_solve 5.5 toolkit.  </SHORT_DESCRIPTION>
+  <SHORT_DESCRIPTION name="">   </SHORT_DESCRIPTION>
+  <DESCRIPTION>
+  <P>
+    sclpsolve is a low-level interface to the lp_solve toolkit. It may be called
+    directly, or may be used to build higher level functions for solving
+    various kinds of linear and mixed-integer linear programs. It uses a
+    integer handle to point to a linear program.
+  </P>
+  <P>
+  </P>
+  <VERBATIM><![CDATA[
+       Usage: [ret1, ret2, ...] = sclpsolve('functionname', arg1, arg2, ...)
+   ]]></VERBATIM>
+  <P>
+  </P>
+  <P>
+  </P>
+  </DESCRIPTION>
+  <EXAMPLE><![CDATA[
+lp=sclpsolve('make_lp',0,4);
+sclpsolve('add_constraint',lp,[3 2 2 1],1,4);
+sclpsolve('add_constraint',lp,[0 4 3 1],2,3);
+sclpsolve('set_obj_fn',lp,[2 3 -2 3]);
+result = sclpsolve('solve',lp);
+[obj,x,duals] = sclpsolve('get_solution',lp);
+// Change a single element, and maximize
+sclpsolve('set_mat',lp,2,1,0.5);
+sclpsolve('set_maxim',lp);
+sclpsolve('solve',lp)
+[obj,x,duals] = sclpsolve('get_solution',lp)
+ ]]></EXAMPLE>
+  <P>  </P>
+  <SEE_ALSO>
+    <SEE_ALSO_ITEM> <LINK>lp_solve</LINK> </SEE_ALSO_ITEM>     <SEE_ALSO_ITEM> <LINK>lp_maker</LINK> </SEE_ALSO_ITEM>
+  </SEE_ALSO>
+  <P>  </P>
+</MAN>
