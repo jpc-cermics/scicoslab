@@ -1,3 +1,4 @@
+mode(-1);
 p = pwd();
 p=SCI+'/contrib/lpsolve';   //
 chdir(p);
@@ -91,10 +92,12 @@ mputl([
 '        sclpsolvelib = ''libsclpsolve55'';'
 '    end'
 'addinter(p+''/bin/''+bindir + ''/'' + sclpsolvelib + libsext,sclpsolvelib,[''sclpsolve'';]);'
-'genlib(''lpmexlib'',p + ''/macros'');'
+'genlib(''lpmexlib'',p + ''/macros'',%t,%t);'
+'chdir(p+''/man'');'
+'exec(''lphelps.sce'');'
+'chdir(p);'
 'prot=funcprot();'
 'funcprot(0);'
-'formatman(p + ''/man'');'
 'funcprot(prot);'
 'clear p prot win64_ sclpsolvelib bindir;'
 ],'loader.sce');
