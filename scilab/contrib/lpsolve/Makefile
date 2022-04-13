@@ -10,7 +10,11 @@ all	::
 
 clean	::
 	@cd src; make clean
-	@rm -f -r bin
+	@cd ..
+	@rm -rf bin
+	@rm -f loader.sce
+	@rm -f macros/*.bin names
+	@rm -rf macros/lib
 
 distclean:: clean
 
