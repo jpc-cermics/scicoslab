@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?> 
+<!DOCTYPE MAN SYSTEM "/home/delebecq/scicoslab-gtk-4.4-ok/clone/scicoslab-gtk-4.4/man/man.dtd">
+<MAN>
+  <LANGUAGE>eng</LANGUAGE>
+  <TITLE>lp_maker  </TITLE>
+  <TYPE>Scilab Function  </TYPE>
+  <DATE>JAN 2005  </DATE>
+  <P>  </P>
+  <SHORT_DESCRIPTION name="lp_maker">  Makes mixed integer linear programming problems  </SHORT_DESCRIPTION>
+  <CALLING_SEQUENCE>
+  <CALLING_SEQUENCE_ITEM> [lp_handle] = lp_maker(f,a,b,e)  </CALLING_SEQUENCE_ITEM>
+  <CALLING_SEQUENCE_ITEM> [lp_handle] = lp_maker(f,a,b,e,vlb)  </CALLING_SEQUENCE_ITEM>
+  <CALLING_SEQUENCE_ITEM> [lp_handle] = lp_maker(f,a,b,e,vlb,vub)  </CALLING_SEQUENCE_ITEM>
+  <CALLING_SEQUENCE_ITEM> [lp_handle] = lp_maker(f,a,b,e,vlb,vub,xint)  </CALLING_SEQUENCE_ITEM>
+  <CALLING_SEQUENCE_ITEM> [lp_handle] = lp_maker(f,a,b,e,vlb,vub,xint,scalemode)  </CALLING_SEQUENCE_ITEM>
+  <CALLING_SEQUENCE_ITEM> [lp_handle] = lp_maker(f,a,b,e,vlb,vub,xint,scalemode,setminim)  </CALLING_SEQUENCE_ITEM>
+  </CALLING_SEQUENCE>
+  <P>  </P>
+  <PARAM>
+ <PARAM_INDENT>
+  <PARAM_ITEM>
+  <PARAM_NAME>f  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : full column vector (objective), size n
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>a  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : sparse or full real matrix, m x n (constraints)
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>b  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : full column vector (RHS), size m
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>e  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : full column vector of row status (integer -1, 0, 1), size m
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>vlb  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : full column vector of lower bounds, size n
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>vub  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : full column vector of upper bounds, size n
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>xint  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : vector of integer variables. May be omitted or empty.
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>scalemode  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : integer, scale flag. Off when 0 or omitted.
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>setminim  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : Set maximum lp when this flag equals 0 or omitted
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>lp_handle  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+    : integer handle to the lp created
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+  <PARAM_ITEM>
+  <PARAM_NAME>.SH DESCRIPTION  </PARAM_NAME>
+  <PARAM_DESCRIPTION>
+  </PARAM_DESCRIPTION> 
+  </PARAM_ITEM>
+ </PARAM_INDENT>
+  </PARAM>
+  <DESCRIPTION>
+  <VERBATIM><![CDATA[
+Makes mixed integer linear programming problems.
+          max v = f'*x
+          s.t. a*x ~ b
+                 x between vlb and vub
+                 x(int) are integer
+
+   ]]></VERBATIM>
+  </DESCRIPTION>
+  <EXAMPLE><![CDATA[
+
+f = [  2.00     3.00    -2.00     3.00 ];
+a = sparse( [ 3.00     2.00     2.00     1.00;
+              0.00     4.00     3.00     1.00]);
+b = [ 4; 3];
+e = [-1;1];
+
+[lp_handle] = lp_maker(f,a,b,e);
+
+ ]]></EXAMPLE>
+  <SEE_ALSO>
+    <SEE_ALSO_ITEM> <LINK>sclpsolve</LINK> </SEE_ALSO_ITEM>     <SEE_ALSO_ITEM> <LINK>lp_solve</LINK> </SEE_ALSO_ITEM>
+  </SEE_ALSO>
+</MAN>
