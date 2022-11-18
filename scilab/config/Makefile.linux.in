@@ -1,6 +1,12 @@
-#/* -*- Mode: Makefile -*- */
-# Copyright INRIA
+# Copyright INRIA/ENPC
+# By default link is done with fortran compiler $(FC).
+# To link with gcc compiler use $(CC)$ $(CFLAGS) i.e
+# $(CC) $(CFLAGS) -o $@ $(MAINSCI) ...
+# and add -lm -lgfortran i.e. ...
+# $(EXTERNLIBS) -lm -lgfortran $(FC_LDFLAGS)
+#               **************
 
+CFLAGS = $(CC_OPTIONS)
 FFLAGS = $(FC_OPTIONS)
 
 bin/scilex: scilex-lib 
@@ -13,14 +19,13 @@ bin/scilex: scilex-lib
 		echo "linking"; \
 		$(FC) $(FFLAGS) -o $@ $(MAINSCI) $(DEFAULTS)  $(LIBRW)\
 			$(TCLTK_LIBS) $(XLIBS) $(TERMCAPLIB) \
-			@LAPACK_LIBS@ @BLAS_LIBS@ $(FC_LDFLAGS); \
+			$(EXTERNLIBS) $(FC_LDFLAGS); \
 	else \
 		echo bin/scilex is up to date ; \
 	fi
 
 
-show-link:
-	$(info link command is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS FC_LDFLAGS with ...)
+show-link:   $(info link command for target bin/scilex is: FC FFLAGS -o bin/scilex MAINSCI DEFAULTS LIBRW TCLTK_LIBS XLIBS TERMCAPLIB EXTERNLIBS FC_LDFLAGS with ...)
 	$(info FC = $(FC))
 	$(info FFLAGS = $(FFLAGS))
 	$(info MAINSCI = $(MAINSCI))
@@ -29,5 +34,5 @@ show-link:
 	$(info TCLTK_LIBS = $(TCLTK_LIBS))
 	$(info XLIBS = $(XLIBS))
 	$(info TERMCAPLIB = $(TERMCAPLIB))
-	$(info EXTERNLIBS = @LAPACK_LIBS@ @BLAS_LIBS@)
+	$(info EXTERNLIBS = $(EXTERNLIBS))
 	$(info FC_LDFLAGS = $(FC_LDFLAGS))
