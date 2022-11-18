@@ -10,11 +10,16 @@ vte291-devel
 xorg-x11-fonts-75dpi
 xorg-x11-fonts-ISO8859-1-75dpi
 xorg-x11-fonts-misc
+gcc-gfortran
 
 then
+-1/autoreconf -i -v
+0/sh compilers.sh  (i.e. ./compilers/configure to prepare OCaml Makefile.incl)
 1/sh autogen.sh
 2/make all
 
 Run
 ./bin/scilab
+
+Note: Module Num of Ocaml in SCIDIR/compilers/num comes from hhtps://github.com/ocaml/num.
 

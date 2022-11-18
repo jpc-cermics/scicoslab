@@ -4,8 +4,11 @@ rm -f     Makefile
 rm -f     Makemex
 rm -f     Makefile.OBJ
 rm -f     Makefile.incl
-rm -f     config/libtool.m4
-rm -f     config/ltmain.sh
+rm -f     config.log
+rm -f     aclocal.m4
+rm -f     configure.ac~
+#rm -f     config/libtool.m4 ?
+#rm -f     config/ltmain.sh  ?
 rm -f     config/scicoslab.iss
 rm -f	  config/configuration
 rm -f	  config/Makefile.linux
@@ -15,6 +18,9 @@ rm -f     config/Makefile.ultrix
 rm -f     config/Makeso.incl
 rm -f     config/Version.incl
 rm -f     config/scicoslab-deb.desktop
+rm -f     compilers/config.log
+rm -f     compilers/configure.ac~
+rm -f     compilers/Makefile.incl   #run configure in SCI/compilers to rebuild
 rm -f     imp/Makefile
 rm -f     examples/Makefile
 rm -f     macros/util/browsehelp.sci

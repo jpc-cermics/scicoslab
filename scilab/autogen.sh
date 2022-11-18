@@ -119,7 +119,7 @@ esac
 echo Cleaning files...
 find . -type d -name autom4te.cache -print0 | xargs -0 rm -rf \;
 if test -f config/ltmain.sh; then
-    rm config/ltmain.sh
+     :
 fi
 
 for coin in  configure.ac
@@ -186,3 +186,4 @@ if test x$NOCONFIGURE = x; then
 else
   echo Skipping configure process.
 fi
+
