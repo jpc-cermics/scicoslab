@@ -8,7 +8,7 @@ SCIDIR=`pwd`
 
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_MACRO_DIR(config)
-AC_CONFIG_HEADER(routines/config.h)
+AC_CONFIG_HEADERS([routines/config.h])
 AM_INIT_AUTOMAKE
 
 dnl Get system type
@@ -392,9 +392,7 @@ case "$host" in
 esac
 if test X"$ieee_flags" != X ; then
   CFLAGS="$ieee_flags $CFLAGS"
-  AC_TRY_COMPILE(,[int foo;],
-  ac_cv_c_ieee_flags="$ieee_flags",
-  ac_cv_c_ieee_flags="none")
+  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[int foo;]])],[ac_cv_c_ieee_flags="$ieee_flags"],[ac_cv_c_ieee_flags="none"])
 else
   ac_cv_c_ieee_flags="none"
 fi])
@@ -419,7 +417,7 @@ echo "configuration of libtool"
 builtin(include,config/libtool.m4)
 # uncomment next line if echo fail in libtool
 # _LT_DECL([], [echo], [echo], [Missing echo] )dnl
-AC_PROG_LIBTOOL()
+LT_INIT([])
 echo "end of configuration of libtool"
 
 # get the shared lib extension (need to force evaluation)
@@ -714,10 +712,8 @@ case "$host" in
     ac_save_LDFLAGS="$LDFLAGS"
     LDFLAGS='-Wl,--export-dynamic'
     AC_MSG_CHECKING([if the linker accepts --export-dynamic])
-    AC_TRY_LINK(,,
-      AC_MSG_RESULT(yes)
-       LD_LDFLAGS=["$LD_LDFLAGS --export-dynamic"],
-       AC_MSG_RESULT(no))
+    AC_LINK_IFELSE([AC_LANG_PROGRAM([[]], [[]])],[AC_MSG_RESULT(yes)
+       LD_LDFLAGS="$LD_LDFLAGS --export-dynamic"],[AC_MSG_RESULT(no)])
     LDFLAGS="$ac_save_LDFLAGS"
     CC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
     FC_LDFLAGS="${LDFLAGS} ${LIEEELIB}"
@@ -924,7 +920,7 @@ fi
 ############################
 ## test for various programs
 ############################
-# Using `AC_PROG_RANLIB' is rendered obsolete by `AC_PROG_LIBTOOL'
+# Using `AC_PROG_RANLIB' is rendered obsolete by `LT_INIT'
 #AC_PROG_RANLIB
 
 ####################
@@ -1041,9 +1037,8 @@ if test "$PERIFILE" = periX11.o; then
         LDFLAGS="$ac_save_LDFLAGS"
         save_cflags=$CFLAGS
         CFLAGS="$X_CFLAGS $CC_OPTIONS"
-        AC_TRY_COMPILE([#include <X11/IntrinsicP.h> #include <X11/Xaw3d/ViewportP.h>],,,
-        AC_MSG_ERROR([Include file "ViewportP.h" for Xaw3d not found.
-               Get and put it in <X11/Xaw3d/> .]))
+        AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <X11/IntrinsicP.h> #include <X11/Xaw3d/ViewportP.h>]], [[]])],[],[AC_MSG_ERROR(Include file "ViewportP.h" for Xaw3d not found.
+               Get and put it in <X11/Xaw3d/> .)])
         CFLAGS=$save_cflags
 
       fi
@@ -1148,11 +1143,8 @@ AC_MSG_RESULT([$FC_LEADING_UNDERSCORE $FC_TRAILING_UNDERSCORE])
 #####################
 
 AC_MSG_CHECKING([for use of sharpsign in CPP])
-AC_TRY_COMPILE([#define C2F(name) name##_],
-  [C2F(toto)()],
-  AC_MSG_RESULT(yes)
-  AC_DEFINE(USE_SHARP_SIGN,[],[for use of sharpsign in CPP]),
-  AC_MSG_RESULT(no))
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#define C2F(name) name##_]], [[C2F(toto)()]])],[AC_MSG_RESULT(yes)
+  AC_DEFINE(USE_SHARP_SIGN,,for use of sharpsign in CPP)],[AC_MSG_RESULT(no)])
 
 ##############################################################
 ## test for functions in standard C library and C math library
@@ -2145,7 +2137,7 @@ AC_SUBST(CROSS_POPULATE)
 AC_SUBST(TARGET_MACHINE)
 AC_SUBST(CROSS_COPIER)
 
-AC_OUTPUT(Makefile
+AC_CONFIG_FILES([Makefile
           Makemex
           Makefile.OBJ
           Makefile.incl
@@ -2196,7 +2188,8 @@ AC_OUTPUT(Makefile
 	  routines/interf/matsys.f
 	  routines/stack.h
 	  routines/system/inisci.f
-         )
+         ])
+AC_OUTPUT
 
 echo
 echo
