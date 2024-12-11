@@ -57,8 +57,8 @@ type t =
     nature: nature;
     sortingHash: int;
     hash: int;
-    mutable count: int;
-    mutable replacement: t
+(*    mutable count: int; *)
+   (* mutable replacement: t *)
   }
 and nature =
   | Addition of t list
@@ -192,20 +192,20 @@ module Node =
 
 module NodeSet = GraphNodeSet.Make(Node)
 
-let global_count = ref 0
+(* let global_count = ref 0 *)
 
 let unique_integer =
   let i = ref 0
   in function () -> let v = !i in begin incr i; v end
 
 let create_node nature hash =
-  let rec node =
+  let node =
     {
       nature = nature;
       sortingHash = unique_integer ();
       hash = hash;
-      count = !global_count;
-      replacement = node
+(*      count = !global_count;  *)
+     (*  replacement = node  *)
     }
   in node
 
@@ -454,15 +454,15 @@ let numberNodeSet =
     | _ -> invalid_arg "Argument mismatch."
   and hash num = GraphNodeSet.hash num lxor 0x59710f0
   and create num hash =
-    let rec node =
+    let node =
       {
         nature = Number num;
         sortingHash = -unique_integer ();
         (* The sorting hash is nagated to ensure that numbers appear
            at the first positions in commutative n-ary expressions.  *)
         hash = hash;
-        count = !global_count;
-        replacement = node
+       (* count = !global_count; *)
+       (*  replacement = node *)
       }
     in node
   in NodeSet.create 101 equal hash create

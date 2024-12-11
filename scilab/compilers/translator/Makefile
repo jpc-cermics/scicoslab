@@ -149,6 +149,7 @@ CAML_INCLUDES=\
  -I compilation \
  -I instantiation \
  -I exceptionHandling \
+ -I ../num/src \
  -I translation \
 
 # Generic clean up

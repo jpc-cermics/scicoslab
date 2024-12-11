@@ -80,7 +80,7 @@ and input =
   {
     input_id: int;
     input_name: string;
-    input_comment: string;
+   (* input_comment: string;*)
   }
 
 and variable =
@@ -806,13 +806,13 @@ let create_model' trace inl_par iexpr =
     | _ -> assert false
   and get_input_info _maps s i = function
     | Instantiation.InstantiatedVariable (
-        Instantiation.InstantiatedDiscreteVariable (s', _, _, _)) |
+        Instantiation.InstantiatedDiscreteVariable (_s', _, _, _)) |
       Instantiation.InstantiatedVariable (
-        Instantiation.InstantiatedRealVariable (s', _, _, _, _)) ->
+        Instantiation.InstantiatedRealVariable (_s', _, _, _, _)) ->
         {
           input_id = i;
           input_name = s;
-          input_comment = s'
+         (* input_comment = s'*)
         }
     | _ -> assert false
   and get_variable_info maps _s i = function
