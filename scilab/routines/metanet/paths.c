@@ -53,7 +53,8 @@ int **p;
    pln[i] is then the previous node in the sequence 
 */
 void C2F(prevn2p)(i,j,m,n,la,lp,ls,direct,pln,p,psize)
-int *i,*j,*m,*n,*la,*lp,*ls,*pln,*psize;
+     int *i,*j,*m,*n,*la,*lp,*ls,*direct,*pln,*psize;
+/* FD rajout de *direct apres *ls */
 int **p;
 {
   int *nodes;

@@ -2,6 +2,7 @@
  *
  * Copyright INRIA/ENPC 
  */
+#include <string.h>
 
 #ifndef STACK_SCI 
 #define STACK_SCI 

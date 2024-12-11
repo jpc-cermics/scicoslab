@@ -8,7 +8,7 @@ extern int  Scierror __PARAMS((int iv,char *fmt,...));
 extern int Scierror __PARAMS(());
 #endif 
 
-int ql0001_(int *m,int *me,int *mmax,int *n,int *nmax,int *mnn,
+int C2F(ql0001)(int *m,int *me,int *mmax,int *n,int *nmax,int *mnn,
             double *c,double *d,double *a,double *b,double *xl,
             double *xu,double *x,double *u,int *iout,int *ifail,
             int *iprint,double *war,int *lwar,int *iwar,int *liwar,

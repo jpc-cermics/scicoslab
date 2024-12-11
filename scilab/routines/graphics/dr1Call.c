@@ -302,6 +302,8 @@ void Xplot3d (fname,isfac,izcol,x,y,z,zcol,m,n,theta,alpha,legend,iflag,ebox)
 void Xnumb (fname,n,flag,x,y,angle,box)
      char *fname; 
      integer flag;
+     /*  FD rajout de la ligne suivante */
+     integer n;
      double *x,*y,*angle,*box;
 { 
      integer v; 

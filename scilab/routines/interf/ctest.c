@@ -15,7 +15,7 @@ int C2F(ctest)(char *str, int *lstr, long int ilstr)
     fprintf(stderr,"%c",str[i]);
   fprintf(stderr,"]\n");
   strncpy(str,"A returned\n string\n",*lstr);
-  fprintf(stderr,"and now [%s],%d\n",str,strlen(str));
+  fprintf(stderr,"and now [%s],%ld\n",str,strlen(str));
   *lstr=strlen(str);
   return 0;
 }

@@ -57,7 +57,7 @@ int GetFileWindow(char *filemask,char **file,char *dirname,
 extern char *sci_convert_to_utf8(char *str, int *alloc);
 
 int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
-			 int flag,int action,int *ierr,char *title)
+			      int flag,int action,int *ierr,char *title)
 {
   char *title_utf8;
   int title_alloc;
@@ -81,7 +81,7 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
     gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),"./");
   else 
     gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),dirname);
-    gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+  gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
 
   if ( action == 1 ) 
     {
@@ -91,7 +91,7 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
       combo =  gtk_combo_new ();
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
-	    actions[0]); 
+			  actions[0]); 
       gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
@@ -100,15 +100,15 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
     }
 
   signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(file_selection_destroy),
-		      &rep);
+				 GTK_SIGNAL_FUNC(file_selection_destroy),
+				 &rep);
 
   signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
-		      &rep);
+				 &rep);
   
   signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
-		      &rep);
+				 "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+				 &rep);
   gtk_widget_show (window);
   while (1) 
     {
@@ -171,7 +171,7 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
 
 
 int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
-			 int flag,int action,int *ierr,char *title)
+			      int flag,int action,int *ierr,char *title)
 {
   char *title_utf8;
   int title_alloc;
@@ -196,7 +196,7 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
     gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),"./");
   else 
     gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),dirname);
-    gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+  gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
 
   if ( action == 1 ) 
     {
@@ -206,7 +206,7 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
       combo =  gtk_combo_new ();
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
-	    actions[0]); 
+			  actions[0]); 
       gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
@@ -215,15 +215,15 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
     }
 
   signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(file_selection_destroy),
-		      &rep);
+				 GTK_SIGNAL_FUNC(file_selection_destroy),
+				 &rep);
 
   signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
-		      &rep);
+				 &rep);
   
   signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
-		      &rep);
+				 "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+				 &rep);
   gtk_widget_show (window);
   while (1) 
     {
@@ -285,7 +285,7 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
 }
 
 int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
-			 int flag,int action,int *ierr,char *title)
+			       int flag,int action,int *ierr,char *title)
 {
   char *title_utf8;
   int title_alloc;
@@ -309,7 +309,7 @@ int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
     gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),"./");
   else 
     gtk_file_selection_set_filename (GTK_FILE_SELECTION (window),dirname);
-    gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
+  gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
 
   if ( action == 1 ) 
     {
@@ -319,7 +319,7 @@ int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
       combo =  gtk_combo_new ();
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
-	    actions[0]); 
+			  actions[0]); 
       gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
@@ -328,15 +328,15 @@ int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
     }
 
   signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(file_selection_destroy),
-		      &rep);
+				 GTK_SIGNAL_FUNC(file_selection_destroy),
+				 &rep);
 
   signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
-		      &rep);
+				 &rep);
   
   signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
-		      &rep);
+				 "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+				 &rep);
   gtk_widget_show (window);
   while (1) 
     {

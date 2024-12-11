@@ -29,7 +29,7 @@
 #if defined(USE_SHARP_SIGN)
 #define CNAME(name1,name2) name1##name2
 #else 
-#define CNAME(name1,name2) name1/**/name2
+#define CNAME(name1,name2) name1##name2
 #endif
 
 /* Define  C2F and F2C entry point conversion */
@@ -38,8 +38,8 @@
 #define C2F(name) name##_
 #define F2C(name) name##_
 #else 
-#define C2F(name) name/**/_
-#define F2C(name) name/**/_
+#define C2F(name) name##_
+#define F2C(name) name##_
 #endif
 #else
 #define C2F(name) name
