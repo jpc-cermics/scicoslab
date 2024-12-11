@@ -752,6 +752,7 @@ void WriteVariable(f,var,ivar,insidelist,nel)
      VARPTR var;
      IVAR ivar;
      int insidelist;
+     int nel;
 {
   IVAR ivar2, barg, farg;
   VARPTR var2;

@@ -120,12 +120,12 @@ void WriteOptArgPhase2(f,i)
 	  OptMATRIX(f,var);
 	  break;
 	case STRING:
-	  sprintf(size,"%d",strlen(var->opt_name));
+	  sprintf(size,"%ld",strlen(var->opt_name));
 	  sprintf(data,"\"%s\"",var->opt_name);
 	  OptMATRIX(f,var);
 	  break;
 	case SCIOPOINTER  :
-	  sprintf(size,"size-[%d]",strlen(var->opt_name));
+	  sprintf(size,"size-[%ld]",strlen(var->opt_name));
 	  sprintf(data,"%s",var->opt_name);
 	  OptOpointer(f,var);
 	  break;

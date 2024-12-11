@@ -19,7 +19,7 @@ static char strc[MAXNAM];
 static char strit[MAXNAM];
 
 void OutCOLUMN(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   strcpy(str2,"un");
   AddDeclare1(DEC_INT,"un=1");
@@ -28,7 +28,7 @@ void OutCOLUMN(f,var,insidelist,nel)
 }
 
 void OutROW(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   strcpy(str1,"un");
   AddDeclare1(DEC_INT,"un=1");
@@ -37,7 +37,7 @@ void OutROW(f,var,insidelist,nel)
 }
 
 void OutVECTOR(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   strcpy(str1,"un");
   AddDeclare1(DEC_INT,"un=1");
@@ -46,7 +46,7 @@ void OutVECTOR(f,var,insidelist,nel)
 }
 
 void OutMATRIX(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   strcpy(str1,Forname2Int(variables[var->el[0]-1],0));
   strcpy(str2,Forname2Int(variables[var->el[1]-1],0));
@@ -54,7 +54,7 @@ void OutMATRIX(f,var,insidelist,nel)
 }
 
 void OutSCALAR(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   strcpy(str1,"un");
   strcpy(str2,"un");
@@ -114,7 +114,7 @@ void OutBMATRIX(f,var,insidelist,nel)
 
 
 void OutSTRING(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   strcpy(str1,Forname2Int(variables[var->el[0]-1],0));
   AddDeclare1(DEC_INT,"n%d",var->stack_position);
@@ -225,7 +225,7 @@ void OutLISTarg(f,var,var1,insidelist,nel)
 
 
 void OutSPARSE(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   int i1= var->stack_position;
   strcpy(str1,Forname2Int(variables[var->el[0]-1],0));
@@ -265,7 +265,7 @@ void OutSPARSE(f,var,insidelist,nel)
  ***********************************************/
 
 void OutIMATRIX(f,var,insidelist,nel)
-     FILE *f;VARPTR var;
+     FILE *f;VARPTR var;int nel;int insidelist;
 {
   int i1= var->stack_position;
   strcpy(str1,Forname2Int(variables[var->el[0]-1],0));
