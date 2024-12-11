@@ -13,7 +13,7 @@ clean	::
 	@cd ..
 	@rm -rf bin
 	@rm -f loader.sce
-	@rm -f macros/*.bin names
+	@rm -f macros/*.bin macros/names
 	@rm -rf macros/lib
 
 distclean:: clean

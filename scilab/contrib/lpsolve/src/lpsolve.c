@@ -52,6 +52,7 @@
 #include <string.h>
 
 #include "lpsolvecaller.h"
+#include <ctype.h>
 
 #define NEWLINE "\n"
 
