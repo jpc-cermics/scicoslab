@@ -103,7 +103,7 @@ Matrix *stuff3D( double *v, double *n, double *o){
     return E;
 } /* stuff3D(...) */
 
-mexPrintPoint( double *x, char *fmt ){
+int mexPrintPoint( double *x, char *fmt ){
     int i;
     for(i=0; i<qh hull_dim; ++i)
 	mexPrintf(fmt,*x++);
