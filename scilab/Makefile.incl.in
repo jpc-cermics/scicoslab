@@ -36,7 +36,7 @@ CXX_CPP =  @CXXCPP@
 # and for linking: $(CC) -o $(PROGRAM) $(OBJS) $(CC_LDFLAGS)
 ###########
 CC = @CC@
-CCPLUS =  -Wno-unused-but-set-variable -Wno-unused-result 
+CCPLUS =  -Wno-unused-but-set-variable -Wno-unused-result -Wno-incompatible-pointer-types -Wno-implicit-function-declaration
 CC_OPTIONS = @CC_OPTIONS@ @GTKCFLAGS@ @CC_OPTIONS_PLUS@
 CC_OPTIONS1 = @CC_OPTIONS1@ @GTKCFLAGS@
 CC_LDFLAGS = @CC_LDFLAGS@
@@ -48,7 +48,7 @@ CC_PICFLAGS = @CC_PICFLAGS@
 # and for linking: $(FC) -o $(PROGRAM) $(OBJS) $(FC_LDFLAGS)
 ##################
 FC = @FC@
-FCPLUS = -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -Wno-unused-but-set-variable -fallow-argument-mismatch -std=legacy
+FCPLUS = -Wno-conversion -Wno-unused-dummy-argument -Wno-unused -Wno-uninitialized -Wno-unused-but-set-variable -std=legacy
 FC_OPTIONS = @FC_OPTIONS@ @FC_OPTIONS_PLUS@
 FC_OPTIONS1 = @FC_OPTIONS1@ @FC_OPTIONS_PLUS@
 FC_LDFLAGS = @FC_LDFLAGS@
