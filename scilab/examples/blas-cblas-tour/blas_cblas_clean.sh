@@ -1,3 +1,4 @@
+#!/bin/sh
 rm -f loader.sce;
 rm -f blas_dcopy-gate.lo blas_dcopy_gate.o 
 rm -f libblas_ex.c libblas_ex.la libblas_ex.lo libblas_ex.o libblas_ex.so

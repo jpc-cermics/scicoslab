@@ -34,17 +34,20 @@ Standard matrices have type=1, so
   header[0]=1;
 will turn X into a standard matrix.
 
-To run the demo, enter
+To run the demo, launch scicoslab, (../../bin/scilab) then enter
 -->exec('builder.sce')
 at Scilab prompt.
 This will compile the function create133, build an interface libcreate.c,
 a dynamic library, a makefile "Makelib", and a loader file "loader.sce".
 Then 
--->exec(loader.sce')
-will load the functions create133 ans show into Scilab.
+-->exec('loader.sce')
+will load the two functions create133 and show into Scilab.
 Then enter
 -->X=create133()
 -->Y=show(X)
+-->type(X)  //return 133...
+
+
 
 
 

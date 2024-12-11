@@ -27,7 +27,7 @@ builds the interface stuff associated with the C file dcopy_gate.c
 3/libblas_ex (.c .o .so .a ...) are generated libraries.
 
 -->exec loader.sce;
--->A=rand(2,2);B=blasdcopy(A);
+-->A=rand(2,2);B=blas_dcopy(A);  //or  cblas_dcopy(A) for cblas
 -->B-A  //0...
 
 For calling cblas_dcopy, use cblas_builder. Before usage, remove all the
