@@ -1,13 +1,14 @@
 mode(-1)
 path=get_absolute_file_path('pendule.dem');
 //
-getf(path+'simulation.sci')
+getf(path+'simulation.sci');
 getf(path+'graphics.sci')
 //
-xselect();wdim=xget('wdim')
+xselect();wdim=xget('wdim');
 //mode(1)
 
- dpnd()
+dpnd();
+
 //
 // equations 
 //----------
@@ -19,14 +20,13 @@ x_message(['Open loop simulation'
 	   ' '
 	   ' y0 = [0;0;0.1;0]; //initial state [x x'' theta theta'']'
 	   ' t = 0.03*(1:180); //observation dates'
-	   ' y = ode(y0,0,0.03*(1:180),ivpd); //differential equation integration'
+	   ' y = ode(y0,0,0.001*(1:2000),ivpd); //differential equation integration'
 	   ' //Display'
 	   ' P = initialize_display(y0(1),y0(3))'
 	   ' for k=1:size(y,2), set_pendulum(P,y(1,k),y(3,k));end'])
 //
  y0=[0;0;0.1;0];
- y=ode(y0,0,0.03*(1:180),ivpd);
-
+ y=ode(y0,0,0.001*(1:2000),ivpd);
  P=initialize_display(y0(1),y0(3));
  for k=1:size(y,2), set_pendulum(P,y(1,k),y(3,k));end
 
@@ -42,7 +42,7 @@ x_message(['Linearization'
 //
 mode(1)
  x0=[0;0;0;0];u0=0;
- [f,g,h,j]=lin(pendu,x0,u0);
+ [f,g,h,j]=lin(pendu,x0,u0);f=clean(f);g=clean(g);h=clean(h);j=clean(j);
  pe=syslin('c',f,g,h,j);
  ssprint(pe)
 mode(-1)
@@ -90,7 +90,7 @@ mode(1)
 
  //observability
  m1=contr(f',h(1,:)') 
- [m2,t]=contr(f',h(2,:)')
+[m2,t]=contr(f',h(2,:)')
  mode(-1)
 //
 x_message(['Synthesis of a stabilizing controller using poles placement'
@@ -101,7 +101,6 @@ x_message(['Synthesis of a stabilizing controller using poles placement'
 	   ' k=ppol(f'',h'',-ones(4,1)/to)''  //observer gain'
 	   '// compute the compensator gain'
 	   ' kr=ppol(f,g,-ones(4,1)/to)'])
-
 //-------------------------------------------------
 //
 //pole placement technique
@@ -111,7 +110,7 @@ x_message(['Synthesis of a stabilizing controller using poles placement'
  to=0.1;  //
  k=ppol(f',h',-ones(4,1)/to)'  //observer gain
 //
-//verification
+//check
 //
 // norm( poly(f-k*h,'z')-poly(-ones(4,1)/to,'z'))
 //
@@ -135,9 +134,7 @@ x_message(['Build full linear system  pendulum-observer-compensator'
 	   ' hr=clean(ss2tf(pr),1.d-10)'
 	   ' '
 	   '//frequency analysis'
-	   ' black(pr,0.01,100,[''position'',''theta''])'
-	   ' g_margin(pr(1,1))'])
-
+	   ' black(pr,0.01,100,[''position'',''theta''])']);
 //---------------------------------------------
 //
 //state: [x x-z]
@@ -150,17 +147,18 @@ mode(1)
  pr=syslin('c',ft,gt,ht);
 
 // closed loop dynamics:
- spec(pr(2))
+ spec(pr.A)
 //transfer matrix representation
  hr=clean(ss2tf(pr),1.d-10)
- 
- 
+
  //frequency analysis
- clf()
- black(pr,0.01,100,['position','theta'])
- g_margin(pr(1,1))
+ clf();xset('window',33);
+ black(pr,0.01,100);
+ x_message('Black diagram');
+ clf();xset('window',34);
+ nyquist(pr(1,1))
+ x_message('Nyquist diagram');
  mode(-1)
- 
  
 //
 x_message(['Sampled system'
@@ -181,7 +179,7 @@ x_message(['Impulse response'
 	   ' '
 	   ' x0=[0;0;0;0;0;0;0;0]; //initial state'
 	   ' u(1,180)=0;u(1,1)=1; //impulse'
-	   ' y=flts(u,prd,x0);    //siscrete system simulation'
+	   ' y=flts(u,prd,x0);    //discrete system simulation'
 	   ' draw1()'])
 
 //-----------------
@@ -190,7 +188,6 @@ mode(1)
  x0=[0;0;0;0;0;0;0;0];
  u(1,180)=0;u(1,1)=1;
  y=flts(u,prd,x0);
-
  draw1()
 mode(-1)
 //
@@ -198,7 +195,7 @@ x_message(['Compensation of the non linear system with'
 	   'linear regulator'
 	   ''
 	   ' t0=0;t1=t*(1:125);'
-	   ' x0=[0 0 0.4 0   0 0 0 0]'';  // initial state'
+	   ' x0=[0 0 0.4 0 0 0 0 0]'';  // initial state'
 	   ' yd=ode(x0,t0,t1,regu); //integration of differential equation'
 	   ' draw2()'])
 ;
@@ -208,8 +205,17 @@ x_message(['Compensation of the non linear system with'
 //
 mode(1)
  t0=0;t1=t*(1:125);
- x0=[0 0 0.4 0   0 0 0 0]';   //
+ x0=[0 0 0.4 0 0 0 0 0]';   //
  yd=ode(x0,t0,t1,regu);
- draw2()
-mode(-1) 
- x_message('The end')
+ draw2();
+x_message('Closed loop animation');
+
+mode(-1)
+
+x_message('Closed loop system trajectories');
+xset('window',35);
+plot(t1,yd);
+x_message('The end')
+xdel(33);xdel(34);xdel(35);xdel(0);
+
+

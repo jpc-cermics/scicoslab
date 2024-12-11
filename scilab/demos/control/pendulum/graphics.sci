@@ -119,7 +119,6 @@ function draw1()
 
   show_pixmap();drawnow()
 
-
   for k=1:size(y,2)
     drawlater()
     xx=100*y(1,k);tt=100*y(2,k);
