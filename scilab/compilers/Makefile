@@ -8,11 +8,27 @@ scilab=../bin/scilab
 
 GNUMAKEFLAGS=--no-print-dir
 
-SUBDIRS= modelicac paksazi translator XML2Modelica
+SUBDIRNUM=num
+
+SUBDIRS=modelicac paksazi translator XML2Modelica
 
 DIR=
 
 DESTDIR=../bin
+
+all clean ::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(SUBDIRNUM) ; \
+	do \
+		(cd $$i && if test "x$(SILENT)" != "x-s"; then echo "making $@ in $(DIR)$$i ";fi && \
+		$(MAKE) $(MFLAGS) DIR=$(DIR)$$i/ $@ ); \
+	   	IER=$$? &&\
+	   	case $$IER in\
+	    	0) ;;\
+	    	*) echo "make $@ in sub directory $$i failed"; \
+	       	   case '${MFLAGS}' in *[k]*) echo "carrying on compilation (-k used)";; *) exit $$IER;;esac;\
+	   	esac;\
+	done;
 
 all clean distclean ::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
