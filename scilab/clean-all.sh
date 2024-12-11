@@ -19,6 +19,7 @@ rm -f     config/Makeso.incl
 rm -f     config/Version.incl
 rm -f     config/scicoslab-deb.desktop
 rm -f     compilers/config.log
+rm -f     compilers/config.status
 rm -f     compilers/configure.ac~
 rm -f     compilers/Makefile.incl   #run configure in SCI/compilers to rebuild
 rm -f     imp/Makefile
@@ -79,7 +80,13 @@ rm -f routines/scicos/Cblocknames routines/scicos/Fblocknames
 rm -f util/Blatdoc util/Blatdocs util/Slatdoc util/Slatdocs
 rm -f config/Make.ocaml
 
-#           clean 
+#           clean
+find . \( -name 'libCS.dll' \) -exec \rm -f -r {} \;
+find . \( -name 'libCS.dylib' \) -exec \rm -f -r {} \;
+find . \( -name 'libCS.exp' \) -exec \rm -f -r {} \;
+find . \( -name 'libCS.ilib' \) -exec \rm -f -r {} \;
+find . \( -name 'libCS.def' \) -exec \rm -f -r {} \;
+find . \( -name '*.cvsignore' \) -exec \rm -f -r {} \;
 find . \( -name '*.libs' \) -exec \rm -f -r {} \;
 find . \( -name '*.la' \) -exec \rm -f -r {} \;
 find . \( -name '*.lo' \) -exec \rm -f -r {} \;
@@ -180,11 +187,14 @@ rm -f contrib/glpk/src/loader.sce
 rm -f contrib/glpk/src/Makelib
 
 rm -rf contrib/lpsolve/bin
+rm -rf contrib/lpsolve/loader.sce
 rm -f contrib/lpsolve/macros/lib
+rm -f contrib/lpsolve/macros/names
 rm -f contrib/lpsolve/src/Makelib
 rm -f contrib/lpsolve/src/mexscilab.c
 
 rm -f contrib/Qhull/src/libqhull_gateway.c
+rm -f contrib/Qhull/src/libqhull.sce
 
 rm -f  compilers/modelicac/bin/modelicac
 rm -f  compilers/modelicac/bin/modelicac.byt
