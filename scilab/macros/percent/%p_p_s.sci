@@ -3,6 +3,7 @@ function f=%p_p_s(p,s)
 //!
 // Copyright INRIA
 if s==[] then f=[],return,end
+if s==0 then f=eye(p);return;end
 if  or(imag(s)<>0)|or(int(s)<>s) then error('%p_p_s: integer power only'),end
 [m,n]=size(p)
 [ms,ns]=size(s)

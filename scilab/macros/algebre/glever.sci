@@ -16,7 +16,7 @@ function [Bfs,Bis,chis]=glever(E,A,s)
   if RHS==2 then s=poly(0,'s'),end;
   if RHS==3 then s=poly(0,s);end
   [Si,Pi,Di,index]=penlaur(E,A);
-  k=round(sum(diag(Si*E)));
+  k=real(round(sum(diag(Si*E))));
 
   a0=1;
   B=Si;
