@@ -1,10 +1,8 @@
 #!/bin/sh -ex
 #
 cd compilers;
-./sh autogen.sh
+sh autogen.sh;
 make clean;
-make
-
-
-
+#make
+cd ..
 
