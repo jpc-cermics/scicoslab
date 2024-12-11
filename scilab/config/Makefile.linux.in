@@ -6,6 +6,8 @@
 # $(EXTERNLIBS) -lm -lgfortran $(FC_LDFLAGS)
 #               **************
 
+.PHONY: show-link
+
 CFLAGS = $(CC_OPTIONS)
 FFLAGS = $(FC_OPTIONS)
 
