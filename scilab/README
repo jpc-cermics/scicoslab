@@ -11,6 +11,11 @@ xorg-x11-fonts-75dpi
 xorg-x11-fonts-ISO8859-1-75dpi
 xorg-x11-fonts-misc
 gcc-gfortran
+gtk2-devel
+
+autoconf
+automake
+libtool
 
 then
 -1/autoreconf -i -v
@@ -21,5 +26,5 @@ then
 Run
 ./bin/scilab
 
-Note: Module Num of Ocaml in SCIDIR/compilers/num comes from hhtps://github.com/ocaml/num.
+Note: Module Num of Ocaml in SCIDIR/compilers/num comes from https://github.com/ocaml/num.
 
