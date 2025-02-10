@@ -1418,7 +1418,7 @@ c
       if(.not.createvar(9,'d', N, N, lVSR)) return
       if(.not.createvar(10,'i', 2*N, 1, lBWORK)) return
 
-      LWORKMIN = 7*(N+1)+16
+      LWORKMIN = 8*(N+1)+16
       LWORK=LWORKMIN
       if(.not.createvar(11,'d',1,LWORK,lDWORK)) return
       nfree = 12
