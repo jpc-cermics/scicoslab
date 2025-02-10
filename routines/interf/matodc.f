@@ -45,7 +45,6 @@ c
          write(buf(1:4),'(i4)') fin
          call basout(io,wte,' matodc '//buf(1:4))
       endif
-
 c
       top2=top+1-rhs
 c
@@ -440,7 +439,7 @@ c      nd discrete part size
       endif
       l=sadr(il+4)
       if((istk(il+1)*istk(il+2)).ne.1) then
-         buf='odedc: argument nc must be 1x1 and integer!'
+         buf='odedc: argument nd must be 1x1 and integer!'
          call error(9999)
          return
       endif
@@ -463,7 +462,7 @@ c      hstep or [hstep delta]
       l=sadr(il+4)
       nsi=istk(il+1)*istk(il+2)
       if(.not.(nsi.eq.1.or.nsi.eq.2)) then
-         buf='odedc: argument hstep must be 1 or 2'
+         buf='odedc: argument hstep must be 1 or 2 long'
          call error(9999)
          return
       endif
@@ -776,6 +775,16 @@ c
       iflag=0
       ntpass=0
       nhpass=0
+C     check if external ok
+C      iflag=0
+C      call bydot2(ny,t0,stk(ly),stk(ly+ny))
+C      write(buf,'(''matodc:780 err1='',i3)') err1
+C      call basout(io,wte,buf(1:80))
+C      iflag=1
+C      write(buf,'(''matodc:783 err1='',i3)') err1
+C      call basout(io,wte,buf(1:80))              
+C     continue
+C      if(err1.gt.0) goto 500
       if(single) then
 c     loop til t=tout
 c     --------------
@@ -784,7 +793,7 @@ c     --------------
          tf=tmax
  50      continue
          hf=min(t0+nhpass*hstep+delta*hstep,tmax)
-c     set continuuous integration time
+c     set continuous integration time
  51      continue
          if(abs(tleft-hf).le.1.d-12) goto 52
          istore=1
@@ -871,11 +880,11 @@ c     update discrete part if necessary
  52      continue
          iflag=1
          if(ixpr.eq.1.and.iopt.eq.1) then
-            write(buf,'(''update at t = '',e10.3)') tright
-            call basout(io,wte,buf(1:20))
+            write(buf,'(''update at tright = '',e10.3)') tright
+            call basout(io,wte,buf(1:30))
          endif
          call bydot2(ny,tright,stk(ly),stk(ly+ny))
-         if(err.gt.0) return
+         if(err.gt.0.or.err1.gt.0) return
          iflag=0
          nhpass=nhpass+1
 c     store intermediate result
@@ -968,7 +977,7 @@ c     integrate continuuous part
      $              ,atol,itask,istate,iopt,stk(lc),lrw,istk(ilc)
      $              ,liw,bjac,meth)
             endif         
-            if(err.gt.0) return
+            if(err.gt.0.or.err1.gt.0) return
             if(istate.lt.0) then
             if(meth.le.3) then
                if(istate.eq.-3) then
@@ -991,11 +1000,11 @@ c     update discrete part if necessary
             if(update) then
                iflag=1
                if(ixpr.eq.1.and.iopt.eq.1) then
-                  write(buf,'(''update at t = '',e10.3)') tright
-                  call basout(io,wte,buf(1:20))
+                  write(buf,'(''update at tright = '',e10.3)') tright
+                  call basout(io,wte,buf(1:30))
                endif
                call bydot2(ny,tright,stk(ly),stk(ly+ny))
-               if(err.gt.0) return
+               if(err.gt.0.or.err1.gt.0) return
                iflag=0
             endif
 c     store intermediate result
