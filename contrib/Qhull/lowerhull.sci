@@ -7,7 +7,7 @@ TF=zeros(1,size(V,2));
 for k=1:size(V,2)
 xt=V(1,k);yt=V(2,k);
 a=(ymax-ymin)/(xmax-xmin);
-tst=yt-ymin-a*(xt-xmin);disp((yt-ymin)/(xt-xmin));
+tst=yt-ymin-a*(xt-xmin);//disp((yt-ymin)/(xt-xmin));
 if tst<=%eps then TF(1,k)=1;end
 end
 TB=(TF==1)
