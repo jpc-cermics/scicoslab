@@ -1,0 +1,5 @@
+*.o
+Makefile
+banier.c
+inisci.f
+storeglobal.f
