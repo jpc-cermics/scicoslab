@@ -38,7 +38,7 @@ TESTS= algebra.dia arma.dia  auto.dia    basiclink.dia \
 	   call.dia    calpol.dia    clause.dia    cmp.dia \
 	   comand.dia    comment.dia    dassldasrt.dia \
 	   date.dia    dcd.dia    display.dia    errcatch.dia \
-	   feval.dia    fptr.dia \
+	   externals.dia feval.dia    fptr.dia \
 	   fscanfMat.dia    function.dia    global.dia \
 	   grand.dia    grandb.dia    gsort.dia    hypermat.dia\
 	   intops.dia     listextraction.dia \
