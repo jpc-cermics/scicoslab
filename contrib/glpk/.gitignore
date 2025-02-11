@@ -1,0 +1,10 @@
+*.o
+*.lo
+*.la
+*.a
+*.so
+.libs
+src/Makelib
+src/libglpkmex.c
+src/loader.sce
+
