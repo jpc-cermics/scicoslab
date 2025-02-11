@@ -1,8 +1,24 @@
 type token =
-  | IDENT of (string)
-  | UNSIGNED_INTEGER of (string)
-  | UNSIGNED_NUMBER of (string)
-  | STRING of (string)
+  | IDENT of (
+# 37 "src/parser.mly"
+        string
+# 6 "src/parser.mli"
+)
+  | UNSIGNED_INTEGER of (
+# 40 "src/parser.mly"
+        string
+# 11 "src/parser.mli"
+)
+  | UNSIGNED_NUMBER of (
+# 40 "src/parser.mly"
+        string
+# 16 "src/parser.mli"
+)
+  | STRING of (
+# 40 "src/parser.mly"
+        string
+# 21 "src/parser.mli"
+)
   | ALGORITHM
   | AND
   | ANNOTATION

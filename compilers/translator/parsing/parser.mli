@@ -1,9 +1,29 @@
 type token =
-  | IDENT of (string)
-  | END_IDENT of (string)
-  | UNSIGNED_INTEGER of (string)
-  | UNSIGNED_REAL of (string)
-  | STRING of (string)
+  | IDENT of (
+# 71 "parsing/parser.mly"
+        string
+# 6 "parsing/parser.mli"
+)
+  | END_IDENT of (
+# 71 "parsing/parser.mly"
+        string
+# 11 "parsing/parser.mli"
+)
+  | UNSIGNED_INTEGER of (
+# 74 "parsing/parser.mly"
+        string
+# 16 "parsing/parser.mli"
+)
+  | UNSIGNED_REAL of (
+# 74 "parsing/parser.mly"
+        string
+# 21 "parsing/parser.mli"
+)
+  | STRING of (
+# 74 "parsing/parser.mly"
+        string
+# 26 "parsing/parser.mli"
+)
   | ALGORITHM
   | AND
   | ANNOTATION

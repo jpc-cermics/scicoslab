@@ -1,9 +1,29 @@
 type token =
-  | IDENT of (string)
-  | END_IDENT of (string)
-  | UNSIGNED_INTEGER of (string)
-  | UNSIGNED_REAL of (string)
-  | STRING of (string)
+  | IDENT of (
+# 71 "parsing/parser.mly"
+        string
+# 6 "parsing/parser.ml"
+)
+  | END_IDENT of (
+# 71 "parsing/parser.mly"
+        string
+# 11 "parsing/parser.ml"
+)
+  | UNSIGNED_INTEGER of (
+# 74 "parsing/parser.mly"
+        string
+# 16 "parsing/parser.ml"
+)
+  | UNSIGNED_REAL of (
+# 74 "parsing/parser.mly"
+        string
+# 21 "parsing/parser.ml"
+)
+  | STRING of (
+# 74 "parsing/parser.mly"
+        string
+# 26 "parsing/parser.ml"
+)
   | ALGORITHM
   | AND
   | ANNOTATION
@@ -89,7 +109,7 @@ type token =
   | NE
   | EOF
 
-open Parsing;;
+open Parsing
 let _ = parse_error;;
 # 31 "parsing/parser.mly"
 
@@ -129,7 +149,7 @@ let invalid_literal_array_construction opening_pos error_pos =
   raise (Invalid_array (
     Parsing.rhs_start opening_pos, Parsing.rhs_start error_pos))
 
-# 133 "parsing/parser.ml"
+# 153 "parsing/parser.ml"
 let yytransl_const = [|
   262 (* ALGORITHM *);
   263 (* AND *);
@@ -1595,54 +1615,54 @@ let yyact = [|
     Obj.repr(
 # 107 "parsing/parser.mly"
       ( node (ClassDefinitions (List.rev _1)) )
-# 1599 "parsing/parser.ml"
+# 1619 "parsing/parser.ml"
                : (Location.t Syntax.toplevel_element_desc, Location.t) Syntax.node))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'toplevel_expression) in
     Obj.repr(
 # 109 "parsing/parser.mly"
       ( _1 )
-# 1606 "parsing/parser.ml"
+# 1626 "parsing/parser.ml"
                : (Location.t Syntax.toplevel_element_desc, Location.t) Syntax.node))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 111 "parsing/parser.mly"
       ( node (Within []) )
-# 1612 "parsing/parser.ml"
+# 1632 "parsing/parser.ml"
                : (Location.t Syntax.toplevel_element_desc, Location.t) Syntax.node))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'within_name) in
     Obj.repr(
 # 113 "parsing/parser.mly"
       ( node (Within (List.rev _2)) )
-# 1619 "parsing/parser.ml"
+# 1639 "parsing/parser.ml"
                : (Location.t Syntax.toplevel_element_desc, Location.t) Syntax.node))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'import_clause) in
     Obj.repr(
 # 115 "parsing/parser.mly"
       ( node (Import _1) )
-# 1626 "parsing/parser.ml"
+# 1646 "parsing/parser.ml"
                : (Location.t Syntax.toplevel_element_desc, Location.t) Syntax.node))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 117 "parsing/parser.mly"
       ( raise End_of_file )
-# 1632 "parsing/parser.ml"
+# 1652 "parsing/parser.ml"
                : (Location.t Syntax.toplevel_element_desc, Location.t) Syntax.node))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'class_definition) in
     Obj.repr(
 # 122 "parsing/parser.mly"
       ( [node (ClassDefinition (Some Final, _2))] )
-# 1639 "parsing/parser.ml"
+# 1659 "parsing/parser.ml"
                : 'class_definitions))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'class_definition) in
     Obj.repr(
 # 124 "parsing/parser.mly"
       ( [node (ClassDefinition (None, _1))] )
-# 1646 "parsing/parser.ml"
+# 1666 "parsing/parser.ml"
                : 'class_definitions))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'class_definitions) in
@@ -1650,7 +1670,7 @@ let yyact = [|
     Obj.repr(
 # 126 "parsing/parser.mly"
       ( node (ClassDefinition (Some Final, _3)) :: _1 )
-# 1654 "parsing/parser.ml"
+# 1674 "parsing/parser.ml"
                : 'class_definitions))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'class_definitions) in
@@ -1658,14 +1678,14 @@ let yyact = [|
     Obj.repr(
 # 128 "parsing/parser.mly"
       ( node (ClassDefinition (None, _2)) :: _1 )
-# 1662 "parsing/parser.ml"
+# 1682 "parsing/parser.ml"
                : 'class_definitions))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 132 "parsing/parser.mly"
       ( node (Expression _1) )
-# 1669 "parsing/parser.ml"
+# 1689 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'component_reference) in
@@ -1677,7 +1697,7 @@ let yyact = [|
               node (VariablesDefinitions (type_spec_node, Some subscripts_node, (List.rev _2)))
           | type_spec ->
               node (VariablesDefinitions (rhs_nodes 1 1 type_spec, None, (List.rev _2))) )
-# 1681 "parsing/parser.ml"
+# 1701 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
@@ -1685,7 +1705,7 @@ let yyact = [|
     Obj.repr(
 # 140 "parsing/parser.mly"
       ( node (Command (node (Assign (_1, _3)))) )
-# 1689 "parsing/parser.ml"
+# 1709 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression_list) in
@@ -1693,7 +1713,7 @@ let yyact = [|
     Obj.repr(
 # 142 "parsing/parser.mly"
       ( node (Command (node (MultipleAssign (_2, _5, None)))) )
-# 1697 "parsing/parser.ml"
+# 1717 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 6 : 'expression_list) in
@@ -1702,7 +1722,7 @@ let yyact = [|
     Obj.repr(
 # 144 "parsing/parser.mly"
       ( node (Command (node (MultipleAssign (_2, _5, Some _7)))) )
-# 1706 "parsing/parser.ml"
+# 1726 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 6 : 'expression_list) in
@@ -1711,7 +1731,7 @@ let yyact = [|
     Obj.repr(
 # 147 "parsing/parser.mly"
       ( unclosed "(" 6 ")" 8 )
-# 1715 "parsing/parser.ml"
+# 1735 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression_list) in
@@ -1719,54 +1739,54 @@ let yyact = [|
     Obj.repr(
 # 149 "parsing/parser.mly"
       ( unclosed "(" 6 ")" 7 )
-# 1723 "parsing/parser.ml"
+# 1743 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 151 "parsing/parser.mly"
       ( node (Command (node Break)) )
-# 1729 "parsing/parser.ml"
+# 1749 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 153 "parsing/parser.mly"
       ( node (Command (node Return)) )
-# 1735 "parsing/parser.ml"
+# 1755 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'conditional_equation_a) in
     Obj.repr(
 # 155 "parsing/parser.mly"
       ( node (Command (node _1)) )
-# 1742 "parsing/parser.ml"
+# 1762 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'for_clause_a) in
     Obj.repr(
 # 157 "parsing/parser.mly"
       ( node (Command (node _1)) )
-# 1749 "parsing/parser.ml"
+# 1769 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'while_clause) in
     Obj.repr(
 # 159 "parsing/parser.mly"
       ( node (Command (node _1)) )
-# 1756 "parsing/parser.ml"
+# 1776 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'when_clause_a) in
     Obj.repr(
 # 161 "parsing/parser.mly"
       ( node (Command (node _1)) )
-# 1763 "parsing/parser.ml"
+# 1783 "parsing/parser.ml"
                : 'toplevel_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 166 "parsing/parser.mly"
       ( [_1] )
-# 1770 "parsing/parser.ml"
+# 1790 "parsing/parser.ml"
                : 'within_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'within_name) in
@@ -1774,7 +1794,7 @@ let yyact = [|
     Obj.repr(
 # 168 "parsing/parser.mly"
       ( _3 :: _1 )
-# 1778 "parsing/parser.ml"
+# 1798 "parsing/parser.ml"
                : 'within_name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'encapsulated_option) in
@@ -1784,85 +1804,85 @@ let yyact = [|
     Obj.repr(
 # 174 "parsing/parser.mly"
       ( node (Definition (_1, _2, _3, _4)) )
-# 1788 "parsing/parser.ml"
+# 1808 "parsing/parser.ml"
                : 'class_definition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 179 "parsing/parser.mly"
       ( Class )
-# 1794 "parsing/parser.ml"
+# 1814 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 181 "parsing/parser.mly"
       ( Model )
-# 1800 "parsing/parser.ml"
+# 1820 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 183 "parsing/parser.mly"
       ( Block )
-# 1806 "parsing/parser.ml"
+# 1826 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 185 "parsing/parser.mly"
       ( Record )
-# 1812 "parsing/parser.ml"
+# 1832 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 187 "parsing/parser.mly"
       ( ExpandableConnector )
-# 1818 "parsing/parser.ml"
+# 1838 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 189 "parsing/parser.mly"
       ( Connector )
-# 1824 "parsing/parser.ml"
+# 1844 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 191 "parsing/parser.mly"
       ( Type )
-# 1830 "parsing/parser.ml"
+# 1850 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 193 "parsing/parser.mly"
       ( Package )
-# 1836 "parsing/parser.ml"
+# 1856 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 195 "parsing/parser.mly"
       ( Function )
-# 1842 "parsing/parser.ml"
+# 1862 "parsing/parser.ml"
                : 'class_type))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 200 "parsing/parser.mly"
       ( None )
-# 1848 "parsing/parser.ml"
+# 1868 "parsing/parser.ml"
                : 'encapsulated_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 202 "parsing/parser.mly"
       ( Some Encapsulated )
-# 1854 "parsing/parser.ml"
+# 1874 "parsing/parser.ml"
                : 'encapsulated_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 207 "parsing/parser.mly"
       ( None )
-# 1860 "parsing/parser.ml"
+# 1880 "parsing/parser.ml"
                : 'partial_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 209 "parsing/parser.mly"
       ( Some Partial )
-# 1866 "parsing/parser.ml"
+# 1886 "parsing/parser.ml"
                : 'partial_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : string) in
@@ -1873,7 +1893,7 @@ let yyact = [|
 # 214 "parsing/parser.mly"
       ( if _1 <> _4 then unclosed _1 1 _1 4
         else node (LongSpecifier (_1, _2, _3)) )
-# 1877 "parsing/parser.ml"
+# 1897 "parsing/parser.ml"
                : 'class_specifier))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 6 : string) in
@@ -1885,7 +1905,7 @@ let yyact = [|
     Obj.repr(
 # 218 "parsing/parser.mly"
       ( node (ShortSpecifier (_1, _3, _4, _5, _6, _7)) )
-# 1889 "parsing/parser.ml"
+# 1909 "parsing/parser.ml"
                : 'class_specifier))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 6 : string) in
@@ -1894,7 +1914,7 @@ let yyact = [|
     Obj.repr(
 # 220 "parsing/parser.mly"
       ( node (EnumerationSpecifier (_1, rhs_nodes 5 5 _5, _7)) )
-# 1898 "parsing/parser.ml"
+# 1918 "parsing/parser.ml"
                : 'class_specifier))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : string) in
@@ -1902,7 +1922,7 @@ let yyact = [|
     Obj.repr(
 # 222 "parsing/parser.mly"
       ( unclosed "(" 4 ")" 6 )
-# 1906 "parsing/parser.ml"
+# 1926 "parsing/parser.ml"
                : 'class_specifier))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 4 : string) in
@@ -1914,47 +1934,47 @@ let yyact = [|
 # 224 "parsing/parser.mly"
       ( if _2 <> _6 then unclosed _2 2 _2 6
         else node (ExtensionSpecifier (_2, _3, _4, _5)) )
-# 1918 "parsing/parser.ml"
+# 1938 "parsing/parser.ml"
                : 'class_specifier))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'type_prefix) in
     Obj.repr(
 # 230 "parsing/parser.mly"
       ( _1 )
-# 1925 "parsing/parser.ml"
+# 1945 "parsing/parser.ml"
                : 'base_prefix))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 235 "parsing/parser.mly"
       ( EnumList None )
-# 1931 "parsing/parser.ml"
+# 1951 "parsing/parser.ml"
                : 'enum_composition_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'enum_composition) in
     Obj.repr(
 # 237 "parsing/parser.mly"
       ( _1 )
-# 1938 "parsing/parser.ml"
+# 1958 "parsing/parser.ml"
                : 'enum_composition_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'enum_list) in
     Obj.repr(
 # 242 "parsing/parser.mly"
       ( EnumList (Some (List.rev _1)) )
-# 1945 "parsing/parser.ml"
+# 1965 "parsing/parser.ml"
                : 'enum_composition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 244 "parsing/parser.mly"
       ( EnumColon)
-# 1951 "parsing/parser.ml"
+# 1971 "parsing/parser.ml"
                : 'enum_composition))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'enumeration_literal) in
     Obj.repr(
 # 249 "parsing/parser.mly"
       ( [_1] )
-# 1958 "parsing/parser.ml"
+# 1978 "parsing/parser.ml"
                : 'enum_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'enum_list) in
@@ -1962,7 +1982,7 @@ let yyact = [|
     Obj.repr(
 # 251 "parsing/parser.mly"
       ( _3 :: _1 )
-# 1966 "parsing/parser.ml"
+# 1986 "parsing/parser.ml"
                : 'enum_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
@@ -1970,7 +1990,7 @@ let yyact = [|
     Obj.repr(
 # 256 "parsing/parser.mly"
       ( node (EnumerationLiteral (_1, _2)) )
-# 1974 "parsing/parser.ml"
+# 1994 "parsing/parser.ml"
                : 'enumeration_literal))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'other_lists) in
@@ -1978,7 +1998,7 @@ let yyact = [|
     Obj.repr(
 # 261 "parsing/parser.mly"
       ( node (Composition ([], List.rev _1, _2)) )
-# 1982 "parsing/parser.ml"
+# 2002 "parsing/parser.ml"
                : 'composition))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'element_list) in
@@ -1987,13 +2007,13 @@ let yyact = [|
     Obj.repr(
 # 263 "parsing/parser.mly"
       ( node (Composition (List.rev _1, List.rev _2, _3)) )
-# 1991 "parsing/parser.ml"
+# 2011 "parsing/parser.ml"
                : 'composition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 268 "parsing/parser.mly"
       ( [] )
-# 1997 "parsing/parser.ml"
+# 2017 "parsing/parser.ml"
                : 'other_lists))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'other_lists) in
@@ -2001,7 +2021,7 @@ let yyact = [|
     Obj.repr(
 # 270 "parsing/parser.mly"
       ( rhs_nodes 2 3 (Public (List.rev _3)) :: _1 )
-# 2005 "parsing/parser.ml"
+# 2025 "parsing/parser.ml"
                : 'other_lists))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'other_lists) in
@@ -2009,7 +2029,7 @@ let yyact = [|
     Obj.repr(
 # 272 "parsing/parser.mly"
       ( rhs_nodes 2 3 (Protected (List.rev _3)) :: _1 )
-# 2013 "parsing/parser.ml"
+# 2033 "parsing/parser.ml"
                : 'other_lists))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'other_lists) in
@@ -2017,7 +2037,7 @@ let yyact = [|
     Obj.repr(
 # 274 "parsing/parser.mly"
       ( rhs_nodes 2 2 _2 :: _1 )
-# 2021 "parsing/parser.ml"
+# 2041 "parsing/parser.ml"
                : 'other_lists))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'other_lists) in
@@ -2025,13 +2045,13 @@ let yyact = [|
     Obj.repr(
 # 276 "parsing/parser.mly"
       ( rhs_nodes 2 2 _2 :: _1 )
-# 2029 "parsing/parser.ml"
+# 2049 "parsing/parser.ml"
                : 'other_lists))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 281 "parsing/parser.mly"
       ( None )
-# 2035 "parsing/parser.ml"
+# 2055 "parsing/parser.ml"
                : 'external_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'language_specification_option) in
@@ -2040,7 +2060,7 @@ let yyact = [|
     Obj.repr(
 # 285 "parsing/parser.mly"
       ( Some (node (External (_2, _3, None, _5))) )
-# 2044 "parsing/parser.ml"
+# 2064 "parsing/parser.ml"
                : 'external_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 4 : 'language_specification_option) in
@@ -2050,59 +2070,59 @@ let yyact = [|
     Obj.repr(
 # 289 "parsing/parser.mly"
       ( Some (node (External (_2, _3, Some _4, _6))) )
-# 2054 "parsing/parser.ml"
+# 2074 "parsing/parser.ml"
                : 'external_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 294 "parsing/parser.mly"
       ( None )
-# 2060 "parsing/parser.ml"
+# 2080 "parsing/parser.ml"
                : 'annotation_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'annotation) in
     Obj.repr(
 # 296 "parsing/parser.mly"
       ( Some _1 )
-# 2067 "parsing/parser.ml"
+# 2087 "parsing/parser.ml"
                : 'annotation_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 301 "parsing/parser.mly"
       ( None )
-# 2073 "parsing/parser.ml"
+# 2093 "parsing/parser.ml"
                : 'annotation_sc_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'annotation) in
     Obj.repr(
 # 303 "parsing/parser.mly"
       ( Some _1 )
-# 2080 "parsing/parser.ml"
+# 2100 "parsing/parser.ml"
                : 'annotation_sc_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 308 "parsing/parser.mly"
       ( None )
-# 2086 "parsing/parser.ml"
+# 2106 "parsing/parser.ml"
                : 'language_specification_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 310 "parsing/parser.mly"
       ( Some _1 )
-# 2093 "parsing/parser.ml"
+# 2113 "parsing/parser.ml"
                : 'language_specification_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 315 "parsing/parser.mly"
       ( None )
-# 2099 "parsing/parser.ml"
+# 2119 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
     Obj.repr(
 # 317 "parsing/parser.mly"
       ( Some (node (ExternalFunctionCall (None, _1, []))) )
-# 2106 "parsing/parser.ml"
+# 2126 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : string) in
@@ -2110,7 +2130,7 @@ let yyact = [|
     Obj.repr(
 # 319 "parsing/parser.mly"
       ( Some (node (ExternalFunctionCall (None, _1, _3))) )
-# 2114 "parsing/parser.ml"
+# 2134 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : string) in
@@ -2118,14 +2138,14 @@ let yyact = [|
     Obj.repr(
 # 321 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 4 )
-# 2122 "parsing/parser.ml"
+# 2142 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
     Obj.repr(
 # 323 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 3 )
-# 2129 "parsing/parser.ml"
+# 2149 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'component_reference) in
@@ -2133,7 +2153,7 @@ let yyact = [|
     Obj.repr(
 # 325 "parsing/parser.mly"
       ( Some (node (ExternalFunctionCall (Some _1, _3, []))) )
-# 2137 "parsing/parser.ml"
+# 2157 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : 'component_reference) in
@@ -2142,7 +2162,7 @@ let yyact = [|
     Obj.repr(
 # 327 "parsing/parser.mly"
       ( Some (node (ExternalFunctionCall (Some _1, _3, _5))) )
-# 2146 "parsing/parser.ml"
+# 2166 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : 'component_reference) in
@@ -2151,7 +2171,7 @@ let yyact = [|
     Obj.repr(
 # 329 "parsing/parser.mly"
       ( unclosed "(" 4 ")" 6 )
-# 2155 "parsing/parser.ml"
+# 2175 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'component_reference) in
@@ -2159,14 +2179,14 @@ let yyact = [|
     Obj.repr(
 # 331 "parsing/parser.mly"
       ( unclosed "(" 4 ")" 5 )
-# 2163 "parsing/parser.ml"
+# 2183 "parsing/parser.ml"
                : 'external_function_call_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 336 "parsing/parser.mly"
       ( [_1] )
-# 2170 "parsing/parser.ml"
+# 2190 "parsing/parser.ml"
                : 'expressions))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'expression) in
@@ -2174,40 +2194,40 @@ let yyact = [|
     Obj.repr(
 # 338 "parsing/parser.mly"
       ( _1 :: _3 )
-# 2178 "parsing/parser.ml"
+# 2198 "parsing/parser.ml"
                : 'expressions))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 343 "parsing/parser.mly"
       ( None )
-# 2184 "parsing/parser.ml"
+# 2204 "parsing/parser.ml"
                : 'array_subscripts_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'array_subscripts) in
     Obj.repr(
 # 345 "parsing/parser.mly"
       ( Some _1 )
-# 2191 "parsing/parser.ml"
+# 2211 "parsing/parser.ml"
                : 'array_subscripts_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 350 "parsing/parser.mly"
       ( None )
-# 2197 "parsing/parser.ml"
+# 2217 "parsing/parser.ml"
                : 'class_modification_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'class_modification) in
     Obj.repr(
 # 352 "parsing/parser.mly"
       ( Some _1 )
-# 2204 "parsing/parser.ml"
+# 2224 "parsing/parser.ml"
                : 'class_modification_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'annotation) in
     Obj.repr(
 # 357 "parsing/parser.mly"
       ( [node (ClassAnnotation _1)] )
-# 2211 "parsing/parser.ml"
+# 2231 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'import_clause) in
@@ -2215,7 +2235,7 @@ let yyact = [|
     Obj.repr(
 # 359 "parsing/parser.mly"
       ( [node (ImportClause (_1, _3))] )
-# 2219 "parsing/parser.ml"
+# 2239 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'extends_clause) in
@@ -2223,7 +2243,7 @@ let yyact = [|
     Obj.repr(
 # 361 "parsing/parser.mly"
       ( [node (ExtendsClause (_1, _3))] )
-# 2227 "parsing/parser.ml"
+# 2247 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 5 : 'redeclare_option) in
@@ -2234,7 +2254,7 @@ let yyact = [|
     Obj.repr(
 # 364 "parsing/parser.mly"
       ( [node (ElementDefinition (_1, _2, _3, _4, _6))] )
-# 2238 "parsing/parser.ml"
+# 2258 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'element_list) in
@@ -2243,7 +2263,7 @@ let yyact = [|
     Obj.repr(
 # 366 "parsing/parser.mly"
       ( rhs_nodes 2 3 (ImportClause (_2, _4)) :: _1 )
-# 2247 "parsing/parser.ml"
+# 2267 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'element_list) in
@@ -2252,7 +2272,7 @@ let yyact = [|
     Obj.repr(
 # 368 "parsing/parser.mly"
       ( rhs_nodes 2 3 (ExtendsClause (_2, _4)) :: _1 )
-# 2256 "parsing/parser.ml"
+# 2276 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 6 : 'element_list) in
@@ -2264,28 +2284,28 @@ let yyact = [|
     Obj.repr(
 # 371 "parsing/parser.mly"
       ( rhs_nodes 2 5 (ElementDefinition (_2, _3, _4, _5, _7)) :: _1 )
-# 2268 "parsing/parser.ml"
+# 2288 "parsing/parser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'class_definition) in
     Obj.repr(
 # 376 "parsing/parser.mly"
       ( node (ClassDefinitionElement (None, _1, [])) )
-# 2275 "parsing/parser.ml"
+# 2295 "parsing/parser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'component_clause) in
     Obj.repr(
 # 378 "parsing/parser.mly"
       ( node (ComponentClauseElement (None, _1, [])) )
-# 2282 "parsing/parser.ml"
+# 2302 "parsing/parser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'class_definition) in
     Obj.repr(
 # 380 "parsing/parser.mly"
       ( node (ClassDefinitionElement (Some Replaceable, _2, [])) )
-# 2289 "parsing/parser.ml"
+# 2309 "parsing/parser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'class_definition) in
@@ -2293,14 +2313,14 @@ let yyact = [|
     Obj.repr(
 # 382 "parsing/parser.mly"
       ( node (ClassDefinitionElement (Some Replaceable, _2, List.rev _3)) )
-# 2297 "parsing/parser.ml"
+# 2317 "parsing/parser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'component_clause) in
     Obj.repr(
 # 384 "parsing/parser.mly"
       ( node (ComponentClauseElement (Some Replaceable, _2, [])) )
-# 2304 "parsing/parser.ml"
+# 2324 "parsing/parser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'component_clause) in
@@ -2308,55 +2328,55 @@ let yyact = [|
     Obj.repr(
 # 386 "parsing/parser.mly"
       ( node (ComponentClauseElement (Some Replaceable, _2, List.rev _3)) )
-# 2312 "parsing/parser.ml"
+# 2332 "parsing/parser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 391 "parsing/parser.mly"
       ( None )
-# 2318 "parsing/parser.ml"
+# 2338 "parsing/parser.ml"
                : 'redeclare_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 393 "parsing/parser.mly"
       ( Some Redeclare )
-# 2324 "parsing/parser.ml"
+# 2344 "parsing/parser.ml"
                : 'redeclare_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 398 "parsing/parser.mly"
       ( None )
-# 2330 "parsing/parser.ml"
+# 2350 "parsing/parser.ml"
                : 'final_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 400 "parsing/parser.mly"
       ( Some Final )
-# 2336 "parsing/parser.ml"
+# 2356 "parsing/parser.ml"
                : 'final_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 405 "parsing/parser.mly"
       ( None )
-# 2342 "parsing/parser.ml"
+# 2362 "parsing/parser.ml"
                : 'dynamic_scope_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 407 "parsing/parser.mly"
       ( Some Inner )
-# 2348 "parsing/parser.ml"
+# 2368 "parsing/parser.ml"
                : 'dynamic_scope_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 409 "parsing/parser.mly"
       ( Some Outer )
-# 2354 "parsing/parser.ml"
+# 2374 "parsing/parser.ml"
                : 'dynamic_scope_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 411 "parsing/parser.mly"
       ( Some InnerOuter )
-# 2360 "parsing/parser.ml"
+# 2380 "parsing/parser.ml"
                : 'dynamic_scope_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : string) in
@@ -2365,7 +2385,7 @@ let yyact = [|
     Obj.repr(
 # 416 "parsing/parser.mly"
       ( node (NewIdentifier (_2, _4, _5)) )
-# 2369 "parsing/parser.ml"
+# 2389 "parsing/parser.ml"
                : 'import_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'name) in
@@ -2373,7 +2393,7 @@ let yyact = [|
     Obj.repr(
 # 418 "parsing/parser.mly"
       ( node (OldIdentifier (_2, _3)) )
-# 2377 "parsing/parser.ml"
+# 2397 "parsing/parser.ml"
                : 'import_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'name) in
@@ -2381,14 +2401,14 @@ let yyact = [|
     Obj.repr(
 # 420 "parsing/parser.mly"
       ( node (AllIdentifiers (_2, _5)) )
-# 2385 "parsing/parser.ml"
+# 2405 "parsing/parser.ml"
                : 'import_clause))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'constraining_clause) in
     Obj.repr(
 # 425 "parsing/parser.mly"
       ( [_1] )
-# 2392 "parsing/parser.ml"
+# 2412 "parsing/parser.ml"
                : 'constraining_clauses))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'constraining_clauses) in
@@ -2396,7 +2416,7 @@ let yyact = [|
     Obj.repr(
 # 427 "parsing/parser.mly"
       ( _2 :: _1 )
-# 2400 "parsing/parser.ml"
+# 2420 "parsing/parser.ml"
                : 'constraining_clauses))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'name) in
@@ -2405,7 +2425,7 @@ let yyact = [|
     Obj.repr(
 # 433 "parsing/parser.mly"
       ( node (Extends (_2, _3, _4)) )
-# 2409 "parsing/parser.ml"
+# 2429 "parsing/parser.ml"
                : 'extends_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'name) in
@@ -2414,7 +2434,7 @@ let yyact = [|
     Obj.repr(
 # 438 "parsing/parser.mly"
       ( node (Constraint (Extension, _2, _3, _4)) )
-# 2418 "parsing/parser.ml"
+# 2438 "parsing/parser.ml"
                : 'constraining_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'name) in
@@ -2423,7 +2443,7 @@ let yyact = [|
     Obj.repr(
 # 440 "parsing/parser.mly"
       ( node (Constraint (Restriction, _2, _3, _4)) )
-# 2427 "parsing/parser.ml"
+# 2447 "parsing/parser.ml"
                : 'constraining_clause))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'type_prefix) in
@@ -2433,7 +2453,7 @@ let yyact = [|
     Obj.repr(
 # 446 "parsing/parser.mly"
       ( node (ComponentClause (_1, _2, _3, List.rev _4)) )
-# 2437 "parsing/parser.ml"
+# 2457 "parsing/parser.ml"
                : 'component_clause))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'flow_option) in
@@ -2442,75 +2462,75 @@ let yyact = [|
     Obj.repr(
 # 451 "parsing/parser.mly"
       ( node (TypePrefix (_1, _2, _3)) )
-# 2446 "parsing/parser.ml"
+# 2466 "parsing/parser.ml"
                : 'type_prefix))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 456 "parsing/parser.mly"
       ( None )
-# 2452 "parsing/parser.ml"
+# 2472 "parsing/parser.ml"
                : 'flow_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 458 "parsing/parser.mly"
       ( Some Flow )
-# 2458 "parsing/parser.ml"
+# 2478 "parsing/parser.ml"
                : 'flow_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 463 "parsing/parser.mly"
       ( None )
-# 2464 "parsing/parser.ml"
+# 2484 "parsing/parser.ml"
                : 'variability_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 465 "parsing/parser.mly"
       ( Some Discrete )
-# 2470 "parsing/parser.ml"
+# 2490 "parsing/parser.ml"
                : 'variability_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 467 "parsing/parser.mly"
       ( Some Parameter )
-# 2476 "parsing/parser.ml"
+# 2496 "parsing/parser.ml"
                : 'variability_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 469 "parsing/parser.mly"
       ( Some Constant )
-# 2482 "parsing/parser.ml"
+# 2502 "parsing/parser.ml"
                : 'variability_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 474 "parsing/parser.mly"
       ( None )
-# 2488 "parsing/parser.ml"
+# 2508 "parsing/parser.ml"
                : 'inout_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 476 "parsing/parser.mly"
       ( Some Input )
-# 2494 "parsing/parser.ml"
+# 2514 "parsing/parser.ml"
                : 'inout_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 478 "parsing/parser.mly"
       ( Some Output )
-# 2500 "parsing/parser.ml"
+# 2520 "parsing/parser.ml"
                : 'inout_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'name) in
     Obj.repr(
 # 483 "parsing/parser.mly"
       ( _1 )
-# 2507 "parsing/parser.ml"
+# 2527 "parsing/parser.ml"
                : 'type_specifier))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'component_declaration) in
     Obj.repr(
 # 488 "parsing/parser.mly"
       ( [_1] )
-# 2514 "parsing/parser.ml"
+# 2534 "parsing/parser.ml"
                : 'component_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_list) in
@@ -2518,7 +2538,7 @@ let yyact = [|
     Obj.repr(
 # 490 "parsing/parser.mly"
       ( _3 :: _1 )
-# 2522 "parsing/parser.ml"
+# 2542 "parsing/parser.ml"
                : 'component_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'declaration) in
@@ -2526,7 +2546,7 @@ let yyact = [|
     Obj.repr(
 # 495 "parsing/parser.mly"
       ( node (ComponentDeclaration (_1, _2)) )
-# 2530 "parsing/parser.ml"
+# 2550 "parsing/parser.ml"
                : 'component_declaration))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
@@ -2535,20 +2555,20 @@ let yyact = [|
     Obj.repr(
 # 500 "parsing/parser.mly"
       ( node (Declaration (_1, _2, _3)) )
-# 2539 "parsing/parser.ml"
+# 2559 "parsing/parser.ml"
                : 'declaration))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 505 "parsing/parser.mly"
       ( None )
-# 2545 "parsing/parser.ml"
+# 2565 "parsing/parser.ml"
                : 'modification_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'modification) in
     Obj.repr(
 # 507 "parsing/parser.mly"
       ( Some _1 )
-# 2552 "parsing/parser.ml"
+# 2572 "parsing/parser.ml"
                : 'modification_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'class_modification) in
@@ -2556,61 +2576,61 @@ let yyact = [|
     Obj.repr(
 # 513 "parsing/parser.mly"
       ( node (Modification (_1, Some _3)) )
-# 2560 "parsing/parser.ml"
+# 2580 "parsing/parser.ml"
                : 'modification))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'class_modification) in
     Obj.repr(
 # 515 "parsing/parser.mly"
       ( node (Modification (_1, None)) )
-# 2567 "parsing/parser.ml"
+# 2587 "parsing/parser.ml"
                : 'modification))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 517 "parsing/parser.mly"
       ( node (Eq _2) )
-# 2574 "parsing/parser.ml"
+# 2594 "parsing/parser.ml"
                : 'modification))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 519 "parsing/parser.mly"
       ( node (ColEq _2) )
-# 2581 "parsing/parser.ml"
+# 2601 "parsing/parser.ml"
                : 'modification))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 524 "parsing/parser.mly"
       ( node (ClassModification []) )
-# 2587 "parsing/parser.ml"
+# 2607 "parsing/parser.ml"
                : 'class_modification))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'argument_list) in
     Obj.repr(
 # 526 "parsing/parser.mly"
       ( node (ClassModification (List.rev _2)) )
-# 2594 "parsing/parser.ml"
+# 2614 "parsing/parser.ml"
                : 'class_modification))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'argument_list) in
     Obj.repr(
 # 528 "parsing/parser.mly"
       ( unclosed "(" 1 ")" 3 )
-# 2601 "parsing/parser.ml"
+# 2621 "parsing/parser.ml"
                : 'class_modification))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 530 "parsing/parser.mly"
       ( unclosed "(" 1 ")" 2 )
-# 2607 "parsing/parser.ml"
+# 2627 "parsing/parser.ml"
                : 'class_modification))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'argument) in
     Obj.repr(
 # 535 "parsing/parser.mly"
       ( [_1] )
-# 2614 "parsing/parser.ml"
+# 2634 "parsing/parser.ml"
                : 'argument_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'argument) in
@@ -2618,21 +2638,21 @@ let yyact = [|
     Obj.repr(
 # 537 "parsing/parser.mly"
       ( _1 :: _3 )
-# 2622 "parsing/parser.ml"
+# 2642 "parsing/parser.ml"
                : 'argument_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'element_modification) in
     Obj.repr(
 # 542 "parsing/parser.mly"
       ( _1 )
-# 2629 "parsing/parser.ml"
+# 2649 "parsing/parser.ml"
                : 'argument))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'element_redeclaration) in
     Obj.repr(
 # 544 "parsing/parser.mly"
       ( _1 )
-# 2636 "parsing/parser.ml"
+# 2656 "parsing/parser.ml"
                : 'argument))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'each_option) in
@@ -2643,19 +2663,19 @@ let yyact = [|
     Obj.repr(
 # 550 "parsing/parser.mly"
       ( node (ElementModification (_1, _2, _3, _4, _5)) )
-# 2647 "parsing/parser.ml"
+# 2667 "parsing/parser.ml"
                : 'element_modification))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 555 "parsing/parser.mly"
       ( None )
-# 2653 "parsing/parser.ml"
+# 2673 "parsing/parser.ml"
                : 'each_option))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 557 "parsing/parser.mly"
       ( Some Each )
-# 2659 "parsing/parser.ml"
+# 2679 "parsing/parser.ml"
                : 'each_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'each_option) in
@@ -2664,14 +2684,14 @@ let yyact = [|
     Obj.repr(
 # 562 "parsing/parser.mly"
       ( node (ElementRedeclaration (_2, _3, _4)) )
-# 2668 "parsing/parser.ml"
+# 2688 "parsing/parser.ml"
                : 'element_redeclaration))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'class_definition) in
     Obj.repr(
 # 567 "parsing/parser.mly"
       ( node (ClassDefinitionElement (None, _1, [])) )
-# 2675 "parsing/parser.ml"
+# 2695 "parsing/parser.ml"
                : 'class_definition_or_component_clause1))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'type_prefix) in
@@ -2681,14 +2701,14 @@ let yyact = [|
 # 569 "parsing/parser.mly"
       ( let cpnt = node (ComponentClause (_1, _2, None, [_3])) in
         node (ComponentClauseElement (None, cpnt, [])) )
-# 2685 "parsing/parser.ml"
+# 2705 "parsing/parser.ml"
                : 'class_definition_or_component_clause1))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'class_definition) in
     Obj.repr(
 # 572 "parsing/parser.mly"
       ( node (ClassDefinitionElement (Some Replaceable, _2, [])) )
-# 2692 "parsing/parser.ml"
+# 2712 "parsing/parser.ml"
                : 'class_definition_or_component_clause1))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'class_definition) in
@@ -2696,7 +2716,7 @@ let yyact = [|
     Obj.repr(
 # 574 "parsing/parser.mly"
       ( node (ClassDefinitionElement (Some Replaceable, _2, List.rev _3)) )
-# 2700 "parsing/parser.ml"
+# 2720 "parsing/parser.ml"
                : 'class_definition_or_component_clause1))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : 'type_prefix) in
@@ -2706,7 +2726,7 @@ let yyact = [|
 # 577 "parsing/parser.mly"
       ( let cpnt = node (ComponentClause (_2, _3, None, [_4])) in
         node (ComponentClauseElement (Some Replaceable, cpnt, [])) )
-# 2710 "parsing/parser.ml"
+# 2730 "parsing/parser.ml"
                : 'class_definition_or_component_clause1))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'type_prefix) in
@@ -2717,33 +2737,33 @@ let yyact = [|
 # 581 "parsing/parser.mly"
       ( let cpnt = node (ComponentClause (_2, _3, None, [_4])) in
         node (ComponentClauseElement (Some Replaceable, cpnt, List.rev _5)) )
-# 2721 "parsing/parser.ml"
+# 2741 "parsing/parser.ml"
                : 'class_definition_or_component_clause1))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 588 "parsing/parser.mly"
       ( EquationClause (Some Initial, []) )
-# 2727 "parsing/parser.ml"
+# 2747 "parsing/parser.ml"
                : 'equation_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'equations) in
     Obj.repr(
 # 590 "parsing/parser.mly"
       ( EquationClause (Some Initial, List.rev _2) )
-# 2734 "parsing/parser.ml"
+# 2754 "parsing/parser.ml"
                : 'equation_clause))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 592 "parsing/parser.mly"
       ( EquationClause (None, []) )
-# 2740 "parsing/parser.ml"
+# 2760 "parsing/parser.ml"
                : 'equation_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'equations) in
     Obj.repr(
 # 594 "parsing/parser.mly"
       ( EquationClause (None, List.rev _2) )
-# 2747 "parsing/parser.ml"
+# 2767 "parsing/parser.ml"
                : 'equation_clause))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'equation) in
@@ -2752,7 +2772,7 @@ let yyact = [|
     Obj.repr(
 # 598 "parsing/parser.mly"
       ( [node (Equation (rhs_nodes 1 3 _1, _2, _4))] )
-# 2756 "parsing/parser.ml"
+# 2776 "parsing/parser.ml"
                : 'equations))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'equations) in
@@ -2762,33 +2782,33 @@ let yyact = [|
     Obj.repr(
 # 600 "parsing/parser.mly"
       ( rhs_nodes 2 5 (Equation (rhs_nodes 2 4 _2, _3, _5)) :: _1 )
-# 2766 "parsing/parser.ml"
+# 2786 "parsing/parser.ml"
                : 'equations))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 605 "parsing/parser.mly"
       ( AlgorithmClause (Some Initial, []) )
-# 2772 "parsing/parser.ml"
+# 2792 "parsing/parser.ml"
                : 'algorithm_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'algorithms) in
     Obj.repr(
 # 607 "parsing/parser.mly"
       ( AlgorithmClause (Some Initial, List.rev _2) )
-# 2779 "parsing/parser.ml"
+# 2799 "parsing/parser.ml"
                : 'algorithm_clause))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 609 "parsing/parser.mly"
       ( AlgorithmClause (None, []) )
-# 2785 "parsing/parser.ml"
+# 2805 "parsing/parser.ml"
                : 'algorithm_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'algorithms) in
     Obj.repr(
 # 611 "parsing/parser.mly"
       ( AlgorithmClause (None, List.rev _2) )
-# 2792 "parsing/parser.ml"
+# 2812 "parsing/parser.ml"
                : 'algorithm_clause))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'algorithm) in
@@ -2797,7 +2817,7 @@ let yyact = [|
     Obj.repr(
 # 616 "parsing/parser.mly"
       ( [node (Algorithm (rhs_nodes 1 3 _1, _2, _4))] )
-# 2801 "parsing/parser.ml"
+# 2821 "parsing/parser.ml"
                : 'algorithms))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'algorithms) in
@@ -2807,7 +2827,7 @@ let yyact = [|
     Obj.repr(
 # 618 "parsing/parser.mly"
       ( rhs_nodes 2 5 (Algorithm (rhs_nodes 2 4 _2, _3, _5)) :: _1 )
-# 2811 "parsing/parser.ml"
+# 2831 "parsing/parser.ml"
                : 'algorithms))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'simple_expression) in
@@ -2815,42 +2835,42 @@ let yyact = [|
     Obj.repr(
 # 623 "parsing/parser.mly"
       ( Equal (_1, _3) )
-# 2819 "parsing/parser.ml"
+# 2839 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'conditional_equation_e) in
     Obj.repr(
 # 625 "parsing/parser.mly"
       ( _1 )
-# 2826 "parsing/parser.ml"
+# 2846 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'for_clause_e) in
     Obj.repr(
 # 627 "parsing/parser.mly"
       ( _1 )
-# 2833 "parsing/parser.ml"
+# 2853 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'connect_clause) in
     Obj.repr(
 # 629 "parsing/parser.mly"
       ( _1 )
-# 2840 "parsing/parser.ml"
+# 2860 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'when_clause_e) in
     Obj.repr(
 # 631 "parsing/parser.mly"
       ( _1 )
-# 2847 "parsing/parser.ml"
+# 2867 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 633 "parsing/parser.mly"
       ( FunctionCallE (_1, None) )
-# 2854 "parsing/parser.ml"
+# 2874 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -2858,7 +2878,7 @@ let yyact = [|
     Obj.repr(
 # 635 "parsing/parser.mly"
       ( FunctionCallE (_1, Some _3) )
-# 2862 "parsing/parser.ml"
+# 2882 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -2866,14 +2886,14 @@ let yyact = [|
     Obj.repr(
 # 637 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 4 )
-# 2870 "parsing/parser.ml"
+# 2890 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 639 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 3 )
-# 2877 "parsing/parser.ml"
+# 2897 "parsing/parser.ml"
                : 'equation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
@@ -2881,14 +2901,14 @@ let yyact = [|
     Obj.repr(
 # 644 "parsing/parser.mly"
       ( Assign (_1, _3) )
-# 2885 "parsing/parser.ml"
+# 2905 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 646 "parsing/parser.mly"
       ( FunctionCallA (_1, None) )
-# 2892 "parsing/parser.ml"
+# 2912 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -2896,7 +2916,7 @@ let yyact = [|
     Obj.repr(
 # 648 "parsing/parser.mly"
       ( FunctionCallA (_1, Some _3) )
-# 2900 "parsing/parser.ml"
+# 2920 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -2904,14 +2924,14 @@ let yyact = [|
     Obj.repr(
 # 650 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 4 )
-# 2908 "parsing/parser.ml"
+# 2928 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 652 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 3 )
-# 2915 "parsing/parser.ml"
+# 2935 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression_list) in
@@ -2919,14 +2939,14 @@ let yyact = [|
     Obj.repr(
 # 654 "parsing/parser.mly"
       ( MultipleAssign (_2, _5, None) )
-# 2923 "parsing/parser.ml"
+# 2943 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _4 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 656 "parsing/parser.mly"
       ( MultipleAssign ([], _4, None) )
-# 2930 "parsing/parser.ml"
+# 2950 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 6 : 'expression_list) in
@@ -2935,7 +2955,7 @@ let yyact = [|
     Obj.repr(
 # 658 "parsing/parser.mly"
       ( MultipleAssign (_2, _5, Some _7) )
-# 2939 "parsing/parser.ml"
+# 2959 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _4 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -2943,7 +2963,7 @@ let yyact = [|
     Obj.repr(
 # 660 "parsing/parser.mly"
       ( MultipleAssign ([], _4, Some _6) )
-# 2947 "parsing/parser.ml"
+# 2967 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 6 : 'expression_list) in
@@ -2952,7 +2972,7 @@ let yyact = [|
     Obj.repr(
 # 663 "parsing/parser.mly"
       ( unclosed "(" 6 ")" 8 )
-# 2956 "parsing/parser.ml"
+# 2976 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _4 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -2960,7 +2980,7 @@ let yyact = [|
     Obj.repr(
 # 665 "parsing/parser.mly"
       ( unclosed "(" 5 ")" 7 )
-# 2964 "parsing/parser.ml"
+# 2984 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression_list) in
@@ -2968,67 +2988,67 @@ let yyact = [|
     Obj.repr(
 # 667 "parsing/parser.mly"
       ( unclosed "(" 6 ")" 7 )
-# 2972 "parsing/parser.ml"
+# 2992 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _4 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 669 "parsing/parser.mly"
       ( unclosed "(" 5 ")" 6 )
-# 2979 "parsing/parser.ml"
+# 2999 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'expression_list) in
     Obj.repr(
 # 671 "parsing/parser.mly"
       ( unclosed "(" 1 ")" 3 )
-# 2986 "parsing/parser.ml"
+# 3006 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 673 "parsing/parser.mly"
       ( unclosed "(" 1 ")" 2 )
-# 2992 "parsing/parser.ml"
+# 3012 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 675 "parsing/parser.mly"
       ( Break )
-# 2998 "parsing/parser.ml"
+# 3018 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 677 "parsing/parser.mly"
       ( Return )
-# 3004 "parsing/parser.ml"
+# 3024 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'conditional_equation_a) in
     Obj.repr(
 # 679 "parsing/parser.mly"
       ( _1 )
-# 3011 "parsing/parser.ml"
+# 3031 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'for_clause_a) in
     Obj.repr(
 # 681 "parsing/parser.mly"
       ( _1 )
-# 3018 "parsing/parser.ml"
+# 3038 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'while_clause) in
     Obj.repr(
 # 683 "parsing/parser.mly"
       ( _1 )
-# 3025 "parsing/parser.ml"
+# 3045 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'when_clause_a) in
     Obj.repr(
 # 685 "parsing/parser.mly"
       ( _1 )
-# 3032 "parsing/parser.ml"
+# 3052 "parsing/parser.ml"
                : 'algorithm))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression) in
@@ -3038,13 +3058,13 @@ let yyact = [|
     Obj.repr(
 # 694 "parsing/parser.mly"
       ( ConditionalEquationE ((_2, List.rev _4) :: _5, _6) )
-# 3042 "parsing/parser.ml"
+# 3062 "parsing/parser.ml"
                : 'conditional_equation_e))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 699 "parsing/parser.mly"
       ( [] )
-# 3048 "parsing/parser.ml"
+# 3068 "parsing/parser.ml"
                : 'else_if_expressions_e))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'expression) in
@@ -3053,27 +3073,27 @@ let yyact = [|
     Obj.repr(
 # 703 "parsing/parser.mly"
       ( (_2, List.rev _4) :: _5 )
-# 3057 "parsing/parser.ml"
+# 3077 "parsing/parser.ml"
                : 'else_if_expressions_e))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 708 "parsing/parser.mly"
       ( None )
-# 3063 "parsing/parser.ml"
+# 3083 "parsing/parser.ml"
                : 'else_option_e))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'equations_e) in
     Obj.repr(
 # 710 "parsing/parser.mly"
       ( Some (List.rev _2) )
-# 3070 "parsing/parser.ml"
+# 3090 "parsing/parser.ml"
                : 'else_option_e))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'equation) in
     Obj.repr(
 # 715 "parsing/parser.mly"
       ( [node _1] )
-# 3077 "parsing/parser.ml"
+# 3097 "parsing/parser.ml"
                : 'equations_e))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'equations_e) in
@@ -3081,7 +3101,7 @@ let yyact = [|
     Obj.repr(
 # 717 "parsing/parser.mly"
       ( rhs_nodes 2 3 _2 :: _1 )
-# 3085 "parsing/parser.ml"
+# 3105 "parsing/parser.ml"
                : 'equations_e))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression) in
@@ -3091,13 +3111,13 @@ let yyact = [|
     Obj.repr(
 # 726 "parsing/parser.mly"
       ( ConditionalEquationA ((_2, List.rev _4) :: _5, _6) )
-# 3095 "parsing/parser.ml"
+# 3115 "parsing/parser.ml"
                : 'conditional_equation_a))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 731 "parsing/parser.mly"
       ( [] )
-# 3101 "parsing/parser.ml"
+# 3121 "parsing/parser.ml"
                : 'else_if_expressions_a))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'expression) in
@@ -3106,27 +3126,27 @@ let yyact = [|
     Obj.repr(
 # 735 "parsing/parser.mly"
       ( (_2, List.rev _4) :: _5 )
-# 3110 "parsing/parser.ml"
+# 3130 "parsing/parser.ml"
                : 'else_if_expressions_a))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 740 "parsing/parser.mly"
       ( None )
-# 3116 "parsing/parser.ml"
+# 3136 "parsing/parser.ml"
                : 'else_option_a))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'algorithms_a) in
     Obj.repr(
 # 742 "parsing/parser.mly"
       ( Some (List.rev _2) )
-# 3123 "parsing/parser.ml"
+# 3143 "parsing/parser.ml"
                : 'else_option_a))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'algorithm) in
     Obj.repr(
 # 747 "parsing/parser.mly"
       ( [node _1] )
-# 3130 "parsing/parser.ml"
+# 3150 "parsing/parser.ml"
                : 'algorithms_a))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'algorithms_a) in
@@ -3134,7 +3154,7 @@ let yyact = [|
     Obj.repr(
 # 749 "parsing/parser.mly"
       ( rhs_nodes 2 3 _2 :: _1 )
-# 3138 "parsing/parser.ml"
+# 3158 "parsing/parser.ml"
                : 'algorithms_a))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'for_indices) in
@@ -3142,7 +3162,7 @@ let yyact = [|
     Obj.repr(
 # 756 "parsing/parser.mly"
       ( ForClauseE (_2, List.rev _4) )
-# 3146 "parsing/parser.ml"
+# 3166 "parsing/parser.ml"
                : 'for_clause_e))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'for_indices) in
@@ -3150,14 +3170,14 @@ let yyact = [|
     Obj.repr(
 # 763 "parsing/parser.mly"
       ( ForClauseA (_2, List.rev _4) )
-# 3154 "parsing/parser.ml"
+# 3174 "parsing/parser.ml"
                : 'for_clause_a))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'for_index) in
     Obj.repr(
 # 768 "parsing/parser.mly"
       ( [_1] )
-# 3161 "parsing/parser.ml"
+# 3181 "parsing/parser.ml"
                : 'for_indices))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'for_index) in
@@ -3165,14 +3185,14 @@ let yyact = [|
     Obj.repr(
 # 770 "parsing/parser.mly"
       ( _1 :: _3 )
-# 3169 "parsing/parser.ml"
+# 3189 "parsing/parser.ml"
                : 'for_indices))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 775 "parsing/parser.mly"
       ( (_1, None) )
-# 3176 "parsing/parser.ml"
+# 3196 "parsing/parser.ml"
                : 'for_index))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
@@ -3180,7 +3200,7 @@ let yyact = [|
     Obj.repr(
 # 777 "parsing/parser.mly"
       ( (_1, Some _3) )
-# 3184 "parsing/parser.ml"
+# 3204 "parsing/parser.ml"
                : 'for_index))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'expression) in
@@ -3188,7 +3208,7 @@ let yyact = [|
     Obj.repr(
 # 784 "parsing/parser.mly"
       ( WhileClause (_2, List.rev _4) )
-# 3192 "parsing/parser.ml"
+# 3212 "parsing/parser.ml"
                : 'while_clause))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 4 : 'expression) in
@@ -3197,7 +3217,7 @@ let yyact = [|
     Obj.repr(
 # 792 "parsing/parser.mly"
       ( WhenClauseE ((_2, List.rev _4) :: _5) )
-# 3201 "parsing/parser.ml"
+# 3221 "parsing/parser.ml"
                : 'when_clause_e))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 4 : 'expression) in
@@ -3206,13 +3226,13 @@ let yyact = [|
     Obj.repr(
 # 800 "parsing/parser.mly"
       ( WhenClauseA ((_2, List.rev _4) :: _5) )
-# 3210 "parsing/parser.ml"
+# 3230 "parsing/parser.ml"
                : 'when_clause_a))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 805 "parsing/parser.mly"
       ( [] )
-# 3216 "parsing/parser.ml"
+# 3236 "parsing/parser.ml"
                : 'else_when_expressions_e))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'expression) in
@@ -3221,13 +3241,13 @@ let yyact = [|
     Obj.repr(
 # 809 "parsing/parser.mly"
       ( (_2, List.rev _4) :: _5 )
-# 3225 "parsing/parser.ml"
+# 3245 "parsing/parser.ml"
                : 'else_when_expressions_e))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 814 "parsing/parser.mly"
       ( [] )
-# 3231 "parsing/parser.ml"
+# 3251 "parsing/parser.ml"
                : 'else_when_expressions_a))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'expression) in
@@ -3236,7 +3256,7 @@ let yyact = [|
     Obj.repr(
 # 818 "parsing/parser.mly"
       ( (_2, List.rev _4) :: _5 )
-# 3240 "parsing/parser.ml"
+# 3260 "parsing/parser.ml"
                : 'else_when_expressions_a))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -3244,7 +3264,7 @@ let yyact = [|
     Obj.repr(
 # 823 "parsing/parser.mly"
       ( ConnectClause (_3, _5) )
-# 3248 "parsing/parser.ml"
+# 3268 "parsing/parser.ml"
                : 'connect_clause))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -3252,14 +3272,14 @@ let yyact = [|
     Obj.repr(
 # 825 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 6 )
-# 3256 "parsing/parser.ml"
+# 3276 "parsing/parser.ml"
                : 'connect_clause))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'simple_expression) in
     Obj.repr(
 # 831 "parsing/parser.mly"
       ( _1 )
-# 3263 "parsing/parser.ml"
+# 3283 "parsing/parser.ml"
                : 'expression))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 5 : 'expression) in
@@ -3269,13 +3289,13 @@ let yyact = [|
     Obj.repr(
 # 835 "parsing/parser.mly"
       ( node (If ((_2, _4) :: _5, _7)) )
-# 3273 "parsing/parser.ml"
+# 3293 "parsing/parser.ml"
                : 'expression))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 840 "parsing/parser.mly"
       ( [] )
-# 3279 "parsing/parser.ml"
+# 3299 "parsing/parser.ml"
                : 'elseifs_option))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : 'expression) in
@@ -3284,14 +3304,14 @@ let yyact = [|
     Obj.repr(
 # 843 "parsing/parser.mly"
       ( (_2, _4) :: _5 )
-# 3288 "parsing/parser.ml"
+# 3308 "parsing/parser.ml"
                : 'elseifs_option))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'logical_expression) in
     Obj.repr(
 # 848 "parsing/parser.mly"
       ( _1 )
-# 3295 "parsing/parser.ml"
+# 3315 "parsing/parser.ml"
                : 'simple_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'logical_expression) in
@@ -3299,7 +3319,7 @@ let yyact = [|
     Obj.repr(
 # 850 "parsing/parser.mly"
       ( node (Range (_1, None, _3)) )
-# 3303 "parsing/parser.ml"
+# 3323 "parsing/parser.ml"
                : 'simple_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 4 : 'logical_expression) in
@@ -3308,14 +3328,14 @@ let yyact = [|
     Obj.repr(
 # 852 "parsing/parser.mly"
       ( node (Range (_1, Some _3, _5)) )
-# 3312 "parsing/parser.ml"
+# 3332 "parsing/parser.ml"
                : 'simple_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'logical_term) in
     Obj.repr(
 # 857 "parsing/parser.mly"
       ( _1 )
-# 3319 "parsing/parser.ml"
+# 3339 "parsing/parser.ml"
                : 'logical_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'logical_expression) in
@@ -3323,14 +3343,14 @@ let yyact = [|
     Obj.repr(
 # 859 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Or, _1, _3)) )
-# 3327 "parsing/parser.ml"
+# 3347 "parsing/parser.ml"
                : 'logical_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'logical_factor) in
     Obj.repr(
 # 864 "parsing/parser.mly"
       ( _1 )
-# 3334 "parsing/parser.ml"
+# 3354 "parsing/parser.ml"
                : 'logical_term))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'logical_term) in
@@ -3338,28 +3358,28 @@ let yyact = [|
     Obj.repr(
 # 866 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 And, _1, _3)) )
-# 3342 "parsing/parser.ml"
+# 3362 "parsing/parser.ml"
                : 'logical_term))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'relation) in
     Obj.repr(
 # 871 "parsing/parser.mly"
       ( _1 )
-# 3349 "parsing/parser.ml"
+# 3369 "parsing/parser.ml"
                : 'logical_factor))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'relation) in
     Obj.repr(
 # 873 "parsing/parser.mly"
       ( node (UnaryOperation (rhs_nodes 1 1 Not, _2)) )
-# 3356 "parsing/parser.ml"
+# 3376 "parsing/parser.ml"
                : 'logical_factor))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'arithmetic_expression) in
     Obj.repr(
 # 878 "parsing/parser.mly"
       ( _1 )
-# 3363 "parsing/parser.ml"
+# 3383 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3367,7 +3387,7 @@ let yyact = [|
     Obj.repr(
 # 880 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Less, _1, _3)) )
-# 3371 "parsing/parser.ml"
+# 3391 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3375,7 +3395,7 @@ let yyact = [|
     Obj.repr(
 # 882 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Greater, _1, _3)) )
-# 3379 "parsing/parser.ml"
+# 3399 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3383,7 +3403,7 @@ let yyact = [|
     Obj.repr(
 # 884 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 LessEqual, _1, _3)) )
-# 3387 "parsing/parser.ml"
+# 3407 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3391,7 +3411,7 @@ let yyact = [|
     Obj.repr(
 # 886 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 GreaterEqual, _1, _3)) )
-# 3395 "parsing/parser.ml"
+# 3415 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3399,7 +3419,7 @@ let yyact = [|
     Obj.repr(
 # 888 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 EqualEqual, _1, _3)) )
-# 3403 "parsing/parser.ml"
+# 3423 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3407,14 +3427,14 @@ let yyact = [|
     Obj.repr(
 # 890 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 NotEqual, _1, _3)) )
-# 3411 "parsing/parser.ml"
+# 3431 "parsing/parser.ml"
                : 'relation))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'term) in
     Obj.repr(
 # 895 "parsing/parser.mly"
       ( _1 )
-# 3418 "parsing/parser.ml"
+# 3438 "parsing/parser.ml"
                : 'arithmetic_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3422,7 +3442,7 @@ let yyact = [|
     Obj.repr(
 # 897 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Plus, _1, _3)) )
-# 3426 "parsing/parser.ml"
+# 3446 "parsing/parser.ml"
                : 'arithmetic_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'arithmetic_expression) in
@@ -3430,14 +3450,14 @@ let yyact = [|
     Obj.repr(
 # 899 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Minus, _1, _3)) )
-# 3434 "parsing/parser.ml"
+# 3454 "parsing/parser.ml"
                : 'arithmetic_expression))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'unary_factor) in
     Obj.repr(
 # 904 "parsing/parser.mly"
       ( _1 )
-# 3441 "parsing/parser.ml"
+# 3461 "parsing/parser.ml"
                : 'term))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'term) in
@@ -3445,7 +3465,7 @@ let yyact = [|
     Obj.repr(
 # 906 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Times, _1, _3)) )
-# 3449 "parsing/parser.ml"
+# 3469 "parsing/parser.ml"
                : 'term))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'term) in
@@ -3453,35 +3473,35 @@ let yyact = [|
     Obj.repr(
 # 908 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Divide, _1, _3)) )
-# 3457 "parsing/parser.ml"
+# 3477 "parsing/parser.ml"
                : 'term))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'factor) in
     Obj.repr(
 # 913 "parsing/parser.mly"
       ( _1 )
-# 3464 "parsing/parser.ml"
+# 3484 "parsing/parser.ml"
                : 'unary_factor))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'unary_factor) in
     Obj.repr(
 # 915 "parsing/parser.mly"
       ( node (UnaryOperation (rhs_nodes 1 1 UnaryPlus, _2)) )
-# 3471 "parsing/parser.ml"
+# 3491 "parsing/parser.ml"
                : 'unary_factor))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'unary_factor) in
     Obj.repr(
 # 917 "parsing/parser.mly"
       ( node (UnaryOperation (rhs_nodes 1 1 UnaryMinus, _2)) )
-# 3478 "parsing/parser.ml"
+# 3498 "parsing/parser.ml"
                : 'unary_factor))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'primary) in
     Obj.repr(
 # 921 "parsing/parser.mly"
       ( _1 )
-# 3485 "parsing/parser.ml"
+# 3505 "parsing/parser.ml"
                : 'factor))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'factor) in
@@ -3489,61 +3509,61 @@ let yyact = [|
     Obj.repr(
 # 923 "parsing/parser.mly"
       ( node (BinaryOperation (rhs_nodes 2 2 Power, _1, _3)) )
-# 3493 "parsing/parser.ml"
+# 3513 "parsing/parser.ml"
                : 'factor))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 928 "parsing/parser.mly"
       ( node (Integer _1) )
-# 3500 "parsing/parser.ml"
+# 3520 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 930 "parsing/parser.mly"
       ( node (Real _1) )
-# 3507 "parsing/parser.ml"
+# 3527 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 932 "parsing/parser.mly"
       ( node (String _1) )
-# 3514 "parsing/parser.ml"
+# 3534 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 934 "parsing/parser.mly"
       ( node False )
-# 3520 "parsing/parser.ml"
+# 3540 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 936 "parsing/parser.mly"
       ( node True )
-# 3526 "parsing/parser.ml"
+# 3546 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _3 = (Parsing.peek_val __caml_parser_env 1 : 'expression) in
     Obj.repr(
 # 938 "parsing/parser.mly"
       ( node (NoEvent _3) )
-# 3533 "parsing/parser.ml"
+# 3553 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'component_reference) in
     Obj.repr(
 # 940 "parsing/parser.mly"
       ( _1 )
-# 3540 "parsing/parser.ml"
+# 3560 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 942 "parsing/parser.mly"
       ( node (FunctionCall (_1, None)) )
-# 3547 "parsing/parser.ml"
+# 3567 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -3551,7 +3571,7 @@ let yyact = [|
     Obj.repr(
 # 944 "parsing/parser.mly"
       ( node (FunctionCall (_1, Some _3)) )
-# 3555 "parsing/parser.ml"
+# 3575 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -3559,14 +3579,14 @@ let yyact = [|
     Obj.repr(
 # 946 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 4 )
-# 3563 "parsing/parser.ml"
+# 3583 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
     Obj.repr(
 # 948 "parsing/parser.mly"
       ( unclosed "(" 2 ")" 3 )
-# 3570 "parsing/parser.ml"
+# 3590 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'expression_list) in
@@ -3575,53 +3595,53 @@ let yyact = [|
       ( match _2 with
           | [expr] -> node expr.Syntax.nature
           | _ -> node (Tuple _2) )
-# 3579 "parsing/parser.ml"
+# 3599 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'expression_list) in
     Obj.repr(
 # 954 "parsing/parser.mly"
       ( unclosed "(" 1 ")" 3 )
-# 3586 "parsing/parser.ml"
+# 3606 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'expression_lists) in
     Obj.repr(
 # 956 "parsing/parser.mly"
       ( node (MatrixConstruction _2) )
-# 3593 "parsing/parser.ml"
+# 3613 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 958 "parsing/parser.mly"
       ( invalid_matrix_construction 1 2 )
-# 3599 "parsing/parser.ml"
+# 3619 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'vector_elements) in
     Obj.repr(
 # 960 "parsing/parser.mly"
       ( node (Vector _2) )
-# 3606 "parsing/parser.ml"
+# 3626 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 962 "parsing/parser.mly"
       ( invalid_literal_array_construction 1 2 )
-# 3612 "parsing/parser.ml"
+# 3632 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 964 "parsing/parser.mly"
       ( node End )
-# 3618 "parsing/parser.ml"
+# 3638 "parsing/parser.ml"
                : 'primary))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression_list) in
     Obj.repr(
 # 969 "parsing/parser.mly"
       ( [_1] )
-# 3625 "parsing/parser.ml"
+# 3645 "parsing/parser.ml"
                : 'expression_lists))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'expression_list) in
@@ -3629,7 +3649,7 @@ let yyact = [|
     Obj.repr(
 # 971 "parsing/parser.mly"
       ( _1 :: _3 )
-# 3633 "parsing/parser.ml"
+# 3653 "parsing/parser.ml"
                : 'expression_lists))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'expression) in
@@ -3637,21 +3657,21 @@ let yyact = [|
     Obj.repr(
 # 976 "parsing/parser.mly"
       ( node (VectorReduction (_1, _3)) )
-# 3641 "parsing/parser.ml"
+# 3661 "parsing/parser.ml"
                : 'vector_elements))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression_list) in
     Obj.repr(
 # 978 "parsing/parser.mly"
       ( node (VectorElements _1) )
-# 3648 "parsing/parser.ml"
+# 3668 "parsing/parser.ml"
                : 'vector_elements))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 983 "parsing/parser.mly"
       ( node (Identifier _1) )
-# 3655 "parsing/parser.ml"
+# 3675 "parsing/parser.ml"
                : 'name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'name) in
@@ -3659,14 +3679,14 @@ let yyact = [|
     Obj.repr(
 # 985 "parsing/parser.mly"
       ( node (FieldAccess (_1, _3)) )
-# 3663 "parsing/parser.ml"
+# 3683 "parsing/parser.ml"
                : 'name))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 990 "parsing/parser.mly"
       ( node (Identifier _1) )
-# 3670 "parsing/parser.ml"
+# 3690 "parsing/parser.ml"
                : 'component_reference))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
@@ -3674,7 +3694,7 @@ let yyact = [|
     Obj.repr(
 # 992 "parsing/parser.mly"
       ( node (IndexedAccess (rhs_nodes 1 1 (Identifier _1), _2)) )
-# 3678 "parsing/parser.ml"
+# 3698 "parsing/parser.ml"
                : 'component_reference))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'component_reference) in
@@ -3682,7 +3702,7 @@ let yyact = [|
     Obj.repr(
 # 994 "parsing/parser.mly"
       ( node (FieldAccess (_1, _3)) )
-# 3686 "parsing/parser.ml"
+# 3706 "parsing/parser.ml"
                : 'component_reference))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'component_reference) in
@@ -3691,14 +3711,14 @@ let yyact = [|
     Obj.repr(
 # 996 "parsing/parser.mly"
       ( node (IndexedAccess (rhs_nodes 1 3 (FieldAccess (_1, _3)), _4)) )
-# 3695 "parsing/parser.ml"
+# 3715 "parsing/parser.ml"
                : 'component_reference))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'function_arguments_elements) in
     Obj.repr(
 # 1001 "parsing/parser.mly"
       ( node (ArgumentList (List.rev _1)) )
-# 3702 "parsing/parser.ml"
+# 3722 "parsing/parser.ml"
                : 'function_arguments))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'expression) in
@@ -3706,21 +3726,21 @@ let yyact = [|
     Obj.repr(
 # 1003 "parsing/parser.mly"
       ( node (Reduction (_1, _3)) )
-# 3710 "parsing/parser.ml"
+# 3730 "parsing/parser.ml"
                : 'function_arguments))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 1008 "parsing/parser.mly"
       ( [node (Argument _1)] )
-# 3717 "parsing/parser.ml"
+# 3737 "parsing/parser.ml"
                : 'function_arguments_elements))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'named_argument) in
     Obj.repr(
 # 1010 "parsing/parser.mly"
       ( [_1] )
-# 3724 "parsing/parser.ml"
+# 3744 "parsing/parser.ml"
                : 'function_arguments_elements))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'function_arguments_elements) in
@@ -3728,7 +3748,7 @@ let yyact = [|
     Obj.repr(
 # 1012 "parsing/parser.mly"
       ( node (Argument _3) :: _1 )
-# 3732 "parsing/parser.ml"
+# 3752 "parsing/parser.ml"
                : 'function_arguments_elements))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'function_arguments_elements) in
@@ -3736,7 +3756,7 @@ let yyact = [|
     Obj.repr(
 # 1014 "parsing/parser.mly"
       ( _3 :: _1 )
-# 3740 "parsing/parser.ml"
+# 3760 "parsing/parser.ml"
                : 'function_arguments_elements))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : string) in
@@ -3744,21 +3764,21 @@ let yyact = [|
     Obj.repr(
 # 1019 "parsing/parser.mly"
       ( node (NamedArgument (_1, _3)) )
-# 3748 "parsing/parser.ml"
+# 3768 "parsing/parser.ml"
                : 'named_argument))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 1021 "parsing/parser.mly"
       ( failwith "Not yet implemented" )
-# 3755 "parsing/parser.ml"
+# 3775 "parsing/parser.ml"
                : 'named_argument))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : string) in
     Obj.repr(
 # 1023 "parsing/parser.mly"
       ( failwith "Not yet implemented" )
-# 3762 "parsing/parser.ml"
+# 3782 "parsing/parser.ml"
                : 'named_argument))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : string) in
@@ -3766,7 +3786,7 @@ let yyact = [|
     Obj.repr(
 # 1025 "parsing/parser.mly"
       ( failwith "Not yet implemented" )
-# 3770 "parsing/parser.ml"
+# 3790 "parsing/parser.ml"
                : 'named_argument))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 3 : string) in
@@ -3774,21 +3794,21 @@ let yyact = [|
     Obj.repr(
 # 1027 "parsing/parser.mly"
       ( unclosed  "(" 3 ")" 5 )
-# 3778 "parsing/parser.ml"
+# 3798 "parsing/parser.ml"
                : 'named_argument))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 2 : string) in
     Obj.repr(
 # 1029 "parsing/parser.mly"
       ( unclosed  "(" 3 ")" 4 )
-# 3785 "parsing/parser.ml"
+# 3805 "parsing/parser.ml"
                : 'named_argument))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 1034 "parsing/parser.mly"
       ( [_1] )
-# 3792 "parsing/parser.ml"
+# 3812 "parsing/parser.ml"
                : 'expression_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'expression) in
@@ -3796,21 +3816,21 @@ let yyact = [|
     Obj.repr(
 # 1036 "parsing/parser.mly"
       ( _1 :: _3 )
-# 3800 "parsing/parser.ml"
+# 3820 "parsing/parser.ml"
                : 'expression_list))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'subscripts) in
     Obj.repr(
 # 1041 "parsing/parser.mly"
       ( node (Subscripts _2) )
-# 3807 "parsing/parser.ml"
+# 3827 "parsing/parser.ml"
                : 'array_subscripts))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'subscript) in
     Obj.repr(
 # 1046 "parsing/parser.mly"
       ( [_1] )
-# 3814 "parsing/parser.ml"
+# 3834 "parsing/parser.ml"
                : 'subscripts))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'subscript) in
@@ -3818,20 +3838,20 @@ let yyact = [|
     Obj.repr(
 # 1048 "parsing/parser.mly"
       ( _1 :: _3 )
-# 3822 "parsing/parser.ml"
+# 3842 "parsing/parser.ml"
                : 'subscripts))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 1053 "parsing/parser.mly"
       ( node Colon )
-# 3828 "parsing/parser.ml"
+# 3848 "parsing/parser.ml"
                : 'subscript))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'expression) in
     Obj.repr(
 # 1055 "parsing/parser.mly"
       ( node (Subscript _1) )
-# 3835 "parsing/parser.ml"
+# 3855 "parsing/parser.ml"
                : 'subscript))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'string_comment) in
@@ -3839,27 +3859,27 @@ let yyact = [|
     Obj.repr(
 # 1060 "parsing/parser.mly"
       ( node (Comment (_1, _2)) )
-# 3843 "parsing/parser.ml"
+# 3863 "parsing/parser.ml"
                : 'comment))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 1065 "parsing/parser.mly"
       ( [] )
-# 3849 "parsing/parser.ml"
+# 3869 "parsing/parser.ml"
                : 'string_comment))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : 'strings) in
     Obj.repr(
 # 1067 "parsing/parser.mly"
       ( List.rev _1 )
-# 3856 "parsing/parser.ml"
+# 3876 "parsing/parser.ml"
                : 'string_comment))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 1072 "parsing/parser.mly"
       ( [_1] )
-# 3863 "parsing/parser.ml"
+# 3883 "parsing/parser.ml"
                : 'strings))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 2 : 'strings) in
@@ -3867,14 +3887,14 @@ let yyact = [|
     Obj.repr(
 # 1074 "parsing/parser.mly"
       ( _3 :: _1 )
-# 3871 "parsing/parser.ml"
+# 3891 "parsing/parser.ml"
                : 'strings))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 0 : 'class_modification) in
     Obj.repr(
 # 1079 "parsing/parser.mly"
       ( node (Annotation _2) )
-# 3878 "parsing/parser.ml"
+# 3898 "parsing/parser.ml"
                : 'annotation))
 (* Entry definition *)
 ; (fun __caml_parser_env -> raise (Parsing.YYexit (Parsing.peek_val __caml_parser_env 0)))

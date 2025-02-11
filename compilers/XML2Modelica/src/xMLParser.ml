@@ -1,8 +1,24 @@
 type token =
-  | IDENT of (string)
-  | UNSIGNED_INTEGER of (string)
-  | UNSIGNED_NUMBER of (string)
-  | STRING of (string)
+  | IDENT of (
+# 35 "src/xMLParser.mly"
+        string
+# 6 "src/xMLParser.ml"
+)
+  | UNSIGNED_INTEGER of (
+# 38 "src/xMLParser.mly"
+        string
+# 11 "src/xMLParser.ml"
+)
+  | UNSIGNED_NUMBER of (
+# 38 "src/xMLParser.mly"
+        string
+# 16 "src/xMLParser.ml"
+)
+  | STRING of (
+# 38 "src/xMLParser.mly"
+        string
+# 21 "src/xMLParser.ml"
+)
   | MODEL_TAG
   | MODEL_END_TAG
   | NAME_TAG
@@ -25,22 +41,46 @@ type token =
   | WHEN_CLAUSES_END_TAG
   | ELEMENT_TERMINAL_OUTPUT_TAG
   | ELEMENT_TERMINAL_SELECT_TAG
-  | ELEMENT_TERMINAL_COMMENT_VALUE_TAG of (string)
-  | ELEMENT_TERMINAL_INITIAL_VALUE_VALUE_TAG of (string)
-  | ELEMENT_TERMINAL_NOMINAL_VALUE_VALUE_TAG of (string)
-  | ELEMENT_TERMINAL_FIXED_VALUE_TAG of (string)
-  | EQUATION_VALUE_TAG of (string)
-  | WHEN_CLAUSE_VALUE_TAG of (string)
+  | ELEMENT_TERMINAL_COMMENT_VALUE_TAG of (
+# 48 "src/xMLParser.mly"
+        string
+# 48 "src/xMLParser.ml"
+)
+  | ELEMENT_TERMINAL_INITIAL_VALUE_VALUE_TAG of (
+# 48 "src/xMLParser.mly"
+        string
+# 53 "src/xMLParser.ml"
+)
+  | ELEMENT_TERMINAL_NOMINAL_VALUE_VALUE_TAG of (
+# 49 "src/xMLParser.mly"
+        string
+# 58 "src/xMLParser.ml"
+)
+  | ELEMENT_TERMINAL_FIXED_VALUE_TAG of (
+# 49 "src/xMLParser.mly"
+        string
+# 63 "src/xMLParser.ml"
+)
+  | EQUATION_VALUE_TAG of (
+# 50 "src/xMLParser.mly"
+        string
+# 68 "src/xMLParser.ml"
+)
+  | WHEN_CLAUSE_VALUE_TAG of (
+# 50 "src/xMLParser.mly"
+        string
+# 73 "src/xMLParser.ml"
+)
   | ERROR
   | EOF
 
-open Parsing;;
+open Parsing
 let _ = parse_error;;
 # 29 "src/xMLParser.mly"
 
   open XMLTree
 
-# 44 "src/xMLParser.ml"
+# 84 "src/xMLParser.ml"
 let yytransl_const = [|
   261 (* MODEL_TAG *);
   262 (* MODEL_END_TAG *);
@@ -203,14 +243,14 @@ let yyact = [|
     Obj.repr(
 # 65 "src/xMLParser.mly"
                                                                 ( _1 )
-# 207 "src/xMLParser.ml"
+# 247 "src/xMLParser.ml"
                : XMLTree.t))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'model_definition) in
     Obj.repr(
 # 69 "src/xMLParser.mly"
                                                                 ( _2 )
-# 214 "src/xMLParser.ml"
+# 254 "src/xMLParser.ml"
                : 'definition))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 3 : 'name) in
@@ -220,20 +260,20 @@ let yyact = [|
     Obj.repr(
 # 74 "src/xMLParser.mly"
                                                                 ( { name = _1; elements = _2; equations = _3; when_clauses = _4 } )
-# 224 "src/xMLParser.ml"
+# 264 "src/xMLParser.ml"
                : 'model_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'element_list) in
     Obj.repr(
 # 78 "src/xMLParser.mly"
                                                                 ( List.rev _2 )
-# 231 "src/xMLParser.ml"
+# 271 "src/xMLParser.ml"
                : 'elements_definition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 82 "src/xMLParser.mly"
                                                                 ( [] )
-# 237 "src/xMLParser.ml"
+# 277 "src/xMLParser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'element_list) in
@@ -241,21 +281,21 @@ let yyact = [|
     Obj.repr(
 # 83 "src/xMLParser.mly"
                                                                 ( _2 :: _1 )
-# 245 "src/xMLParser.ml"
+# 285 "src/xMLParser.ml"
                : 'element_list))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'struct_contents) in
     Obj.repr(
 # 87 "src/xMLParser.mly"
                                                                 ( Struct _2 )
-# 252 "src/xMLParser.ml"
+# 292 "src/xMLParser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'terminal_contents) in
     Obj.repr(
 # 89 "src/xMLParser.mly"
                                                                 ( Terminal _2 )
-# 259 "src/xMLParser.ml"
+# 299 "src/xMLParser.ml"
                : 'element_definition))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'name) in
@@ -263,21 +303,21 @@ let yyact = [|
     Obj.repr(
 # 93 "src/xMLParser.mly"
                                                                 ( { struct_name = _1; subnodes = _2 } )
-# 267 "src/xMLParser.ml"
+# 307 "src/xMLParser.ml"
                : 'struct_contents))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     Obj.repr(
 # 97 "src/xMLParser.mly"
                                                                     ( _2 )
-# 274 "src/xMLParser.ml"
+# 314 "src/xMLParser.ml"
                : 'name))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'element_list) in
     Obj.repr(
 # 102 "src/xMLParser.mly"
                                                                 ( List.rev _2 )
-# 281 "src/xMLParser.ml"
+# 321 "src/xMLParser.ml"
                : 'subnodes_definition))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 8 : 'name) in
@@ -300,7 +340,7 @@ let yyact = [|
                                               output = _8;
                                               select = _9;
                                               fixed = _4 } )
-# 304 "src/xMLParser.ml"
+# 344 "src/xMLParser.ml"
                : 'terminal_contents))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
@@ -313,103 +353,103 @@ let yyact = [|
                                                                     | "variable" -> Variable
                                                                     | "discrete_variable" -> DiscreteVariable
                                                                     | _ -> raise Parsing.Parse_error )
-# 317 "src/xMLParser.ml"
+# 357 "src/xMLParser.ml"
                : 'kind))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : string) in
     Obj.repr(
 # 132 "src/xMLParser.mly"
                                                                 ( _2 )
-# 324 "src/xMLParser.ml"
+# 364 "src/xMLParser.ml"
                : 'id))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 136 "src/xMLParser.mly"
                                                                 ( "" )
-# 330 "src/xMLParser.ml"
+# 370 "src/xMLParser.ml"
                : 'comment_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 137 "src/xMLParser.mly"
                                                                 ( _1 )
-# 337 "src/xMLParser.ml"
+# 377 "src/xMLParser.ml"
                : 'comment_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 141 "src/xMLParser.mly"
                                                                 ( "" )
-# 343 "src/xMLParser.ml"
+# 383 "src/xMLParser.ml"
                : 'initial_value_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 142 "src/xMLParser.mly"
                                                                 ( _1 )
-# 350 "src/xMLParser.ml"
+# 390 "src/xMLParser.ml"
                : 'initial_value_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 146 "src/xMLParser.mly"
                                                                 ( "" )
-# 356 "src/xMLParser.ml"
+# 396 "src/xMLParser.ml"
                : 'fixed_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 147 "src/xMLParser.mly"
                                                                 ( _1 )
-# 363 "src/xMLParser.ml"
+# 403 "src/xMLParser.ml"
                : 'fixed_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 151 "src/xMLParser.mly"
                                                                 ( "" )
-# 369 "src/xMLParser.ml"
+# 409 "src/xMLParser.ml"
                : 'nominal_value_value))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 152 "src/xMLParser.mly"
                                                                 ( _1 )
-# 376 "src/xMLParser.ml"
+# 416 "src/xMLParser.ml"
                : 'nominal_value_value))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 156 "src/xMLParser.mly"
                                                                 ( false )
-# 382 "src/xMLParser.ml"
+# 422 "src/xMLParser.ml"
                : 'output))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 157 "src/xMLParser.mly"
                                                                 ( true )
-# 388 "src/xMLParser.ml"
+# 428 "src/xMLParser.ml"
                : 'output))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 161 "src/xMLParser.mly"
                                                                 ( false )
-# 394 "src/xMLParser.ml"
+# 434 "src/xMLParser.ml"
                : 'select))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 162 "src/xMLParser.mly"
                                                                 ( true )
-# 400 "src/xMLParser.ml"
+# 440 "src/xMLParser.ml"
                : 'select))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'equation_list) in
     Obj.repr(
 # 166 "src/xMLParser.mly"
                                                                 ( List.rev _2 )
-# 407 "src/xMLParser.ml"
+# 447 "src/xMLParser.ml"
                : 'equations_definition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 170 "src/xMLParser.mly"
                                                                 ( [] )
-# 413 "src/xMLParser.ml"
+# 453 "src/xMLParser.ml"
                : 'equation_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'equation_list) in
@@ -417,33 +457,33 @@ let yyact = [|
     Obj.repr(
 # 171 "src/xMLParser.mly"
                                                                 ( _2 :: _1 )
-# 421 "src/xMLParser.ml"
+# 461 "src/xMLParser.ml"
                : 'equation_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 175 "src/xMLParser.mly"
                                                                 ( _1 )
-# 428 "src/xMLParser.ml"
+# 468 "src/xMLParser.ml"
                : 'equation_definition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 179 "src/xMLParser.mly"
                                                                 ( [] )
-# 434 "src/xMLParser.ml"
+# 474 "src/xMLParser.ml"
                : 'when_clauses_definition))
 ; (fun __caml_parser_env ->
     let _2 = (Parsing.peek_val __caml_parser_env 1 : 'when_clause_list) in
     Obj.repr(
 # 180 "src/xMLParser.mly"
                                                                 ( List.rev _2 )
-# 441 "src/xMLParser.ml"
+# 481 "src/xMLParser.ml"
                : 'when_clauses_definition))
 ; (fun __caml_parser_env ->
     Obj.repr(
 # 184 "src/xMLParser.mly"
                                                                 ( [] )
-# 447 "src/xMLParser.ml"
+# 487 "src/xMLParser.ml"
                : 'when_clause_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : 'when_clause_list) in
@@ -451,14 +491,14 @@ let yyact = [|
     Obj.repr(
 # 185 "src/xMLParser.mly"
                                                                 ( _2 :: _1 )
-# 455 "src/xMLParser.ml"
+# 495 "src/xMLParser.ml"
                : 'when_clause_list))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 189 "src/xMLParser.mly"
                                                                 ( _1 )
-# 462 "src/xMLParser.ml"
+# 502 "src/xMLParser.ml"
                : 'when_clause_definition))
 (* Entry xML_definition_eof *)
 ; (fun __caml_parser_env -> raise (Parsing.YYexit (Parsing.peek_val __caml_parser_env 0)))

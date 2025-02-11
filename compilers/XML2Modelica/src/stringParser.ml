@@ -1,12 +1,16 @@
 type token =
-  | STRING of (string)
+  | STRING of (
+# 27 "src/stringParser.mly"
+        string
+# 6 "src/stringParser.ml"
+)
   | EOF
 
-open Parsing;;
+open Parsing
 let _ = parse_error;;
 # 24 "src/stringParser.mly"
 
-# 10 "src/stringParser.ml"
+# 14 "src/stringParser.ml"
 let yytransl_const = [|
     0 (* EOF *);
     0|]
@@ -57,14 +61,14 @@ let yyact = [|
     Obj.repr(
 # 38 "src/stringParser.mly"
                             ( "" )
-# 61 "src/stringParser.ml"
+# 65 "src/stringParser.ml"
                : string))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 0 : string) in
     Obj.repr(
 # 39 "src/stringParser.mly"
                             ( _1 )
-# 68 "src/stringParser.ml"
+# 72 "src/stringParser.ml"
                : string))
 ; (fun __caml_parser_env ->
     let _1 = (Parsing.peek_val __caml_parser_env 1 : string) in
@@ -72,7 +76,7 @@ let yyact = [|
     Obj.repr(
 # 40 "src/stringParser.mly"
                             ( _1 ^ _2 )
-# 76 "src/stringParser.ml"
+# 80 "src/stringParser.ml"
                : string))
 (* Entry parse_string *)
 ; (fun __caml_parser_env -> raise (Parsing.YYexit (Parsing.peek_val __caml_parser_env 0)))

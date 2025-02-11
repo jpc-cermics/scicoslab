@@ -20,4 +20,8 @@ paksazi/bin/paksazi.byt
 translator/bin/translator
 translator/bin/translator.bin
 translator/bin/translator.byt
+XML2Modelica/src/stringParser.output
+modelicac/src/parser.output
+translator/parsing/parser.output
+
 
