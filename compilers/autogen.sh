@@ -87,7 +87,6 @@ DIE=0
   NO_LIBTOOLIZE=yes
 }
 
-
 # if no automake, don't bother testing for aclocal
 test -n "$NO_AUTOMAKE" || (aclocal --version) < /dev/null > /dev/null 2>&1 || {
   echo
@@ -186,3 +185,6 @@ if test x$NOCONFIGURE = x; then
 else
   echo Skipping configure process.
 fi
+
+
+

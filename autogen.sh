@@ -113,24 +113,20 @@ xlc )
   am_opt=--include-deps;;
 esac
 
-# recursive search of  configure.ac
-# for coin in `find $srcdir -path $srcdir/CVS -prune -o -name configure.ac -print`
-
-echo Cleaning files...
-find . -type d -name autom4te.cache -print0 | xargs -0 rm -rf \;
-if test -f config/ltmain.sh; then
-     :
-fi
-
-for coin in  configure.ac
+for coin in  configure.ac compilers/configure.ac
 do
   dr=`dirname $coin`
   if test -f $dr/NO-AUTO-GEN; then
     echo skipping $dr -- flagged as no auto-gen
   else
-    echo processing $dr
+    echo Processing $dr
     ( cd $dr
-
+      echo Cleaning files...
+      find . -type d -name autom4te.cache -print0 | xargs -0 rm -rf \;
+      if test -f config/ltmain.sh; then
+	     :
+      fi
+            
       aclocalinclude="$ACLOCAL_FLAGS"
 
       if grep "^AM_GLIB_GNU_GETTEXT" configure.ac >/dev/null; then
@@ -172,18 +168,15 @@ do
       fi
       echo "Running autoconf ..."
       autoconf
+
+      if test x$NOCONFIGURE = x; then
+	  echo Running $srcdir/configure $conf_flags "$@" ...
+	  $srcdir/configure $conf_flags "$@" \
+	  && echo Now type \`make all\' to compile. || exit 1
+      else
+	  echo Skipping configure process.
+      fi
     )
   fi
 done
-
-#conf_flags="--enable-maintainer-mode"
-#conf_flags="--disable-optimize" 
-
-if test x$NOCONFIGURE = x; then
-  echo Running $srcdir/configure $conf_flags "$@" ...
-  $srcdir/configure $conf_flags "$@" \
-  && echo Now type \`make all\' to compile. || exit 1
-else
-  echo Skipping configure process.
-fi
 
