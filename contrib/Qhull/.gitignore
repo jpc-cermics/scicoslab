@@ -1,0 +1,12 @@
+*.o
+*.lo
+*.la
+*.a
+*.so
+.libs
+src/libqhull.sce
+src/libqhull_gateway.c
+
+
+
+

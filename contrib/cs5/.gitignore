@@ -1,0 +1,17 @@
+*.o
+*.lo
+*.la
+*.a
+*.so
+.libs
+src/Makelib
+src/loader.sce
+metanet/*.bin
+metanet/names
+metanet/lib
+macros/*.bin
+macros/names
+macros/lib
+loader.sce
+
+

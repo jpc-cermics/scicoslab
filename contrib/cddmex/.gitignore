@@ -1,0 +1,15 @@
+*.o
+*.lo
+*.la
+*.a
+*.so
+.libs
+src/Makelib
+src/loader.sce
+src/libcdd/Makelib
+src/libcdd/loader.sce
+src/libcddmex.c
+
+
+
+

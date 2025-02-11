@@ -1,0 +1,15 @@
+*.bin
+names
+lib
+Forwin
+Gengatsce
+Gensomex
+Gensosce
+Lib
+Name
+Tomake
+util/browsehelp.sci
+util/gettklib.sci
+util/gettkversion.sci
+util/ilib_unix_soname.sci
+util/xmlfiletohtml.sci
