@@ -94,6 +94,7 @@ cmo: $(SRC_ML:.ml=.cmo)
 cmx: $(SRC_ML:.ml=.cmx) 
 
 # be sure that cmi are sequential 
+# CAML_INCLUDES= -I src -I +../num
 
 CAML_INCLUDES= -I src -I ../num/src
 

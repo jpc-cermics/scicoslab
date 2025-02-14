@@ -5,6 +5,9 @@ all:
 test:
 	$(MAKE) -C test all
 
+
+distclean: clean
+
 clean:
 	$(MAKE) -C src clean
 	$(MAKE) -C toplevel clean
