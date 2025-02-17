@@ -51,8 +51,8 @@ void qh_produce_output(void) {
     qh_memstatistics (qh ferr);
     d_1= sizeof(setT) + (qh hull_dim - 1) * SETelemsize;
     fprintf(qh ferr, "\
-    size in bytes: hashentry %d merge %d ridge %d vertex %d facet %d\n\
-         normal %d ridge vertices %d facet vertices or neighbors %d\n",
+    size in bytes: hashentry %ld merge %ld ridge %ld vertex %ld facet %ld\n\
+         normal %d ridge vertices %d facet vertices or neighbors %ld\n",
 	    sizeof(hashentryT), sizeof(mergeT), sizeof(ridgeT),
 	    sizeof(vertexT), sizeof(facetT),
 	    qh normal_size, d_1, d_1 + SETelemsize);
@@ -1575,7 +1575,7 @@ void qh_printfacetridges(FILE *fp, facetT *facet) {
       fprintf (fp, "     - all ridges:");
       FOREACHridge_(facet->ridges) 
 	fprintf (fp, " r%d", ridge->id);
-        fprintf (fp, "\n");
+      fprintf (fp, "\n");
     }
     FOREACHridge_(facet->ridges) {
       if (!ridge->seen) 

@@ -386,7 +386,7 @@ void qh_initflags(char *command) {
       }
       break;
     /************  sub menus ***************/
-#pragma mark option_F
+      /* #pragma mark option_F */
     case 'F':
       while (*s && !isspace(*s)) {
 	switch(*s++) {
@@ -487,7 +487,7 @@ void qh_initflags(char *command) {
 	}
       }
       break;
-#pragma mark option_G
+      /* #pragma mark option_G */
     case 'G':
       isgeom= True;
       qh_appendprint (qh_PRINTgeom);
@@ -548,7 +548,7 @@ void qh_initflags(char *command) {
 	}
       }
       break;
-#pragma mark option_P
+      /* #pragma mark option_P */
     case 'P':
       while (*s && !isspace(*s)) {
 	switch(*s++) {
@@ -613,7 +613,7 @@ void qh_initflags(char *command) {
 	}
       }
       break;
-#pragma mark option_Q
+      /* #pragma mark option_Q */
     case 'Q':
       lastproject= -1;
       while (*s && !isspace(*s)) {
@@ -786,7 +786,7 @@ void qh_initflags(char *command) {
 	}
       }
       break;
-#pragma mark option_T
+      /* #pragma mark option_T */
     case 'T':
       while (*s && !isspace(*s)) {
 	if (isdigit(*s) || *s == '-')

@@ -107,6 +107,7 @@ int mexPrintPoint( double *x, char *fmt ){
     int i;
     for(i=0; i<qh hull_dim; ++i)
 	mexPrintf(fmt,*x++);
+    return 0;
 }
 
 int note_edge( int **connect, int vi, int vj, int id){
@@ -146,8 +147,8 @@ Matrix *stuff4D( double *v, double *n, double *o){
     ridgeT **ridgep, *ridge;	/* needed by the FOREACHridge_ macro */
     vertexT **vertexp, *vertex;	/* needed by the FOREACHvertex_ macro */
     coordT *coord;
-    coordT centrum[4], centrum_1, centrum_2, n1[4], n2[4];
-    int i, j, vi=1, vj, *vertex_numbers;
+    /* coordT centrum[4], centrum_1, centrum_2, n1[4],  n2[4]; */
+    int i, j, vi=1,  *vertex_numbers;
     char string[256];
     int **connect, conn_id;
 
@@ -227,7 +228,7 @@ void mexFunction(int nlhs, Matrix *plhs[], int nrhs, Matrix *prhs[]){
     Matrix *V, *E, *N, *O;
     double *Vp, *Np, *Op;
     int exitcode, dim;
-    char *cmd = "qhull(mex) Qcx C0.001 A0.999", string[256];
+    char *cmd = "qhull(mex) Qcx C0.001 A0.999"; /* string[256]; */
 
     /* check the arguments */
     if( nrhs > 2 )
