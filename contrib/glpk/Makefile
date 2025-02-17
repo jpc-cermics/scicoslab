@@ -11,8 +11,7 @@ all	::
 clean	::
 	@cd src; make clean
 
-distclean::
-	clean
+distclean:: clean
 
 message:
 	@echo "------------------------------------------";
