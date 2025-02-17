@@ -9,11 +9,10 @@ all	::
 	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit" 
 
 clean	::
-	@cd src; make clean
-	@cd src/libcdd; make clean
+	@cd src; make $(MFLAGS) clean
+	@cd src/libcdd; make  $(MFLAGS) clean
 
-distclean::
-	clean
+distclean:: clean
 
 message:
 	@echo "------------------------------------------";

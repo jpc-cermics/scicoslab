@@ -14,6 +14,7 @@
 #######################################################################
 
 .PHONY: all cmo cmi cmx generated
+.NOTPARALLEL:
 
 # Basic auxiliary commands
 SHELL=/bin/sh

@@ -11,7 +11,7 @@ libs=[];
 
 // table of [scilab_name,interface-name or mexfile-name, type]
 table=['glpkmex','glpkmex','cmex'];
-ldflags = "-lglpk"
-cflags="-I/usr/include/glpk"
+ldflags = "-lglpk";
+cflags="-I/usr/include/glpk";
 fflags='';
 ilib_mex_build(library_name,table,files,libs,'Makelib',ldflags,cflags,fflags)

@@ -1,4 +1,5 @@
 SHELL = /bin/sh
+SILENT=$(findstring -s,$(MFLAGS))
 
 include ../../../../Path.incl
 
@@ -15,7 +16,7 @@ job	:
 	make -f Makelib
 
 clean	::
-	@echo Cleaning 
+	@if test "x$(SILENT)" != "x-s"; then echo "cleaning";fi
 	@$(RM) -f -r *.o *.lo *.la *.so *.sl *.a *.dia *~
 	@$(RM) -f -r .libs
 	@$(RM) -f loader.sce Makelib

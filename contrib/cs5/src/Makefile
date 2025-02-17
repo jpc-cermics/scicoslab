@@ -1,8 +1,9 @@
+SHELL = /bin/sh
+SILENT=$(findstring -s,$(MFLAGS))
+
 ROOT_DIR=../../..
 
-SHELL = /bin/sh
 include $(ROOT_DIR)/Path.incl 
-
 include $(SCIDIR)/Makefile.incl
 
 all	:: Makelib job 
@@ -20,7 +21,7 @@ tests	: all
 	make -f Makelib tests 
 
 clean	::
-	@echo Cleaning 
+	@if test "x$(SILENT)" != "x-s"; then echo "cleaning";fi
 	@$(RM) -f -r *.o *.lo *.la *.so .libs
 
 distclean:: clean 

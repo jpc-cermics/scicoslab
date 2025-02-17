@@ -13,14 +13,14 @@ all	:: builder.sce
 	@$(RM) -r -f src/.libs
 
 clean	::
-	cd src; make clean 
-	cd macros ; make clean 
-	cd metanet ; make clean 
+	cd src; make $(MFLAGS) clean 
+	cd macros ; make $(MFLAGS) clean 
+	cd metanet ; make $(MFLAGS) clean 
 
 distclean:: clean 
-	cd src; make distclean 
-	cd macros ; make distclean 
-	cd metanet ; make distclean 
+	cd src; make  $(MFLAGS) distclean 
+	cd macros ; make  $(MFLAGS) distclean 
+	cd metanet ; make  $(MFLAGS) distclean 
 
 
 
