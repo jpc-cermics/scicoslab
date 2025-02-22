@@ -246,7 +246,7 @@ rm -f contrib/glpk/src/loader.sce
 rm -f contrib/glpk/src/Makelib
 
 rm -rf contrib/lpsolve/bin
-rm -r contrib/lpsolve/loader.sce
+rm -f contrib/lpsolve/loader.sce
 rm -f contrib/lpsolve/macros/lib
 rm -f contrib/lpsolve/macros/names
 rm -f contrib/lpsolve/macros/*.bin
