@@ -21,3 +21,11 @@ MACROS= affec.sci \
 	translate.sci
 
 include $(SCIDIR)/macros/Make.lib
+
+clean	::
+	@echo Cleaning 
+	@$(RM) -f *.bin lib names
+
+distclean:: clean 
+	@echo Cleaning 
+	@$(RM) -f *.bin lib names
