@@ -1,1 +1,8 @@
-bin
+loader.sce
+macros/lib
+macros/lp_maker.bin
+macros/lp_solve.bin
+macros/names
+src/.libs/
+
+
