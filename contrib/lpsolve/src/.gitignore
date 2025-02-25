@@ -1,7 +1,0 @@
-mexscilab.c
-Makelib
-*.a
-*.o
-*.lo
-*.la
-*.so

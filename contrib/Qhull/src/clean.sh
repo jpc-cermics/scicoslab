@@ -1,0 +1,9 @@
+rm -f *.o
+rm -f *.lo
+rm -f *.a
+rm -f *.so
+rm -f libqhull.sce
+rm -f libqhull_gateway.c
+rm -f libqhull.la
+rm -rf .libs
+rm -f *~
