@@ -571,9 +571,7 @@ void  newbnds(double *xminv,double *xmaxv,double *xmin, double *xmax, double *sc
   *xmax=ceil(arguc); *xmin=floor(arguf); *scale=scl;
     }
 
-int gradu(xmin, xmax, grads, nticks, thewidth, tst0, scal)
-double *xmin, *xmax, *grads, *thewidth, *scal;
-int *nticks, *tst0;
+int gradu(double *xmin, double *xmax, double *grads, int *nticks, double *thewidth, int *tst0, double *scal)
 {
   int i1;
   static double f,x,sg,scale;
@@ -600,8 +598,7 @@ int *nticks, *tst0;
 }
 
 
-int gradu2(xmax, thewidth, scal)
-double *xmax, *thewidth, *scal;
+int gradu2(double *xmax, double *thewidth, double *scal)
 {
   
   static double f,x,sg,scale;
@@ -619,9 +616,7 @@ double *xmax, *thewidth, *scal;
 }
 
 
-void grds(xminv, xmaxv, gr, nticks, thewidth, tst0, scal)
-     double *xminv, *xmaxv, *gr, *thewidth, *scal;
-     int *nticks, *tst0;
+void grds(double *xminv, double *xmaxv, double *gr, int *nticks, double *thewidth, int *tst0, double *scal)
 {
   double span,width,low,up;
   double nup,nlow;
@@ -645,8 +640,7 @@ void grds(xminv, xmaxv, gr, nticks, thewidth, tst0, scal)
     }
 }
 
-int agrandir(xmin, xmax, xlow, xup)
-     double *xmin, *xmax, *xlow, *xup;
+int agrandir(double *xmin, double *xmax, double *xlow, double *xup)
 {
   int i1;
   static double work[20], thewidth, scal;
@@ -708,9 +702,6 @@ void correctBounds( double min, double max, double * lBound, double * uBound )
 }
 
 
-int C2F(theticks)(xminv, xmaxv, grads, ngrads)
-     double *xminv, *xmaxv, *grads;
-     int *ngrads;
 /*   Function used to calculate ticks locations for plotting    *
  *   real values located between xminv and xmaxv.               *
  *   grads is a vector with at most 20 components such that     *
@@ -720,6 +711,7 @@ int C2F(theticks)(xminv, xmaxv, grads, ngrads)
  *   Auteur/Copyright FD. J'ai fais ce programme parce que      *
  *   j'en avais marre de pas voir le zero sur les graduations   */
 
+int C2F(theticks)(double *xminv, double *xmaxv, double *grads, int *ngrads)
 {
   double d1, d2;  int i1;
   static double xmin, xmax, work[20], xlow, thewidth, xup, scale, scal;

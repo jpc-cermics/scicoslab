@@ -12,7 +12,7 @@
 #define XN2D 63
 #define NCURVES2D  3
 static void polycorps(),corps();
-static void fixbounds();
+static void fixbounds(double xmin, double xmax, double ymin, double ymax);
 
 static void test2DD()
 {
@@ -348,8 +348,7 @@ static void testArrows()
 #define YNC 21
 #define VXC 10
 
-static void TestC(ii)
-     int ii;
+static void TestC(int ii)
 {
   double z[XNC*YNC],x[XNC],y[YNC];
   double zz,bbox[6],zlev=10.0;
@@ -735,11 +734,7 @@ static void testXrects()
 #define NF 1
 #define NCU  2
 
-static void fixbounds(xmin, xmax, ymin, ymax)
-     double xmin;
-     double xmax;
-     double ymin;
-     double ymax;
+static void fixbounds(double xmin, double xmax, double ymin, double ymax)
 {
   integer style[NCU],aaint[4],n1=1,n2=1;
   double x[NCU*NF],y[NCU*NF],brect[4];

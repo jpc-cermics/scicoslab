@@ -229,8 +229,7 @@ void sciRedrawFigure()
    
 }
 
-void sciRedrawF(value)
-     int *value;   
+void sciRedrawF(int *value)
 { 
   sciPointObj *figure; 
   integer cur,na,verb=0;

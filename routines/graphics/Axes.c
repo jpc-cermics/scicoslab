@@ -59,8 +59,7 @@ extern int version_flag();
  * Draw Axis or only rectangle
  *----------------------------------------------------------------*/
 
-void axis_draw(strflag)
-     char strflag[];
+void axis_draw(char strflag[])
 { 
   /* using foreground to draw axis */
   integer verbose=0,narg,xz[10],fg,i,ixbox[5],iybox[5],p=5,n=1,color,color_kp; 
@@ -129,8 +128,7 @@ void axis_draw(strflag)
 /* F.Leray 16.12.04 */
 /* Same thing as axis_draw without the background area set */
 /* Only used in NG mode */
-void axis_draw2(strflag)
-     char strflag[];
+void axis_draw2(char strflag[])
 { 
   /* using foreground to draw axis */
   integer verbose=0,narg,xz[10],fg,i;
@@ -221,8 +219,7 @@ void drawAxesGrid( sciPointObj * psubwin )
  *  each big interval will be divided in 3 small intervals.
  *----------------------------------------------------------------*/
 
-static void aplotv2(strflag) 
-     char *strflag;
+static void aplotv2(char *strflag)
 {
   char dir = 'l';
   int nx,ny;
@@ -361,8 +358,7 @@ static void aplotv2(strflag)
   Sci_Axis(dir,'r',&x1,&nx,y,&ny,NULL,Cscale.Waaint1[2],NULL,fontsize,textcolor,fontstyle,ticscolor,Cscale.logflag[1],seg,0);
 }
 
-static void aplotv1(strflag)
-     char *strflag;
+static void aplotv1(char *strflag)
 {
   char dir = 'l';
   char c = (strlen(strflag) >= 3) ? strflag[2] : '1';
@@ -1271,9 +1267,7 @@ void Convex3d_Box(double *xbox, double *ybox, integer *InsideU, integer *InsideD
 
 
 
-static void axesplot(strflag, psubwin)
-     char * strflag;
-     sciPointObj * psubwin;
+static void axesplot(char *strflag, sciPointObj *psubwin)
 {
   char dir = 'l';
   char c = (strlen(strflag) >= 3) ? strflag[2] : '1';

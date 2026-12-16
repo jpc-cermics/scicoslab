@@ -412,10 +412,7 @@ void compute_data_bounds(int cflag, char dataflag,double *x,double *y,integer n1
   if ( drect[0] == LARGEST_REAL ) { drect[0] = 0.0; drect[1] = 10.0 ;} 
 
 }
-BOOL update_specification_bounds(psubwin, rect,flag)
-     sciPointObj  *psubwin;
-     double *rect;
-     int flag;
+BOOL update_specification_bounds(sciPointObj *psubwin, double *rect, int flag)
 {
   sciSubWindow * ppsubwin = pSUBWIN_FEATURE (psubwin);
   BOOL haschanged = FALSE;

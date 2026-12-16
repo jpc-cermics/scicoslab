@@ -49,8 +49,8 @@
 /* extern void   xdrstdio_create(XDR *, FILE *, enum xdr_op); */
 
 static char *SciF_version;
-static int LoadVectC(),LoadLI(),LoadVectLI(), LoadVectF(),LoadC(),LoadD();
-static int LoadTPlot();
+static int LoadVectC(char **nx), LoadLI(integer *ix), LoadVectLI(integer **nx), LoadVectF(double **nx), LoadC(char *c), LoadD(double *x);
+static int LoadTPlot(char *type);
 static int LoadVectS   __PARAMS((char ***nx));
 
 static int LoadPlot  __PARAMS((void));
@@ -751,9 +751,7 @@ static LoadTable LoadCTable[] ={
 #define __STDC__
 #endif
 
-int C2F(xloadplots)(fname1,lvx)
-     char *fname1;
-     integer lvx;
+int C2F(xloadplots)(char *fname1, integer lvx)
 {
   integer verb=0,cur,na;
   char name[4],*type;
@@ -817,8 +815,7 @@ int C2F(xloadplots)(fname1,lvx)
   return(0);
 }
 
-static int LoadTPlot(type)
-     char *type;
+static int LoadTPlot(char *type)
 {
   int i=0;
   while (LoadCTable[i].name != (char *) NULL)
@@ -842,8 +839,7 @@ static int LoadTPlot(type)
   return(0);
 }
 
-static int LoadD(x)
-     double *x;
+static int LoadD(double *x)
 {
   rszof = sizeof(double) ;
   rcount = (u_int) 1;
@@ -851,8 +847,7 @@ static int LoadD(x)
   return(1);
 }
 
-static int LoadLI(ix)
-     integer *ix;
+static int LoadLI(integer *ix)
 {
   rszof = sizeof(int) ;
   rcount = (u_int)1;
@@ -860,8 +855,7 @@ static int LoadLI(ix)
   return(1);
 }
 
-static int LoadC(c)
-     char *c;
+static int LoadC(char *c)
 {
   assert( xdr_vector(rxdrs,(char *) &rszof,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;
   assert( xdr_opaque(rxdrs,c,rszof));
@@ -882,8 +876,7 @@ static int LoadVectI(nx)
 
 **/
 
-static int LoadVectLI(nx)
-     integer **nx;
+static int LoadVectLI(integer **nx)
 {
   /** Attention integer peut etre un long int **/
   rszof = sizeof(int) ;
@@ -894,8 +887,7 @@ static int LoadVectLI(nx)
   return(1);
 }
 
-static int    LoadVectF(nx)
-     double **nx;
+static int    LoadVectF(double **nx)
 {
   rszof = sizeof(double) ;
   assert( xdr_vector(rxdrs,(char *) &rcount,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;
@@ -905,8 +897,7 @@ static int    LoadVectF(nx)
   return(1);
 }
 
-static int LoadVectC(nx)
-     char **nx;
+static int LoadVectC(char **nx)
 {
   assert( xdr_vector(rxdrs,(char *) &rszof,(u_int)1,(u_int) sizeof(u_int), (xdrproc_t) xdr_u_int)) ;
   *nx = (char *)  MALLOC(rszof);
@@ -915,8 +906,7 @@ static int LoadVectC(nx)
   return(1);
 }
 
-static int LoadVectS(nx)
-     char ***nx ;
+static int LoadVectS(char ***nx)
 {
   int i;
   char **loc;

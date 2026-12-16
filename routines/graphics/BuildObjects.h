@@ -21,7 +21,7 @@
 
 extern sciPointObj *ConstructStatusBar (sciPointObj * pparentfigure); /* BUILD */
 
-extern sciPointObj *ConstructFigure ();  /* BUILD */
+extern sciPointObj *ConstructFigure (struct BCG *XGC);  /* BUILD */
 extern sciPointObj *ConstructSubWin (sciPointObj * pparentfigure,
 				     int pwinnum); /* BUILD */
 extern sciPointObj *ConstructScrollV (sciPointObj * pparentfigure); /* BUILD */

@@ -110,7 +110,8 @@ extern void Cscale2default()
   scale_copy(&Cscale,&Defscale);  set_window_scale(curwin(),&Cscale);
 }
 
-void set_window_scale_with_default(i) int i; { set_window_scale(i,&Defscale);} 
+void set_window_scale_with_default(int i)
+{ set_window_scale(i,&Defscale);} 
 
 /*------------------------------------------------------------
  * void get_window_scale(i,subwin)
@@ -123,17 +124,12 @@ void set_window_scale_with_default(i) int i; { set_window_scale(i,&Defscale);}
 
 static int get_scale_win __PARAMS((ScaleList *listptr, integer wi, double *subwin));
 
-int get_window_scale(i,subwin)
-     integer i;
-     double *subwin;
+int get_window_scale(integer i, double *subwin)
 { 
   return get_scale_win(The_List,Max(0L,i),subwin);
 }
 
-static int get_scale_win(listptr, wi,subwin)
-     ScaleList *listptr;
-     integer wi;
-     double *subwin;                                                          
+static int get_scale_win(ScaleList *listptr, integer wi, double *subwin)
 {
   if (listptr != (ScaleList  *) NULL)
     { 
@@ -170,17 +166,12 @@ static int get_scale_win(listptr, wi,subwin)
  * (which is also modified) making Cscale the current scale of window i 
  *-------------------------------------------------------------*/
 
-static void set_window_scale(i,scale)
-     integer i;
-     WCScaleList  *scale;
+static void set_window_scale(integer i, WCScaleList *scale)
 { 
   set_scale_win(&The_List,Max(0L,i),scale);
 }
 
-static void set_scale_win(listptr, i,scale)
-     ScaleList **listptr;
-     integer i;
-     WCScaleList *scale;
+static void set_scale_win(ScaleList **listptr, integer i, WCScaleList *scale)
 {
   if ( *listptr == (ScaleList  *) NULL)
     {
@@ -241,8 +232,7 @@ static void set_scale_win(listptr, i,scale)
     set_scale_win( &((*listptr)->next),i,scale);
 }
  
-static WCScaleList *new_wcscale(val) 
-     WCScaleList *val;
+static WCScaleList *new_wcscale(WCScaleList *val)
 {
   WCScaleList *new ;
   if ((new = (WCScaleList *) MALLOC( sizeof (WCScaleList))) == NULL) 
@@ -253,9 +243,7 @@ static WCScaleList *new_wcscale(val)
   return new;
 }
 
-static WCScaleList *check_subwin_wcscale(listptr,subwin_rect)
-     WCScaleList *listptr;
-     double subwin_rect[4];
+static WCScaleList *check_subwin_wcscale(WCScaleList *listptr, double subwin_rect[4])
 {
   if ( listptr == (WCScaleList  *) NULL)  return NULL;
   if ( same_subwin( listptr->subwin_rect,subwin_rect)) 
@@ -264,8 +252,7 @@ static WCScaleList *check_subwin_wcscale(listptr,subwin_rect)
     return check_subwin_wcscale(listptr->next,subwin_rect);
 }
 
-static int same_subwin( lsubwin_rect,subwin_rect)
-     double lsubwin_rect[4],subwin_rect[4];
+static int same_subwin(double lsubwin_rect[4], double subwin_rect[4])
 {
   if ( Abs(lsubwin_rect[0] - subwin_rect[0]) < 1.e-8
        && Abs(lsubwin_rect[1] - subwin_rect[1]) < 1.e-8
@@ -283,8 +270,7 @@ static int same_subwin( lsubwin_rect,subwin_rect)
 
 static void DeleteWCScale __PARAMS((WCScaleList *l));
 
-void del_window_scale(i)
-     integer i;
+void del_window_scale(integer i)
 { 
   ScaleList *loc, *loc1;
   /* check head of The_List */
@@ -316,8 +302,7 @@ void del_window_scale(i)
     }
 }
 
-static void DeleteWCScale(l) 
-     WCScaleList *l;
+static void DeleteWCScale(WCScaleList *l)
 {
   if ( l != NULL) 
     {
@@ -331,8 +316,7 @@ static void DeleteWCScale(l)
  * (only necessary for non ansi C compilers) 
  *-------------------------------------------*/
 
-static void scale_copy(s1,s2) 
-     WCScaleList *s1,*s2;
+static void scale_copy(WCScaleList *s1, WCScaleList *s2)
 {
   int i,j;
   s1->flag=s2->flag;
@@ -393,8 +377,7 @@ void ShowScales()
   sciprint("-----------end----------------\r\n");
 }
 
-static void show_scales(listptr)
-     ScaleList *listptr;
+static void show_scales(ScaleList *listptr)
 {
   if (listptr != (ScaleList  *) NULL)
     { 
@@ -424,10 +407,7 @@ static void show_scales(listptr)
  *            quarter of the window 
  *-------------------------------------------*/
 
-int C2F(setscale2d)(WRect,FRect,logscale,l1)
-     double FRect[4], WRect[4];
-     char *logscale;
-     integer l1;
+int C2F(setscale2d)(double WRect[4], double FRect[4], char *logscale, integer l1)
 {
   static integer aaint[]={2,10,2,10};
   if (GetDriver()=='R') StoreEch("scale",WRect,FRect,logscale);
@@ -467,10 +447,7 @@ int C2F(setscale2d)(WRect,FRect,logscale,l1)
  *  
  *-------------------------------------------*/
 
-int C2F(Nsetscale2d)(WRect,ARect,FRect,logscale,l1)
-     double FRect[4], WRect[4],ARect[4];
-     char *logscale;
-     integer l1;
+int C2F(Nsetscale2d)(double WRect[4], double ARect[4], double FRect[4], char *logscale, integer l1)
 {
   /* if some arguments are null pointer we set them to 
    * the corresponding Cscale value. 
@@ -576,9 +553,7 @@ int C2F(Nsetscale2d)(WRect,ARect,FRect,logscale,l1)
 
 /* used to send values to Scilab */
 
-int getscale2d(WRect,FRect,logscale,ARect)
-     double FRect[4],WRect[4],ARect[4];
-     char *logscale;
+int getscale2d(double WRect[4], double FRect[4], char *logscale, double ARect[4])
 {
   integer i;
   static double ten=10.0;
@@ -639,13 +614,12 @@ void get_margin_in_pixel(integer Margin[])
  *           when using log scales 
  *-------------------------------------------*/
 
-void set_scale(flag,subwin,frame_values,aaint,logflag,axis_values)
-     char flag[6];            /* flag[i] = 't' or 'f' */
-     double  subwin[4];       /* subwindow specification */ /* <=> WRect*/
-     double  frame_values[4]; /* [xmin,ymin,xmax,ymax] */
-     integer aaint[4];        /* [xint,x_subint,y_int,y_subint]*/
-     char logflag[3];         /* [xlogflag,ylogflag,zlogflag (NOT USED HERE)] */
-     double axis_values[4];   /* [mfact_xl, mfact_xr,mfact_yu,mfact_yd]; */
+void set_scale(char flag[6],            /* flag[i] = 't' or 'f' */
+	       double subwin[4],        /* subwindow specification */ /* <=> WRect*/
+	       double frame_values[4],  /* [xmin,ymin,xmax,ymax] */
+	       integer aaint[4],        /* [xint,x_subint,y_int,y_subint]*/
+	       char logflag[3],         /* [xlogflag,ylogflag,zlogflag (NOT USED HERE)] */
+	       double axis_values[4])   /* [mfact_xl, mfact_xr,mfact_yu,mfact_yd]; */
 {
   char c;
   char wdim_changed= 'f',subwin_changed='f';
@@ -796,8 +770,7 @@ void set_scale(flag,subwin,frame_values,aaint,logflag,axis_values)
  * Get the current window dimensions.
  *--------------------------------------------------------------------*/
 
-void get_cwindow_dims(wdims)
-     int wdims[2];
+void get_cwindow_dims(int wdims[2])
 {
   int verbose=0,narg;
   C2F(dr)("xget","wdim",&verbose,wdims,&narg, PI0, PI0,PI0,PD0,PD0,PD0,PD0,0L,0L);
@@ -828,10 +801,7 @@ void frame_clip_off()
  *    lstr    : unused (Fortran/C) 
  * --------------------------------------------------------------------------*/
 
-int C2F(echelle2d)(x,y,x1,yy1,n1,n2,dir,lstr)
-     double x[],y[];
-     integer x1[],yy1[],*n1,*n2,lstr;
-     char dir[];
+int C2F(echelle2d)(double x[], double y[], integer x1[], integer yy1[], integer *n1, integer *n2, char dir[], integer lstr)
 {
   int n=(*n1)*(*n2);
   C2F(xechelle2d)(x,x1,&n,dir,lstr);
@@ -841,11 +811,7 @@ int C2F(echelle2d)(x,y,x1,yy1,n1,n2,dir,lstr)
 
 /* for x only */
 
-int C2F(xechelle2d)(x,x1,n1,dir,lstr)
-     double x[];
-     integer x1[],*n1;
-     char dir[];
-     integer lstr;
+int C2F(xechelle2d)(double x[], integer x1[], integer *n1, char dir[], integer lstr)
 {
   integer i;
   if (strcmp("f2i",dir)==0) 
@@ -871,11 +837,7 @@ int C2F(xechelle2d)(x,x1,n1,dir,lstr)
 
 /* for y only */
 
-int C2F(yechelle2d)(y,yy1,n2,dir,lstr)
-     double y[];
-     integer yy1[],*n2;
-     char dir[];
-     integer lstr;
+int C2F(yechelle2d)(double y[], integer yy1[], integer *n2, char dir[], integer lstr)
 {
   integer i;
   if (strcmp("f2i",dir)==0) 
@@ -904,10 +866,7 @@ int C2F(yechelle2d)(y,yy1,n2,dir,lstr)
  * Note that it cannot work in logarithmic scale 
  *--------------------------------------------------------------------*/
 
-void C2F(echelle2dl)(x, y, x1, yy1, n1, n2,  dir)
-     double  x[],y[];
-     integer x1[],yy1[],*n1,*n2;
-     char *dir;
+void C2F(echelle2dl)(double x[], double y[], integer x1[], integer yy1[], integer *n1, integer *n2, char *dir)
 {
   integer i;
   if (strcmp("f2i",dir)==0) 
@@ -932,10 +891,7 @@ void C2F(echelle2dl)(x, y, x1, yy1, n1, n2,  dir)
 
 /** meme chose mais pour transformer des ellipses **/
 
-void C2F(ellipse2d)(x, x1, n, dir)
-     double x[];
-     integer x1[],*n;
-     char *dir;
+void C2F(ellipse2d)(double x[], integer x1[], integer *n, char *dir)
 {
   integer i;
   if (strcmp("f2i",dir)==0) 
@@ -969,10 +925,7 @@ void C2F(ellipse2d)(x, x1, n, dir)
 
 /** meme chose mais pour transformer des rectangles **/
 
-void C2F(rect2d)(x, x1, n, dir)
-     double x[];
-     integer x1[],*n;
-     char *dir;
+void C2F(rect2d)(double x[], integer x1[], integer *n, char *dir)
 {
   integer i;
   if (strcmp("f2i",dir)==0) 
@@ -1037,12 +990,7 @@ void C2F(rect2d)(x, x1, n, dir)
  
 /** meme chose mais pour axis **/
 
-void C2F(axis2d)(alpha, initpoint, size, initpoint1, size1)
-     double *alpha;
-     double *initpoint;
-     double *size;
-     integer *initpoint1;
-     double *size1;
+void C2F(axis2d)(double *alpha, double *initpoint, double *size, integer *initpoint1, double *size1)
 {
   double sina ,cosa;
   double xx,yy,scl;
@@ -1553,13 +1501,7 @@ extern void unzoom_one_axes(sciPointObj *psousfen)
  *  (voir les fonctions qui suivent )
  */
 
-void Gr_Rescale(logf, FRectI, Xdec, Ydec, xnax, ynax)
-     char *logf;
-     double *FRectI;
-     integer *Xdec;
-     integer *Ydec;
-     integer *xnax;
-     integer *ynax;
+void Gr_Rescale(char *logf, double *FRectI, integer *Xdec, integer *Ydec, integer *xnax, integer *ynax)
 {
   double FRectO[4];
   sciPointObj *psubwin=NULL; 

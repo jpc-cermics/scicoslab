@@ -257,13 +257,7 @@ static double MiniD(double *x, integer n)
 }
 
 
-extern void Champ2DRealToPixel(xm,ym,zm,na,arsize,colored,x,y,fx,fy,n1,n2,arfact)
-
-     integer *xm,*ym,*zm;
-     integer *na,*arsize,*colored;
-     integer *n1,*n2;
-     double *x, *y, *fx, *fy;
-     double *arfact;
+extern void Champ2DRealToPixel(integer *xm, integer *ym, integer *zm, integer *na, integer *arsize, integer *colored, double *x, double *y, double *fx, double *fy, integer *n1, integer *n2, double *arfact)
 {  
  
   integer i,j;

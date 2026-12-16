@@ -3641,8 +3641,7 @@ sciGetSelectedSubWin (sciPointObj * pparent)
  * @return the pointer to the existing SubWindow, or Null if no one is existing
  */
 sciPointObj *
-sciIsExistingSubWin (WRect)
-     double WRect[4];
+sciIsExistingSubWin(double WRect[4])
 {
   sciPointObj *pparentfigure;
   sciSons *psonstmp;
@@ -3706,8 +3705,7 @@ sciIsExistingSubWin (WRect)
 }
 
 
-sciPointObj *sciIsExistingFigure(value)
-     int *value;
+sciPointObj *sciIsExistingFigure(int *value)
 {
   struct BCG *figGC = NULL;
   if(GetDriverId() == 0) /* driver Win32 or X11 F.Leray 26.08.04 */
@@ -4267,9 +4265,7 @@ sciGetdrawmode (sciPointObj *pobj)
  * @author Djalel ABDEMOUCHE
  */
 sciPointObj *
-sciGetAxes (pparentfigure,psubwin)
-     sciPointObj *pparentfigure;
-     sciPointObj *psubwin;
+sciGetAxes(sciPointObj *pparentfigure, sciPointObj *psubwin)
 {
   sciSons *psonstmp; 
   
@@ -4408,9 +4404,7 @@ void sciGetPointerToUserData (sciPointObj * pobj,int ***user_data_ptr, int **siz
 
 
 
-int sciType (marker, pobj)
-     char *marker;
-     sciPointObj * pobj;
+int sciType(char *marker, sciPointObj *pobj)
 { 
   if      (strcmp(marker,"arrow_size_factor") == 0) { return 1;}
   else if (strcmp(marker,"x_shift") == 0) { return 1;}

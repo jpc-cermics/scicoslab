@@ -1426,19 +1426,33 @@ if test "$with_gtk2" = yes; then
   HTMLFLAGS="\`$PKG_CONFIG libgtkhtml-2.0 --cflags\`"
   # check for libgtkhtml-2.0
   # check first for vte
-  ac_save_LIBS="$LIBS"
-  LIBS=`$PKG_CONFIG vte --cflags --libs`
+  # vte is optional: it is only used by the external terminal
+  # program bin/zterm (routines/gzvt2). The gtk2 version of vte (0.28)
+  # no longer exists in recent distributions, in that case we try
+  # vte-2.91 (gtk3): zterm is a separate process embedded through
+  # GtkPlug/GtkSocket (XEMBED) which works across gtk2/gtk3.
   VTE=no
-  AC_CHECK_LIB(vte,vte_terminal_new,[VTE=yes])
-  if test "$VTE" = no; then
-       AC_MSG_ERROR([you should install vte and vte-devel ],)
-  else
-       TERM_NAME=vte
-       TERM_LDFLAGS=VTE_LDFLAGS
+  VTE_PKG=
+  if $PKG_CONFIG --exists vte-2.91; then
+       VTE=yes
+       VTE_PKG=vte-2.91
+       VTE_GTK=gtk+-3.0
+       VTE_FILE=vte3
+  elif $PKG_CONFIG --exists vte; then
+       VTE=yes
+       VTE_PKG=vte
+       VTE_GTK=gtk+-2.0
+       VTE_FILE=vte
        GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS vte"
        GTK_PKGS_LIBS="$GTK_PKGS_LIBS vte"
   fi
-  LIBS=$ac_save_LIBS
+  if test "$VTE" = yes; then
+       TERM_NAME=$VTE_FILE
+       TERM_LDFLAGS=VTE_LDFLAGS
+  else
+       AC_MSG_WARN([vte not found (vte-2.91 or vte): the zterm terminal will not be built])
+       GZVT=
+  fi
 
   # try to use readline with the gtk2 version
   ac_save_LIBS="$LIBS"
@@ -2004,6 +2018,7 @@ AC_SUBST(STDCPP_LIBS)
 AC_SUBST(MONGODB_C_FILE)
 AC_SUBST(VTE_FILE)
 AC_SUBST(VTE_PKG)
+AC_SUBST(VTE_GTK)
 
 AC_SUBST(OCAMLTARGET)
 AC_SUBST(OCAMLTARGET_DISTCLEAN)

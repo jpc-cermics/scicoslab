@@ -37,13 +37,7 @@ extern int plot2dn(int ptype,char *logflags,double *x,double *y,int *n1,int *n2,
  * ensuite il reste qu'appeler la fonction du dessin de l'objet 
  *-----------------------------------------------*/
 
-void Objrect (x,y,width,height,foreground,background,isfilled,isline,n,hdl,flagstring)
-     double *x,*y,*width,*height;
-     int *foreground, *background;
-     BOOL isfilled, isline;
-     int n;
-     long *hdl;
-     BOOL flagstring;
+void Objrect(double *x, double *y, double *width, double *height, int *foreground, int *background, BOOL isfilled, BOOL isline, int n, long *hdl, BOOL flagstring)
 { 
   sciPointObj *psubwin;
   sciPointObj * newObj = NULL ;
@@ -68,12 +62,7 @@ void Objrect (x,y,width,height,foreground,background,isfilled,isline,n,hdl,flags
  * Objarc : 
  *-----------------------------------------------*/
 
-void Objarc (angle1,angle2,x,y,width,height,foreground,background,isfilled,isline,hdl)
-    int *angle1,*angle2;
-    double *x,*y,*width,*height;
-    int *foreground, *background;
-    BOOL isfilled,isline;
-    long *hdl;
+void Objarc(int *angle1, int *angle2, double *x, double *y, double *width, double *height, int *foreground, int *background, BOOL isfilled, BOOL isline, long *hdl)
 { 
   sciPointObj *psubwin, *pobj;
   psubwin = (sciPointObj *)sciGetSelectedSubWin (sciGetCurrentFigure ());
@@ -92,11 +81,7 @@ void Objarc (angle1,angle2,x,y,width,height,foreground,background,isfilled,islin
  * Objpoly : 
  *-----------------------------------------------*/
 
-void Objpoly (x,y,n,closed,mark,hdl)
-    int n,closed;
-    double *x,*y;
-    long *hdl;
-    int mark;
+void Objpoly(double *x, double *y, int n, int closed, int mark, long *hdl)
 { 
   sciPointObj *psubwin, *pobj;
   psubwin = (sciPointObj *)sciGetSelectedSubWin (sciGetCurrentFigure ());
@@ -122,10 +107,7 @@ void Objpoly (x,y,n,closed,mark,hdl)
  * Objfpoly : 
  *-----------------------------------------------*/
 
-void Objfpoly (x,y,n,style,hdl,shading)
-     int n, *style, shading;
-     double *x,*y;
-     long * hdl;
+void Objfpoly(double *x, double *y, int n, int *style, long *hdl, int shading)
 { 
   int fillcolor, contourcolor;
   sciPointObj *psubwin;// *pobj;
@@ -168,10 +150,7 @@ void Objfpoly (x,y,n,style,hdl,shading)
 /*-----------------------------------------------------------
  *   Objsegs :
  *-----------------------------------------------------------*/
-void Objsegs (style,flag,n1,x,y,arsize)
-     int *style,flag,n1;
-     double *x,*y;
-     double arsize;
+void Objsegs(int *style, int flag, int n1, double *x, double *y, double arsize)
 { 
   int type=0,n2, colored=0;
   double *fx,*fy,arfact=1.0;
@@ -189,15 +168,7 @@ void Objsegs (style,flag,n1,x,y,arsize)
  *-----------------------------------------------------------*/
 
 /* box is an OUTPUT re-used inside matdes.c in scixstring */
-void Objstring(fname,fname_len,str,x,y,angle,box,wh,hdl,fill,foreground,background,isboxed,isline,isfilled)
-     char *fname;
-     unsigned long fname_len; 
-     int str;
-     double x,y,*angle,*box,*wh;
-     int fill;
-     long *hdl;
-     int *foreground, *background;
-     BOOL isboxed,isline,isfilled;
+void Objstring(char *fname, unsigned long fname_len, int str, double x, double y, double *angle, double *box, double *wh, long *hdl, int fill, int *foreground, int *background, BOOL isboxed, BOOL isline, BOOL isfilled)
 {
   int v ;
   double dv ;
@@ -227,10 +198,7 @@ void Objstring(fname,fname_len,str,x,y,angle,box,wh,hdl,fill,foreground,backgrou
  * Objtitle:
  *-----------------------------------------------------------*/
 
-void Objtitle(str,n,hdl)
-     char* str;
-     int n;
-     long *hdl;
+void Objtitle(char *str, int n, long *hdl)
 { 
   sciSetCurrentObj (ConstructTitle
   		((sciPointObj *)
@@ -245,12 +213,7 @@ void Objtitle(str,n,hdl)
  *  plot2d 
  *-----------------------------------------------*/   
 
-void Objplot2d (ptype,logflags,x,y,n1,n2,style,strflag,legend,brect,aaint,flagNax)
-     double x[],y[],brect[];
-     int ptype;
-     int *n1,*n2,style[],aaint[];
-     char legend[],strflag[],logflags[];
-     BOOL flagNax;
+void Objplot2d(int ptype, char logflags[], double x[], double y[], int *n1, int *n2, int style[], char strflag[], char legend[], double brect[], int aaint[], BOOL flagNax)
 { 
   plot2dn(ptype,logflags,x,y,n1,n2,style,strflag,legend,brect,aaint,flagNax); 
 }
@@ -258,11 +221,7 @@ void Objplot2d (ptype,logflags,x,y,n1,n2,style,strflag,legend,brect,aaint,flagNa
 /*------------------------------------------------
  *  grayplot
  *-----------------------------------------------*/   
-void Objgrayplot (x,y,z,n1,n2,strflag,brect,aaint,flagNax) 
-     double x[],y[],z[],brect[];
-     int *n1,*n2,aaint[];
-     char strflag[];
-     BOOL flagNax;
+void Objgrayplot(double x[], double y[], double z[], int *n1, int *n2, char strflag[], double brect[], int aaint[], BOOL flagNax)
 { 
      C2F(xgray)(x,y,z,n1,n2,strflag, brect, aaint, flagNax, bsiz );
 }
@@ -271,20 +230,14 @@ void Objgrayplot (x,y,z,n1,n2,strflag,brect,aaint,flagNax)
  *  Matplot
  *-----------------------------------------------*/   
 
-void Objmatplot (z,n1,n2,strflag,brect,aaint,flagNax) 
-     double z[],brect[];
-     int *n1,*n2,aaint[];
-     char strflag[];
-     BOOL flagNax;
+void Objmatplot(double z[], int *n1, int *n2, char strflag[], double brect[], int aaint[], BOOL flagNax)
 { 
   C2F(xgray1)(z,n1,n2,strflag, brect, aaint, flagNax, bsiz);
 }
 /*------------------------------------------------
  *  Matplot1
  *-----------------------------------------------*/   
-void Objmatplot1 (z,n1,n2,xrect) 
-     double z[],xrect[];
-     int *n1,*n2;
+void Objmatplot1(double z[], int *n1, int *n2, double xrect[])
 { 
     
      C2F(xgray2)(z, n1, n2,xrect);
@@ -295,15 +248,12 @@ void Objmatplot1 (z,n1,n2,xrect)
 /*------------------------------------------------
  *  plot3d 
  *-----------------------------------------------*/   
-void Objplot3d (fname,isfac,izcol,x,y,z,zcol,m,n,theta,alpha,legend,iflag,ebox,m1,n1,m2,n2,m3,n3,m3n,n3n)
-     double x[],y[],z[];
-     double *theta,*alpha,*ebox;
-     int *isfac,*n,*m,*iflag,*izcol;
-     double *zcol;
-     int * m1, *n1, *m2, *n2, *m3, *n3, *m3n, *n3n;/*Adding F.Leray 12.03.04 and 19.03.04*/
-     char *fname,*legend; 
-     /* F.Leray 25.04.05 : warning here legends means "X@Y@Z": it is labels writings!! */
-     /* legends has not the same meaning than inside plot2dn (there, it is really the legends of the plotted curves)*/
+/* F.Leray 25.04.05 : warning here legends means "X@Y@Z": it is labels writings!! */
+/* legends has not the same meaning than inside plot2dn (there, it is really the legends of the plotted curves)*/
+/* m1..n3n: adding F.Leray 12.03.04 and 19.03.04 */
+void Objplot3d(char *fname, int *isfac, int *izcol, double x[], double y[], double z[], double *zcol,
+	       int *m, int *n, double *theta, double *alpha, char *legend, int *iflag, double *ebox,
+	       int *m1, int *n1, int *m2, int *n2, int *m3, int *n3, int *m3n, int *n3n)
 {  
   sciTypeOf3D typeof3d;
   int flagcolor;  
@@ -710,11 +660,7 @@ void Objplot3d (fname,isfac,izcol,x,y,z,zcol,m,n,theta,alpha,legend,iflag,ebox,m
  * Objaxis:
  *-----------------------------------------------------------*/
 
-void Objdrawaxis (dir,tics,x,nx,y,ny,val,subint,format,font,textcol,ticscol,flag,seg,nb_tics_labels)
-     char dir,tics ,*format,flag,*val[]; 
-     double *x,*y;
-     int *nx,*ny;
-     int subint,font,textcol,ticscol, seg,nb_tics_labels;
+void Objdrawaxis(char dir, char tics, double *x, int *nx, double *y, int *ny, char *val[], int subint, char *format, int font, int textcol, int ticscol, char flag, int seg, int nb_tics_labels)
 { 
       
   sciSetCurrentObj (ConstructAxes 
@@ -732,11 +678,7 @@ void Objdrawaxis (dir,tics,x,nx,y,ny,val,subint,format,font,textcol,ticscol,flag
  * Objnumb:
  *-----------------------------------------------------------*/
 
-void Objnumb(fname,fname_len,n,flag,x,y,angle,box)
-     char *fname; 
-     unsigned long fname_len; 
-     int n,flag;
-     double x,y,*angle,*box;
+void Objnumb(char *fname, unsigned long fname_len, int n, int flag, double x, double y, double *angle, double *box)
 { 
   /*** faire une macro scilab sur xstring ****/
 
@@ -746,12 +688,7 @@ void Objnumb(fname,fname_len,n,flag,x,y,angle,box)
 /*------------------------------------------------
  * fec
  *-----------------------------------------------*/   
-void Objfec (x,y,noeud,fun,n,m,strflag,legend,brect,aaint,Zminmax,Colminmax,ColOut,WithMesh,flagNax)
-     double x[],y[],brect[],noeud[],Zminmax[];
-     int *n,*m,aaint[],Colminmax[],ColOut[];
-     char legend[],strflag[];
-     double *fun;
-     BOOL WithMesh, flagNax;
+void Objfec(double x[], double y[], double noeud[], double *fun, int *n, int *m, char strflag[], char legend[], double brect[], int aaint[], double Zminmax[], int Colminmax[], int ColOut[], BOOL WithMesh, BOOL flagNax)
 { 
   C2F(fec)(x,y,noeud,fun,n,m,strflag,legend,brect,aaint,
 	   Zminmax,Colminmax,ColOut,WithMesh,flagNax,4L,bsiz);

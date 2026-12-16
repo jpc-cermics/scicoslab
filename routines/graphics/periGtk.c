@@ -1733,20 +1733,12 @@ void set_default_colormap(void)
 /* NG beg*/
 
 /* NG beg*/
-static void xset_colormap(v1,v2,v3,v4,v5,v6,a)
-     integer *v1,*v2;
-     integer *v3;
-     integer *v4,*v5,*v6;
-     double *a;
+static void xset_colormap(integer *v1, integer *v2, integer *v3, integer *v4, integer *v5, integer *v6, double *a)
 {
   *v3 = 0;
   setcolormapg(ScilabXgc,v1,v2,a,v3);
 }
-static void xset_gccolormap(v1,v2,a,XGC,v3)
-     integer *v1,*v2;
-     double *a;
-     struct BCG *XGC;
-     integer *v3;
+static void xset_gccolormap(integer *v1, integer *v2, double *a, struct BCG *XGC, integer *v3)
 {
   *v3 = 0;
   setcolormapg(XGC,v1,v2,a,v3);

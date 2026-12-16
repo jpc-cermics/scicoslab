@@ -36,7 +36,7 @@ CXX_CPP =  @CXXCPP@
 # and for linking: $(CC) -o $(PROGRAM) $(OBJS) $(CC_LDFLAGS)
 ###########
 CC = @CC@
-CCPLUS =  -Wno-unused-but-set-variable -Wno-unused-result -Wno-incompatible-pointer-types -Wno-implicit-function-declaration
+CCPLUS = -std=gnu17  -Wno-unused-but-set-variable -Wno-unused-result -Wno-incompatible-pointer-types -Wno-implicit-function-declaration
 CC_OPTIONS = @CC_OPTIONS@ @GTKCFLAGS@ @CC_OPTIONS_PLUS@
 CC_OPTIONS1 = @CC_OPTIONS1@ @GTKCFLAGS@
 CC_LDFLAGS = @CC_LDFLAGS@
