@@ -1,0 +1,10 @@
+macros/*/*.bin
+macros/*/lib
+macros/*/names
+macros/*/*/*.bin
+macros/*/*/lib
+macros/*/*/names
+macros/*/*/*/*.bin
+macros/*/*/*/lib
+macros/*/*/*/names
+*~

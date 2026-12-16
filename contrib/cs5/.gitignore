@@ -9,9 +9,12 @@ src/loader.sce
 metanet/*.bin
 metanet/names
 metanet/lib
+metanet/loader.sce
 macros/*.bin
 macros/names
 macros/lib
-loader.sce
+macros/loader.sce
+macros/genlib
+
 
 

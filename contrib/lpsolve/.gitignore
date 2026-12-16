@@ -5,11 +5,8 @@
 *.so
 .libs
 src/Makelib
-src/libglpkmex.c
-src/loader.sce
+src/mexscilab.c
 macros/*.bin
 macros/names
 macros/lib
 loader.sce
-
-
