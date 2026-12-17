@@ -52,24 +52,28 @@ static void menu_print_destroy (GtkButton *button, state * rep)
 
 /* convenience routine */
 
-static void make_menu_items( GtkWidget    *option_menu, 
+/* the menus are GtkComboBoxText (GtkOptionMenu was removed). 
+ * callback(widget,pos) is called when the active item changes.
+ */
+
+static void combo_changed(GtkComboBox *combo, gpointer data)
+{
+  void (*callback)(GtkWidget *, guint) = (void (*)(GtkWidget *, guint)) data;
+  gint active = gtk_combo_box_get_active(combo);
+  if ( active >= 0 ) callback(GTK_WIDGET(combo), (guint) active);
+}
+
+static void make_menu_items( GtkWidget    *combo, 
 		      gchar        *name[],
 		      guint        nname,
 		      guint history,
 		      GCallback callback) 
 {
   guint count = 0; 
-  GtkWidget *item,*menu =  gtk_menu_new ();
   for ( count = 0 ; count < nname ; count ++) 
-    {
-      item = gtk_menu_item_new_with_label (name[count]);
-      g_signal_connect(G_OBJECT(item), "activate",
-			  callback,GUINT_TO_POINTER(count));
-      gtk_widget_show (item);
-      gtk_menu_append (GTK_MENU (menu), item);
-    }
-  gtk_option_menu_set_menu (GTK_OPTION_MENU (option_menu),menu);
-  gtk_option_menu_set_history (GTK_OPTION_MENU (option_menu), history );
+    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (combo), name[count]);
+  gtk_combo_box_set_active (GTK_COMBO_BOX (combo), history);
+  g_signal_connect(G_OBJECT(combo), "changed", G_CALLBACK(combo_changed), (gpointer) callback);
 }
 
 typedef struct _lp_status { 
@@ -157,7 +161,7 @@ static int menu_export (int *colored,int *orient)
   
       /* format menu */
 
-      formatmenu = gtk_option_menu_new ();
+      formatmenu = gtk_combo_box_text_new ();
       gtk_widget_show (formatmenu);
       gtk_table_attach (GTK_TABLE (table), formatmenu, 1, 2, 0, 1,0,0,0,0);
       make_menu_items( formatmenu,ScilabPrintD.PList,ScilabPrintD.ns, current_lp_status.format,
@@ -165,14 +169,14 @@ static int menu_export (int *colored,int *orient)
 
       /* colors */
 
-      colormenu = gtk_option_menu_new ();
+      colormenu = gtk_combo_box_text_new ();
       gtk_widget_show (colormenu);
       gtk_table_attach (GTK_TABLE (table), colormenu, 1, 2, 1, 2,0,0,0,0);
       make_menu_items( colormenu,color_items_name,ncolor_items, current_lp_status.color,
 		       G_CALLBACK(color_menu_select)) ;
 
       /* portrait or landscape */
-      portraitmenu = gtk_option_menu_new ();
+      portraitmenu = gtk_combo_box_text_new ();
       gtk_widget_show (portraitmenu);
       gtk_table_attach (GTK_TABLE (table), portraitmenu, 1, 2, 2, 3,0,0,0,0);
       make_menu_items( portraitmenu , portrait_items_name,nportrait_items, current_lp_status.portrait,
@@ -313,7 +317,7 @@ static int menu_print (int *colored,int *orient)
   
       /* printers  menu */
 
-      lpmenu = gtk_option_menu_new ();
+      lpmenu = gtk_combo_box_text_new ();
       gtk_widget_show (lpmenu);
       gtk_table_attach (GTK_TABLE (table), lpmenu, 1, 2, 0, 1,
 			(GtkAttachOptions) (0),
@@ -324,7 +328,7 @@ static int menu_print (int *colored,int *orient)
 
       /* colors */
 
-      colormenu = gtk_option_menu_new ();
+      colormenu = gtk_combo_box_text_new ();
       gtk_widget_show (colormenu);
       gtk_table_attach (GTK_TABLE (table), colormenu, 1, 2, 1, 2,
 			(GtkAttachOptions) (0),
@@ -334,7 +338,7 @@ static int menu_print (int *colored,int *orient)
 		       G_CALLBACK(color_menu_select)) ;
 
       /* portrait or landscape */
-      portraitmenu = gtk_option_menu_new ();
+      portraitmenu = gtk_combo_box_text_new ();
       gtk_widget_show (portraitmenu);
 
       gtk_table_attach (GTK_TABLE (table), portraitmenu, 1, 2, 2, 3,

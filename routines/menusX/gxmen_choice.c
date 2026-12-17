@@ -43,20 +43,12 @@ typedef enum { pOK, pCANCEL , RESET } state;
 static void sci_choices_ok (GtkButton       *button, state * rep) 
 {  
   int i = 0, j;
-  const gchar *entry_text;
   /* Loop on the combo boxes */
   while ( choices_data[i] != NULL) 
     {
       SciComboData *info = choices_data[i];
-      entry_text = gtk_entry_get_text(GTK_ENTRY(GTK_COMBO(info->choice.combo)->entry));
-      for (j = 0; j < info->choice.num_toggles; ++j) 
-	{ 
-	  if ( strcmp(entry_text,info->name[j]) == 0) 
-	    {
-	      info->choice.default_toggle = j;
-	      break;
-	    }
-	}
+      j = gtk_combo_box_get_active(GTK_COMBO_BOX(info->choice.combo));
+      if ( j >= 0 ) info->choice.default_toggle = j;
       i++;
     }
   gtk_widget_destroy(window); 
@@ -156,21 +148,16 @@ int SciChoiceI(char *label, int *defval, int nitems)
     {
       int j;
       SciComboData *info = choices_data[i];
-      GList *cbitems = NULL;
       GtkWidget *combo;
       if ( strncmp( info->choice.name,"colors",6)==0 &&  strlen(info->choice.name) > 7 )
 	info->choice.label = gtk_label_new (&info->choice.name[7]);
       else 
 	info->choice.label = gtk_label_new (info->choice.name);
       /* set up the toggle widgets */
-      /* qui doit detruire cette liste ? XXXXXXX */ 
+      info->choice.combo = combo = gtk_combo_box_text_new ();
       for (j = 0; j < info->choice.num_toggles; ++j) 
-	cbitems = g_list_append(cbitems, info->name[j]);
-      info->choice.combo = combo =  gtk_combo_new ();
-      gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
-      gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
-		     info->name[info->choice.default_toggle]);
-      gtk_editable_set_editable(GTK_EDITABLE(GTK_COMBO(combo)->entry),FALSE);
+	gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (combo), info->name[j]);
+      gtk_combo_box_set_active (GTK_COMBO_BOX (combo), info->choice.default_toggle);
       gtk_widget_show (combo);
       gtk_widget_show (info->choice.label);
       gtk_table_attach (GTK_TABLE (table),info->choice.label,0,1,i,i+1,

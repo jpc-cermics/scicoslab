@@ -20,6 +20,46 @@ static void item_selected(GtkWidget *widget,
   gtk_main_quit();
 }
 
+/* the list of choices is a GtkTreeView (one text column) in a GtkListStore.
+ * The selection of a row closes the window.
+ */
+static void row_selected(GtkTreeSelection *selection, gpointer data)
+{
+  GtkTreeModel *model;
+  GtkTreeIter iter;
+  if ( gtk_tree_selection_get_selected(selection, &model, &iter) )
+    {
+      GtkTreePath *path = gtk_tree_model_get_path(model, &iter);
+      gint *indices = gtk_tree_path_get_indices(path);
+      int selected = ( indices != NULL ) ? indices[0] : -1;
+      gtk_tree_path_free(path);
+      if ( selected >= 0 ) item_selected(NULL, selected);
+    }
+}
+
+static GtkWidget *choose_list_new(ChooseMenu *PCh)
+{
+  int i;
+  GtkListStore *store = gtk_list_store_new(1, G_TYPE_STRING);
+  GtkWidget *list = gtk_tree_view_new_with_model(GTK_TREE_MODEL(store));
+  GtkCellRenderer *renderer = gtk_cell_renderer_text_new();
+  GtkTreeViewColumn *column = gtk_tree_view_column_new_with_attributes("", renderer, "text", 0, NULL);
+  GtkTreeSelection *selection;
+  gtk_tree_view_append_column(GTK_TREE_VIEW(list), column);
+  gtk_tree_view_set_headers_visible(GTK_TREE_VIEW(list), FALSE);
+  for (i = 0; i < PCh->nstrings ; i++)
+    {
+      GtkTreeIter iter;
+      gtk_list_store_append(store, &iter);
+      gtk_list_store_set(store, &iter, 0, PCh->strings[i], -1);
+    }
+  g_object_unref(store);
+  selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(list));
+  gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
+  g_signal_connect(G_OBJECT(selection), "changed", G_CALLBACK(row_selected), NULL);
+  return list;
+}
+
 int ExposeChooseWindow(ChooseMenu *PCh)
 {
   guint destroy_id;
@@ -82,18 +122,8 @@ int ExposeChooseWindow(ChooseMenu *PCh)
       gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_win),
 				      GTK_POLICY_AUTOMATIC,
 				      GTK_POLICY_AUTOMATIC);
-      list = gtk_list_new ();
-      gtk_list_set_selection_mode (GTK_LIST (list), GTK_SELECTION_SINGLE);
-      gtk_scrolled_window_add_with_viewport
-	(GTK_SCROLLED_WINDOW (scrolled_win), list);
-      gtk_container_set_focus_vadjustment
-	(GTK_CONTAINER (list),
-	 gtk_scrolled_window_get_vadjustment
-	 (GTK_SCROLLED_WINDOW (scrolled_win)));
-      gtk_container_set_focus_hadjustment
-	(GTK_CONTAINER (list),
-	 gtk_scrolled_window_get_hadjustment
-	 (GTK_SCROLLED_WINDOW (scrolled_win)));
+      list = choose_list_new(PCh);
+      gtk_container_add (GTK_CONTAINER (scrolled_win), list);
       gtk_widget_show(scrolled_win);
     }
   else 
@@ -108,20 +138,12 @@ int ExposeChooseWindow(ChooseMenu *PCh)
       gtk_container_set_border_width (GTK_CONTAINER(fvbox),2);
       gtk_container_add (GTK_CONTAINER (frame),fvbox);
       gtk_widget_show(fvbox);
-      list = gtk_list_new ();
+      list = choose_list_new(PCh);
       gtk_container_add (GTK_CONTAINER (fvbox),list);
       gtk_widget_show(list);
     }
 
-  for (i = 0; i < PCh->nstrings ; i++)
-    {
-      GtkWidget *item = gtk_list_item_new_with_label(PCh->strings[i]);
-      g_signal_connect(G_OBJECT(item), "select",
-			  G_CALLBACK(item_selected),
-			  GINT_TO_POINTER(i));
-      gtk_container_add (GTK_CONTAINER (list), item);
-    }
-  
+
   separator = gtk_hseparator_new ();
   gtk_box_pack_start (GTK_BOX (vbox), separator, FALSE, TRUE, 0);
   cbox = gtk_hbox_new (FALSE, 0);
