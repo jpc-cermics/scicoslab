@@ -379,16 +379,12 @@ BOOL Set_SOME_ENVIRONMENTS_VARIABLES_FOR_SCILAB(void)
   putenv ("COMPILER=VC++");
 #else
 #ifdef __MINGW32__ 
-  /* here we will use VC++ */
-  putenv ("COMPILER=VC++");
-#else 
-#ifdef __CYGWIN32__
-  /* Thus scilex will use unix scripts to run gcc */
-  putenv ("COMPILER=gcc");
+  /* Scilab was built with mingw-w64. The compiler used to build dynamic
+   * interfaces is detected at startup by finddefaultcompiler (scilab.star) */
+  putenv ("COMPILER=mingw");
 #else 
   putenv ("COMPILER=Unknow");
 #endif 
-#endif
 #endif
 	
   /* WIN32 variable Environment */

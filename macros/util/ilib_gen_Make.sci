@@ -27,9 +27,9 @@ function Makename=ilib_gen_Make(name,tables,files,libs,makename,with_gateway,ldf
     select comp_target
      case 'VC++'   then Makename = makename+'.mak'
       ilib_gen_Make_win32(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
-     case 'gcc' then 
+     case 'mingw' then 
       Makename = makename;
-      ilib_gen_Make_unix(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
+      ilib_gen_Make_mingw(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
     else
        Makename = makename;
        ilib_gen_Make_win32(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
@@ -39,6 +39,34 @@ function Makename=ilib_gen_Make(name,tables,files,libs,makename,with_gateway,ldf
      ilib_gen_Make_unix(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
   end
   end
+endfunction
+
+function ilib_gen_Make_mingw(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
+// Makefile for a mingw-w64 gcc: the dll name.dll is built from the
+// files, the gateway (and mex files) described by tables
+  objs=files(:)';
+  if typeof(tables)<>'list' then 
+    tables= list(tables)
+  end
+  L=length(tables); 
+  if with_gateway then 
+    if L==1 then 
+      objs=[objs,name];
+    else
+      for i=1:L , objs=[objs,name+string(i)];end 
+    end
+  end
+  for it=1:L 
+    table = tables(it)
+    [mt,nt]=size(table);
+    for i=1:mt ; 
+      // mex files to be added 
+      if table(i,3)=='cmex' | table(i,3)=='fmex' | table(i,3)=='Fmex' 
+	objs=[objs,table(i,2)];
+      end
+    end
+  end
+  ilib_write_Make_mingw(Makename,name,objs,libs,ldflags,cflags,fflags);
 endfunction
 
 function ilib_gen_Make_unix(name,tables,files,libs,Makename,with_gateway,ldflags,cflags,fflags)
@@ -77,27 +105,10 @@ function ilib_gen_Make_unix(name,tables,files,libs,Makename,with_gateway,ldflags
   mfprintf(fd,"\n") ;
   mfprintf(fd,"LIBRARY = %s.a\n",name);
   mfprintf(fd,"include $(SCIDIR)/Makefile.incl\n");
-  if getenv('WIN32','NO')=='OK' then
-    // for cygwin 
-    mfprintf(fd,"OTHERLIBS = ");
-    for x=libs(:)' ; mfprintf(fd," %s.a",x);end
-    mfprintf(fd,"\n");
-    mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
-	     " -Dmexfunction_=mex$*_  -DmexFunction=mex_$* "+ cflags +" \n"); 
-    mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
-	     " -Dmexfunction=mex$* "+ fflags +"\n"); 
-  else
-     mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DmexFunction=mex_$* "+cflags+ "\n");
-     mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -Dmexfunction=mex$* "+fflags+ "\n");
-  end
+  mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DmexFunction=mex_$* "+cflags+ "\n");
+  mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -Dmexfunction=mex$* "+fflags+ "\n");
   mfprintf(fd,"EXTRA_LDFLAGS = "+ ldflags+ "\n");
-  if getenv('WIN32','NO')=='OK' then
-    // cygwin assumed : we use a specific makedll 
-    // and not libtool up to now XXX 
-    mfprintf(fd,"include $(SCIDIR)/config/Makecygdll.incl\n");
-  else
-     mfprintf(fd,"include $(SCIDIR)/config/Makeso.incl\n");
-  end
+  mfprintf(fd,"include $(SCIDIR)/config/Makeso.incl\n");
   mclose(fd);
 
 endfunction

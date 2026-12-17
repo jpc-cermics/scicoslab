@@ -72,7 +72,7 @@ function [make_command,lib_name_make,lib_name,path,makename,files]=ilib_compile_
       if files<>[] then 
 	files = files + '.obj' ;
       end
-     case 'gcc' then 
+     case 'mingw' then 
        makename = makename;
        make_command = 'make -f '
        if files<>[] then 

@@ -181,6 +181,9 @@ clear LCC
 // dynamic linking it can be different from the
 // BUILD_COMPILER 
 COMPILER=BUILD_COMPILER
+// on Windows we look for a compiler on the machine (mingw gcc or VC++)
+// the environment variable SCI_COMPILER can be used to force the value
+if MSDOS then COMPILER=finddefaultcompiler(); end
 
 // Protect variable previously defined  ================================
 predef('all')

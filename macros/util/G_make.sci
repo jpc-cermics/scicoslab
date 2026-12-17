@@ -22,7 +22,7 @@ function [res]=G_make(files,objects_or_dll)
       end
       
     else  
-      // Scilab was built with gcwin32 
+      // mingw (see finddefaultcompiler) 
       host('make '+objects_or_dll);
     end
     res=[objects_or_dll];
