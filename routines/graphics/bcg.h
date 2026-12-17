@@ -57,6 +57,7 @@ typedef struct _menu_entry {
   int action_type ; /* hard coded or macro */
   char *fname;/* name of function to be called*/
   struct _menu_entry *menu; /* point to the father for sub_menus */
+  GtkWidget *widget; /* the menu item built for this entry (or NULL) */
   struct _menu_entry *next; /* next one .... */
 } menu_entry;
 
@@ -135,7 +136,7 @@ typedef struct BCG
   GtkWidget *CinfoW ;                   /* info widget */
   GtkWidget *vbox;                      /* vbox */
   GtkWidget *menubar;
-  GtkItemFactory *item_factory;
+
   menu_entry * menu_entries;            /* */
   GdkPixmap *pixmap;                    /* Backing store */
   GdkDrawable *Cdrawable;               /* set to drawing->window or to a pixmap 

@@ -2726,7 +2726,7 @@ static struct BCG *AddNewWindow(WindowList **listptr)
       else 
 	{ 
 	  (*listptr)->winxgc.window = NULL;
-	  (*listptr)->winxgc.item_factory = NULL;
+	  (*listptr)->winxgc.menubar = NULL;
 	  (*listptr)->winxgc.drawing =  NULL;
 	  (*listptr)->winxgc.pixmap =   NULL;
 	  (*listptr)->winxgc.CinfoW =   NULL ;

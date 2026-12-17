@@ -12,6 +12,10 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#include <gtk/gtk.h>
+#if GTK_CHECK_VERSION(3,0,0)
+#include <gtk/gtkx.h>
+#endif
 #include "../version.h"
 #include "../graphics/Math.h"
 #include "../graphics/bcg.h" 
@@ -38,7 +42,7 @@ extern int sci_get_file_window_chdir __PARAMS((char *, char **, char *, int,int,
 
 extern char GetDriver();
 static void *sci_window_initial_menu() ;
-static void sci_menu_to_item_factory(GtkItemFactory *ifactory,menu_entry *m);
+static GtkWidget *sci_menu_to_menubar(GtkWidget *window,menu_entry *m);
 static void sci_menu_delete(menu_entry **m, char *name) ;
 static int sci_menu_add(menu_entry **m,int winid,char *name,char** entries,int ne, 
 			int action_type,char *fname);
@@ -46,15 +50,16 @@ static menu_entry * sci_menu_set_status(menu_entry *m,int winid,char *name,
 					int subid,int status);
 static int call_predefined_callbacks(char *name, int winid);
 
-static void sci_factory_add_menu_entry(GtkItemFactory *ifactory,menu_entry *m);
-static void sci_factory_add_last_menu_entry(GtkItemFactory *ifactory,menu_entry *m);
+static void sci_menubar_add_menu_entry(GtkWidget *menubar,menu_entry *m);
+static void sci_menubar_add_last_menu_entry(GtkWidget *menubar,menu_entry *m);
+static menu_entry *sci_menu_find(menu_entry *m, char *name);
 /*--------------------------------------------------------------
  * main menu. i.e the menu of the main scilab window 
  *            this menu is attached to a zterm through a plug widget
  *--------------------------------------------------------------*/
 
 static menu_entry *main_menu_entries = NULL;
-static GtkItemFactory  *main_item_factory= NULL;
+static GtkWidget *main_menubar = NULL;
 
 /*
  * used when the menu is plugged 
@@ -65,15 +70,10 @@ void create_plugged_main_menu()
   static GtkWidget *menubar = NULL; 
   static int first = 0; 
   static GtkWidget *Plug;
-  static GtkItemFactory *item_factory;
-  GtkAccelGroup *accel_group = NULL ; 
   char * plug_info = getenv("SCIWIN");
 
   if ( plug_info == NULL) return ;
 
-  main_item_factory= item_factory = gtk_item_factory_new (GTK_TYPE_MENU_BAR, "<main>", 
-							  accel_group);
-  
   if ( first == 0 ) {
     Plug = gtk_plug_new(atoi(getenv("SCIWIN")));
     main_menu_entries = sci_window_initial_menu();
@@ -84,23 +84,11 @@ void create_plugged_main_menu()
   /* This function generates the menu items from scilab description */
   /* Attention il faut aussi gerer les menu en set unest XXXXX */
 
-  sci_menu_to_item_factory(item_factory, main_menu_entries);
-  
-  /* Attach the new accelerator group to the window. */
-  /* gtk_window_add_accel_group (GTK_WINDOW (window), accel_group); */ 
-  
-  /* Finally, return the actual menu bar created by the item factory. */ 
-
   if ( menubar != NULL) gtk_widget_destroy(menubar);
-  menubar = gtk_item_factory_get_widget (item_factory, "<main>");
+  main_menubar = menubar = sci_menu_to_menubar(Plug, main_menu_entries);
   gtk_container_add(GTK_CONTAINER(Plug),menubar);
-  if ( accel_group != NULL ) 
-    gtk_window_add_accel_group (GTK_WINDOW (Plug), accel_group);
   gtk_widget_show_all(Plug);
-
 }
-
-
 
 /*
  * used when zterm is plugged 
@@ -110,14 +98,7 @@ GtkWidget *create_main_menu( GtkWidget  *window)
 {
   static int first = 0;
   static GtkWidget *menubar = NULL; 
-  static GtkItemFactory *item_factory;
-  GtkAccelGroup *accel_group = NULL ; 
   
-  /* Make an accelerator group (shortcut keys) */
-  if ( window != NULL)  accel_group = gtk_accel_group_new ();
-
-  main_item_factory= item_factory = gtk_item_factory_new (GTK_TYPE_MENU_BAR, "<main>", 
-							  accel_group);
   if ( first == 0 ) {
     main_menu_entries = sci_window_initial_menu();
     if ( main_menu_entries == NULL) return NULL;
@@ -127,17 +108,10 @@ GtkWidget *create_main_menu( GtkWidget  *window)
   /* This function generates the menu items from scilab description */
   /* Attention il faut aussi gerer les menu en set unset XXXXX */
 
-  sci_menu_to_item_factory(item_factory, main_menu_entries);
-  
-  /* Finally, return the actual menu bar created by the item factory. */ 
   if ( menubar != NULL) gtk_widget_destroy(menubar);
-  menubar = gtk_item_factory_get_widget (item_factory, "<main>");
-  if ( window != NULL )  gtk_window_add_accel_group (GTK_WINDOW (window), accel_group);
+  main_menubar = menubar = sci_menu_to_menubar(window, main_menu_entries);
   return menubar;
-
 }
-
-
 
 /*--------------------------------------------------------------
  * Graphic window menu in main menu 
@@ -145,7 +119,6 @@ GtkWidget *create_main_menu( GtkWidget  *window)
 
 static integer lab_count = 0;
 static char gwin_name[100];
-
 
 void MenuFixCurrentWin(int ivalue)
 {
@@ -156,16 +129,15 @@ void MenuFixCurrentWin(int ivalue)
 			      "+||$gwplus" ,
 			      "-||$gwminus" } ;
   if ( ivalue == lab_count ) return ; 
-  if ( main_item_factory == NULL ) return;
+  if ( main_menubar == NULL ) return;
   sprintf( gwin_name, "Graphic Window %d", (int) lab_count );
   C2F(delbtn)(&w, gwin_name);
   sprintf( gwin_name, "Graphic Window %d", (int) ivalue );
   lab_count = ivalue;
   sci_menu_add(&main_menu_entries,-1,gwin_name,
 	       graphic_entries,5,0,"$graphic_window");
-  sci_factory_add_last_menu_entry(main_item_factory,main_menu_entries);
+  sci_menubar_add_last_menu_entry(main_menubar,main_menu_entries);
 }
-
 
 /*--------------------------------------------------------------
  * Graphic window menu 
@@ -173,22 +145,9 @@ void MenuFixCurrentWin(int ivalue)
 
 void create_graphic_window_menu(struct BCG *dd)
 {
-  GtkAccelGroup *accel_group=  gtk_accel_group_new ();
-
-  /* Attach the new accelerator group to the window. */
-  gtk_window_add_accel_group (GTK_WINDOW (dd->window), accel_group);
-
-  dd->item_factory = gtk_item_factory_new (GTK_TYPE_MENU_BAR, "<main>", 
-					   accel_group);
-  
   /* This function generates the menu items from scilab description */
   /* Attention il faut aussi gerer les menu en set unest XXXXX */
-  
-  sci_menu_to_item_factory(dd->item_factory,dd->menu_entries);
-  
-  /* Finally, return the actual menu bar created by the item factory. */ 
-
-  dd->menubar = gtk_item_factory_get_widget (dd->item_factory, "<main>");
+  dd->menubar = sci_menu_to_menubar(dd->window, dd->menu_entries);
   gtk_box_pack_start (GTK_BOX (dd->vbox),dd->menubar, FALSE, TRUE, 0);
   gtk_widget_show (dd->menubar);
   return ;
@@ -205,34 +164,26 @@ void create_graphic_window_menu(struct BCG *dd)
 
 int C2F(delbtn)(int *win_num,char *button_name)
 {
-  GtkItemFactory  *item_factory;
-  static char btn[64];
-  char *p,*but= button_name;
-  char *btn_utf8;
-  int alloc;
-  p = btn ; 
-  *(p++) = '/';
-  while ( *but != '\0' ) {
-    if ( *but == '/') break ; 
-    else if ( *but == '_') but++ ; 
-    else { *(p++)= *(but++);}
-  }
-  *p = '\0';
+  menu_entry **entries;
+  menu_entry *e;
   if ( *win_num == -1 ) 
     {
-      item_factory = main_item_factory; 
-      sci_menu_delete(&main_menu_entries,button_name);
+      entries = &main_menu_entries;
     }
   else 
     {
       BCG *dd = GetWindowXgcNumber(*win_num);
-      if ( dd == NULL || dd->item_factory == NULL) return 0;
-      item_factory = dd->item_factory;
-      sci_menu_delete(&dd->menu_entries,button_name);
+      if ( dd == NULL || dd->menubar == NULL) return 0;
+      entries = &dd->menu_entries;
     }
-  btn_utf8 = sci_convert_to_utf8(btn,&alloc);
-  gtk_item_factory_delete_item (item_factory,btn_utf8);
-  if ( alloc == 1) free(btn_utf8);
+  /* destroy the widget (and its submenu) before freeing the entry */
+  e = sci_menu_find(*entries,button_name);
+  if ( e != NULL && e->widget != NULL ) 
+    {
+      gtk_widget_destroy(e->widget);
+      e->widget = NULL;
+    }
+  sci_menu_delete(entries,button_name);
   return 0;
 }
 
@@ -311,26 +262,26 @@ void AddMenu(win_num, button_name, entries, ne, typ, fname, ierr)
   if ( *win_num == -1 ) 
     {
       /* Scilab main menu */ 
-      if ( main_item_factory == NULL ) return;
+      if ( main_menubar == NULL ) return;
       if ( sci_menu_add(&main_menu_entries,*win_num,button_name,entries,*ne,
 			*typ,fname) == 1 ) 
 	{
 	  *ierr=1;
 	  return ;
 	}
-      sci_factory_add_last_menu_entry(main_item_factory,main_menu_entries);
+      sci_menubar_add_last_menu_entry(main_menubar,main_menu_entries);
     }
   else 
     {
       BCG *dd = GetWindowXgcNumber(*win_num);
-      if ( dd == NULL || dd->item_factory == NULL ) return;
+      if ( dd == NULL || dd->menubar == NULL ) return;
       if ( sci_menu_add(&dd->menu_entries,*win_num,button_name,entries,
 			*ne,*typ,fname) == 1 ) 
 	{
 	  *ierr=1;
 	  return ;
 	}
-      sci_factory_add_last_menu_entry(dd->item_factory,dd->menu_entries);
+      sci_menubar_add_last_menu_entry(dd->menubar,dd->menu_entries);
     }
 }
 
@@ -345,68 +296,20 @@ void SetUnsetMenu(win_num, button_name, ne,flag)
      int flag;
 { 
   menu_entry *e,*entries;
-  GtkItemFactory  *item_factory;
   if ( *win_num == -1 ) 
     {
-      item_factory = main_item_factory; 
       entries =main_menu_entries;
     }
   else 
     {
       BCG *dd = GetWindowXgcNumber(*win_num);
-      if ( dd == NULL || dd->item_factory == NULL) return ;
-      item_factory = dd->item_factory;
+      if ( dd == NULL || dd->menubar == NULL) return ;
       entries = dd->menu_entries;
     }
-  
   e = sci_menu_set_status(entries,*win_num,button_name,*ne,flag);
-  if ( e != NULL) 
-    {
-      GtkWidget *w;
-      char buf[128];
-      if ( *ne == 0)
-	{ 
-	  /* top menu */ 
-	  char *loc = e->name, *pbuf; 
-	  strcpy(buf,"<main>/");
-	  pbuf = buf + strlen(buf);
-	  while ( *loc != '\0' ) 
-	    { 
-	      if ( *loc != '_' ) { *pbuf = *loc ; pbuf++; loc++;} 
-	      else loc++;
-	    }
-	  *pbuf = '\0';
-	}
-      else 
-	{
-	  /* sub_menu */
-	  char *loc = e->menu->name, *pbuf; 
-	  strcpy(buf,"<main>/");
-	  pbuf = buf + strlen(buf);
-	  while ( *loc != '\0' ) 
-	    { 
-	      if ( *loc != '_' ) { *pbuf = *loc ; pbuf++; loc++;} 
-	      else loc++;
-	    }
-	  *pbuf = '/';pbuf++;
-	  loc = e->name ; 
-	  while ( *loc != '\0' ) 
-	    { 
-	      if ( *loc != '_' ) { *pbuf = *loc ; pbuf++; loc++;} 
-	      else loc++;
-	    }
-	  *pbuf = '\0';
-	}
-      w = gtk_item_factory_get_item (item_factory,buf);
-      /* rend le menu non sensitif */
-      if ( w != NULL) 
-	{
-	  if ( flag == TRUE ) 
-	    gtk_widget_set_sensitive (w, TRUE);
-	  else 
-	    gtk_widget_set_sensitive (w, FALSE);
-	}
-    }
+  /* makes the menu sensitive or not */
+  if ( e != NULL && e->widget != NULL ) 
+    gtk_widget_set_sensitive (e->widget, (flag == TRUE) ? TRUE : FALSE);
 }
 
 /** activate a menu (scilab interface) **/
@@ -523,6 +426,7 @@ menu_entry *new_menu_entry(char *name,char *accel,int status,int nsub,
   loc->winid = winid;
   loc->action_type = action_type;
   loc->menu= NULL;
+  loc->widget = NULL;
   loc->next = NULL;
   submenu_entry_set_menu(loc->subs,loc);
   return loc;
@@ -718,16 +622,10 @@ static menu_entry * sci_menu_set_status(menu_entry *m,int winid,char *name,
  * menu callback 
  *------------------------------------------------------*/
 
-static void sci_menu_default_callback (gpointer  callback_data,
-				       guint     callback_action,
-				       GtkWidget  *widget)
+static void sci_menu_default_callback (GtkWidget *widget, gpointer callback_data)
 {
   static char buf[256];
   menu_entry *m = (menu_entry *) callback_data;
-#ifdef DEBUG
-  fprintf(stdout,"menu activated \"%s\"", 
-	  gtk_item_factory_path_from_widget (widget));
-#endif 
   if ( m== NULL) return ;
   /* 
      fprintf(stdout,"name = %s ",m->name);
@@ -767,74 +665,106 @@ static void sci_menu_default_callback (gpointer  callback_data,
 
 
 /*------------------------------------------------------
- * fill an item factory with a menu_entry description 
+ * build a menubar from a menu_entry description 
+ * (the accelerators are attached to window if not NULL)
  *------------------------------------------------------*/
 
-static void sci_menu_to_item_factory(GtkItemFactory *ifactory,menu_entry *m)
+static GtkWidget *sci_menu_to_menubar(GtkWidget *window,menu_entry *m)
 {
+  GtkWidget *menubar = gtk_menu_bar_new ();
+  GtkAccelGroup *accel_group = NULL;
+  if ( window != NULL) 
+    {
+      accel_group = gtk_accel_group_new ();
+      gtk_window_add_accel_group (GTK_WINDOW (window), accel_group);
+      /* the group is unref when the menubar is destroyed */
+      g_object_set_data_full (G_OBJECT (menubar), "sci-accel-group", accel_group, g_object_unref);
+    }
   while ( m != NULL) 
     {
-      sci_factory_add_menu_entry(ifactory,m);
+      sci_menubar_add_menu_entry(menubar,m);
       m= m->next;
     }
+  return menubar;
 }
 
 /*-------------------------------------------------------------------
  * build items associated to the last menu_entry contained in m 
- * and add them in the factory ifactory 
+ * and add them in the menubar 
  *-------------------------------------------------------------------*/
 
-static void sci_factory_add_last_menu_entry(GtkItemFactory *ifactory,menu_entry *m)
+static void sci_menubar_add_last_menu_entry(GtkWidget *menubar,menu_entry *m)
 {
   if ( m == NULL ) return ;
   while ( m->next != NULL) m = m->next ; 
-  sci_factory_add_menu_entry(ifactory,m);
+  sci_menubar_add_menu_entry(menubar,m);
+  gtk_widget_show_all (m->widget);
 }
 
+/* find a toplevel entry by its name */
+
+static menu_entry *sci_menu_find(menu_entry *m, char *name)
+{
+  while ( m != NULL) 
+    {
+      if ( is_menu_name(m->name,name) == 0) return m;
+      m = m->next;
+    }
+  return NULL;
+}
+
+/* creates a menu item for entry m, accelerator are attached to accel_group */
+
+static GtkWidget *sci_menu_item_new(menu_entry *m,GtkAccelGroup *accel_group)
+{
+  GtkWidget *item = gtk_menu_item_new_with_mnemonic (m->name);
+  if ( m->accel != NULL && accel_group != NULL ) 
+    {
+      guint keyval;
+      GdkModifierType mods;
+      gtk_accelerator_parse (m->accel, &keyval, &mods);
+      if ( keyval != 0 ) 
+	gtk_widget_add_accelerator (item,"activate",accel_group,keyval,mods,GTK_ACCEL_VISIBLE);
+    }
+  m->widget = item;
+  if ( m->status == 0 ) gtk_widget_set_sensitive (item, FALSE);
+  return item;
+}
 
 /*-------------------------------------------------------------------
- * build items associated to the first menu_entry contained in m 
- * and add them in the factory ifactory 
+ * build items associated to the menu_entry m 
+ * and add them in the menubar 
  *-------------------------------------------------------------------*/
 
-static void sci_factory_add_menu_entry(GtkItemFactory *ifactory,menu_entry *m)
+static void sci_menubar_add_menu_entry(GtkWidget *menubar,menu_entry *m)
 {
-  char buf_path[128];
-  static GtkItemFactoryEntry entry = { NULL,NULL, sci_menu_default_callback,0,NULL};
+  GtkAccelGroup *accel_group;
+  GtkWidget *item;
   if ( m == NULL ) return ;
-  sprintf(buf_path,"/%s",m->name);
-  entry.path = buf_path;
-  entry.accelerator = m->accel;
+  accel_group = g_object_get_data (G_OBJECT (menubar), "sci-accel-group");
+  item = sci_menu_item_new(m,accel_group);
   if ( m->subs == NULL) 
     {
-      entry.item_type = "<Item>";
-      gtk_item_factory_create_item(ifactory,&entry,(void *)m,1);
+      g_signal_connect(item, "activate", G_CALLBACK (sci_menu_default_callback), m);
     }
   else 
     {
       menu_entry *loc;
-      if ( is_menu_name(m->name,"Help")==0) 
-	entry.item_type = "<LastBranch>";
-      else 
-	entry.item_type = "<Branch>";
-      entry.callback = NULL;
-      gtk_item_factory_create_item(ifactory,&entry,(void *)m,1);
-      loc =  m->subs ; 
-      entry.item_type = "<Item>";
-      while ( loc != NULL) 
+      GtkWidget *menu = gtk_menu_new ();
+      if ( accel_group != NULL ) gtk_menu_set_accel_group (GTK_MENU (menu), accel_group);
+      for ( loc = m->subs ; loc != NULL ; loc = loc->next ) 
 	{
-	  sprintf(buf_path,"/%s/%s",m->name,loc->name);
-	  entry.path = buf_path;
-	  entry.accelerator = loc->accel;
-	  entry.callback = sci_menu_default_callback;
-	  gtk_item_factory_create_item(ifactory,&entry,(void*)loc,1);
-	  loc = loc->next;
+	  GtkWidget *subitem = sci_menu_item_new(loc,accel_group);
+	  g_signal_connect(subitem, "activate", G_CALLBACK (sci_menu_default_callback), loc);
+	  gtk_menu_shell_append (GTK_MENU_SHELL (menu), subitem);
 	}
+      gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), menu);
+      /* the Help menu is on the right */
+      if ( is_menu_name(m->name,"Help")==0) 
+	gtk_menu_item_set_right_justified (GTK_MENU_ITEM (item), TRUE);
     }
+  gtk_menu_shell_append (GTK_MENU_SHELL (menubar), item);
 }
-
-
-
 
 void * graphic_initial_menu(int winid) {
   menu_entry *m = NULL;
@@ -1312,14 +1242,12 @@ static int getNbSubMenus(int winid, char *menu_name )
   // GtkItemFactory  *item_factory;
   if ( winid == -1 ) 
     {
-      // item_factory = main_item_factory; 
       entries =main_menu_entries;
     }
   else 
     {
       BCG *dd = GetWindowXgcNumber(winid);
-      if ( dd == NULL || dd->item_factory == NULL) return 0;
-      // item_factory = dd->item_factory;
+      if ( dd == NULL || dd->menubar == NULL) return 0;
       entries = dd->menu_entries;
     }
   loc = entries ;
