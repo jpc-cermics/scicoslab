@@ -13,7 +13,7 @@ function browsehelp(path,key)
 	if or(sciargs()=="-nw") then // the no window case
 		if  with_gtk ()| ..
 			(with_tk()& or(%browsehelp==['Scilab Browser'])) | ..
-			or(%browsehelp==['firefox','opera']) then
+			or(%browsehelp==['System browser','firefox','opera']) then
 			run_help(path,key);
 		else
 			write(%io(2),mgetl(path))
@@ -31,7 +31,8 @@ function  browsehelp_configure(job)
 		
 		if job=='set' then oldbrowsehelp=%browsehelp;%browsehelp=[],end
 		
-		browse_modes=['firefox';
+		browse_modes=['System browser';
+			'firefox';
 			//'nautilus';
 			//'mozilla/netscape (gnome-moz-remote)';
 			'opera'
@@ -92,6 +93,9 @@ function run_help(path,key)
 	select %browsehelp
 	case 'help widget' then
 		help_gtk(SCI+"/man/",LANGUAGE,path);
+	case 'System browser' then
+		// the html pages are opened in the browser of the desktop
+		unix_s("xdg-open file://"+path+" >/dev/null 2>&1 &");
 	case 'firefox' then
 		unix_s("firefox "+path+" &");
 	//case 'nautilus' then

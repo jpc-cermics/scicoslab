@@ -2,8 +2,7 @@ function DefaultBrowser=loaddefaultbrowser()
 // Allan CORNET
 // INRIA 2005
   if with_gtk() then
-      //DefaultBrowser="help widget";
-      DefaultBrowser="Scilab Browser";
+      DefaultBrowser="System browser";
       return
   end
   if MSDOS then

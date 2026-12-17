@@ -494,7 +494,11 @@ function [scs_m,newparameters,needcompile,edited] = scicos(scs_m,menus)
       %browsehelp_sav=%browsehelp
       if %cosbrowsehelp==[] then
         if ~MSDOS then
-          %browsehelp="Scilab Browser"
+          if with_gtk() then
+            %browsehelp="System browser"
+          else
+            %browsehelp="Scilab Browser"
+          end
         end
       else
         %browsehelp=%cosbrowsehelp
