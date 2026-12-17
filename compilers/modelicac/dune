@@ -1,0 +1,12 @@
+(dirs :standard \ wip)
+
+(executable
+ (name modelicac)
+ (flags :standard -w -3)
+ (libraries unix num)
+)
+
+(include_subdirs unqualified)
+
+ 
+
