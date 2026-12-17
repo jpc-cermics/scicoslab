@@ -14,27 +14,25 @@ static void choose_menu_to_utf8(ChooseMenu *PCh);
 static void item_selected(GtkWidget *widget,
 			  int selected)
 {
-  gtk_widget_destroy(window); 
-  /* must be there since gtk_widget_destroy will change num_item_selected */
+  GtkWidget *w = window;
+  /* the destroy signal calls this function again: window is reset 
+   * first so that the second call (and a second gtk_main_quit) is ignored */
+  if ( w == NULL ) return;
+  window = NULL;
   num_item_selected = selected ;
+  gtk_widget_destroy(w);
   gtk_main_quit();
 }
 
 /* the list of choices is a GtkTreeView (one text column) in a GtkListStore.
  * The selection of a row closes the window.
  */
-static void row_selected(GtkTreeSelection *selection, gpointer data)
+static void row_selected(GtkTreeView *tree, GtkTreePath *path,
+			 GtkTreeViewColumn *column, gpointer data)
 {
-  GtkTreeModel *model;
-  GtkTreeIter iter;
-  if ( gtk_tree_selection_get_selected(selection, &model, &iter) )
-    {
-      GtkTreePath *path = gtk_tree_model_get_path(model, &iter);
-      gint *indices = gtk_tree_path_get_indices(path);
-      int selected = ( indices != NULL ) ? indices[0] : -1;
-      gtk_tree_path_free(path);
-      if ( selected >= 0 ) item_selected(NULL, selected);
-    }
+  gint *indices = gtk_tree_path_get_indices(path);
+  int selected = ( indices != NULL ) ? indices[0] : -1;
+  if ( selected >= 0 ) item_selected(NULL, selected);
 }
 
 static GtkWidget *choose_list_new(ChooseMenu *PCh)
@@ -56,7 +54,10 @@ static GtkWidget *choose_list_new(ChooseMenu *PCh)
   g_object_unref(store);
   selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(list));
   gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
-  g_signal_connect(G_OBJECT(selection), "changed", G_CALLBACK(row_selected), NULL);
+  /* one click on a row selects it (a plain "changed" on the selection 
+   * would also fire for the automatic selection of the first row) */
+  gtk_tree_view_set_activate_on_single_click(GTK_TREE_VIEW(list), TRUE);
+  g_signal_connect(G_OBJECT(list), "row-activated", G_CALLBACK(row_selected), NULL);
   return list;
 }
 
