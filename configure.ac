@@ -2269,6 +2269,7 @@ AC_CONFIG_FILES([Makefile
 	  routines/interf/matsys.f
 	  routines/stack.h
 	  routines/system/inisci.f
+	  compilers/Makefile.incl
          ])
 AC_OUTPUT
 

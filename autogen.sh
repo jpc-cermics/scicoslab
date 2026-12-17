@@ -113,7 +113,7 @@ xlc )
   am_opt=--include-deps;;
 esac
 
-for coin in  configure.ac compilers/configure.ac
+for coin in  configure.ac 
 do
   dr=`dirname $coin`
   if test -f $dr/NO-AUTO-GEN; then

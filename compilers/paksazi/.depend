@@ -1,4 +1,0 @@
-src/paksazi.cmo : \
-    src/paksazi.cmi
-src/paksazi.cmx : \
-    src/paksazi.cmi
