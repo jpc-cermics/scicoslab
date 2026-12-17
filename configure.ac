@@ -66,15 +66,12 @@ AC_ARG_WITH(pvm,
 #AC_ARG_WITH(tk,
 #    [  --without-tk            do not compile with TCL/TK ])
 
-AC_ARG_WITH(gtk,
-    [  --with-gtk              use Gtk widgets ])
-
 
 AC_ARG_WITH(fftw,
     [  --with-fftw             FFTW 3 library detection])
 
 AC_ARG_WITH(gtk2,
-    [  --without-gtk2          do not use gtk+-3.0 widgets (the name of the option is historical) ])
+    [  --without-gtk2          do not use gtk+-3.0 widgets (historical name of the option) ])
 
 AC_ARG_WITH(addedf2c,
     [  --with-addedf2c         build a local f2c (routines/f2c)])
@@ -116,7 +113,7 @@ fi
 enable_optimize=no
  
 #################################
-# default value is to use gtk2
+# default value is to use gtk (3)
 #################################
 
 if test xx"$with_gtk2" = xx; then
@@ -770,12 +767,7 @@ fi
 ## test for X Window
 ####################
 
-# do not want to check for X11 when using gtk or gtk2
-if test "$with_gtk" = yes; then
-   PERIFILE=periGtk.o
-   with_gtk2="no"
-fi
-
+# do not want to check for X11 when using gtk
 if test "$with_gtk2" = yes; then
    PERIFILE=periGtk.o
 fi
@@ -1119,110 +1111,9 @@ fi
 
 ZZLEDT=
 
-if test "$with_gtk" = yes; then
-  AC_CHECK_PROG(GTK_CONFIG,gtk-config,yes,no)
-  if test "$GTK_CONFIG" = no; then
-    AC_MSG_WARN([gtk-config not found: I will not use -with-gtk])
-    with_gtk="no"
-  fi
-  AC_CHECK_PROG(GNOME_CONFIG,gnome-config,yes,no)
-  if test "$GNOME_CONFIG" = no; then
-    AC_MSG_WARN([gnome-config not found: I will not use -with-gtk])
-    with_gtk="no"
-  fi
-  if test "$with_gtk" = yes; then
-    AC_MSG_CHECKING([if gtk is version 1.2 or later])
-    GTK_VER=`gtk-config --version`
-    case $GTK_VER in
-      0.* )
-        AC_MSG_ERROR([you need at least version 1.2 of gtk])
-        ;;
-      1.1* )
-        AC_MSG_ERROR([you need at least version 1.2 of gtk])
-        ;;
-      * )
-      # we have cheched above that gtk-config is in the
-      # path, then we don't want to generate a full path
-      # for gtk-config or to directly generate the
-      # result of `gtk-config --cflags`. Idem for gnome
-      AC_MSG_RESULT([$GTK_VER])
-      GTKCFLAGS='`gtk-config --cflags`'
-      GTKLIBS='`gtk-config --libs` `gnome-config --libs  gtkxmhtml`'
-      GNOMECFLAGS='`gnome-config --cflags gnome`'
-      ;;
-    esac
-    AC_DEFINE(WITH_GTK,[], [with gtk])
-    GUILIB='gtksci'
-    GZVT='gzvt'
-    SCILABSCRIPT=scilab-gtk.g
-    MENUSOBJS=GOBJS
-    PERIFILE=periGtk.o
-    # gtk 1 HTMLFLAGS=`gnome-config --cflags gnome`
-    # gtk 2 HTMLFLAGS=`pkg-config libgtkhtml-2.0 --cflags`
-    HTMLFLAGS='`gnome-config --cflags gnome`'
-  fi
-  # try to use readline with the gtk version
-  ac_save_LIBS="$LIBS"
-  LIBS="$TERMCAPLIB $LIBS"
-  case "$host" in
-   *-*-freebsd* | *-*-netbsd*)
-    ac_save_LDFLAGS="$LDFLAGS"
-    LDFLAGS='-L/usr/pkg/lib'
-    AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-L/usr/pkg/lib -lreadline])
-    LDFLAGS="$ac_save_LDFLAGS"
-    LIBS=$ac_save_LIBS
-    TERMCAPLIB="$READLINE $TERMCAPLIB"
-    if test "no$READLINE" != no; then
-     ZZLEDT="zzledt-rl.o"
-     AC_DEFINE(WITH_READLINE,[], [with readline])
-    fi
-    ;;
-   *-*-openbsd*)
-    ac_save_LDFLAGS="$LDFLAGS"
-    LDFLAGS='=L/usr/lib -L/usr/local/lib'
-    AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-L/usr/lib -lreadline])
-    LDFLAGS="$ac_save_LDFLAGS"
-    LIBS=$ac_save_LIBS
-    TERMCAPLIB="$READLINE $TERMCAPLIB"
-    if test "no$READLINE" != no; then
-     ZZLEDT="zzledt-rl.o"
-     AC_DEFINE(WITH_READLINE,[], [with readline])
-    fi
-    ;;
-   *)
-   AC_CHECK_LIB(readline, rl_callback_read_char,[READLINE=-lreadline])
-   LIBS=$ac_save_LIBS
-   TERMCAPLIB="$READLINE $TERMCAPLIB"
-   if test "no$READLINE" != no; then
-     ZZLEDT="zzledt-rl.o"
-     AC_DEFINE(WITH_READLINE,[], [with readline])
-   fi
-  esac
-  # we remove the X libs they were just used above during tcl/tk check
-  if test "$with_gtk" = yes; then
-    XAWLIB=
-    XMULIB=
-    XAW_LOCAL_SUBDIR=
-    XAW_LOCAL_LIB=
-    X_CFLAGS=
-    XAW_LOCAL_INCLUDES=
-    X_EXTRA_LIBS=
-    XXTXEXT=
-    XX11=
-    X_LIBS=
-    X_PRE_LIBS=
-    if test "$TK_INC_PATH" = '-I/usr/include' ; then
-        TK_INC_PATH=
-    fi
-    if test "$TCL_INC_PATH" = '-I/usr/include' ; then
-        TCL_INC_PATH=
-    fi
-  fi
-fi
-
 
 #################
-## GTK2
+## GTK 3
 #################
 
 TERM_NAME=vte
