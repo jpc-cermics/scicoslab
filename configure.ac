@@ -1154,10 +1154,8 @@ if test "$with_gtk2" = yes; then
   # check for libgtkhtml-2.0
   # check first for vte
   # vte is optional: it is only used by the external terminal
-  # program bin/zterm (routines/gzvt2). The gtk2 version of vte (0.28)
-  # no longer exists in recent distributions, in that case we try
-  # vte-2.91 (gtk3): zterm is a separate process embedded through
-  # GtkPlug/GtkSocket (XEMBED) which works across gtk2/gtk3.
+  # program bin/zterm (routines/gzvt2) built with vte-2.91 (gtk3).
+  # zterm is a separate process embedded through GtkPlug/GtkSocket (XEMBED).
   VTE=no
   VTE_PKG=
   if $PKG_CONFIG --exists vte-2.91; then
@@ -1165,17 +1163,12 @@ if test "$with_gtk2" = yes; then
        VTE_PKG=vte-2.91
        VTE_GTK=gtk+-3.0
        VTE_FILE=vte3
-  elif $PKG_CONFIG --exists vte; then
-       VTE=yes
-       VTE_PKG=vte
-       VTE_GTK=gtk+-2.0
-       VTE_FILE=vte
   fi
   if test "$VTE" = yes; then
        TERM_NAME=$VTE_FILE
        TERM_LDFLAGS=VTE_LDFLAGS
   else
-       AC_MSG_WARN([vte not found (vte-2.91 or vte): the zterm terminal will not be built])
+       AC_MSG_WARN([vte-2.91 not found: the zterm terminal will not be built])
        GZVT=
   fi
 

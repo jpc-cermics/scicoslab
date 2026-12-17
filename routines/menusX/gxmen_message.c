@@ -17,135 +17,6 @@ int ExposeMessageWindow1(void);
 
 static GtkWidget *window = NULL; 
 
-#if GTK_MAJOR_VERSION == 1 
-  
-char *sci_convert_to_utf8(char *str, int *alloc)
-{ 
-  /* to be checked for gtk */
-  gchar *str_utf8 = str;
-  *alloc = FALSE;
-  return str_utf8;
-}
-
-char *sci_convert_from_utf8(char *str, int *alloc,char *code)
-{ 
-  /* to be checked for gtk */
-  gchar *str_utf8 = str;
-  *alloc = FALSE;
-  return str_utf8;
-}
-
-
-static void sci_message_ok(GtkWidget *widget,
-			  int *answer)
-{
-  gtk_widget_destroy(window); 
-  *answer = pOK;
-  gtk_main_quit();
-}
-
-static void sci_message_cancel(GtkWidget *widget,
-			      int *answer)
-{
-  gtk_widget_destroy(window); 
-  *answer = pCANCEL;
-  gtk_main_quit();
-}
-
-
-int ExposeMessageWindow1(void)
-{ 
-  return  ExposeMessageWindow();
-}
-
-
-int ExposeMessageWindow(void)
-{
-  GtkWidget *box1;
-  GtkWidget *box2;
-  GtkWidget *button;
-  GtkWidget *separator;
-  GtkWidget *scrolled_window;
-  GtkWidget *label;
-  static int answer  = RESET ;
-
-  start_sci_gtk(); /* in case gtk was not initialized */
-  /* do not accept a reenter mode */ 
-  if ( window != NULL) return FALSE ; 
-
-  window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  gtk_widget_set_name (window, SCILAB_NAME" message");
-  gtk_widget_set_size_request (window, 300,300);
-  gtk_window_set_policy (GTK_WINDOW(window), TRUE, TRUE, FALSE);
-
-  g_signal_connect(G_OBJECT(window), "destroy",
-		      G_CALLBACK(sci_message_cancel),
-		      &answer);
-
-  gtk_window_set_title (GTK_WINDOW (window), SCILAB_NAME" message");
-  gtk_container_set_border_width (GTK_CONTAINER (window), 0);
-
-  box1 = gtk_vbox_new (FALSE, 0);
-  gtk_container_add (GTK_CONTAINER (window), box1);
-  gtk_widget_show (box1);
-
-  scrolled_window = gtk_scrolled_window_new (NULL, NULL);
-  gtk_box_pack_start (GTK_BOX (box1), scrolled_window, TRUE, TRUE, 0);
-  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window),
-				  GTK_POLICY_AUTOMATIC,
-				  GTK_POLICY_AUTOMATIC);
-  gtk_widget_show (scrolled_window);
-
-  label = gtk_label_new (ScilabMessage.string);
-  gtk_widget_show (label);
-  gtk_scrolled_window_add_with_viewport( GTK_SCROLLED_WINDOW (scrolled_window), label);
-
-  separator = gtk_hseparator_new ();
-  gtk_box_pack_start (GTK_BOX (box1), separator, FALSE, TRUE, 0);
-  gtk_widget_show (separator);
-
-  box2 = gtk_hbox_new (FALSE, 10);
-  gtk_container_set_border_width (GTK_CONTAINER (box2), 10);
-  gtk_box_pack_start (GTK_BOX (box1), box2, FALSE, TRUE, 0);
-  gtk_widget_show (box2);
-
-  button = gtk_button_new_with_label (ScilabMessage.pButName[0]);
-  g_signal_connect(G_OBJECT(button), "clicked",
-		      G_CALLBACK(sci_message_ok),
-		      &answer);
-
-  gtk_box_pack_start (GTK_BOX (box2), button, TRUE, TRUE, 0);
-  gtk_widget_set_can_default(button, TRUE);
-  gtk_widget_grab_default (button);
-  gtk_widget_show (button);
-
-  if ( ScilabMessage.nb == 2) 
-    {
-      button = gtk_button_new_with_label (ScilabMessage.pButName[1]);
-      g_signal_connect(G_OBJECT(button), "clicked",
-			  G_CALLBACK(sci_message_cancel),
-			  &answer);
-      gtk_box_pack_start (GTK_BOX (box2), button, TRUE, TRUE, 0);
-      gtk_widget_show (button);
-    }
-
-  gtk_widget_show (window);
-
-
-  while (1) 
-    {
-      /* here we only want to quit gtk_main after a selection in 
-       */
-      gtk_main();
-      if ( answer != RESET ) break;
-    }
-  window = NULL;
-  return (answer == pOK) ? 1 : 2;
-}
-
-#endif 
-
-#if GTK_MAJOR_VERSION == 2 
 
 /*  
  * message with just an OK button 
@@ -271,7 +142,10 @@ int ExposeMessageWindow1(void)
 {
   int alloc; 
   GtkWidget *dialog;
-  gchar *msg_utf8 = sci_convert_to_utf8(ScilabMessage.string,&alloc);
+  gchar *msg_utf8;
+
+  start_sci_gtk(); /* in case gtk was not initialized */
+  msg_utf8 = sci_convert_to_utf8(ScilabMessage.string,&alloc);
 
   dialog = gtk_message_dialog_new (GTK_WINDOW (window),
 				   GTK_DIALOG_MODAL | GTK_DIALOG_DESTROY_WITH_PARENT,
@@ -294,7 +168,10 @@ int ExposeMessageWindow(void)
   GtkWidget *label;
   gint response;
   char *ok_mess, *cancel_mess;
-  char *msg_utf8 = sci_convert_to_utf8(ScilabMessage.string,&alloc);
+  char *msg_utf8;
+
+  start_sci_gtk(); /* in case gtk was not initialized */
+  msg_utf8 = sci_convert_to_utf8(ScilabMessage.string,&alloc);
 
   ok_mess = ScilabMessage.pButName[0]; 
   if ( strcasecmp(ok_mess,"Ok")==0 ) ok_mess = GTK_STOCK_OK; 
@@ -321,9 +198,9 @@ int ExposeMessageWindow(void)
       break;
     }
 
-  hbox = gtk_hbox_new (FALSE, 8);
+  hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
   gtk_container_set_border_width (GTK_CONTAINER (hbox), 8);
-  gtk_box_pack_start (GTK_BOX (GTK_DIALOG (dialog)->vbox), hbox, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), hbox, FALSE, FALSE, 0);
   gtk_widget_show (hbox);
   
   if ( ScilabMessage.nb >= 2) 
@@ -344,4 +221,4 @@ int ExposeMessageWindow(void)
     return 2; 
 }
 
-#endif
+

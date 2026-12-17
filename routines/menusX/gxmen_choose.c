@@ -92,12 +92,12 @@ int ExposeChooseWindow(ChooseMenu *PCh)
   gtk_container_set_border_width (GTK_CONTAINER (window),5);
   
   /* a vbox */
-  vbox = gtk_vbox_new (FALSE, 0);
+  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_container_add (GTK_CONTAINER (window), vbox);
 
   /* label */
 
-  cbox = gtk_hbox_new (FALSE, 0);
+  cbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
   gtk_container_set_border_width (GTK_CONTAINER (cbox), 10);
   gtk_box_pack_start (GTK_BOX (vbox), cbox, FALSE, TRUE, 0);
 
@@ -131,7 +131,7 @@ int ExposeChooseWindow(ChooseMenu *PCh)
     { 
       /* no need to add a viewport */
       GtkWidget *frame = gtk_frame_new(NULL);
-      GtkWidget *fvbox  = gtk_vbox_new (FALSE, 0);
+      GtkWidget *fvbox  = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
       gtk_box_pack_start (GTK_BOX (vbox),frame, TRUE, TRUE, 0);
       gtk_container_set_border_width (GTK_CONTAINER (frame),2);
       gtk_widget_show(frame);
@@ -145,9 +145,9 @@ int ExposeChooseWindow(ChooseMenu *PCh)
     }
 
 
-  separator = gtk_hseparator_new ();
+  separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
   gtk_box_pack_start (GTK_BOX (vbox), separator, FALSE, TRUE, 0);
-  cbox = gtk_hbox_new (FALSE, 0);
+  cbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
   gtk_box_pack_start (GTK_BOX (vbox), cbox, FALSE, TRUE, 0);
   button = gtk_button_new_with_label (PCh->buttonname[0]);
   gtk_container_set_border_width (GTK_CONTAINER (button), 10);

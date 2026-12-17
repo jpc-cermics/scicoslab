@@ -4097,18 +4097,12 @@ int intmeta(char *fname,unsigned long fname_len)
 /*-----------------------------------------------------------------------------------*/
 int int_gtkhelp(char *fname,unsigned long fname_len)
 {
-#ifdef WITH_GTK
-  extern int Sci_Help(char *,char *,char *);
-#endif
   int m1,n1,l1,m2,n2,l2,m3,n3,l3;
   CheckRhs(3,3);
   CheckLhs(0,1);
   GetRhsVar(1,"c",&m1,&n1,&l1);
   GetRhsVar(2,"c",&m2,&n2,&l2);
   GetRhsVar(3,"c",&m3,&n3,&l3);
-#ifdef WITH_GTK
-  /*  Sci_Help(cstk(l1),cstk(l2),cstk(l3)); */
-#endif 
   LhsVar(1)=0;
   return 0;
 }

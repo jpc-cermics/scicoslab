@@ -100,7 +100,7 @@ int SciChoiceI(char *label, int *defval, int nitems)
 
   gtk_container_set_border_width (GTK_CONTAINER (window), 0);
 
-  vbox = gtk_vbox_new (FALSE, 0);
+  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_container_add (GTK_CONTAINER (window), vbox);
   gtk_container_set_border_width (GTK_CONTAINER (vbox), 10);
   gtk_widget_show (vbox);
@@ -170,7 +170,7 @@ int SciChoiceI(char *label, int *defval, int nitems)
 
   /* ok */ 
 
-  hbbox = gtk_hbutton_box_new ();
+  hbbox = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
   gtk_box_pack_start (GTK_BOX (vbox), hbbox, FALSE, FALSE , 2);
   gtk_widget_show (hbbox);
 

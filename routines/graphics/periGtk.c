@@ -4545,11 +4545,11 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
 
   gtk_widget_realize(dd->window);
 
-  vbox = gtk_vbox_new (FALSE, 0);
+  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_container_add (GTK_CONTAINER (dd->window), vbox);
   gtk_widget_show (vbox);
 
-  dd->vbox =  gtk_vbox_new (FALSE, 0);
+  dd->vbox =  gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_box_pack_start (GTK_BOX (vbox), dd->vbox, FALSE, TRUE, 0);
   dd->menu_entries = graphic_initial_menu(dd->CurWindow );
   dd->menubar = NULL;

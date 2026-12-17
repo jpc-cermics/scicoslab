@@ -195,7 +195,7 @@ gint main (gint argc, gchar *argv[])
 
   /* create vbox */
   
-  vbox = gtk_vbox_new (FALSE, 0);
+  vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
   gtk_box_set_spacing (GTK_BOX (vbox), 2);
   gtk_container_set_border_width (GTK_CONTAINER (vbox), 2);
   gtk_container_add (GTK_CONTAINER (window), vbox);
@@ -211,7 +211,7 @@ gint main (gint argc, gchar *argv[])
   env_copy [i] = NULL;
 
   /* create hbox */
-  hbox = gtk_hbox_new (FALSE, 0);
+  hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
   gtk_box_set_spacing (GTK_BOX (hbox), 2);
   gtk_container_set_border_width (GTK_CONTAINER (hbox), 2);
   gtk_box_pack_start_defaults(GTK_BOX(vbox),hbox);

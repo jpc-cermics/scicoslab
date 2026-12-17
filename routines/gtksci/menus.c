@@ -210,7 +210,7 @@ int C2F(addmen)(win_num,button_name,entries,ptrentries,ne,typ,fname,ierr)
      integer *win_num,*entries,*ptrentries,*ne,*ierr,*typ;
      char *button_name,*fname;
 {
-#if GTK_MAJOR_VERSION == 2 
+#if 1
   int button_alloc,i,*ent_alloc;
   char *button_name_utf8;
 #endif 
@@ -220,7 +220,7 @@ int C2F(addmen)(win_num,button_name,entries,ptrentries,ne,typ,fname,ierr)
     ScilabMStr2CM(entries,ne,ptrentries,&menu_entries,ierr);
     if ( *ierr == 1) return(0);
   }
-#if GTK_MAJOR_VERSION == 2 
+#if 1
   /* switch to utf8 if necessary */
   button_name_utf8 = sci_convert_to_utf8(button_name,&button_alloc);
   ent_alloc = malloc((*ne)*sizeof(int));
@@ -1134,8 +1134,6 @@ static void sci_menu_stop ()
 /*-----------------------------------------------------------------
  * run the help 
  *-----------------------------------------------------------------*/
-
-extern int  Sci_Help(char *name);
 
 static void sci_menu_help()
 {
