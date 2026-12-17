@@ -1816,7 +1816,6 @@ AC_CONFIG_FILES([Makefile
           routines/control/Makefile
           routines/default/Makefile
           routines/default/fundef
-          routines/expatsci/Makefile
           routines/graphics/Makefile
           routines/gtksci/Makefile
           routines/gzvt2/Makefile

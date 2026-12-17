@@ -12,7 +12,8 @@ source /usr/local/src/mingw64-build/scripts/withmsys2-ucrt
 # mingw-w64 d'Ubuntu est installé, ce seraient les siennes, msvcrt)
 U=${MINGW_UCRT_PREFIX:-/opt/mingw-ucrt}/bin/x86_64-w64-mingw32
 # tcl/tk : les tclConfig.sh/tkConfig.sh de MSYS2 (et pas ceux de /usr/lib,
-# qui sont ceux de la machine hote), et tcl.h/tk.h sont dans include/tcl8.6
+# qui sont ceux de la machine hote), et tcl.h/tk.h/tkPlatDecls.h sont directement dans include/
+# (trouves par le -idirafter de withmsys2-ucrt, repris dans CC_OPTIONS)
 TCLTK_CONFIG=${MSYS2_PREFIX}/lib
 export CPPFLAGS="-I${MSYS2_PREFIX}/include/tcl8.6 -I${MSYS2_PREFIX}/include/tk8.6 ${CPPFLAGS}"
 ./configure --host=x86_64-w64-mingw32 \

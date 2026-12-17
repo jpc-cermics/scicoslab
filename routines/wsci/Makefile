@@ -23,7 +23,8 @@ OBJSF =
 
 include ../../Makefile.incl
 
-CFLAGS = $(CC_OPTIONS)
+
+CFLAGS = $(CC_OPTIONS) $(XFLAGS) $(TK_INC_PATH) $(TCL_INC_PATH) -I../xdr
 FFLAGS = $(FC_OPTIONS)
 
 include ../Make.lib

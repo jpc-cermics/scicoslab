@@ -88,7 +88,9 @@ c
       double precision a,er,ei,x,xi,rmax,epsshr,scale(n)
       dimension a(lda,n),x(lda,n),xi(lda,n),er(n),ei(n),bs(n)
       logical fail,fails
-c     
+c     split est aussi un intrinseque de Fortran 2023 (gfortran >= 16)
+      external split
+c
       double precision c,cav,d,e1,e2,rav,temp,zero,one,mone,ddot,eps
       double precision dlamch
       integer da11,da22,i,j,k,km1,km2,l11,l22,l22m1,nk,ino
