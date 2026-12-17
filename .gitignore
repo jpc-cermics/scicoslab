@@ -8,9 +8,7 @@ autom4te.cache/
 config.log
 config.status
 config/Make.ocaml
-config/Makefile.aix
 config/Makefile.linux
-config/Makefile.ultrix
 config/Makeso.incl
 config/Version.incl
 config/configuration

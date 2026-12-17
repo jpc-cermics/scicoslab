@@ -53,7 +53,7 @@ DIE=0
   }
 }
 
-(grep "^A[CM]_PROG_LIBTOOL" $srcdir/configure.ac >/dev/null) && {
+(grep "^\(A[CM]_PROG_LIBTOOL\|LT_INIT\)" $srcdir/configure.ac >/dev/null) && {
   ("$LIBTOOL" --version) < /dev/null > /dev/null 2>&1  || {
     echo
     echo "**Error**: You must have \`libtool' installed."
@@ -145,9 +145,18 @@ do
         echo "Running xml-i18n-toolize..."
 	xml-i18n-toolize --copy --force --automake
       fi
-      if grep "^A[CM]_PROG_LIBTOOL" configure.ac >/dev/null; then
+      if grep "^\(A[CM]_PROG_LIBTOOL\|LT_INIT\)" configure.ac >/dev/null; then
 	  echo "Running $LIBTOOLIZE --force --copy"
 	  "$LIBTOOLIZE" --force --copy
+      fi
+      # libtoolize may remove compile and missing, and there is no
+      # Makefile.am for automake --add-missing: copy the auxiliary
+      # scripts (up to date) from automake
+      amdir=`automake --print-libdir 2>/dev/null`
+      if test -n "$amdir" ; then
+	  for f in compile missing install-sh config.guess config.sub ; do
+	      test -f $amdir/$f && cp $amdir/$f config/$f
+	  done
       fi
       # old versions of libtoolize do not copy libtool.m4 
       if test -f  config/libtool.m4 ; then

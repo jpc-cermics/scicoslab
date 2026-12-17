@@ -374,36 +374,6 @@ if test "$WITH_GFORTRAN" = yes; then
 fi
 
 ############################################
-# ieee flags (from gsl)
-#############################################
-
-save_cflags="$CFLAGS"
-AC_CACHE_CHECK([for IEEE compiler flags], ac_cv_c_ieee_flags,
-[
-case "$host" in
-    alpha*-*-*)
-        if test X"$GCC" = Xyes ; then
-            ieee_flags='-mieee -mfp-rounding-mode=d'
-        else
-            # This assumes Compaq's C compiler.
-            ieee_flags='-ieee -fprm d'
-        fi
-        ;;
-esac
-if test X"$ieee_flags" != X ; then
-  CFLAGS="$ieee_flags $CFLAGS"
-  AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[int foo;]])],[ac_cv_c_ieee_flags="$ieee_flags"],[ac_cv_c_ieee_flags="none"])
-else
-  ac_cv_c_ieee_flags="none"
-fi])
-
-if test "$ac_cv_c_ieee_flags" != "none" ; then
-   CFLAGS="$ac_cv_c_ieee_flags $save_cflags"
-else
-   CFLAGS="$save_cflags"
-fi
-
-############################################
 # ieee lib check
 #############################################
 
@@ -494,82 +464,10 @@ case "$host" in
     fi
     MAKEFILE_TARGET=Makefile.linux
    ;;
-# Dec Alpha OSF 4
-   alpha*-dec-osf4.*)
-     # standard compilers
-    if test X"$CC" = Xcc; then
-        CC_OPTIONS="${CC_OPTIONS} -std -ieee_with_inexact"
-        CC_LDFLAGS="${CC_LDFLAGS} -ieee_with_inexact"
-    fi
-    if test X"$F77" = Xf77; then
-        FC_OPTIONS="${FC_OPTIONS} -fpe3"
-        FC_USE_CDEC='   '
-    fi
-    MAKEFILE_TARGET=Makefile.alpha
-    ;;
-# Dec Alpha not OSF 4 (NO LONGER SUPPORTED)
-  alpha*-dec-osf*)
-    if test X"$CC" = Xcc; then
-        # standard compilers
-        CC_OPTIONS="${CC_OPTIONS} -ieee_with_inexact"
-        CC_LDFLAGS="${CC_LDFLAGS} -ieee_with_inexact"
-    fi
-    if test X"$G77" = Xno; then
-        FC_OPTIONS="${FC_OPTIONS} -fpe3 -switch nosqrt_recip"
-    fi
-    FC_USE_CDEC='   '
-    MAKEFILE_TARGET=Makefile.alpha
-    ;;
-# IBM AIX RS 6000 (NO LONGER SUPPORTED)
-  rs6000-*-*)
-    if test X"$CC" = Xcc; then
-        # standard compilers
-        CC_OPTIONS="${CC_OPTIONS}  -Daix -DSYSV"
-    fi
-    if test X"$G77" = Xno; then
-        FC_OPTIONS="${FC_OPTIONS} -qcharlen=4096"
-    fi
-    MAKEFILE_TARGET=Makefile.aix
-    ;;
 # Linux sparc
   sparc*-*-linux-gnu)
     CC_OPTIONS="${CC_OPTIONS} -Dlinux "
     FC_LDFLAGS="${FC_LDFLAGS} -ldl -rdynamic"
-    MAKEFILE_TARGET=Makefile.linux
-   ;;
-# SUN OS (NO LONGER SUPPORTED)
-  sparc*-*-sunos*)
-    # standard compilers
-    CC_PICFLAGS=-PIC
-    FC_PICFLAGS=-PIC
-    if test X"$G77" = Xyes; then
-      FC_PICFLAGS=
-      FC_LDFLAGS="${FC_LDFLAGS} -Xlinker"
-    fi
-    MAKEFILE_TARGET=Makefile.sunos
-    ;;
-# SUN SOLARIS
-  *-*-solaris*)
-    CC_OPTIONS="${CC_OPTIONS} -DSVR4 -DSYSV -Dsolaris"
-    if test X"$G77" = Xyes; then
-      FC_LDFLAGS="${FC_LDFLAGS} -t"
-    fi
-    MAKEFILE_TARGET=Makefile.solaris
-    ;;
-# Linux, old binary format a.out (NO LONGER SUPPORTED)
-  *-pc-linux-gnuaout)
-    DLDLIB='${SCIDIR}/libs/libdld.a'
-    DLD_SUBDIR=dld
-    MAKEFILE_TARGET=Makefile.linux
-   ;;
-# Alpha Linux
-  alpha-*-linux-gnu)
-    MALLOC=malloc.o
-    CC_OPTIONS="${CC_OPTIONS} -mieee-with-inexact -Dlinux"
-    CC_LDFLAGS="${CC_LDFLAGS} -ldl -rdynamic -mieee-with-inexact"
-    CC_PICFLAGS=-fPIC
-    FC_OPTIONS= "${FC_OPTIONS} -mieee-with-inexact"
-    FC_LDFLAGS="${FC_LDFLAGS} -ldl -rdynamic -mieee-with-inexact"
     MAKEFILE_TARGET=Makefile.linux
    ;;
 # Mklinux PowerPC (Macintosh)
@@ -581,59 +479,6 @@ case "$host" in
     MAKEFILE_TARGET=Makefile.linux
    ;;
 
-# SGI MIPS ULTRIX (NO LONGER SUPPORTED)
-  mips-*-ultrix*)
-    if test X"$CC" = Xcc; then
-        # standard compilers
-        CC_OPTIONS="${CC_OPTIONS} -O0"
-    fi
-    if test X"$F77" = Xf77; then
-        FC_OPTIONS="${FC_OPTIONS} -O0 -fpe1"
-    fi
-    SCILAB_GS=sh5
-    MAKEFILE_TARGET=Makefile.ultrix
-    ;;
-# SGI
-  mips-sgi-irix*)
-    if test X"$CC" = Xcc; then
-        # standard compilers
-        CC_OPTIONS="${CC_OPTIONS} -c -DSYSV -DSVR4"
-    fi
-    if test X"$F77" = Xf77; then
-        FC_OPTIONS="${FC_OPTIONS} -Nl999 -Nn15000"
-    fi
-    MAKEFILE_TARGET=Makefile.sgi
-    ;;
-
-# OLD HP (NO LONGER SUPPORTED)
-  *-*-hpux9.*)
-    # standard compilers
-    HPPA_OLD=-Dhppa_old
-    if test X"$CC" = Xcc; then
-        CC_OPTIONS="${CC_OPTIONS} -DSYSV -Dhpux"
-        CC_LDFLAGS="${CC_LDFLAGS} -Wl,-a,archive'
-    fi
-    if test X"$F77" = Xfort77; then
-        FC_OPTIONS="${FC_OPTIONS}  +Obb1200 +E4"
-        FC_LDFLAGS="${FC_LDFLAGS} -Wl,-a,archive"
-    fi
-    MAKEFILE_TARGET=Makefile.hpux9
-    FGETARG=fgetarg-hpux
-    ;;
-# HP
-  *-*-hpux*)
-    # standard compilers
-    if test X"$CC" = Xcc; then
-        CC_OPTIONS="${CC_OPTIONS} -DSYSV -Dhpux +Z +DAportable"
-        CC_LDFLAGS=${CC_LDFLAGS} -Wl,+vnocompatwarnings,-E /usr/lib/libdld.sl"
-    fi
-    if test X"$F77" = Xfort77; then
-        FC_OPTIONS="${FC_OPTIONS} +E4 +Z +DAportable"
-        FC_LDFLAGS="${FC_LDFLAGS} -Wl,+vnocompatwarnings,-E /usr/lib/libdld.sl"
-    fi
-    MAKEFILE_TARGET=Makefile.hpux
-    FGETARG=fgetarg-hpux
-    ;;
 # CYGWIN32 for Windows 9X/NT/XP
   *-*-cygwin* )
     SCILABSCRIPT=scilab-gcwin32.g
@@ -2225,8 +2070,6 @@ AC_CONFIG_FILES([Makefile
           config/scicoslab.iss
 	  config/configuration
 	  config/Makefile.linux
-          config/Makefile.aix
-          config/Makefile.ultrix
           config/Makeso.incl
           config/Version.incl
           config/scicoslab-deb.desktop

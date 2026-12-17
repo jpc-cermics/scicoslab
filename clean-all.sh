@@ -20,8 +20,6 @@ rm -f config/scicoslab.iss
 rm -f config/configuration
 rm -f config/Makefile.linux
 rm -f config/Makefile.C.linux
-rm -f config/Makefile.aix
-rm -f config/Makefile.ultrix
 rm -f config/Makeso.incl
 rm -f config/Version.incl
 rm -f config/scicoslab-deb.desktop
