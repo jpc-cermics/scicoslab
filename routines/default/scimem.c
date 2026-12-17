@@ -158,6 +158,9 @@ void C2F(freemem)(void)
  *
  */
 
+/* size in bytes of the zone kept before the stack (see scimemp) */
+#define STACK_GUARD 4096
+
 int C2F(scimemp)(integer *n, double **stkptr)
 {
   static double *p1=NULL;
@@ -172,11 +175,16 @@ int C2F(scimemp)(integer *n, double **stkptr)
     }
   else 
     {
-      p1 = SCISTACKMALLOC((ulsize));
+      p1 = SCISTACKMALLOC((ulsize + STACK_GUARD));
     }
   if (p1 != NULL) 
     {
-      *stkptr = p1;
+      /* Some legacy code reads a few words before the first stack word
+       * (e.g. istk(il) with il <= 0). With malloc this reads the chunk header,
+       * but with a page aligned allocation (Win64) it is a page fault.
+       * So we keep a zeroed guard zone before the stack start. */
+      memset(p1,0,STACK_GUARD);
+      *stkptr = (double *) ((char *) p1 + STACK_GUARD);
     }
   else 
     {
@@ -197,7 +205,8 @@ void C2F(freememp)(double **stkptr)
 {
   if ( *stkptr != NULL) 
     {
-      SCISTACKFREE(*stkptr);
+      char *p1 = (char *) *stkptr - STACK_GUARD;
+      SCISTACKFREE(p1);
       *stkptr = NULL;
     }
 }

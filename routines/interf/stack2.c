@@ -2502,6 +2502,10 @@ int C2F(putlhsvar)(void)
   
   for (k = 1; k <= Lhs; k++)
     {
+      /* when LhsVar(k)=0 and Top=Rhs (empty stack) the index is 0: lstk[-1]
+       * is out of bounds and istk(iadr(0)) reads before the stack start,
+       * which is a page fault when the stack begins on a page boundary (Win64) */
+      if (LhsVar(k)+Top_stack-Rhs < 1) continue;
       plhsk=*Lstk(LhsVar(k)+Top_stack-Rhs);
       if (*istk( iadr(plhsk) ) < 0) {
 	if (*Lstk(Bot) > *Lstk(*istk(iadr (plhsk) +2)) )
