@@ -44,6 +44,14 @@ Build: `NOCONFIGURE=1 ./autogen.sh && ./configure && make`.
   sunos, aix, ultrix) and the GTK1 detection removed from `configure.ac` and
   `config/`. The option `--without-gtk2` keeps its historical name.
 
+### How it was done
+
+This port was done with the help of [Claude Code](https://claude.com/claude-code)
+(Anthropic's AI coding assistant): the audit of the GTK 2 code, the rewrite of the
+graphics driver on cairo/pango, the menus and dialogs, the `zterm` port to
+vte-2.91, and the autotools modernisation. The result was reviewed and tested
+by the maintainer (graphics, Scicos, dialogs, help, clean build).
+
 ### Status
 
 Tested on Ubuntu 26.04 (Wayland/Xwayland session): graphics, menus, dialogs,
