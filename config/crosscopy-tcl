@@ -1,0 +1,20 @@
+#!/bin/bash
+# cross-compilation pour Windows : copie les bibliothèques Tcl/Tk (scripts)
+# des paquets MSYS2 dans tcl/, où Scilab les attend
+# (TCL_LIBRARY=$SCI\tcl\tcl8.6, TK_LIBRARY=$SCI\tcl\tk8.6, voir
+# routines/wsci/SciEnv.c). tcl8 contient les modules Tcl, cherchés à côté
+# de tcl8.6.
+#
+# à lancer depuis la racine : ./config/crosscopy-tcl
+# MSYS2_PREFIX est défini par withmsys2-ucrt (sinon /opt/msys2-ucrt/ucrt64)
+set -e
+L=${MSYS2_PREFIX:-/opt/msys2-ucrt/ucrt64}/lib
+for d in tcl8.6 tk8.6 tcl8; do
+    if test ! -d "$L/$d"; then
+	echo "crosscopy-tcl: $L/$d introuvable" >&2
+	exit 1
+    fi
+    rm -rf "tcl/$d"
+    cp -r "$L/$d" "tcl/$d"
+done
+echo "crosscopy-tcl: tcl8.6 tk8.6 tcl8 copiés dans tcl/ depuis $L"

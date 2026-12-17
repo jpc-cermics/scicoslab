@@ -32,3 +32,6 @@ util/Blatdocs
 util/Slatdoc
 util/Slatdocs
 
+/tcl/tcl8/
+/tcl/tcl8.6/
+/tcl/tk8.6/
