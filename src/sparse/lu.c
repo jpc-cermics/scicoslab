@@ -1,10 +1,10 @@
 /* README : 
  * The routines in this file use a pointer to a Matrix 
  * at the Fortran Level this pointer is stored as an integer 
- * so we cast  pointer to long int 
+ * so we cast  pointer to long int (intptr_t: 8 bytes on Win64 where long is 4)
  * f_(fmat) 
  *  long *fmat 
- *  *fmat = (long)spCreate(*n,0,&error);
+ *  *fmat = (intptr_t)spCreate(*n,0,&error);
  * 
  * At fortran level the integer must be an integer *4 
  * in order to store a C long 
@@ -28,6 +28,7 @@
  */
 
 #define spINSIDE_SPARSE
+#include <stdint.h>
 #include "spConfig.h"
 #include "spmatrix.h"
 #include "spDefs.h"
@@ -67,12 +68,12 @@ static void spGetNumRank(char *eMatrix, int *n)
 
 
 void  C2F(lufact1)(double *val,int *lln,int *col,int *n,int *nel,
-		   long *fmat,double *eps,double *releps,int *nrank,int *ierr)
+		   intptr_t *fmat,double *eps,double *releps,int *nrank,int *ierr)
 {
   int error,i,i0,i1,k,j;
   spREAL *pelement;
   *ierr = 0;
-  *fmat = (long)spCreate(*n,0,&error);
+  *fmat = (intptr_t)spCreate(*n,0,&error);
   if (error != spOKAY) {
     *ierr = 1;
     return;
@@ -140,7 +141,7 @@ static int  spSolveCheck(char *eMatrix)
 }
 #endif 
 
-void C2F(lusolve1)(long * fmat,double *b,double *x)
+void C2F(lusolve1)(intptr_t * fmat,double *b,double *x)
 {
   /*  if (spSolveCheck((char *) *fmat) != 0)*/
   spSolve((char*) *fmat,(spREAL*)b,(spREAL*)x);
@@ -151,7 +152,7 @@ void C2F(lusolve1)(long * fmat,double *b,double *x)
  *   *fmat : a pointer to the sparse matrix factored by lufact 
  */
 
-void C2F(ludel1)(long *fmat)
+void C2F(ludel1)(intptr_t *fmat)
 {
   spDestroy((char*) *fmat);
 }
@@ -167,7 +168,7 @@ static void spSize(char *eMatrix, int *n)
   *n=Matrix->Size;
 }
 
-void C2F(lusize)(long *fmat,int *n)
+void C2F(lusize)(intptr_t *fmat,int *n)
 {
   spSize((char *) *fmat,n);
 }
@@ -302,7 +303,7 @@ spLuget(char *eMatrix, int *indP, double *P, int *indl, double *l, int *indu, do
 
 
 
-void C2F(luget1)(long *fmat,int *indP,double *P,int *indl,
+void C2F(luget1)(intptr_t *fmat,int *indP,double *P,int *indl,
 		 double *l,int *indu,double *u,int *indQ,double *Q)
 {
   spLuget((char *) *fmat,indP,P,indl,l,indu,u,indQ,Q);
@@ -339,7 +340,7 @@ static void spLusiz(char *eMatrix, int *lsize, int *usize)
 }  
 
 
-void C2F(lusiz1)(long *fmat, int *lsize, int *usize)
+void C2F(lusiz1)(intptr_t *fmat, int *lsize, int *usize)
 {
   spLusiz((char *) *fmat,lsize,usize);
 }

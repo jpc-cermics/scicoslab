@@ -115,6 +115,7 @@
  */
 
 #define spINSIDE_SPARSE
+#include <stdint.h>
 #include "spConfig.h"
 #include "spmatrix.h"
 #include "spDefs.h"
@@ -249,13 +250,13 @@ c
  *  Error is cleared in this routine.
  */
 
-long
+intptr_t
 sfCreate( Size, Complex, Error )
 
 int  *Size, *Complex, *Error;
 {
 /* Begin `sfCreate'. */
-    return (long)spCreate(*Size, *Complex, Error );
+    return (intptr_t)spCreate(*Size, *Complex, Error );
 }
 
 
@@ -276,7 +277,7 @@ int  *Size, *Complex, *Error;
 void
 sfDestroy( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfDestroy'. */
     spDestroy((char *)*Matrix);
@@ -303,7 +304,7 @@ long *Matrix;
 void
 sfStripFills( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfStripFills'. */
     spStripFills((char *)*Matrix);
@@ -330,7 +331,7 @@ long *Matrix;
 void
 sfClear( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfClear'. */
     spClear((char *)*Matrix);
@@ -373,14 +374,14 @@ long *Matrix;
  *  Error is not cleared in this routine.
  */
 
-long
+intptr_t
 sfGetElement( Matrix, Row, Col )
 
-long *Matrix;
+intptr_t *Matrix;
 int  *Row, *Col;
 {
 /* Begin `sfGetElement'. */
-    return (long)spGetElement((char *)*Matrix, *Row, *Col);
+    return (intptr_t)spGetElement((char *)*Matrix, *Row, *Col);
 }
 
 
@@ -427,7 +428,7 @@ int  *Row, *Col;
 int
 sfGetAdmittance( Matrix, Node1, Node2, Template )
 
-long  *Matrix, Template[4];
+intptr_t  *Matrix, Template[4];
 int  *Node1, *Node2;
 {
 /* Begin `spGetAdmittance'. */
@@ -497,7 +498,7 @@ int  *Node1, *Node2;
 int
 sfGetQuad( Matrix, Row1, Row2, Col1, Col2, Template )
 
-long  *Matrix, Template[4];
+intptr_t  *Matrix, Template[4];
 int  *Row1, *Row2, *Col1, *Col2;
 {
 /* Begin `spGetQuad'. */
@@ -560,7 +561,7 @@ int  *Row1, *Row2, *Col1, *Col2;
 int
 sfGetOnes(Matrix, Pos, Neg, Eqn, Template)
 
-long  *Matrix, Template[4];
+intptr_t  *Matrix, Template[4];
 int  *Pos, *Neg, *Eqn;
 {
 /* Begin `sfGetOnes'. */
@@ -599,7 +600,7 @@ int  *Pos, *Neg, *Eqn;
 void
 sfAdd1Real( Element, Real )
 
-long *Element;
+intptr_t *Element;
 RealNumber *Real;
 {
 /* Begin `sfAdd1Real'. */
@@ -612,7 +613,7 @@ RealNumber *Real;
 void
 sfAdd1Imag( Element, Imag )
 
-long *Element;
+intptr_t *Element;
 RealNumber *Imag;
 {
 /* Begin `sfAdd1Imag'. */
@@ -623,7 +624,7 @@ RealNumber *Imag;
 void
 sfAdd1Complex( Element, Real, Imag )
 
-long *Element;
+intptr_t *Element;
 RealNumber *Real, *Imag;
 {
 /* Begin `sfAdd1Complex'. */
@@ -638,7 +639,7 @@ RealNumber *Real, *Imag;
 void
 sfAdd4Real( Template, Real )
 
-long Template[4];
+intptr_t Template[4];
 RealNumber *Real;
 {
 /* Begin `sfAdd4Real'. */
@@ -654,7 +655,7 @@ RealNumber *Real;
 void
 sfAdd4Imag( Template, Imag )
 
-long Template[4];
+intptr_t Template[4];
 RealNumber *Imag;
 {
 /* Begin `sfAdd4Imag'. */
@@ -668,7 +669,7 @@ RealNumber *Imag;
 void
 sfAdd4Complex( Template, Real, Imag )
 
-long Template[4];
+intptr_t Template[4];
 RealNumber *Real, *Imag;
 {
 /* Begin `sfAdd4Complex'. */
@@ -780,7 +781,7 @@ RealNumber *Real, *Imag;
 int
 sfOrderAndFactor( Matrix, RHS, RelThreshold, AbsThreshold, DiagPivoting )
 
-long *Matrix, *DiagPivoting;
+intptr_t *Matrix, *DiagPivoting;
 RealNumber  RHS[], *RelThreshold, *AbsThreshold;
 {
 /* Begin `sfOrderAndFactor'. */
@@ -828,7 +829,7 @@ RealNumber  RHS[], *RelThreshold, *AbsThreshold;
 int
 sfFactor( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfFactor'. */
     return spFactor((char *)*Matrix);
@@ -879,7 +880,7 @@ long *Matrix;
 void
 sfPartition( Matrix, Mode )
 
-long *Matrix;
+intptr_t *Matrix;
 int *Mode;
 {
 /* Begin `sfPartition'. */
@@ -935,7 +936,7 @@ int *Mode;
 void
 sfSolve( Matrix, RHS, Solution IMAG_VECTORS )
 
-long *Matrix;
+intptr_t *Matrix;
 RealVector  RHS, Solution IMAG_VECTORS;
 {
 /* Begin `sfSolve'. */
@@ -991,7 +992,7 @@ RealVector  RHS, Solution IMAG_VECTORS;
 void
 sfSolveTransposed( Matrix, RHS, Solution IMAG_VECTORS )
 
-long *Matrix;
+intptr_t *Matrix;
 RealVector  RHS, Solution IMAG_VECTORS;
 {
 /* Begin `sfSolveTransposed'. */
@@ -1035,7 +1036,7 @@ RealVector  RHS, Solution IMAG_VECTORS;
 void
 sfPrint( Matrix, Data, PrintReordered, Header )
 
-long *Matrix, *PrintReordered, *Data, *Header;
+intptr_t *Matrix, *PrintReordered, *Data, *Header;
 {
 /* Begin `sfPrint'. */
     spPrint( (char *)*Matrix, (int)*PrintReordered, (int)*Data, (int)*Header );
@@ -1078,10 +1079,10 @@ long *Matrix, *PrintReordered, *Data, *Header;
 #define MATRIX_FILE_NAME        "spMatrix"
 #define STATS_FILE_NAME         "spStats"
 
-long
+intptr_t
 sfFileMatrix( Matrix, Reordered, Data, Header )
 
-long *Matrix, *Reordered, *Data, *Header;
+intptr_t *Matrix, *Reordered, *Data, *Header;
 {
 /* Begin `sfFileMatrix'. */
     return spFileMatrix( (char *)*Matrix, MATRIX_FILE_NAME, "",
@@ -1118,7 +1119,7 @@ long *Matrix, *Reordered, *Data, *Header;
 int
 sfFileVector( Matrix, RHS IMAG_RHS )
 
-long *Matrix;
+intptr_t *Matrix;
 RealVector  RHS IMAG_RHS;
 {
 /* Begin `sfFileVector'. */
@@ -1152,7 +1153,7 @@ RealVector  RHS IMAG_RHS;
 int
 sfFileStats( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfFileStats'. */
     return spFileStats( (char *)*Matrix, STATS_FILE_NAME, "" );
@@ -1237,7 +1238,7 @@ long *Matrix;
 void
 sfMNA_Preorder( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfMNA_Preorder'. */
     spMNA_Preorder( (char *)*Matrix );
@@ -1298,7 +1299,7 @@ long *Matrix;
 void
 sfScale( Matrix, RHS_ScaleFactors, SolutionScaleFactors )
 
-long *Matrix;
+intptr_t *Matrix;
 RealVector  RHS_ScaleFactors, SolutionScaleFactors;
 {
 /* Begin `sfScale'. */
@@ -1346,7 +1347,7 @@ RealVector  RHS_ScaleFactors, SolutionScaleFactors;
 void
 sfMultiply( Matrix, RHS, Solution IMAG_VECTORS )
 
-long *Matrix;
+intptr_t *Matrix;
 RealVector Solution, RHS IMAG_VECTORS;
 {
 /* Begin `sfMultiply'. */
@@ -1394,7 +1395,7 @@ RealVector Solution, RHS IMAG_VECTORS;
 void
 sfMultTransposed( Matrix, RHS, Solution IMAG_VECTORS )
 
-long *Matrix;
+intptr_t *Matrix;
 RealVector Solution, RHS IMAG_VECTORS;
 {
 /* Begin `sfMultTransposed'. */
@@ -1447,7 +1448,7 @@ RealVector Solution, RHS IMAG_VECTORS;
 void
 sfDeterminant( Matrix, pExponent, pDeterminant, piDeterminant )
 
-long *Matrix;
+intptr_t *Matrix;
 RealNumber *pDeterminant, *piDeterminant;
 int  *pExponent;
 {
@@ -1460,7 +1461,7 @@ int  *pExponent;
 void
 sfDeterminant( Matrix, pExponent, pDeterminant )
 
-long *Matrix;
+intptr_t *Matrix;
 RealNumber *pDeterminant;
 int  *pExponent;
 {
@@ -1491,7 +1492,7 @@ int  *pExponent;
 int
 sfError( Matrix )
 
-long  *Matrix;
+intptr_t  *Matrix;
 {
 /* Begin `sfError'. */
     return spError( (char *)*Matrix );
@@ -1520,7 +1521,7 @@ long  *Matrix;
 void
 sfWhereSingular( Matrix, Row, Col )
 
-long *Matrix;
+intptr_t *Matrix;
 int *Row, *Col;
 {
 /* Begin `sfWhereSingular'. */
@@ -1550,7 +1551,7 @@ int *Row, *Col;
 int
 sfGetSize( Matrix, External )
 
-long  *Matrix, *External;
+intptr_t  *Matrix, *External;
 {
 /* Begin `sfGetSize'. */
     return spGetSize( (char *)*Matrix, (BOOLEAN)*External );
@@ -1576,7 +1577,7 @@ long  *Matrix, *External;
 void
 sfSetReal( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfSetReal'. */
     spSetReal( (char *)*Matrix );
@@ -1586,7 +1587,7 @@ long *Matrix;
 void
 sfSetComplex( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfSetComplex'. */
     spSetComplex( (char *)*Matrix );
@@ -1614,7 +1615,7 @@ long *Matrix;
 int
 sfFillinCount( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfFillinCount'. */
     return spFillinCount( (char *)*Matrix );
@@ -1624,7 +1625,7 @@ long *Matrix;
 int
 sfElementCount( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfElementCount'. */
     return spElementCount( (char *)*Matrix );
@@ -1657,7 +1658,7 @@ long *Matrix;
 void
 sfDeleteRowAndCol( Matrix, Row, Col )
 
-long *Matrix;
+intptr_t *Matrix;
 int  *Row, *Col;
 {
 /* Begin `sfDeleteRowAndCol'. */
@@ -1698,7 +1699,7 @@ int  *Row, *Col;
 RealNumber
 sfPseudoCondition( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfPseudoCondition'. */
     return spPseudoCondition( (char *)Matrix );
@@ -1769,7 +1770,7 @@ long *Matrix;
 RealNumber
 sfCondition( Matrix, NormOfMatrix, pError )
 
-long *Matrix;
+intptr_t *Matrix;
 RealNumber *NormOfMatrix;
 int *pError;
 {
@@ -1800,7 +1801,7 @@ int *pError;
 RealNumber
 sfNorm( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfNorm'. */
     return spNorm( (char *)*Matrix );
@@ -1882,7 +1883,7 @@ long *Matrix;
 RealNumber
 sfLargestElement( Matrix )
 
-long *Matrix;
+intptr_t *Matrix;
 {
 /* Begin `sfLargestElement'. */
     return spLargestElement( (char *)Matrix );
@@ -1910,7 +1911,7 @@ long *Matrix;
 RealNumber
 sfRoundoff( Matrix, Rho )
 
-long *Matrix;
+intptr_t *Matrix;
 RealNumber *Rho;
 {
 /* Begin `sfRoundoff'. */
