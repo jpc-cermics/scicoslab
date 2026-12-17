@@ -21,7 +21,25 @@ byt bin:
 include Path.incl
 include Makefile.incl
 
-all:: bin/scilex
+# the populate step (windows cross compilation) is redone only when the
+# executables or bin/LibScilab.dll changed, through a stamp file;
+# "make cross-populate" forces it (for example after an update of the msys2
+# packages).
+CROSS_POPULATE_STAMP=$(if $(strip @CROSS_POPULATE@),bin/.cross-populate)
+
+all:: bin/scilex $(CROSS_POPULATE_STAMP)
+
+# populate the current directory with the runtime files of the msys2
+# packages: dlls, gtk data (bin lib etc share) and the tcl/tk script libraries
+.PHONY: cross-populate
+
+cross-populate:
+	@./config/@CROSS_COPIER@
+	@./config/crosscopy-tcl
+	@touch bin/.cross-populate
+
+bin/.cross-populate: bin/scilex bin/LibScilab.dll config/@CROSS_COPIER@
+	@$(MAKE) --no-print-directory cross-populate
 
 contribs:
 	cd contrib; $(MAKE) $(MFLAGS) all;
@@ -33,6 +51,7 @@ include config/@MAKEFILE_TARGET@
 
 distclean::
 	$(RM) bin/scilex
+	$(RM) bin/.cross-populate
 
 SUBDIRS = scripts macros imp intersci tcl examples contrib compilers
 

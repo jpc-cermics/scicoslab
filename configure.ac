@@ -786,6 +786,38 @@ case "$host" in
     ;;
 esac
 
+# The windows runtime files (dlls, gtk data, ...) are copied by
+# "make cross-populate" (config/crosscopy-msys2.sh, config/crosscopy-tcl)
+# from MSYS2 packages: installed in a sysroot (PKG_CONFIG_SYSROOT_DIR, see
+# config/configure-ucrt) when cross-compiling, or those of the MSYS2 shell
+# for a native build. MSYS2_PREFIX is the msys2 environment directory
+# (e.g. /opt/msys2-ucrt/ucrt64), it can be given in the environment
+# (exported by withmsys2-ucrt); in an MSYS2 shell it defaults to $MINGW_PREFIX.
+AC_ARG_VAR([MSYS2_PREFIX], [MSYS2 environment directory (e.g. /opt/msys2-ucrt/ucrt64) for cross-compilation])
+CROSS_COPIER=
+case "$host" in
+   *-*-mingw32*)
+     if test -z "$MSYS2_PREFIX" -a -z "$PKG_CONFIG_SYSROOT_DIR" -a -n "$MINGW_PREFIX"; then
+       MSYS2_PREFIX="$MINGW_PREFIX"
+     fi
+     if test -z "$MSYS2_PREFIX" -a -n "$PKG_CONFIG_SYSROOT_DIR"; then
+       for msys2_env in ucrt64 mingw64; do
+         if test -d "$PKG_CONFIG_SYSROOT_DIR/$msys2_env/bin"; then
+           MSYS2_PREFIX="$PKG_CONFIG_SYSROOT_DIR/$msys2_env"
+           break
+         fi
+       done
+     fi
+     if test -n "$MSYS2_PREFIX" -a -d "$MSYS2_PREFIX/bin"; then
+       CROSS_COPIER=crosscopy-msys2.sh
+       CROSS_POPULATE=cross-populate
+       AC_MSG_NOTICE([using MSYS2 packages from $MSYS2_PREFIX])
+     else
+       AC_MSG_WARN([MSYS2 packages not found: "make cross-populate" is disabled (set MSYS2_PREFIX, see config/configure-ucrt)])
+     fi
+    ;;
+esac
+
 if test "$PERIFILE" = periX11.o; then
    AC_PATH_XTRA
    # fixing a bug for SunOs
