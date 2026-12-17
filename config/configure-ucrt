@@ -1,0 +1,22 @@
+#!/bin/bash
+# configuration de cross-compilation avec le runtime UCRT (à lancer depuis
+# la racine de nsp : ./config/configure-ucrt [options de configure],
+# par exemple ./config/configure-ucrt --with-gtk3 pour gtk3 : gtk4 est le défaut) :
+#  - gcc croisé UCRT de /opt/mingw-ucrt
+#    (voir /usr/local/src/mingw64-build/ucrt-toolchain)
+#  - paquets MSYS2 ucrt64 de /opt/msys2-ucrt
+#    (voir /usr/local/src/mingw64-build/scripts/withmsys2-ucrt)
+source /usr/local/src/mingw64-build/scripts/withmsys2-ucrt
+# compilateurs et outils binutils avec chemin absolu : make est lancé sans
+# withucrt, et ces commandes ne sont pas dans le PATH (ou, si le gcc
+# mingw-w64 d'Ubuntu est installé, ce seraient les siennes, msvcrt)
+U=${MINGW_UCRT_PREFIX:-/opt/mingw-ucrt}/bin/x86_64-w64-mingw32
+# tcl/tk : les tclConfig.sh/tkConfig.sh de MSYS2 (et pas ceux de /usr/lib,
+# qui sont ceux de la machine hote), et tcl.h/tk.h sont dans include/tcl8.6
+TCLTK_CONFIG=${MSYS2_PREFIX}/lib
+export CPPFLAGS="-I${MSYS2_PREFIX}/include/tcl8.6 -I${MSYS2_PREFIX}/include/tk8.6 ${CPPFLAGS}"
+./configure --host=x86_64-w64-mingw32 \
+	    --with-tcl=$TCLTK_CONFIG --with-tk=$TCLTK_CONFIG \
+	    CC=$U-gcc CXX=$U-g++ F77=$U-gfortran FC=$U-gfortran \
+	    AR=$U-ar RANLIB=$U-ranlib RC=$U-windres \
+	    DLLTOOL=$U-dlltool OBJDUMP=$U-objdump STRIP=$U-strip NM="$U-nm -B" "$@"
