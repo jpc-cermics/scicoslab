@@ -811,16 +811,16 @@ char **label;
     int job=0;
     int lab[40];
 
-    nblk=(integer)(scicos_imp.nblk);
+    nblk=(int)(*scicos_imp.nblk);
     F2C(cvstr)(n,lab,*label,&job,*n);
 
     *kfun=0;
     for (k=0;k<nblk;k++) {
-      n1=(integer)(scicos_imp.izptr[k]-scicos_imp.izptr[k-1]);
+      n1=(integer)(scicos_imp.izptr[k+1]-scicos_imp.izptr[k]);
       if (n1==*n) {
-	i0=scicos_imp.izptr[k-1]-1;
+	i0=scicos_imp.izptr[k]-1;
 	i=0;
-	while ((lab[i]==scicos_imp.iz[i0+i])&(i<n1)) i++;
+	while ((i<n1)&&(lab[i]==scicos_imp.iz[i0+i])) i++;
 	if (i==n1) {
 	  *kfun=k+1;
 	  return;
@@ -838,15 +838,15 @@ integer C2F(getsciblockbylabel)(kfun,label,n)
     if (scicos_imp.x==(double *)NULL){
 	return(2); /* undefined import table scicos is not running */
     }
-    nblk=(integer)(scicos_imp.nblk);
+    nblk=(int)(*scicos_imp.nblk);
 
     *kfun=0;
     for (k=0;k<nblk;k++) {
-      n1=(integer)(scicos_imp.izptr[k]-scicos_imp.izptr[k-1]);
+      n1=(integer)(scicos_imp.izptr[k+1]-scicos_imp.izptr[k]);
       if (n1==*n) {
-	i0=scicos_imp.izptr[k-1]-1;
+	i0=scicos_imp.izptr[k]-1;
 	i=0;
-	while ((label[i]==scicos_imp.iz[i0+i])&(i<n1)) i++;
+	while ((i<n1)&&(label[i]==scicos_imp.iz[i0+i])) i++;
 	if (i==n1) {
 	  *kfun=k+1;
 	  return 0;

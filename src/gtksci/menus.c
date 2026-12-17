@@ -974,7 +974,7 @@ static void scig_menu_saveps(int winid)
 	}
       if ( strcmp(printer,"Postscript No Preamble") != 0)
 	{
-	  sprintf(bufname,"$SCI/bin/scilab -%s %s %s",
+	  snprintf(bufname,sizeof(bufname),"$SCI/bin/scilab -%s %s %s",
 		  ( orientation == 1) ? "save_l" : "save_p",file,printer);
 	  /* rep =*/ system(bufname);
 	}

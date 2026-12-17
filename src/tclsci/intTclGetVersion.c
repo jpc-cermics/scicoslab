@@ -13,7 +13,7 @@ int C2F(intTclGetVersion) (char *fname, unsigned long fname_len)
   int type=0;
   char *output=NULL ;
   char VersionString[256];
-  char ReleaseType[256];
+  char ReleaseType[64];
 
   CheckRhs(0,0);
   CheckLhs(1,1);
@@ -22,20 +22,20 @@ int C2F(intTclGetVersion) (char *fname, unsigned long fname_len)
   switch (type)
     {
     case TCL_ALPHA_RELEASE:
-      sprintf(ReleaseType,TCL_MSG2);
+      snprintf(ReleaseType,sizeof(ReleaseType),"%s",TCL_MSG2);
       break;
     case TCL_BETA_RELEASE:
-      sprintf(ReleaseType,TCL_MSG3);
+      snprintf(ReleaseType,sizeof(ReleaseType),"%s",TCL_MSG3);
       break;
     case TCL_FINAL_RELEASE:
-      sprintf(ReleaseType,TCL_MSG4);
+      snprintf(ReleaseType,sizeof(ReleaseType),"%s",TCL_MSG4);
       break;
     default:
-      sprintf(ReleaseType,TCL_MSG5);
+      snprintf(ReleaseType,sizeof(ReleaseType),"%s",TCL_MSG5);
       break;
     }
 
-  sprintf(VersionString,TCL_MSG6,major,minor,patchLevel,ReleaseType);
+  snprintf(VersionString,sizeof(VersionString),TCL_MSG6,major,minor,patchLevel,ReleaseType);
 	
   output=(char*)MALLOC((strlen(VersionString)+1)*sizeof(char));
   sprintf(output,"%s",VersionString);

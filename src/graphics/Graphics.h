@@ -123,7 +123,7 @@ void frame_clip_off  __PARAMS((void));
 extern int C2F(xechelle2d) __PARAMS((double x[],integer x1[],integer *n1,char dir[],integer lstr));
 extern int C2F(yechelle2d) __PARAMS((double x[],integer x1[],integer *n1,char dir[],integer lstr));
 
-extern void set_scale __PARAMS((char flag[],double subwin[],double frame_values[],int aaint[],char logflag[],double axis[]));
+extern void set_scale __PARAMS((char flag[6],double subwin[4],double frame_values[4],int aaint[4],char logflag[],double axis[4]));
 extern int C2F(graduate)  __PARAMS((double *,double *,double *,double *,integer *,integer *,integer *,integer *,integer *)); 
 
 /* Theticks F.Leray 21.09.04 */

@@ -412,24 +412,24 @@ int C2F(xgetg)( char * str, char * str1, integer * len,integer  lx0,integer lx1)
 	autoclear = !(sciGetAddPlot(subwin));
 	if (autoclear == 1) 
 	  {
-	    strncpy(str1,"on",2);
+	    memcpy(str1,"on",2);
 	    *len=2;
 	  }
 	else 
 	  {
-	    strncpy(str1,"off",3);
+	    memcpy(str1,"off",3);
 	    *len=3;
 	  }
       }
       else{
 	if ( Autoclear == 1) 
 	  {
-	    strncpy(str1,"on",2);
+	    memcpy(str1,"on",2);
 	    *len=2;
 	  }
 	else 
 	  {
-	    strncpy(str1,"off",3);
+	    memcpy(str1,"off",3);
 	    *len=3;
 	  }
       }

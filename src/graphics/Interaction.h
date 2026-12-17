@@ -26,8 +26,8 @@ extern char *sciGetCallback (sciPointObj * pthis); /* INTERACTION */
 extern int sciDelCallback (sciPointObj * pthis); /* INTERACTION */
 
 extern int Objmove (long *hdl, double *d, int m, BOOL opt); /* INTERACTION */
-extern BOOL sciIsAreaZoom(integer *box, integer *box1 ,integer *section); /* INTERACTION */
-extern void scizoom(double bbox[], sciPointObj * pobj); /* INTERACTION */
+extern BOOL sciIsAreaZoom(integer box[4], integer box1[4], integer section[4]); /* INTERACTION */
+extern void scizoom(double bbox[4], sciPointObj * pobj); /* INTERACTION */
 
 
 

@@ -34,6 +34,7 @@
  *     values = vector of doubles or int8-16-32 or char
  --------------------------------------------------------------------------*/
 
+#include <stdint.h>
 #include <string.h>
 #include <stdio.h>
 #ifdef __STDC__
@@ -444,7 +445,7 @@ mxArray *mxCreateData(int m)
     mexErrMsgTxt("No more memory available: increase stacksize");
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(intersci).iwhere[lw-1];
+  return (mxArray *)(intptr_t)C2F(intersci).iwhere[lw-1];
 }
 
 
@@ -958,7 +959,7 @@ mxArray *mxCreateDoubleMatrix (int m, int n, mxComplexity it)
   for ( k=0; k<m*n*(it+1); k++ ) {
    *stk(lr+k)=0;
   }
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1];  /* C2F(intersci).iwhere[lw-1]);  */
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1];  /* C2F(intersci).iwhere[lw-1]);  */
 }
 
 mxArray *mxCreateDoubleScalar(double value)
@@ -1010,7 +1011,7 @@ mxArray *mxCreateStructArray(int ndim, const int *dims, int nfields, const char 
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 mxArray *mxCreateStructMatrix(int m, int n, int nfields, const char **field_names)
@@ -1030,7 +1031,7 @@ mxArray *mxCreateStructMatrix(int m, int n, int nfields, const char **field_name
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 int IsReference(mxArray *array_ptr)
@@ -1122,7 +1123,7 @@ mxArray *mxCreateNumericArray(int ndim, const int *dims, mxClassID CLASS, mxComp
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ]; 
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ]; 
 }
 
 mxArray *mxCreateNumericMatrix(int m, int n, mxClassID CLASS, int cmplx)
@@ -1160,7 +1161,7 @@ mxArray *mxCreateNumericMatrix(int m, int n, mxClassID CLASS, int cmplx)
     return (mxArray *) 0;  
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 
@@ -1176,7 +1177,7 @@ mxArray *mxCreateCharArray(int ndim, const int *dims)
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];  /* C2F(intersci).iwhere[lw-1])  */
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];  /* C2F(intersci).iwhere[lw-1])  */
 }
 
 mxArray *mxCreateCellArray(int ndim, const int *dims)
@@ -1194,7 +1195,7 @@ mxArray *mxCreateCellArray(int ndim, const int *dims)
   header =  (int *) stk(C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ]);
   header[14]=12;header[15]=14; /*  "st" <-- "ce"  */
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1 ];
 }
 
 mxArray *mxCreateCellMatrix(int nrows, int ncols)
@@ -1232,7 +1233,7 @@ mxArray *mxGetCell(const mxArray *ptr, int index)
   for (kk = 0; kk < 2*isize; ++kk) headerobjcopy[kk]=headerobj[kk];
   C2F(intersci).ntypes[lw-1]=AsIs;
   C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
-  return (mxArray *) C2F(intersci).iwhere[lw-1];
+  return (mxArray *)(intptr_t)C2F(intersci).iwhere[lw-1];
 }
 
 int mxGetFieldNumber(const mxArray *ptr, const char *string)
@@ -1289,7 +1290,7 @@ mxArray *mxGetField(const mxArray *ptr, int index, const char *string)
   for (kk = 0; kk < 2*isize; ++kk) headerobjcopy[kk]=headerobj[kk];
   C2F(intersci).ntypes[lw-1]=AsIs;
   C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
-  return (mxArray *) C2F(intersci).iwhere[lw-1];
+  return (mxArray *)(intptr_t)C2F(intersci).iwhere[lw-1];
 }
 
 mxArray *mxGetFieldByNumber(const mxArray *ptr, int index, int field_number)
@@ -1328,7 +1329,7 @@ mxArray *mxGetFieldByNumber(const mxArray *ptr, int index, int field_number)
   for (kk = 0; kk < 2*isize; ++kk) headerobjcopy[kk]=headerobj[kk];
   C2F(intersci).ntypes[lw-1]=AsIs;
   C2F(intersci).iwhere[lw-1]=C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
-  return (mxArray *) C2F(intersci).iwhere[lw-1];
+  return (mxArray *)(intptr_t)C2F(intersci).iwhere[lw-1];
 }
 
 int mxGetNumberOfFields(const mxArray *ptr)
@@ -1546,6 +1547,7 @@ int IsstOrce(mxArray *ptr)
     }
   else
     return 0;
+  return 0;
 }
      
 /***************************************************************
@@ -1604,12 +1606,12 @@ char *mxArrayToString(const mxArray *array_ptr)
 void mxFreeMatrix(mxArray *ptr)
 {
   /* If we free the last stored object we can decrement Nbvars */
-  if ( (int)ptr == C2F(vstk).lstk[Top_stack - Rhs + Nbvars - 1]) {
-    /* sciprint("XXXX OK %dvar %d \r\n",(int)ptr,Nbvars); */
+  if ( (int)(intptr_t)ptr == C2F(vstk).lstk[Top_stack - Rhs + Nbvars - 1]) {
+    /* sciprint("XXXX OK %dvar %d \r\n",(int)(intptr_t)ptr,Nbvars); */
     Nbvars--;
   }
   else {
-    /* sciprint("XXXX Fail %d var %d\r\n",(int)ptr,Nbvars); */
+    /* sciprint("XXXX Fail %d var %d\r\n",(int)(intptr_t)ptr,Nbvars); */
   }
   /* Automatically freed when return from mexfunction */
   return ;
@@ -1620,7 +1622,7 @@ void  numberandsize(const mxArray  *ptr, int *number, int *size)
       * and its size in Scilab double stack */
 {
   int kk,lst_k;
-  lst_k=(int) ptr;
+  lst_k=(int)(intptr_t)ptr;
   if (lst_k < *Lstk(C2F(vstk).bot)) {
     *number=0;*size=0;
   for (kk = 1; kk <= Nbvars; kk++)
@@ -1645,7 +1647,7 @@ void  numberandsize(const mxArray  *ptr, int *number, int *size)
 int arr2num( mxArray  *ptr )
 {
   int kk,lst_k,number;
-  lst_k=(int) ptr;
+  lst_k=(int)(intptr_t)ptr;
   if (lst_k < *Lstk(C2F(vstk).bot)) {
     number=0;
   for (kk = 1; kk <= Nbvars; kk++)
@@ -1669,7 +1671,7 @@ int arr2num( mxArray  *ptr )
 int arr2numcst(const mxArray  *ptr )
 {
   int kk,lst_k,number;
-  lst_k=(int) ptr;
+  lst_k=(int)(intptr_t)ptr;
   if (lst_k < *Lstk(C2F(vstk).bot)) {
     number=0;
   for (kk = 1; kk <= Nbvars; kk++)
@@ -1714,7 +1716,7 @@ mxArray *mxDuplicateArray(const mxArray *ptr)
   int start_in;
   int lw, number, size, k;
   double *old , *data;
-  start_in = (int) ptr;
+  start_in = (int)(intptr_t)ptr;
   if ( istk( iadr(start_in) )[0] < 0 ) {
     /*   variable is a reference : the reference is copied */
     size = istk( iadr(start_in) )[2]; 
@@ -1729,7 +1731,7 @@ mxArray *mxDuplicateArray(const mxArray *ptr)
   data = (double *) GetRawData(lw); 
   for (k = 0; k <size; ++k)
     data[k]=old[k];
-  return (mxArray *) C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw+ Top_stack - Rhs - 1];
 }
 
 mxArray *UnrefStruct(mxArray *ptr)
@@ -1906,7 +1908,7 @@ mxArray *mxCreateSparse(int m, int n, int nzmax, mxComplexity cmplx)
     return (mxArray *) 0;
   }
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1];     /* C2F(intersci).iwhere[lw-1])  */
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1];     /* C2F(intersci).iwhere[lw-1])  */
 }
 
 
@@ -1926,7 +1928,7 @@ mxArray *mxCreateString(const char *string)
   /* back conversion to Scilab coding */
   Convert2Sci(lw);
   C2F(intersci).ntypes[lw-1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw + Top_stack - Rhs - 1];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw + Top_stack - Rhs - 1];
 }
 
 mxArray *mxCreateLogicalMatrix(int m, int n)
@@ -1941,7 +1943,7 @@ mxArray *mxCreateLogicalMatrix(int m, int n)
   header[2]= n; 
   for (k=0; k<m*n; k++) 
     header[3+k]= 0;
-  return (mxArray *) C2F(intersci).iwhere[new-1]; 
+  return (mxArray *)(intptr_t)C2F(intersci).iwhere[new-1]; 
 }
 
 mxArray *mxCreateLogicalScalar(mxLOGICAL *value)
@@ -1949,7 +1951,7 @@ mxArray *mxCreateLogicalScalar(mxLOGICAL *value)
   mxArray *pa; int *header;
   pa = mxCreateLogicalMatrix(1, 1);
   header = (int *) stkptr((long int) pa);
-  header[3]=(int) value;
+  header[3]=(int)(intptr_t)value;
   return (mxArray *) pa;
 }
 
@@ -2083,7 +2085,7 @@ static int mexCallSCI(int nlhs, mxArray **plhs, int nrhs, mxArray **prhs, char *
   for (k = 1; k <= nrhs; ++k) 
     {
       for (kk = 1; kk <= nv; ++kk) 
-	if ((int) prhs[k-1] == C2F(vstk).lstk[kk + Top_stack - Rhs - 1]) break;
+	if ((int)(intptr_t)prhs[k-1] == C2F(vstk).lstk[kk + Top_stack - Rhs - 1]) break;
       if (kk == nv + 1) 
 	{
 	  mexErrMsgTxt("mexCallSCILAB: invalid pointer passed to called function");
@@ -2107,7 +2109,7 @@ static int mexCallSCI(int nlhs, mxArray **plhs, int nrhs, mxArray **prhs, char *
     /*	return 0;  */
   }
   for (k = 1; k <= nlhs; ++k) {
-    plhs[k-1] = (mxArray *) C2F(vstk).lstk[nv + k + Top_stack - Rhs - 1];
+    plhs[k-1] = (mxArray *)(intptr_t)C2F(vstk).lstk[nv + k + Top_stack - Rhs - 1];
   }
   Nbvars = nv+nlhs;
   return 0;
@@ -2140,7 +2142,7 @@ mxArray *mexMakeArrayPersist(mxArray *ptr)
   int number, size, k;
   double *old , *data;
   numberandsize(ptr, &number, &size);
-  old = stk( (int) ptr );
+  old = stk( (int)(intptr_t)ptr );
   ptr = mxMalloc_m( size*sizeof(double) );
   mexMakeMemoryPersistent(ptr);
   data = (double *) ptr;
@@ -2258,7 +2260,7 @@ mxArray *mxCreateCharMatrixFromStrings(int m, const char **str)
     lr1=lr1+nmax;
   }
   C2F(intersci).ntypes[lw1 -1]=AsIs;
-  return (mxArray *) C2F(vstk).lstk[lw - 1];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[lw - 1];
 }
 
 int mexEvalString(char *name)
@@ -2299,7 +2301,7 @@ mxArray *mexGetArray(char *name, char *workspace)
     header[2]= fin; 
     header[3]= *Lstk(fin+1) -*Lstk(fin) ;
     /*    C2F(intersci).ntypes[new-1]=45;  */
-    return (mxArray *) C2F(intersci).iwhere[new-1]; } 
+    return (mxArray *)(intptr_t)C2F(intersci).iwhere[new-1]; } 
   else
     return (mxArray *) 0;
 }
@@ -2318,7 +2320,7 @@ const mxArray *mexGetVariablePtr(const char *workspace, const char *var_name)
     header[1]= lw; 
     header[2]= fin; 
     header[3]= *Lstk(fin+1) -*Lstk(fin) ;
-    return (mxArray *) C2F(intersci).iwhere[new-1]; 
+    return (mxArray *)(intptr_t)C2F(intersci).iwhere[new-1]; 
     } 
   else
     return (mxArray *) 0;
@@ -2338,7 +2340,7 @@ mxArray *mexGetVariable(const char *workspace, const char *name)
     header[2]= fin; 
     header[3]= *Lstk(fin+1) -*Lstk(fin) ;
     /*    C2F(intersci).ntypes[new-1]=45;  */
-    return (mxArray *) C2F(intersci).iwhere[new-1]; } 
+    return (mxArray *)(intptr_t)C2F(intersci).iwhere[new-1]; } 
   else
     return (mxArray *) 0;
 }
@@ -2555,7 +2557,7 @@ int C2F(initmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
   for (k = 1; k <= *nrhs ; ++k) 
     {
       RhsVar = k  + Top_stack - Rhs;
-      prhs[k-1] = (mxArray *) C2F(vstk).lstk[RhsVar - 1];
+      prhs[k-1] = (mxArray *)(intptr_t)C2F(vstk).lstk[RhsVar - 1];
       C2F(intersci).ntypes[k-1]=AsIs;
       header = (int *) stkptr((long int)prhs[k-1]);
       /*
@@ -2641,7 +2643,7 @@ int C2F(endmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
   nv=Nbvars;
   for (k = 1; k <= *nlhs; k++)
     {
-      plhsk = (int) plhs[k-1];
+      plhsk = (int)(intptr_t)plhs[k-1];
       LhsVar(k) = 0;
       for (kk = 1; kk <= nv; kk++)
 	{
@@ -2663,11 +2665,11 @@ int C2F(endmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
 void clear_mex(integer nlhs, mxArray **plhs, integer nrhs, mxArray **prhs)
 {
   int nv=Nbvars ,k; 
-  int max = (int) plhs[0] ; 
+  int max = (int)(intptr_t)plhs[0] ; 
   for (k = 1; k <= nlhs; k++)
-    if (  (int)plhs[k-1] > max ) max =  (int)plhs[k-1];
+    if (  (int)(intptr_t)plhs[k-1] > max ) max =  (int)(intptr_t)plhs[k-1];
   for (k = 1; k <= nrhs; k++)
-    if ( (int)  prhs[k-1] > max ) max =  (int) prhs[k-1];
+    if ( (int)(intptr_t)prhs[k-1] > max ) max =  (int)(intptr_t)prhs[k-1];
   for (k = 1; k <= nv; k++)
     if ( max <  C2F(vstk).lstk[k + Top_stack - Rhs -1]) Nbvars--;
 }
@@ -2688,19 +2690,28 @@ int mexCheck(char *str,int nbvars) {
  * C functions for Fortran  mexfunctions 
  ****************************************************/
 
-double * C2F(mxgetpr)(mxArray *ptr)
+/* For Fortran: mxgetpr/mxgetpi return an index in the stack 
+ * (to be used with stk(.)) and not a C pointer which would be 
+ * truncated by a Fortran INTEGER*4 on 64 bits machines. 
+ * 0 is returned when there is no data. 
+ */
+
+static int stk_index(const double *p)
 {
-  /*  double *value = (double *) stkptr(*ptr); */
+  return (p == NULL) ? 0 : (int)(p - stk(1)) + 1;
+}
+
+int C2F(mxgetpr)(mxArray *ptr)
+{
   double *value;
   int *header = (int *) stkptr(*ptr);
   if (header[0] < 0) header = (int *) stk(header[1]);
   value = (double *) header;
   if (header[0]==DOUBLEMATRIX) {
-    return &value[2];
+    return stk_index(&value[2]);
   }
   else if ( header[0]==SPARSEMATRIX ) { 
-    /*    nnz = header[4];  N = header[2];  */
-    return &value[ i2sadr(5+header[2]+header[4]) ];
+    return stk_index(&value[ i2sadr(5+header[2]+header[4]) ]);
   }
   else {
     return 0;
@@ -2708,14 +2719,13 @@ double * C2F(mxgetpr)(mxArray *ptr)
 }
 
 
-double * C2F(mxgetpi)(mxArray *ptr)
+int C2F(mxgetpi)(mxArray *ptr)
 {
-  /*  double *value = (double *) stkptr(*ptr); */
   double *value;
   int *header = (int *) stkptr(*ptr);
   if (header[0] < 0) header = (int *) stk(header[1]);
   value = (double *) header;
-  return &value[2 +  C2F(mxgetm)(ptr) *  C2F(mxgetn)(ptr)];
+  return stk_index(&value[2 +  C2F(mxgetm)(ptr) *  C2F(mxgetn)(ptr)]);
 }
 
 int  C2F(mxgetm)(mxArray *ptr)
@@ -2831,7 +2841,7 @@ mxArray *C2F(mxcreatefull)(int *m, int *n, int *it)
   if (! C2F(createptr)("d", m, n, it, &lr1, &lrd,1L)) {
     return  (mxArray *) 0;
   }
-  return (mxArray *) lrd ;
+  return (mxArray *)(intptr_t)lrd;
 } 
 
 mxArray *C2F(mxcreatedoublematrix)(int *m, int *n, int *it)
@@ -2883,14 +2893,14 @@ mxArray * C2F(mxcreatestring)(char *string, long int l)
   }
   C2F(cvstr)(&i, istk(lr1), string, (ilocal=0, &ilocal),l);
   C2F(intersci).ntypes[lw-1]=36;
-  return (mxArray *) C2F(vstk).lstk[Top_stack -Rhs + lw - 1];
+  return (mxArray *)(intptr_t)C2F(vstk).lstk[Top_stack -Rhs + lw - 1];
 }
 
 
 int C2F(mxcopyreal8toptr)(double *y, mxArray *ptr, integer *n)
 {
   int one=1;
-  double *value = ((double *) *ptr); 
+  double *value = stk(*ptr); 
   C2F(dcopy)(n,y,&one,value,&one);
   return 0;
 }
@@ -2898,8 +2908,8 @@ int C2F(mxcopyreal8toptr)(double *y, mxArray *ptr, integer *n)
 int C2F(mxcopycomplex16toptr)(double *y, mxArray *ptr, mxArray *pti, integer *n)
 {
   int one=1; int two=2;
-  double *value = ((double *) *ptr);  
-  double *headerm = ((double *) *pti);
+  double *value = stk(*ptr);  
+  double *headerm = stk(*pti);
   C2F(dcopy)(n,y,&two,value,&one);
   C2F(dcopy)(n,++y,&two,headerm,&one);
   return 0;
@@ -2908,7 +2918,7 @@ int C2F(mxcopycomplex16toptr)(double *y, mxArray *ptr, mxArray *pti, integer *n)
 int C2F(mxcopyptrtoreal8)(mxArray *ptr, double *y, integer *n)
 {
   int one=1;
-  double *value = ((double *) *ptr); 
+  double *value = stk(*ptr); 
   C2F(dcopy)(n,value,&one,y,&one);
   return 0;
 }
@@ -2916,8 +2926,8 @@ int C2F(mxcopyptrtoreal8)(mxArray *ptr, double *y, integer *n)
 int C2F(mxcopyptrtocomplex16)(mxArray *ptr, mxArray *pti, double *y, integer *n)
 {
   int one=1; int two=2;
-  double *value = ((double *) *ptr);
-  double *headerm = ((double *) *pti);
+  double *value = stk(*ptr);
+  double *headerm = stk(*pti);
   C2F(dcopy)(n,value,&one,y,&two);
   C2F(dcopy)(n,headerm,&one,++y,&two);
   return 0;
@@ -2989,14 +2999,14 @@ mxArray *mxCreatePointer(int m,int n,double *p,mxPointerID it)
   if (!C2F(createpointer)(&new, &lr, &it1, &m, &n))
     mexErrMsgTxt("No more memory available: increase stacksize");
   *stk(lr)=*p;
-  return (mxArray *) C2F(intersci).iwhere[new-1];
+  return (mxArray *)(intptr_t)C2F(intersci).iwhere[new-1];
 }
 
 mxPointer mxGetPointerPr(const mxArray *ptr)
 {
   int *header = Header(ptr);
   if (header[0]==POINTER)
-    return (mxPointer) header[4];
+    return (mxPointer)(intptr_t)header[4];
   else return NULL;
 }
 

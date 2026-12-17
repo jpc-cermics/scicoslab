@@ -108,7 +108,7 @@ int *ndim,*ma;
     strcpy(dir,dirname(path));
 #if !(defined __MSC__)&& !(defined __MINGW32__)
   if ((dirp=opendir(dir)) == NULL) {
-    sprintf(description,"Directory \"%s\" does not exist",dir);
+    snprintf(description,sizeof(description),"Directory \"%s\" does not exist",dir);
     cerro(description);
     return;
   }
@@ -126,7 +126,7 @@ int *ndim,*ma;
   strcpy(*name,pname);
 #if !(defined __MSC__) && !(defined __MINGW32__)
   if(!CheckGraphName(*name,dir)) {
-    sprintf(description,"Graph file \"%s/%s.graph\" does not exist",dir,*name);
+    snprintf(description,sizeof(description),"Graph file \"%s/%s.graph\" does not exist",dir,*name);
     cerro(description);
     return;
   }
@@ -140,7 +140,7 @@ int *ndim,*ma;
   strcat(fname,".graph");
   fg = fopen(fname,"r");
   if (fg == 0) {
-    sprintf(description,"Unable to open file \"%s/%s.graph\"",dir,*name);
+    snprintf(description,sizeof(description),"Unable to open file \"%s/%s.graph\"",dir,*name);
     cerro(description);
     return;
   }

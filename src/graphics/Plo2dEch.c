@@ -46,7 +46,7 @@ static integer curwin __PARAMS((void));
 static void zoom_rect2(int xpix_ini, int ypix_ini, int xpix_fin, int ypix_fin);
 static void set_scale_win __PARAMS((ScaleList **listptr, integer i, WCScaleList *s));
 static WCScaleList *new_wcscale __PARAMS(( WCScaleList *val));
-static WCScaleList *check_subwin_wcscale __PARAMS((WCScaleList *listptr, double *));
+static WCScaleList *check_subwin_wcscale __PARAMS((WCScaleList *listptr, double subwin_rect[4]));
 static int same_subwin __PARAMS((double lsubwin_rect[4],double subwin_rect[4]));
 static void set_window_scale __PARAMS((integer i,WCScaleList  *scale));
 
@@ -407,7 +407,7 @@ static void show_scales(ScaleList *listptr)
  *            quarter of the window 
  *-------------------------------------------*/
 
-int C2F(setscale2d)(double WRect[4], double FRect[4], char *logscale, integer l1)
+int C2F(setscale2d)(double *WRect, double *FRect, char *logscale, integer l1)
 {
   static integer aaint[]={2,10,2,10};
   if (GetDriver()=='R') StoreEch("scale",WRect,FRect,logscale);
@@ -447,7 +447,7 @@ int C2F(setscale2d)(double WRect[4], double FRect[4], char *logscale, integer l1
  *  
  *-------------------------------------------*/
 
-int C2F(Nsetscale2d)(double WRect[4], double ARect[4], double FRect[4], char *logscale, integer l1)
+int C2F(Nsetscale2d)(double *WRect, double *ARect, double *FRect, char *logscale, integer l1)
 {
   /* if some arguments are null pointer we set them to 
    * the corresponding Cscale value. 
@@ -553,7 +553,7 @@ int C2F(Nsetscale2d)(double WRect[4], double ARect[4], double FRect[4], char *lo
 
 /* used to send values to Scilab */
 
-int getscale2d(double WRect[4], double FRect[4], char *logscale, double ARect[4])
+int getscale2d(double *WRect, double *FRect, char *logscale, double *ARect)
 {
   integer i;
   static double ten=10.0;
@@ -618,7 +618,7 @@ void set_scale(char flag[6],            /* flag[i] = 't' or 'f' */
 	       double subwin[4],        /* subwindow specification */ /* <=> WRect*/
 	       double frame_values[4],  /* [xmin,ymin,xmax,ymax] */
 	       integer aaint[4],        /* [xint,x_subint,y_int,y_subint]*/
-	       char logflag[3],         /* [xlogflag,ylogflag,zlogflag (NOT USED HERE)] */
+	       char logflag[],         /* [xlogflag,ylogflag,zlogflag (NOT USED HERE)] */
 	       double axis_values[4])   /* [mfact_xl, mfact_xr,mfact_yu,mfact_yd]; */
 {
   char c;

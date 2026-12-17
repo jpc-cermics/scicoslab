@@ -1937,18 +1937,18 @@ int sciSet(sciPointObj *pobj, char *marker, int *value, int *numrow, int *numcol
       if (pAXES_FEATURE (pobj)->ny == 1)
 	{
 	  if(strcmp(cstk(*value),"top") == 0)
-	    strncpy(&(pAXES_FEATURE (pobj)->dir),"u",1);
+	    pAXES_FEATURE (pobj)->dir='u';
 	  else if (strcmp(cstk(*value),"bottom") == 0)
-	    strncpy(&(pAXES_FEATURE (pobj)->dir),"d",1);
+	    pAXES_FEATURE (pobj)->dir='d';
 	  else
 	    {strcpy(error_message,"Second argument must be 'top' or 'bottom'");return -1;}
 	}
       else
 	{
 	  if(strcmp(cstk(*value),"right") == 0)
-	    strncpy(&(pAXES_FEATURE (pobj)->dir),"r",1);
+	    pAXES_FEATURE (pobj)->dir='r';
 	  else if  (strcmp(cstk(*value),"left") == 0)
-	    strncpy(&(pAXES_FEATURE (pobj)->dir),"l",1);
+	    pAXES_FEATURE (pobj)->dir='l';
 	  else
 	    {strcpy(error_message,"Second argument must be 'right' or 'left' ");return -1;}
 	}

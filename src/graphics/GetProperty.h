@@ -112,7 +112,7 @@ extern int sciGetSubwindowPosY (sciPointObj * pobj);  /* GET */
 extern BOOL sciGetIsSelected (sciPointObj * pobj);  /* GET */
 extern sciPointObj *sciGetSelectedSon (sciPointObj * pobj);  /* GET */
 extern sciPointObj *sciGetSelectedSubWin (sciPointObj * pparent);  /* GET */
-extern sciPointObj *sciIsExistingSubWin (double *WRect); /* GET */ /* WARNING special case here */
+extern sciPointObj *sciIsExistingSubWin (double WRect[4]); /* GET */ /* WARNING special case here */
 extern sciPointObj *sciIsExistingFigure(int *value); /* GET */ /* WARNING special case here */
 extern int sciGetScrollPosV (sciPointObj * pobj);  /* GET */
 extern int sciGetScrollPosH (sciPointObj * pobj);  /* GET */

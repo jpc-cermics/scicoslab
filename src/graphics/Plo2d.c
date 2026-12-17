@@ -185,7 +185,7 @@ int C2F(xgrid)(integer *style)
  *----------------------------------------------------*/
 
 
-void update_frame_bounds(int cflag, char *xf, double *x, double *y, integer *n1, integer *n2, integer *aaint, char *strflag, double FRect[4])
+void update_frame_bounds(int cflag, char *xf, double *x, double *y, integer *n1, integer *n2, integer *aaint, char *strflag, double *FRect)
 {
   int Xdec[3],Ydec[3],i,redraw=0;
   double xmin=0.0,xmax=10.0,ymin= 0.0,ymax= 10.0;

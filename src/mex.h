@@ -92,8 +92,8 @@ mxArray *mxCreateStructMatrix (int m, int n, int nfields, const char **field_nam
 mxArray *mxGetCell (const mxArray *ptr, int index);
 
 extern double C2F(mxgetscalar)  (mxArray *ptr);
-extern double * C2F(mxgetpi)  (mxArray *ptr);
-extern double * C2F(mxgetpr)  (mxArray *ptr);
+extern int C2F(mxgetpi)  (mxArray *ptr);
+extern int C2F(mxgetpr)  (mxArray *ptr);
 extern double *mxGetPi (const mxArray *ptr);
 extern double *mxGetPr (const mxArray *ptr);
 extern double mxGetScalar (const mxArray *ptr);

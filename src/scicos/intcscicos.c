@@ -1,5 +1,6 @@
 
 #include <string.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <math.h>
 #include "intcscicos.h"
@@ -430,7 +431,10 @@ int intcoserror(fname,fname_len)
       C2F(cvstr)(&sz_str,&l_str[0],&C2F(cha1).buf[0],(i=1,&i),sz_str);
       C2F(cha1).buf[sz_str]='\0';
 
-      sprintf(coserr.buf,"%s\n%s",coserr.buf,C2F(cha1).buf);
+      { /* append: source and destination must not overlap */
+        size_t len = strlen(coserr.buf);
+        snprintf(coserr.buf+len,sizeof(coserr.buf)-len,"\n%s",C2F(cha1).buf);
+      }
     }
     set_block_error(-5);
     LhsVar(1)=0;
@@ -3378,7 +3382,9 @@ int createblklist(scicos_block *Blocks, int *ierr, int flag_imp, int funtyp)
   if (C2F(scierr)()!=0) return 0;
 
   /* 3 - funpt */
-  C2F(itosci)(&Blocks[0].funpt,(j=1,&j),(k=1,&k));
+  /* a pointer is stored as a double (exact for 47/48 bits user addresses) */
+  { double dptr = (double)(uintptr_t) Blocks[0].funpt;
+    j=1; C2F(vvtosci)(&dptr,&j); }
   if (C2F(scierr)()!=0) return 0;
 
   /* 4 - type */
@@ -3575,7 +3581,8 @@ int createblklist(scicos_block *Blocks, int *ierr, int flag_imp, int funtyp)
   if (C2F(scierr)()!=0) return 0;
 
   /* 37 - work*/
-  C2F(itosci)(&Blocks[0].work,(j=1,&j),(k=1,&k));
+  { double dptr = (double)(uintptr_t) Blocks[0].work;
+    j=1; C2F(vvtosci)(&dptr,&j); }
   if (C2F(scierr)()!=0) return 0;
 
   /* 38 - nmode*/

@@ -87,7 +87,7 @@ void C2F(settmpdir)(void)
   }
 #else 
   sprintf(tmp_dir,"/tmp/SD_%d_",(int) getpid());
-  sprintf(buf,"umask 000;if test ! -d %s; then mkdir %s; fi ",tmp_dir,tmp_dir);
+  snprintf(buf,sizeof(buf),"umask 000;if test ! -d %s; then mkdir %s; fi ",tmp_dir,tmp_dir);
   {
     int ret =  system(buf);
     if ( ret == - 1) 
@@ -96,7 +96,7 @@ void C2F(settmpdir)(void)
       }
   }
 #endif 
-  sprintf(buf,"TMPDIR=%s",tmp_dir);
+  snprintf(buf,sizeof(buf),"TMPDIR=%s",tmp_dir);
   putenv(buf);
     }
 }

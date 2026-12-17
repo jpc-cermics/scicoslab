@@ -163,7 +163,7 @@ int *ma;
   }
 #if !(defined __MSC__) && ! (defined __MINGW32__)
   if ((dirp=opendir(dir)) == NULL) {
-    sprintf(description,"Directory \"%s\" does not exist",dir);
+    snprintf(description,sizeof(description),"Directory \"%s\" does not exist",dir);
     cerro(description);
     return;
   }
@@ -183,7 +183,7 @@ int *ma;
   strcat(fname,".graph");
   f = fopen(fname,"w");
   if (f == NULL) {
-    sprintf(description,
+    snprintf(description,sizeof(description),
 	    "Unable to write file in directory %s, check access",dir);
     cerro(description);
     return;

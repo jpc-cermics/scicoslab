@@ -1,4 +1,5 @@
 #include <string.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #include "../stack-c.h"
@@ -2416,8 +2417,8 @@ int extractblklist(int *il, scicos_block *Block, int *ierr)
   ilh           = (int *) (listentry(il,n));
   mh            = ilh[1];
   nh            = ilh[2];
-  i             = (int) *((double *)(&ilh[4]));
-  Block->funpt  = (voidg) i;
+  /* pointer stored as a double by createblklist */
+  Block->funpt  = (voidg) (uintptr_t) *((double *)(&ilh[4]));
 
   /* 4 - type */
   n            = MlistGetFieldNumber(il, "type");
@@ -4269,7 +4270,7 @@ int extractblklist(int *il, scicos_block *Block, int *ierr)
   ilh           = (int *) (listentry(il,n));
   mh            = ilh[1];
   nh            = ilh[2];
-  Block->work = (void**) ((int) *((double *)(&ilh[4])));
+  Block->work = (void**) (uintptr_t) *((double *)(&ilh[4]));
 
   /* 38 - nmode*/
   n            = MlistGetFieldNumber(il, "nmode");
