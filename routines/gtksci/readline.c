@@ -62,7 +62,7 @@ static int sci_readline()
   if ( first == 0) 
     {
       first++;
-      GtkXsocket = ConnectionNumber(GDK_DISPLAY());
+      GtkXsocket = ConnectionNumber(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()));
       fd_in  = fileno(stdin) ;
       fd_out = fileno(stdout);
       fd_err = fileno(stderr);

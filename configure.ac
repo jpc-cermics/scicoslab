@@ -74,7 +74,7 @@ AC_ARG_WITH(fftw,
     [  --with-fftw             FFTW 3 library detection])
 
 AC_ARG_WITH(gtk2,
-    [  --without-gtk2          do not use gtk+-2.0 widgets ])
+    [  --without-gtk2          do not use gtk+-3.0 widgets (the name of the option is historical) ])
 
 AC_ARG_WITH(addedf2c,
     [  --with-addedf2c         build a local f2c (routines/f2c)])
@@ -1229,11 +1229,10 @@ TERM_NAME=vte
 TERM_LDFLAGS=VTE_LDFLAGS
 GTKCFLAGS=
 GTKLIBS=
-GTK_REQUIRED_VERSION=2.12.0
-GTK_PKGS_CFLAGS='gtk+-2.0'
-#GTK_PKGS_CFLAGS='gtk+-3.0'
+GTK_REQUIRED_VERSION=3.0.0
+GTK_PKGS_CFLAGS='gtk+-3.0'
 # gthread-2.0 for fedora 19
-GTK_PKGS_LIBS='gtk+-2.0 gthread-2.0'
+GTK_PKGS_LIBS='gtk+-3.0 gthread-2.0'
 
 if test "$with_gtk2" = yes; then
   PKG_CHECK_MODULES(GTK,[$GTK_PKGS_CFLAGS >= $GTK_REQUIRED_VERSION])
@@ -1241,7 +1240,7 @@ if test "$with_gtk2" = yes; then
   ##that should be used instead of GTKCFLAGS/GTKLIBS
   GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
   GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
-  AC_MSG_CHECKING([if gtk is version 2.1 or later])
+  AC_MSG_CHECKING([gtk version])
   GTK_VER=`$PKG_CONFIG --modversion $GTK_PKGS_CFLAGS`
   AC_MSG_RESULT([$GTK_VER])
   # we have cheched above that gtk-config is in the
@@ -1280,8 +1279,6 @@ if test "$with_gtk2" = yes; then
        VTE_PKG=vte
        VTE_GTK=gtk+-2.0
        VTE_FILE=vte
-       GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS vte"
-       GTK_PKGS_LIBS="$GTK_PKGS_LIBS vte"
   fi
   if test "$VTE" = yes; then
        TERM_NAME=$VTE_FILE

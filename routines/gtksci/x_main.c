@@ -782,5 +782,9 @@ int XSaveNative _PARAMS((char *fname))
 
 static void sci_gtk_init(gint argc, gchar *argv[])
 {
+#if GTK_CHECK_VERSION(3,10,0)
+  /* the plug/socket mechanism and the X11 ids need the X11 backend (also on Wayland) */
+  gdk_set_allowed_backends("x11");
+#endif
   gtk_init(&argc,&argv);
 }

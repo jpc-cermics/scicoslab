@@ -19,6 +19,425 @@
 #include "color.h"
 #include "Events.h"
 
+/*---------------------------------------------------------------------
+ * GTK3 / cairo / pango replacement of the gdk2 drawing API.
+ * 
+ * The code of this driver was written with the gdk2 drawing functions 
+ * (GdkGC, GdkPixmap, gdk_draw_*, GdkFont) which do not exist any more. 
+ * The names are kept (with a sci_ prefix) so that the drawing code is
+ * unchanged. Everything is drawn on cairo image surfaces:
+ *   - ScilabXgc->pixmap is the backing store of the window, it is copied
+ *     on the widget in the "draw" callback. 
+ *   - ScilabXgc->Cdrawable is SCI_WINDOW when drawing directly in the 
+ *     window (the drawing is then done in the backing store pixmap, the 
+ *     call on SCI_WINDOW only asks for a redraw of the widget) or an 
+ *     extra surface in animation mode (xset('pixmap',1)).
+ * Colors are stored as 0xRRGGBB values ( GdkColor.pixel ).
+ *---------------------------------------------------------------------*/
+
+#include <cairo.h>
+#include <pango/pangocairo.h>
+
+typedef enum { 
+  GDK_COPY, GDK_INVERT, GDK_XOR, GDK_CLEAR, GDK_AND, GDK_AND_REVERSE, 
+  GDK_AND_INVERT, GDK_NOOP, GDK_OR, GDK_EQUIV, GDK_OR_REVERSE, 
+  GDK_COPY_INVERT, GDK_OR_INVERT, GDK_NAND, GDK_SET 
+} SciFunction;
+
+typedef enum { GDK_LINE_SOLID, GDK_LINE_ON_OFF_DASH, GDK_LINE_DOUBLE_DASH } SciLineStyle;
+typedef enum { GDK_CAP_NOT_LAST, GDK_CAP_BUTT, GDK_CAP_ROUND, GDK_CAP_PROJECTING } SciCapStyle;
+typedef enum { GDK_JOIN_MITER, GDK_JOIN_ROUND, GDK_JOIN_BEVEL } SciJoinStyle;
+
+struct _SciGC 
+{
+  guint32 fg;          /* 0xRRGGBB */
+  guint32 bg;
+  int function;        /* SciFunction */
+  double line_width;
+  int line_style;
+  int cap, join;
+  double dashes[20];
+  int ndashes;
+  GdkRectangle clip;
+  int has_clip;
+};
+
+extern struct BCG *ScilabXgc;
+
+static char sci_window_token;
+#define SCI_WINDOW ((SciDrawable *) &sci_window_token)
+
+static SciGC *sci_gc_new(void)
+{
+  SciGC *gc = g_new0(SciGC, 1);
+  gc->fg = 0; gc->bg = 0xffffff;
+  gc->function = GDK_COPY;
+  gc->line_width = 1.0;
+  gc->line_style = GDK_LINE_SOLID;
+  return gc;
+}
+
+static void sci_gc_set_foreground(SciGC *gc, GdkColor *c) { gc->fg = c->pixel & 0xffffff; }
+static void sci_gc_set_background(SciGC *gc, GdkColor *c) { gc->bg = c->pixel & 0xffffff; }
+static void sci_gc_set_function(SciGC *gc, int f) { gc->function = f; }
+static void sci_gc_set_clip_rectangle(SciGC *gc, GdkRectangle *r) 
+{ 
+  if ( r == NULL ) gc->has_clip = 0; else { gc->clip = *r; gc->has_clip = 1; } 
+}
+static void sci_gc_set_line_attributes(SciGC *gc, int width, int style, int cap, int join)
+{
+  gc->line_width = ( width <= 0 ) ? 1.0 : width;
+  gc->line_style = style; gc->cap = cap; gc->join = join;
+}
+static void sci_gc_set_dashes(SciGC *gc, int offset, gint8 *dashes, int n)
+{
+  int i;
+  gc->ndashes = Min(n,20);
+  for ( i = 0 ; i < gc->ndashes ; i++) gc->dashes[i] = dashes[i];
+}
+
+/* asks for a redraw of the widget (the window is drawn from the backing 
+ * store in the "draw" callback) 
+ */
+
+static void sci_invalidate(void)
+{
+  if ( ScilabXgc != NULL && ScilabXgc->drawing != NULL ) 
+    gtk_widget_queue_draw(ScilabXgc->drawing);
+}
+
+/* flush: draws the pending invalidated regions */
+
+static void sci_flush(void)
+{
+  if ( ScilabXgc != NULL && ScilabXgc->drawing != NULL && gtk_widget_get_realized(ScilabXgc->drawing)) 
+    {
+      GdkWindow *w = gtk_widget_get_window(ScilabXgc->drawing);
+      if ( w != NULL) gdk_window_process_updates(w, FALSE);
+    }
+  gdk_flush();
+}
+
+/* creates a cairo context for drawing in d with the attributes of gc.
+ * In xor mode we draw in a temporary surface (a mask) which is then 
+ * xored with d in sci_cr_end. Returns NULL when d is the window.
+ */
+
+typedef struct { cairo_surface_t *tmp; } SciCr;
+
+static cairo_t *sci_cr_begin(SciDrawable *d, SciGC *gc, SciCr *info)
+{
+  cairo_t *cr;
+  info->tmp = NULL;
+  if ( d == SCI_WINDOW ) { sci_invalidate(); return NULL; }
+  if ( d == NULL ) return NULL;
+  if ( gc->function == GDK_XOR ) 
+    {
+      info->tmp = cairo_image_surface_create(CAIRO_FORMAT_ARGB32,
+					     cairo_image_surface_get_width(d),
+					     cairo_image_surface_get_height(d));
+      cr = cairo_create(info->tmp);
+      cairo_set_antialias(cr, CAIRO_ANTIALIAS_NONE);
+      cairo_set_source_rgb(cr, 1.0, 1.0, 1.0);
+    }
+  else 
+    {
+      guint32 col = ( gc->function == GDK_CLEAR ) ? gc->bg : gc->fg;
+      cr = cairo_create(d);
+      cairo_set_source_rgb(cr, ((col >> 16) & 255)/255.0, ((col >> 8) & 255)/255.0, (col & 255)/255.0);
+    }
+  if ( gc->has_clip ) 
+    {
+      cairo_rectangle(cr, gc->clip.x, gc->clip.y, gc->clip.width, gc->clip.height);
+      cairo_clip(cr);
+    }
+  cairo_set_line_width(cr, gc->line_width);
+  cairo_set_line_cap(cr, gc->cap == GDK_CAP_ROUND ? CAIRO_LINE_CAP_ROUND : 
+		     (gc->cap == GDK_CAP_PROJECTING ? CAIRO_LINE_CAP_SQUARE : CAIRO_LINE_CAP_BUTT));
+  cairo_set_line_join(cr, gc->join == GDK_JOIN_MITER ? CAIRO_LINE_JOIN_MITER : 
+		      (gc->join == GDK_JOIN_BEVEL ? CAIRO_LINE_JOIN_BEVEL : CAIRO_LINE_JOIN_ROUND));
+  if ( gc->line_style != GDK_LINE_SOLID && gc->ndashes > 0 ) 
+    cairo_set_dash(cr, gc->dashes, gc->ndashes, 0);
+  return cr;
+}
+
+static void sci_cr_end(SciDrawable *d, SciGC *gc, cairo_t *cr, SciCr *info)
+{
+  cairo_destroy(cr);
+  if ( info->tmp != NULL ) 
+    {
+      /* xor the destination with the color where the mask is set */
+      int w = cairo_image_surface_get_width(d), h = cairo_image_surface_get_height(d);
+      int sd = cairo_image_surface_get_stride(d), st = cairo_image_surface_get_stride(info->tmp);
+      unsigned char *pd, *pt;
+      int i, j;
+      cairo_surface_flush(info->tmp);
+      cairo_surface_flush(d);
+      pd = cairo_image_surface_get_data(d);
+      pt = cairo_image_surface_get_data(info->tmp);
+      for ( j = 0 ; j < h ; j++) 
+	{
+	  guint32 *rd = (guint32 *) (pd + j*sd), *rt = (guint32 *) (pt + j*st);
+	  for ( i = 0 ; i < w ; i++) 
+	    if ( (rt[i] >> 24) != 0 ) rd[i] ^= gc->fg;
+	}
+      cairo_surface_mark_dirty(d);
+      cairo_surface_destroy(info->tmp);
+      info->tmp = NULL;
+    }
+}
+
+static void sci_draw_rectangle(SciDrawable *d, SciGC *gc, int filled, int x, int y, int w, int h)
+{
+  SciCr info; cairo_t *cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL ) return;
+  if ( filled ) { cairo_rectangle(cr, x, y, w, h); cairo_fill(cr); }
+  else { cairo_rectangle(cr, x + 0.5, y + 0.5, w, h); cairo_stroke(cr); }
+  sci_cr_end(d, gc, cr, &info);
+}
+
+static void sci_draw_line(SciDrawable *d, SciGC *gc, int x1, int y1, int x2, int y2)
+{
+  SciCr info; cairo_t *cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL ) return;
+  cairo_move_to(cr, x1 + 0.5, y1 + 0.5);
+  cairo_line_to(cr, x2 + 0.5, y2 + 0.5);
+  cairo_stroke(cr);
+  sci_cr_end(d, gc, cr, &info);
+}
+
+static void sci_draw_lines(SciDrawable *d, SciGC *gc, GdkPoint *pts, int n)
+{
+  int i;
+  SciCr info; cairo_t *cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL || n < 1 ) { if ( cr != NULL ) sci_cr_end(d, gc, cr, &info); return; }
+  cairo_move_to(cr, pts[0].x + 0.5, pts[0].y + 0.5);
+  for ( i = 1 ; i < n ; i++) cairo_line_to(cr, pts[i].x + 0.5, pts[i].y + 0.5);
+  cairo_stroke(cr);
+  sci_cr_end(d, gc, cr, &info);
+}
+
+static void sci_draw_polygon(SciDrawable *d, SciGC *gc, int filled, GdkPoint *pts, int n)
+{
+  int i;
+  SciCr info; cairo_t *cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL || n < 1 ) { if ( cr != NULL ) sci_cr_end(d, gc, cr, &info); return; }
+  cairo_move_to(cr, pts[0].x, pts[0].y);
+  for ( i = 1 ; i < n ; i++) cairo_line_to(cr, pts[i].x, pts[i].y);
+  cairo_close_path(cr);
+  if ( filled ) cairo_fill(cr); else cairo_stroke(cr);
+  sci_cr_end(d, gc, cr, &info);
+}
+
+static void sci_draw_points(SciDrawable *d, SciGC *gc, GdkPoint *pts, int n)
+{
+  int i;
+  SciCr info; cairo_t *cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL ) return;
+  for ( i = 0 ; i < n ; i++) cairo_rectangle(cr, pts[i].x, pts[i].y, 1, 1);
+  cairo_fill(cr);
+  sci_cr_end(d, gc, cr, &info);
+}
+
+/* angles are in 1/64 degree, counterclockwise from 3 o'clock */
+
+static void sci_draw_arc(SciDrawable *d, SciGC *gc, int filled, int x, int y, int w, int h, int a1, int a2)
+{
+  double s1 = - a1 * M_PI / (180.0*64.0), s2 = - (a1 + a2) * M_PI / (180.0*64.0);
+  cairo_matrix_t save;
+  SciCr info; cairo_t *cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL ) return;
+  if ( w <= 0 || h <= 0 ) { sci_cr_end(d, gc, cr, &info); return; }
+  cairo_get_matrix(cr, &save);
+  cairo_translate(cr, x + w/2.0 + ( filled ? 0.0 : 0.5), y + h/2.0 + ( filled ? 0.0 : 0.5));
+  cairo_scale(cr, w/2.0, h/2.0);
+  if ( a2 >= 360*64 || a2 <= -360*64 ) 
+    cairo_arc(cr, 0.0, 0.0, 1.0, 0.0, 2*M_PI);
+  else 
+    {
+      if ( a2 >= 0 ) cairo_arc(cr, 0.0, 0.0, 1.0, s2, s1);
+      else cairo_arc_negative(cr, 0.0, 0.0, 1.0, s2, s1);
+      if ( filled ) cairo_line_to(cr, 0.0, 0.0);
+    }
+  cairo_set_matrix(cr, &save);
+  if ( filled ) { cairo_close_path(cr); cairo_fill(cr); } else cairo_stroke(cr);
+  sci_cr_end(d, gc, cr, &info);
+}
+
+/* copy of a part of src into dst */
+
+static void sci_draw_pixmap(SciDrawable *dst, SciGC *gc, SciDrawable *src, int xs, int ys, int xd, int yd, int w, int h)
+{
+  cairo_t *cr;
+  if ( dst == SCI_WINDOW ) { sci_invalidate(); return; }
+  if ( dst == NULL || src == NULL || src == SCI_WINDOW ) return;
+  cr = cairo_create(dst);
+  cairo_set_source_surface(cr, src, xd - xs, yd - ys);
+  cairo_rectangle(cr, xd, yd, w, h);
+  cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+  cairo_fill(cr);
+  cairo_destroy(cr);
+}
+
+static SciDrawable *sci_pixmap_new(int w, int h)
+{
+  SciDrawable *s = cairo_image_surface_create(CAIRO_FORMAT_RGB24, Max(w,1), Max(h,1));
+  if ( cairo_surface_status(s) != CAIRO_STATUS_SUCCESS ) { cairo_surface_destroy(s); return NULL; }
+  return s;
+}
+
+static void sci_pixmap_unref(SciDrawable *s) { if ( s != NULL && s != SCI_WINDOW ) cairo_surface_destroy(s); }
+
+/* fills a surface with a color */
+
+static void sci_fill_surface(SciDrawable *s, guint32 col)
+{
+  cairo_t *cr;
+  if ( s == NULL || s == SCI_WINDOW ) return;
+  cr = cairo_create(s);
+  cairo_set_source_rgb(cr, ((col >> 16) & 255)/255.0, ((col >> 8) & 255)/255.0, (col & 255)/255.0);
+  cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+  cairo_paint(cr);
+  cairo_destroy(cr);
+}
+
+/*---------------------------------------------------------------------
+ * fonts: a font is a PangoFontDescription (absolute size in pixels)
+ *---------------------------------------------------------------------*/
+
+typedef PangoFontDescription SciFont;
+
+/* text given to the drawing functions is utf8 or latin1 */
+
+static gchar *sci_text_utf8(const gchar *text, gint len)
+{
+  if ( len < 0 ) len = strlen(text);
+  if ( g_utf8_validate(text, len, NULL) ) return g_strndup(text, len);
+  return g_convert(text, len, "UTF-8", "ISO-8859-1", NULL, NULL, NULL);
+}
+
+static PangoLayout *sci_layout_new(cairo_t *cr, SciFont *font, const gchar *text, gint len)
+{
+  gchar *u = sci_text_utf8(text, len);
+  PangoLayout *layout = pango_cairo_create_layout(cr);
+  if ( font != NULL ) pango_layout_set_font_description(layout, font);
+  pango_layout_set_text(layout, u != NULL ? u : "", -1);
+  g_free(u);
+  return layout;
+}
+
+static cairo_t *sci_metrics_cr(void)
+{
+  static cairo_surface_t *s = NULL;
+  static cairo_t *cr = NULL;
+  if ( cr == NULL ) 
+    {
+      s = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, 1, 1);
+      cr = cairo_create(s);
+    }
+  return cr;
+}
+
+/* same as sci_string_extents : lbearing, rbearing, width, ascent, descent 
+ * (ascent and descent of the ink rectangle) 
+ */
+
+static void sci_string_extents(SciFont *font, const gchar *text, gint *lbearing, gint *rbearing, 
+			       gint *width, gint *ascent, gint *descent)
+{
+  PangoRectangle ink, logical;
+  int baseline;
+  PangoLayout *layout = sci_layout_new(sci_metrics_cr(), font, text, -1);
+  pango_layout_get_pixel_extents(layout, &ink, &logical);
+  baseline = pango_layout_get_baseline(layout)/PANGO_SCALE;
+  *lbearing = ink.x;
+  *rbearing = ink.x + ink.width;
+  *width = logical.width;
+  *ascent = baseline - ink.y;
+  *descent = ink.y + ink.height - baseline;
+  g_object_unref(layout);
+}
+
+static gint sci_string_width(SciFont *font, const gchar *text)
+{
+  PangoRectangle ink, logical;
+  PangoLayout *layout = sci_layout_new(sci_metrics_cr(), font, text, -1);
+  pango_layout_get_pixel_extents(layout, &ink, &logical);
+  g_object_unref(layout);
+  return logical.width;
+}
+
+/* text with the baseline starting at (x,y), rotated by angle (radian, 
+ * clockwise in window coordinates) 
+ */
+
+static void sci_draw_text_rot(SciDrawable *d, SciFont *font, SciGC *gc, int x, int y, 
+			      int maxx, int maxy, const gchar *text, gint text_length, double angle)
+{
+  PangoLayout *layout;
+  int baseline;
+  SciCr info; cairo_t *cr;
+  if ( text == NULL || *text == '\0' ) return;
+  cr = sci_cr_begin(d, gc, &info);
+  if ( cr == NULL ) return;
+  layout = sci_layout_new(cr, font, text, text_length);
+  baseline = pango_layout_get_baseline(layout)/PANGO_SCALE;
+  cairo_translate(cr, x, y);
+  if ( angle != 0.0 ) cairo_rotate(cr, angle);
+  cairo_move_to(cr, 0, - baseline);
+  pango_cairo_show_layout(cr, layout);
+  g_object_unref(layout);
+  sci_cr_end(d, gc, cr, &info);
+}
+
+static void sci_draw_text(SciDrawable *d, SciFont *font, SciGC *gc, int x, int y, const gchar *text, gint text_length)
+{
+  sci_draw_text_rot(d, font, gc, x, y, 0, 0, text, text_length, 0.0);
+}
+
+/* X11 font names ( -foundry-family-weight-slant-... ) are converted to
+ * a pango font description 
+ */
+
+static SciFont *sci_font_load(const char *name, int size)
+{
+  PangoFontDescription *fd;
+  char family[100] = "Sans";
+  PangoWeight weight = PANGO_WEIGHT_NORMAL;
+  PangoStyle style = PANGO_STYLE_NORMAL;
+  if ( name[0] == '-' ) 
+    {
+      /* -foundry-family-weight-slant-... */
+      char **f = g_strsplit(name, "-", 8);
+      int n = g_strv_length(f);
+      if ( n > 4 ) 
+	{
+	  if ( g_ascii_strcasecmp(f[2],"courier") == 0 ) strcpy(family,"Monospace");
+	  else if ( g_ascii_strcasecmp(f[2],"times") == 0 ) strcpy(family,"Serif");
+	  else if ( g_ascii_strcasecmp(f[2],"helvetica") == 0 ) strcpy(family,"Sans");
+	  else if ( g_ascii_strcasecmp(f[2],"symbol") == 0 ) strcpy(family,"Sans");
+	  else if ( f[2][0] != '\0' && f[2][0] != '*' ) g_strlcpy(family,f[2],sizeof(family));
+	  if ( g_ascii_strcasecmp(f[3],"bold") == 0 ) weight = PANGO_WEIGHT_BOLD;
+	  if ( f[4][0] == 'i' ) style = PANGO_STYLE_ITALIC;
+	  else if ( f[4][0] == 'o' ) style = PANGO_STYLE_OBLIQUE;
+	}
+      g_strfreev(f);
+    }
+  else 
+    {
+      /* an alias such as fixed */
+      if ( strcmp(name,"fixed") == 0 ) strcpy(family,"Monospace");
+      else g_strlcpy(family, name, sizeof(family));
+    }
+  fd = pango_font_description_new();
+  pango_font_description_set_family(fd, family);
+  pango_font_description_set_weight(fd, weight);
+  pango_font_description_set_style(fd, style);
+  pango_font_description_set_absolute_size(fd, size * PANGO_SCALE);
+  return fd;
+}
+
+
 
 extern int  Scierror __PARAMS((int iv,char *fmt,...));
 extern integer C2F(ismenu)();
@@ -126,11 +545,6 @@ static xget_f xget_scilabxgc,xget_scilabFigure,xget_scilabVersion;/* NG */
 static xget_f xget_colormap_size;
 
 
-static void gdk_draw_text_rot(GdkDrawable *drawable, GdkFont *font,
-			      GdkGC *gc, int x, int y,
-			      int maxx, int maxy, const gchar *text,
-			      gint text_length,  double angle);
-
 /* utility for points allocations */
 
 static GdkPoint *gtk_get_xpoints(void);
@@ -147,7 +561,7 @@ void start_sci_gtk();
 
 /* Allocating colors in BCG struct */
 
-#define PIXEL_FROM_RGB(r,g,b) gdk_rgb_xpixel_from_rgb(((guchar)r << 16)|((guchar)g << 8)|((guchar)b))
+#define PIXEL_FROM_RGB(r,g,b) ((((guint32)(guchar)(r)) << 16)|(((guint32)(guchar)(g)) << 8)|((guint32)(guchar)(b)))
 #define PIXEL_FROM_CMAP(i) PIXEL_FROM_RGB(ScilabXgc->Red[i],ScilabXgc->Green[i],ScilabXgc->Blue[i])
 
 
@@ -194,19 +608,15 @@ static void xset_pixmapclear(integer *v1, integer *v2, integer *v3, integer *v4)
 
 static void xset_show(integer *v1, integer *v2, integer *v3, integer *v4)
 {
-  if ( ScilabXgc->Cdrawable != gtk_widget_get_window(ScilabXgc->drawing)) 
+  if ( ScilabXgc->Cdrawable != SCI_WINDOW) 
     {
-      /* copy pixmap ScilabXgc->Cdrawable to  gtk_widget_get_window(ScilabXgc->drawing)
+      /* copy the animation pixmap ScilabXgc->Cdrawable to the backing store 
        * and expose 
        */
-      gdk_gc_set_background(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
-      /* drawing to the window and to the backing store pixmap */
-      gdk_draw_pixmap(gtk_widget_get_window(ScilabXgc->drawing),ScilabXgc->stdgc, ScilabXgc->Cdrawable,0,0,
-		      0,0,ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
-      gdk_draw_pixmap(ScilabXgc->pixmap, ScilabXgc->stdgc, ScilabXgc->Cdrawable,0,0,0,0,
+      sci_draw_pixmap(ScilabXgc->pixmap, ScilabXgc->stdgc, ScilabXgc->Cdrawable,0,0,0,0,
 		      ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
-      /* force expose */
-      /* gtk_widget_queue_draw(ScilabXgc->private->drawing);*/
+      sci_invalidate();
+      sci_flush();
     }
 }
 
@@ -217,13 +627,13 @@ static void xset_show(integer *v1, integer *v2, integer *v3, integer *v4)
 void CPixmapResize(int x, int y)
 {
   /** create a new pixmap **/
-  GdkDrawable *temp = (GdkDrawable *) gdk_pixmap_new(gtk_widget_get_window(ScilabXgc->drawing),x,y,-1);
+  SciDrawable *temp = sci_pixmap_new(x,y);
   if ( temp  == NULL ) 
     {
       sciprint("No more space to create Pixmaps\r\n");
       return;
     }
-  gdk_pixmap_unref((GdkPixmap *) ScilabXgc->Cdrawable);
+  sci_pixmap_unref(ScilabXgc->Cdrawable);
   ScilabXgc->Cdrawable = temp;
   PixmapClear(0,0,x,y);
 }
@@ -234,8 +644,8 @@ void CPixmapResize(int x, int y)
 
 static void PixmapClear(int x, int y, int w, int h)
 {
-  gdk_gc_set_background(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
-  gdk_draw_rectangle(ScilabXgc->Cdrawable,ScilabXgc->stdgc, TRUE,
+  sci_gc_set_background(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
+  sci_draw_rectangle(ScilabXgc->Cdrawable,ScilabXgc->stdgc, TRUE,
 		     0,0,ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
 }
 
@@ -246,7 +656,7 @@ static void PixmapClear(int x, int y, int w, int h)
 
 void CPixmapResize1(void)
 {
-  if (ScilabXgc->Cdrawable != (GdkDrawable *) gtk_widget_get_window(ScilabXgc->drawing))
+  if (ScilabXgc->Cdrawable != SCI_WINDOW)
     CPixmapResize(ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
 }
 
@@ -266,7 +676,7 @@ void C2F(xselgraphic)(char *v1, integer *v2, integer *v3, integer *v4, integer *
   if ( ScilabXgc == (struct BCG *)0 || ScilabXgc->window ==  NULL) 
     C2F(initgraphic)("",PI0,&ierr,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
   gdk_window_show(gtk_widget_get_window(ScilabXgc->window));
-  gdk_flush();
+  sci_flush();
 }
 
 /** End of graphic (do nothing)  **/
@@ -285,11 +695,11 @@ void C2F(xend)(char *v1, integer *v2, integer *v3, integer *v4, integer *v5, int
 void C2F(clearwindow)(char *v1, integer *v2, integer *v3, integer *v4, integer *v5, integer *v6, integer *v7, double *dv1, double *dv2, double *dv3, double *dv4)
 {
   /* we use the stdgc graphic context */
-  gdk_gc_set_foreground(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
-  gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->stdgc, TRUE, 0, 0,
+  sci_gc_set_foreground(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
+  sci_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->stdgc, TRUE, 0, 0,
 		     ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_rectangle(ScilabXgc->pixmap, ScilabXgc->stdgc, TRUE, 0, 0,
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_rectangle(ScilabXgc->pixmap, ScilabXgc->stdgc, TRUE, 0, 0,
 		       ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
 }
 
@@ -423,14 +833,10 @@ static gboolean locator_button_release(GtkWidget *widget,
 
   if ( display == NULL) display=gdk_display_get_default();
 /* to compile with gdk<2.4 */
-#if GTK_MAJOR_VERSION==2 &&  GTK_MINOR_VERSION>=4
-  display_double_click_distance = display->double_click_distance;
-#else
   display_double_click_distance=5;
-#endif
 
   if ( click_event &&
-       (event->time < (last_press.time + 2*display->double_click_time)) &&
+       (event->time < (last_press.time + 2*400)) &&
        (event->window == last_press.window) &&
        (event->button == last_press.button) &&
        (ABS (event->x - last_press.x) <= display_double_click_distance) &&
@@ -493,12 +899,12 @@ static gboolean locator_button_motion(GtkWidget *widget,
   return TRUE;
 }
 
-static gint configure_event_plus(GtkWidget *widget, GdkEventConfigure *event, gpointer data)
+static void configure_event_plus(GtkWidget *widget, GdkRectangle *allocation, gpointer data)
 {
   BCG *dd = (BCG *) data;
-  g_return_val_if_fail(dd != NULL, FALSE);
-  g_return_val_if_fail(dd->drawing != NULL, FALSE);
-  g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
+  g_return_if_fail(dd != NULL);
+  g_return_if_fail(dd->drawing != NULL);
+  g_return_if_fail(GTK_IS_DRAWING_AREA(dd->drawing));
 
   if( (gtk_widget_get_realized(dd->drawing))) 
     {
@@ -513,7 +919,7 @@ static gint configure_event_plus(GtkWidget *widget, GdkEventConfigure *event, gp
 	  gtk_main_quit();
 	}
     }
-  return FALSE;
+
 }
 
 
@@ -546,10 +952,10 @@ static gint key_press_release_event (GtkWidget *widget, GdkEventKey *event, BCG 
 	      info.button = ( event->state & GDK_MOD1_MASK ) ? 3000: 0;
 	    }
 	}
-      else if ( event->keyval == GDK_Control_L 
-		|| event->keyval == GDK_Control_R
-		|| event->keyval == GDK_Shift_L 
-		|| event->keyval == GDK_Shift_R
+      else if ( event->keyval == GDK_KEY_Control_L 
+		|| event->keyval == GDK_KEY_Control_R
+		|| event->keyval == GDK_KEY_Shift_L 
+		|| event->keyval == GDK_KEY_Shift_R
 		) 
 	{
 	  return FALSE;
@@ -697,7 +1103,7 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
   if (  info.getmen == 1  ) 
     {
       /*  Check soft menu activation during xclick_any */ 
-      info.timer = gtk_timeout_add(100, (GtkFunction) timeout_test, ScilabXgc);
+      info.timer = g_timeout_add(100, (GSourceFunc) timeout_test, ScilabXgc);
       info.str   = str;
       if ( str == NULL )  info.getmen = 0;
     }
@@ -705,7 +1111,7 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
   /* take care of tck/tk */
   
 #ifdef WITH_TK
-  timer_tk=  gtk_timeout_add(100,  (GtkFunction) timeout_tk , NULL);
+  timer_tk=  g_timeout_add(100,  (GSourceFunc) timeout_tk , NULL);
 #endif
 
   while (1) 
@@ -723,10 +1129,10 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
   *istr = info.lstr;
   
   /* remove timer if it was set by us */ 
-  if ( info.getmen == 1 )  gtk_timeout_remove (info.timer);
+  if ( info.getmen == 1 )  g_source_remove (info.timer);
   
 #ifdef WITH_TK
-  gtk_timeout_remove(timer_tk);
+  g_source_remove(timer_tk);
 #endif
 
   /* take care of recursive calls i.e restore info  */
@@ -819,13 +1225,13 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
 
   if ( info.getmen == 1 && info.timer == 0 ) 
     {
-      info.timer = gtk_timeout_add (100, (GtkFunction) timeout_test, ScilabXgc);
+      info.timer = g_timeout_add (100, (GSourceFunc) timeout_test, ScilabXgc);
       info.str   = str;
     }
 
   
 #ifdef WITH_TK
-  timer_tk=  gtk_timeout_add(100,  (GtkFunction) timeout_tk , NULL);
+  timer_tk=  g_timeout_add(100,  (GSourceFunc) timeout_tk , NULL);
 #endif
 
   
@@ -837,7 +1243,7 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
     }
 
 #ifdef WITH_TK
-  gtk_timeout_remove(timer_tk);
+  g_source_remove(timer_tk);
 #endif
 
   *x1 = info.x;
@@ -846,7 +1252,7 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
   *lstr = info.lstr;
   
   /* remove timer */ 
-  if ( dyn_men == 1 && rec_info.timer == 0 )  gtk_timeout_remove (info.timer);
+  if ( dyn_men == 1 && rec_info.timer == 0 )  g_source_remove (info.timer);
 
   /* take care of recursive calls i.e restore info  */
   info = rec_info ; 
@@ -865,9 +1271,9 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
 
 static void R_clear(int x, int y, int w, int h)
 {
-  gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, TRUE,x,y,w,h);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_rectangle(ScilabXgc->pixmap, ScilabXgc->wgc, TRUE,x,y,w,h);
+  sci_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, TRUE,x,y,w,h);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_rectangle(ScilabXgc->pixmap, ScilabXgc->wgc, TRUE,x,y,w,h);
 }
 
 static void RectangleClear(int x, int y, int w, int h, int clipflag, r_c F)
@@ -879,7 +1285,7 @@ static void RectangleClear(int x, int y, int w, int h, int clipflag, r_c F)
   if ( clipflag == 1 && ScilabXgc->ClipRegionSet == 1) 
     {
       static GdkRectangle clip_rect = { 0,0,int16max,  int16max};
-      gdk_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
+      sci_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
     }
   (*F)(x,y,w,h);
   if ( cur_alu != clear )
@@ -891,7 +1297,7 @@ static void RectangleClear(int x, int y, int w, int h, int clipflag, r_c F)
 				 ScilabXgc->CurClipRegion[1],
 				 ScilabXgc->CurClipRegion[2],
 				 ScilabXgc->CurClipRegion[3]};
-      gdk_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
+      sci_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
     }
 }
 
@@ -963,14 +1369,14 @@ static void xset_windowdim(integer *x, integer *y, integer *v3, integer *v4)
     {
       /* XXXX: to be improved !!! */
       gtk_widget_set_size_request(ScilabXgc->drawing,*x,*y);
-      gdk_flush();
+      sci_flush();
     }
   else
     {
       gint xx=0,yy=0;
       /* we compute the offset between the two windows dimensions */
       /*
-	gdk_window_get_size (gtk_widget_get_window(ScilabXgc->window),&xx,&yy);
+	xx = gdk_window_get_width(gtk_widget_get_window(ScilabXgc->window)); yy = gdk_window_get_height(gtk_widget_get_window(ScilabXgc->window));
 	xx -= ScilabXgc->CWindowWidth;
 	yy -= ScilabXgc->CWindowHeight;
       */
@@ -984,7 +1390,7 @@ static void xset_windowdim(integer *x, integer *y, integer *v3, integer *v4)
 static void xget_popupdim(integer *verbose, integer *x, integer *narg, double *dummy)
 { 
   gint xx,yy;
-  gdk_window_get_size (gtk_widget_get_window(ScilabXgc->window),&xx,&yy);
+  xx = gdk_window_get_width(gtk_widget_get_window(ScilabXgc->window)); yy = gdk_window_get_height(gtk_widget_get_window(ScilabXgc->window));
   *narg = 2;  x[0]= xx ;   x[1]= yy ; 
   if (*verbose == 1) 
     sciprint("\n ScilabXgc->CWindow dim :%d,%d\r\n",(int) x[0],(int) x[1]);
@@ -1008,8 +1414,8 @@ static void xget_viewport(integer *verbose, integer *x, integer *narg, double *d
       /* get the horizontal and vertival adjustments of the ? */
       H = gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (ScilabXgc->scrolled));
       V = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (ScilabXgc->scrolled));
-      x[0] = (int) H->value;
-      x[1] = (int) V->value;
+      x[0] = (int) gtk_adjustment_get_value(H);
+      x[1] = (int) gtk_adjustment_get_value(V);
     }
   else 
     { 
@@ -1123,7 +1529,7 @@ static void xset_clip(integer *x, integer *y, integer *w, integer *h)
   ScilabXgc->CurClipRegion[1]= clip_rect.y;
   ScilabXgc->CurClipRegion[2]= clip_rect.width;
   ScilabXgc->CurClipRegion[3]= clip_rect.height;
-  gdk_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
+  sci_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
 }
 
 /** unset clip zone **/
@@ -1132,7 +1538,7 @@ static void xset_unclip(integer *v1, integer *v2, integer *v3, integer *v4)
 {
   static GdkRectangle clip_rect = { 0,0,int16max,  int16max};
   ScilabXgc->ClipRegionSet = 0;
-  gdk_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
+  sci_gc_set_clip_rectangle(ScilabXgc->wgc, &clip_rect);
 }
 
 /** Get the boundaries of the current clip zone **/
@@ -1244,7 +1650,7 @@ void xset_alufunction(char *string)
   if ( value != -1)
     {
       ScilabXgc->CurDrawFunction = value;
-      gdk_gc_set_function(ScilabXgc->wgc, AluStruc_[value].id);
+      sci_gc_set_function(ScilabXgc->wgc, AluStruc_[value].id);
     }
 }
 
@@ -1257,20 +1663,20 @@ static void xset_alufunction1(integer *num, integer *v2, integer *v3, integer *v
   switch (value) 
     {
     case GDK_CLEAR : 
-      gdk_gc_set_foreground(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
-      gdk_gc_set_background(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
-      gdk_gc_set_function(ScilabXgc->wgc,GDK_COPY);
+      sci_gc_set_foreground(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
+      sci_gc_set_background(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
+      sci_gc_set_function(ScilabXgc->wgc,GDK_COPY);
       break;
     case GDK_XOR   : 
       temp.pixel = ScilabXgc->gcol_fg.pixel ^ ScilabXgc->gcol_bg.pixel ;
-      gdk_gc_set_foreground(ScilabXgc->wgc, &temp);
-      gdk_gc_set_background(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
-      gdk_gc_set_function(ScilabXgc->wgc,GDK_XOR);
+      sci_gc_set_foreground(ScilabXgc->wgc, &temp);
+      sci_gc_set_background(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
+      sci_gc_set_function(ScilabXgc->wgc,GDK_XOR);
       break;
     default :
-      gdk_gc_set_foreground(ScilabXgc->wgc, &ScilabXgc->gcol_fg);
-      gdk_gc_set_background(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
-      gdk_gc_set_function(ScilabXgc->wgc,value);
+      sci_gc_set_foreground(ScilabXgc->wgc, &ScilabXgc->gcol_fg);
+      sci_gc_set_background(ScilabXgc->wgc, &ScilabXgc->gcol_bg);
+      sci_gc_set_function(ScilabXgc->wgc,value);
       break;
     }
   if ( value == GDK_XOR  && ScilabXgc->CurColorStatus == 1 )
@@ -1475,7 +1881,7 @@ static void xset_dashstyle(integer *value, integer *xx, integer *n)
 {
   if ( *value == 0) 
     {
-      gdk_gc_set_line_attributes(ScilabXgc->wgc,
+      sci_gc_set_line_attributes(ScilabXgc->wgc,
 				 (ScilabXgc->CurLineWidth <= 1) ? 0 : ScilabXgc->CurLineWidth,
 				 GDK_LINE_SOLID,
 				 GDK_CAP_BUTT,
@@ -1486,8 +1892,8 @@ static void xset_dashstyle(integer *value, integer *xx, integer *n)
       gint8 buffdash[18];
       int i;
       for ( i =0 ; i < *n ; i++) buffdash[i]=xx[i];
-      gdk_gc_set_dashes(ScilabXgc->wgc, 0, buffdash, *n);
-      gdk_gc_set_line_attributes(ScilabXgc->wgc, 
+      sci_gc_set_dashes(ScilabXgc->wgc, 0, buffdash, *n);
+      sci_gc_set_line_attributes(ScilabXgc->wgc, 
 				 (ScilabXgc->CurLineWidth == 0 ) ? 1 : ScilabXgc->CurLineWidth,
 				 GDK_LINE_ON_OFF_DASH,
 				 GDK_CAP_BUTT,
@@ -1598,11 +2004,9 @@ static void xset_pixmapOn(integer *num, integer *v2, integer *v3, integer *v4)
   if ( ScilabXgc->CurPixmapStatus == num1 ) return;
   if ( num1 == 1 )
     {
-      GdkDrawable *temp ;
+      SciDrawable *temp ;
       /** create a new pixmap **/
-      temp = (GdkDrawable *) gdk_pixmap_new(gtk_widget_get_window(ScilabXgc->drawing),
-			    ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight,
-			    -1);
+      temp = sci_pixmap_new(ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
       if ( temp  == NULL ) 
 	{
 	  C2F(xinfo)("Not enough space to switch to Animation mode",
@@ -1621,8 +2025,8 @@ static void xset_pixmapOn(integer *num, integer *v2, integer *v3, integer *v4)
     {
       /** I remove the extra pixmap to the window **/
       C2F(xinfo)(" ",PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
-      gdk_pixmap_unref((GdkPixmap *) ScilabXgc->Cdrawable);
-      ScilabXgc->Cdrawable = (GdkDrawable *)gtk_widget_get_window(ScilabXgc->drawing);
+      sci_pixmap_unref(ScilabXgc->Cdrawable);
+      ScilabXgc->Cdrawable = SCI_WINDOW;
       ScilabXgc->CurPixmapStatus = 0; 
     }
 }
@@ -1851,7 +2255,7 @@ static void xset_background(integer *num, integer *v2, integer *v3, integer *v4)
        * the gc ( with alufunction ) and the window background 
        */
       xset_alufunction1(&ScilabXgc->CurDrawFunction,PI0,PI0,PI0);
-      gdk_window_set_background(gtk_widget_get_window(ScilabXgc->drawing), &ScilabXgc->gcol_bg);
+      sci_invalidate();
     }
 }
  
@@ -2116,19 +2520,19 @@ void C2F(MissileGCGetorSet)(char *str, integer flag, integer *verbose, integer *
 void C2F(displaystring)(char *string, integer *x, integer *y, integer *v1, integer *flag, integer *v6, integer *v7, double *angle, double *dv2, double *dv3, double *dv4)
 { 
   gint lbearing, rbearing, iascent, idescent, iwidth;
-  gdk_string_extents(ScilabXgc->font,"X", &lbearing, &rbearing,
+  sci_string_extents(ScilabXgc->font,"X", &lbearing, &rbearing,
 		     &iwidth, &iascent, &idescent);
   if ( Abs(*angle) <= 0.1) 
     {
-      gdk_draw_text(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc, 
+      sci_draw_text(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc, 
 		    *x, *y - idescent , string, strlen(string));
-      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	gdk_draw_text(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc, 
+      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	sci_draw_text(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc, 
 		      *x, *y - idescent , string, strlen(string));
       if ( *flag == 1) 
 	{
 	  integer rect[] = { *x , *y- iascent - idescent, 
-			     gdk_string_width(ScilabXgc->font, string),
+			     sci_string_width(ScilabXgc->font, string),
 			     iascent+idescent};
 	  C2F(drawrectangle)(string,rect,rect+1,rect+2,rect+3,
 			     PI0,PI0,PD0,PD0,PD0,PD0);
@@ -2136,11 +2540,11 @@ void C2F(displaystring)(char *string, integer *x, integer *y, integer *v1, integ
     }
   else 
     {
-      gdk_draw_text_rot(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc,
+      sci_draw_text_rot(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc,
 			*x,*y- idescent ,0,0,string,strlen(string),
 			-*angle * M_PI/180.0);
-      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	gdk_draw_text_rot(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc,
+      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	sci_draw_text_rot(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc,
 			  *x,*y- idescent ,0,0,string,strlen(string),
 			  -*angle * M_PI/180.0);
       /* C2F(DispStringAngle)(x,y,string,angle); */
@@ -2194,10 +2598,10 @@ void C2F(DispStringAngle)(integer *x0, integer *yy0, char *string, double *angle
 void C2F(boundingbox)(char *string, integer *x, integer *y, integer *rect, integer *v5, integer *v6, integer *v7, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
   gint lbearing, rbearing, iascent, idescent, iwidth;
-  gdk_string_extents(ScilabXgc->font,"X", &lbearing, &rbearing, &iwidth, &iascent, &idescent);
+  sci_string_extents(ScilabXgc->font,"X", &lbearing, &rbearing, &iwidth, &iascent, &idescent);
   rect[0]= *x ;
   rect[1]= *y - iascent - idescent;
-  rect[2]= gdk_string_width(ScilabXgc->font, string);
+  rect[2]= sci_string_width(ScilabXgc->font, string);
   rect[3]= iascent + idescent;
 }
 
@@ -2207,9 +2611,9 @@ void C2F(boundingbox)(char *string, integer *x, integer *y, integer *rect, integ
 
 void C2F(drawline)(integer *x1, integer *yy1, integer *x2, integer *y2)
 {
-  gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, *x1, *yy1, *x2, *y2);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, *x1, *yy1, *x2, *y2);
+  sci_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, *x1, *yy1, *x2, *y2);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, *x1, *yy1, *x2, *y2);
 }
 
 /** Draw a set of segments **/
@@ -2227,9 +2631,9 @@ void C2F(drawsegments)(char *str, integer *vx, integer *vy, integer *n, integer 
     for (i=0 ; i < *n/2 ; i++) {
       NDvalue = style[i];
       xset_line_style(&NDvalue,PI0,PI0,PI0);
-      gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
-      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
+      sci_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
+      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	sci_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
     }
   }
   else {
@@ -2237,9 +2641,9 @@ void C2F(drawsegments)(char *str, integer *vx, integer *vy, integer *n, integer 
       xset_line_style(style,PI0,PI0,PI0);
 
     for (i=0 ; i < *n/2 ; i++) {
-      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
-      gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
+      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	sci_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
+      sci_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
     }
   }
   xset_dash_and_color( Dvalue,PI0,PI0,PI0);
@@ -2279,9 +2683,9 @@ void C2F(drawarrows)(char *str, integer *vx, integer *vy, integer *n, integer *a
 	C2F(fillpolylines)("v",polyx,polyy,&NDvalue,&nn,&p,PI0,PD0,PD0,PD0,PD0);
 	}
       /* xset_pattern(&NDvalue,PI0,PI0,PI0); commented out 13/09/00 ss */
-      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1]-dx*cos20,vy[2*i+1]-dy*cos20);
-      gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1]-dx*cos20,vy[2*i+1]-dy*cos20);
+      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	sci_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1]-dx*cos20,vy[2*i+1]-dy*cos20);
+      sci_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1]-dx*cos20,vy[2*i+1]-dy*cos20);
     }
   xset_dash_and_color( Dvalue,PI0,PI0,PI0);
 }
@@ -2334,9 +2738,9 @@ void C2F(drawrectangles)(char *str, integer *vects, integer *fillvect, integer *
 void C2F(drawrectangle)(char *str, integer *x, integer *y, integer *width, integer *height, 
 			integer *v6, integer *v7, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
-  gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, FALSE,*x,*y,*width,*height);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc, FALSE,*x,*y,*width,*height);
+  sci_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, FALSE,*x,*y,*width,*height);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc, FALSE,*x,*y,*width,*height);
 }
 
 /** fill one rectangle, with current pattern **/
@@ -2344,9 +2748,9 @@ void C2F(drawrectangle)(char *str, integer *x, integer *y, integer *width, integ
 void C2F(fillrectangle)(char *str, integer *x, integer *y, integer *width, integer *height,
 			integer *v6, integer *v7, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
-  gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, TRUE,*x,*y,*width,*height);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc, TRUE,*x,*y,*width,*height);
+  sci_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, TRUE,*x,*y,*width,*height);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc, TRUE,*x,*y,*width,*height);
 }
 
 /*----------------------------------------------------------------------------------
@@ -2382,10 +2786,10 @@ void fill_grid_rectangles(integer *x, integer *y, double *z, integer n1, integer
 	if ( w != 0 && h != 0 && x[i] < xz[0] && y[j+1] < xz[1] && x[i]+w > 0 && y[j+1]+h > 0 )
 	  if ( Abs(x[i]) < int16max && Abs(y[j+1]) < int16max && w < uns16max && h < uns16max)
 	    {
-	      gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, 
+	      sci_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, 
 				 TRUE,x[i],y[j+1],w,h);
-	      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-		gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc,
+	      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+		sci_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc,
 				   TRUE,x[i],y[j+1],w,h);
 	    }
       }
@@ -2419,10 +2823,10 @@ void fill_grid_rectangles1(integer *x, integer *y, double *z, integer n1, intege
 	if ( w != 0 && h != 0 && x[j] < xz[0] && y[i] < xz[1] && x[j]+w > 0 && y[i]+h > 0 )
 	  if ( Abs(x[j]) < int16max && Abs(y[i+1]) < int16max && w < uns16max && h < uns16max)
 	    {
-	      gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, 
+	      sci_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, 
 				 TRUE,x[j],y[i],w,h);
-	      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-		gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc,
+	      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+		sci_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc,
 				   TRUE,x[j],y[i],w,h);
 	    }
       }
@@ -2506,9 +2910,9 @@ void C2F(drawarcs)(char *str, integer *vects, integer *style, integer *n, intege
 void C2F(drawarc)(char *str, integer *x, integer *y, integer *width, integer *height,
 		  integer *angle1, integer *angle2, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
-  gdk_draw_arc(ScilabXgc->Cdrawable, ScilabXgc->wgc,FALSE,*x,*y,*width,*height,*angle1, *angle2);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_arc(ScilabXgc->pixmap,ScilabXgc->wgc,FALSE,*x,*y,*width,*height,*angle1, *angle2);
+  sci_draw_arc(ScilabXgc->Cdrawable, ScilabXgc->wgc,FALSE,*x,*y,*width,*height,*angle1, *angle2);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_arc(ScilabXgc->pixmap,ScilabXgc->wgc,FALSE,*x,*y,*width,*height,*angle1, *angle2);
 }
 
 /** Fill a single elipsis or part of it with current pattern **/
@@ -2516,9 +2920,9 @@ void C2F(drawarc)(char *str, integer *x, integer *y, integer *width, integer *he
 void C2F(fillarc)(char *str, integer *x, integer *y, integer *width, integer *height,
 		  integer *angle1, integer *angle2, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
-  gdk_draw_arc(ScilabXgc->Cdrawable, ScilabXgc->wgc,TRUE,*x,*y,*width,*height,*angle1, *angle2);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_arc(ScilabXgc->pixmap,ScilabXgc->wgc,TRUE,*x,*y,*width,*height,*angle1, *angle2);
+  sci_draw_arc(ScilabXgc->Cdrawable, ScilabXgc->wgc,TRUE,*x,*y,*width,*height,*angle1, *angle2);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_arc(ScilabXgc->pixmap,ScilabXgc->wgc,TRUE,*x,*y,*width,*height,*angle1, *angle2);
 }
 
 /*
@@ -2627,13 +3031,13 @@ void C2F(drawpolyline)(char *str, integer *n, integer *vx, integer *vy, integer 
     {
       /* 
 	 C2F(analyze_points)(*n, vx, vy,*closeflag); 
-	 gdk_flush();
+	 sci_flush();
       */
       if ( gtk_store_points(*n, vx, vy, *closeflag)) 
 	{
-	  gdk_draw_lines(ScilabXgc->Cdrawable,ScilabXgc->wgc, gtk_get_xpoints(), n1);
-	  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	    gdk_draw_lines(ScilabXgc->pixmap, ScilabXgc->wgc, gtk_get_xpoints(), n1);
+	  sci_draw_lines(ScilabXgc->Cdrawable,ScilabXgc->wgc, gtk_get_xpoints(), n1);
+	  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	    sci_draw_lines(ScilabXgc->pixmap, ScilabXgc->wgc, gtk_get_xpoints(), n1);
 	}
     }
 }
@@ -2654,13 +3058,13 @@ void C2F(fillpolyline)(char *str, integer *n, integer *vx, integer *vy,
     XFillPolygon (dpy, ScilabXgc->Cdrawable, gc, get_xpoints(), n1,
 		  Complex, ScilabXgc->CurVectorStyle);
   }
-  gdk_flush();
+  sci_flush();
   */
   if ( gtk_store_points(*n, vx, vy, *closeflag)) 
     {
-      gdk_draw_polygon(ScilabXgc->Cdrawable,ScilabXgc->wgc,TRUE,gtk_get_xpoints(), n1);
-      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	gdk_draw_polygon(ScilabXgc->pixmap, ScilabXgc->wgc,TRUE,gtk_get_xpoints(), n1); 
+      sci_draw_polygon(ScilabXgc->Cdrawable,ScilabXgc->wgc,TRUE,gtk_get_xpoints(), n1);
+      if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	sci_draw_polygon(ScilabXgc->pixmap, ScilabXgc->wgc,TRUE,gtk_get_xpoints(), n1); 
     }
 }
 
@@ -2677,10 +3081,10 @@ void C2F(drawpolymark)(char *str, integer *n, integer *vx, integer *vy,
     {
       if (gtk_store_points(*n, vx, vy,(integer)0L))
 	{
-	  gdk_draw_points(ScilabXgc->Cdrawable,
+	  sci_draw_points(ScilabXgc->Cdrawable,
 			  ScilabXgc->wgc,gtk_get_xpoints(), *n);
-	  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	    gdk_draw_points(ScilabXgc->pixmap, 
+	  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	    sci_draw_points(ScilabXgc->pixmap, 
 			    ScilabXgc->wgc,gtk_get_xpoints(), *n); 
 	}
     }
@@ -2799,9 +3203,9 @@ void DeleteWindowToList(integer num)
 	{
 	  /* the animation pixmap */
 	  if ( L1->winxgc.CurPixmapStatus == 1 ) 
-	    gdk_pixmap_unref(L1->winxgc.Cdrawable);
+	    sci_pixmap_unref(L1->winxgc.Cdrawable);
 	  /* backing store pixmap */
-	  gdk_pixmap_unref(L1->winxgc.pixmap);
+	  sci_pixmap_unref(L1->winxgc.pixmap);
 	  /* destroy window */
 	  gtk_widget_destroy(L1->winxgc.window);
 	  /** fenetre a detruire trouvee **/
@@ -2972,10 +3376,10 @@ void set_c(integer col)
       break;
     case GDK_XOR   : 
       temp.pixel = temp.pixel ^ ScilabXgc->gcol_bg.pixel ;
-      gdk_gc_set_foreground(ScilabXgc->wgc, &temp);
+      sci_gc_set_foreground(ScilabXgc->wgc, &temp);
       break;
     default :
-      gdk_gc_set_foreground(ScilabXgc->wgc, &temp);
+      sci_gc_set_foreground(ScilabXgc->wgc, &temp);
       break;
     }
 }
@@ -3041,7 +3445,7 @@ void C2F(initgraphic)(char *string, integer *v2, integer *v3, integer *v4,
       LoadFonts();
     }
   /** Default value is without Pixmap **/
-  ScilabXgc->Cdrawable = (GdkDrawable *) gtk_widget_get_window(ScilabXgc->drawing);
+  ScilabXgc->Cdrawable = SCI_WINDOW;
   InitMissileXgc(PI0,PI0,PI0,PI0);
   SetGraphicsVersion(); /* set the graphics version using global versionflag variable */
 
@@ -3053,7 +3457,7 @@ void C2F(initgraphic)(char *string, integer *v2, integer *v3, integer *v4,
 #ifdef WITH_TK
   /*AddMenu(&WinNum,"_Insert", InsertMenus, &ni, &menutyp, "ged_insert", &ierr);*/
 #endif
-  gdk_flush();
+  sci_flush();
 }
 
 
@@ -3268,9 +3672,9 @@ void C2F(drawaxis)(char *str, integer *alpha, integer *nsteps, integer *v2, inte
 	 yi = initpoint[1]+i*size[0]*sinal;
 	 xf = xi - ( size[1]*sinal);
 	 yf = yi + ( size[1]*cosal);
-	 gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, xi,yi,xf,yf) ;
-	 if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-	   gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, xi,yi,xf,yf);
+	 sci_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, xi,yi,xf,yf) ;
+	 if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+	   sci_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, xi,yi,xf,yf);
        }
    }
  for (i=0; i <= nsteps[1]; i++)
@@ -3278,9 +3682,9 @@ void C2F(drawaxis)(char *str, integer *alpha, integer *nsteps, integer *v2, inte
    yi = initpoint[1]+i*nsteps[0]*size[0]*sinal;
    xf = xi - ( size[1]*size[2]*sinal);
    yf = yi + ( size[1]*size[2]*cosal);
-   gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, xi,yi,xf,yf) ;
-   if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-     gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, xi,yi,xf,yf);
+   sci_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, xi,yi,xf,yf) ;
+   if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+     sci_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, xi,yi,xf,yf);
    }
 }
 
@@ -3327,7 +3731,7 @@ void C2F(bitmap)(char *string, integer w, integer h)
  *             FontsList_[i][fsiz]->fid
  */
 
-GdkFont *FontsList_[FONTNUMBER][FONTMAXSIZE];
+SciFont *FontsList_[FONTNUMBER][FONTMAXSIZE];
 
 /* FontInfoTab : information on fonts 
  *  its name and ok is set to one if the font is loaded in the Xserver 
@@ -3407,7 +3811,7 @@ static void xset_font(integer *fontid, integer *fontsize, integer *v3, integer *
   ScilabXgc->font = FontsList_[i][fsiz_sca];
   /* 
      XSetFont(dpy,gc,FontsList_[i][fsiz_sca]->fid);
-     gdk_flush();
+     sci_flush();
   */
 }
 
@@ -3496,19 +3900,7 @@ void C2F(loadfamily)(char *name, integer *j, integer *v3, integer *v4, integer *
 	{
 	  char name1[200];
 	  sprintf(name1,"%s%s",name,size_[i]);
-	  FontsList_[*j][i]=  gdk_font_load(name1);
-	  if  (FontsList_[*j][i]== NULL)
-	    { 
-	      flag=0;
-	      sciprint("\n Unknown font : %s",name1);
-	      sciprint("\n I'll use font: fixed ");
-	      FontsList_[*j][i]=  gdk_font_load(name1);
-	      if  (FontsList_[*j][i]== NULL)
-		{
-		  sciprint("\n Unknown font : %s\r\n","fixed");
-		  sciprint("Please call an X Wizard !");
-		}
-	    }
+	  FontsList_[*j][i]=  sci_font_load(name,i_size_[i]);
 	}
       FontInfoTab_[*j].ok = 1;
       if (flag != 0) 
@@ -3527,19 +3919,7 @@ static void C2F(loadfamily_n)(char *name, integer *j)
   for ( i = 0; i < FONTMAXSIZE ; i++)
     {
       sprintf(name1,name,size_n_[i]);
-      FontsList_[*j][i]=  gdk_font_load(name1);
-      if  (FontsList_[*j][i]== NULL)
-	{ 
-	  flag=0;
-	  sciprint("\n Unknown font : %s",name1);
-	  sciprint("\n I'll use font: fixed ");
-	  FontsList_[*j][i]= gdk_font_load(name1);
-	  if  (FontsList_[*j][i]== NULL)
-	    {
-	      sciprint("\n Unknown font : %s\r\n","fixed");
-	      sciprint("  Please call an X Wizard !");
-	    }
-	}
+      FontsList_[*j][i]=  sci_font_load(name1,i_size_[i]);
     }
   FontInfoTab_[*j].ok = 1;
   if (flag != 0) 
@@ -3589,10 +3969,13 @@ typedef  struct { integer xoffset[SYMBOLNUMBER];
   integer yoffset[SYMBOLNUMBER];} Offset ;
 
 static Offset ListOffset_[FONTMAXSIZE];
-static char Marks[] = {
+/* the marks are unicode characters (they were characters of the 
+ * X11 Symbol font) 
+ */
+static const char *Marks[] = {
   /*., +,X,*,diamond(filled),diamond,triangle up,triangle down,trefle,circle*/
-  (char)0x2e,(char)0x2b,(char)0xb4,(char)0xc5,(char)0xa8,
-  (char)0xe0,(char)0x44,(char)0xd1,(char)0xa7,(char)0x4f};
+  ".","+","\xc3\x97","\xe2\x8a\x95","\xe2\x99\xa6",
+  "\xe2\x97\x8a","\xce\x94","\xe2\x88\x87","\xe2\x99\xa3","O"};
 
 static void 
 LoadSymbFonts(void)
@@ -3619,8 +4002,7 @@ LoadSymbFonts(void)
 	  for (j=0 ; j < SYMBOLNUMBER ; j++)
 	    { 
 	      gint lbearing, rbearing, iascent, idescent, iwidth;
-	      gchar tmp[2] = { (gchar) Marks[j],0};
-	      gdk_string_extents(FontsList_[1][i], tmp,
+	      sci_string_extents(FontsList_[1][i], Marks[j],
 				 &lbearing, &rbearing,
 				 &iwidth, &iascent, &idescent);
 	      (ListOffset_[i].xoffset)[j] = (rbearing+lbearing)/2;/* ou iwidth/2 ? */
@@ -3649,13 +4031,12 @@ int C2F(CurSymbYOffset)(void)
 
 static void DrawMark(integer *x, integer *y)
 { 
-  char str[1];
-  str[0]=Marks[ScilabXgc->CurHardSymb];
-  gdk_draw_text(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc, 
-		*x+C2F(CurSymbXOffset)(), *y +C2F(CurSymbYOffset)(),str,1);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_text(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc, 
-		  *x+C2F(CurSymbXOffset)(), *y +C2F(CurSymbYOffset)(),str,1);
+  const char *str = Marks[ScilabXgc->CurHardSymb];
+  sci_draw_text(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc, 
+		*x+C2F(CurSymbXOffset)(), *y +C2F(CurSymbYOffset)(),str,-1);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_text(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc, 
+		  *x+C2F(CurSymbXOffset)(), *y +C2F(CurSymbYOffset)(),str,-1);
 }
 
 
@@ -3702,9 +4083,9 @@ static int GtkReallocVector(integer n)
 
 static void XDroutine(int npts)
 {
-  gdk_draw_lines(ScilabXgc->Cdrawable,ScilabXgc->wgc, gtk_get_xpoints(), npts);
-  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
-    gdk_draw_lines(ScilabXgc->pixmap, ScilabXgc->wgc, gtk_get_xpoints(), npts);
+  sci_draw_lines(ScilabXgc->Cdrawable,ScilabXgc->wgc, gtk_get_xpoints(), npts);
+  if ( ScilabXgc->Cdrawable == SCI_WINDOW) 
+    sci_draw_lines(ScilabXgc->pixmap, ScilabXgc->wgc, gtk_get_xpoints(), npts);
 }
 
 /* My own clipping routines  
@@ -4022,7 +4403,7 @@ int CheckScilabXgc(void)
  *  height = gdk_screen_height();
  *  heightMM = gdk_screen_height_mm();
  *  gtk_widget_destroy(dd->window);
- *  gdk_pixmap_unref(dd->pixmap);
+ *  sci_pixmap_unref(dd->pixmap);
  *
  */
 
@@ -4036,8 +4417,9 @@ int CheckScilabXgc(void)
 
 void SetRgBColor(BCG *dd,int red,int green,int blue)
 {
-  GdkColor gcol = { gdk_rgb_xpixel_from_rgb((red << 16)|(green << 8)|(blue)),0,0,0};
-  gdk_gc_set_foreground(dd->wgc, &gcol);
+  GdkColor gcol = {0,0,0,0};
+  gcol.pixel = PIXEL_FROM_RGB(red,green,blue);
+  sci_gc_set_foreground(dd->wgc, &gcol);
 }
 
 static void SetColor(GdkColor *gcol, int color)
@@ -4049,7 +4431,7 @@ static void SetColor(GdkColor *gcol, int color)
   gcol->red = 0;
   gcol->green = 0;
   gcol->blue = 0;
-  gcol->pixel = gdk_rgb_xpixel_from_rgb((red << 16)|(green << 8)|(blue));
+  gcol->pixel = PIXEL_FROM_RGB(red,green,blue);
 }
 
 
@@ -4062,36 +4444,36 @@ static gint realize_event(GtkWidget *widget, gpointer data)
   g_return_val_if_fail(dd->drawing != NULL, FALSE);
   g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
   /* create gc */
-  dd->wgc = gdk_gc_new(gtk_widget_get_window(dd->drawing));
+  dd->wgc = sci_gc_new();
   /* standard gc : for pixmap copies */
-  /* this gc could be shared by all windows */
-  dd->stdgc = gdk_gc_new(gtk_widget_get_window(dd->drawing));
+  dd->stdgc = sci_gc_new();
   /* set the cursor */
-  dd->gcursor = gdk_cursor_new(GDK_CROSSHAIR);
-  dd->ccursor = gdk_cursor_new(GDK_TOP_LEFT_ARROW);
+  dd->gcursor = gdk_cursor_new_for_display(gtk_widget_get_display(dd->drawing),GDK_CROSSHAIR);
+  dd->ccursor = gdk_cursor_new_for_display(gtk_widget_get_display(dd->drawing),GDK_TOP_LEFT_ARROW);
   gdk_window_set_cursor(gtk_widget_get_window(dd->drawing), dd->ccursor);
-  /* set window bg */
-  gdk_window_set_background(gtk_widget_get_window(dd->drawing), &dd->gcol_bg);
   return FALSE;
 }
 
-static gint configure_event(GtkWidget *widget, GdkEventConfigure *event, gpointer data)
+/* size changed: the backing store is reallocated in the draw callback */
+
+static void configure_event(GtkWidget *widget, GdkRectangle *allocation, gpointer data)
 {
   BCG *dd = (BCG *) data;
-  g_return_val_if_fail(dd != NULL, FALSE);
-  g_return_val_if_fail(dd->drawing != NULL, FALSE);
-  g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
+  g_return_if_fail(dd != NULL);
+  g_return_if_fail(dd->drawing != NULL);
+  g_return_if_fail(GTK_IS_DRAWING_AREA(dd->drawing));
   /* check for resize */
   if( (gtk_widget_get_realized(dd->drawing)) 
-      && ((dd->CWindowWidth != event->width) || (dd->CWindowHeight != event->height))) {
-    dd->CWindowWidth = event->width;
-    dd->CWindowHeight = event->height;
+      && ((dd->CWindowWidth != allocation->width) || (dd->CWindowHeight != allocation->height))) {
+    dd->CWindowWidth = allocation->width;
+    dd->CWindowHeight = allocation->height;
     dd->resize = 1;
   }
-  return FALSE;
 }
 
-static gint expose_event(GtkWidget *widget, GdkEventExpose *event, gpointer data)
+/* the window is drawn from the backing store */
+
+static gboolean draw_event(GtkWidget *widget, cairo_t *cr, gpointer data)
 {
   BCG *dd = (BCG *) data;
   g_return_val_if_fail(dd != NULL, FALSE);
@@ -4099,24 +4481,17 @@ static gint expose_event(GtkWidget *widget, GdkEventExpose *event, gpointer data
   g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
   if(dd->resize != 0) { 
       dd->resize = 0;
-      gdk_pixmap_unref(dd->pixmap);
-      dd->pixmap = gdk_pixmap_new(gtk_widget_get_window(dd->drawing),
-					   dd->CWindowWidth, dd->CWindowHeight,
-					   -1);
-
+      sci_pixmap_unref(dd->pixmap);
+      dd->pixmap = sci_pixmap_new(dd->CWindowWidth, dd->CWindowHeight);
       /* fill private background with background */
-      gdk_gc_set_background(dd->stdgc, &dd->gcol_bg);
-      gdk_draw_rectangle(dd->pixmap,dd->stdgc, TRUE,0,0,dd->CWindowWidth, dd->CWindowHeight);
+      sci_fill_surface(dd->pixmap, dd->gcol_bg.pixel);
       /* On lance l'action standard de resize + redessin  */
       scig_resize(dd->CurWindow);
-      gdk_draw_pixmap(gtk_widget_get_window(dd->drawing), dd->stdgc, dd->pixmap,0,0,0,0,
-		      dd->CWindowWidth, dd->CWindowHeight);
     }
-  else 
+  if ( dd->pixmap != NULL ) 
     {
-      gdk_draw_pixmap(gtk_widget_get_window(dd->drawing), dd->stdgc, dd->pixmap,
-		      event->area.x, event->area.y, event->area.x, event->area.y,
- 		      event->area.width, event->area.height);
+      cairo_set_source_surface(cr, dd->pixmap, 0, 0);
+      cairo_paint(cr);
     }
   return FALSE;
 }
@@ -4149,9 +4524,6 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
   dd->wgc = NULL;
   dd->gcursor = NULL;
   dd->ccursor = NULL;
-  gdk_rgb_init();
-  gtk_widget_push_visual(gdk_rgb_get_visual());
-  gtk_widget_push_colormap(gdk_rgb_get_cmap());
 
   /* create window etc */
 
@@ -4169,7 +4541,7 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
     g_free(buf);
  }
 
-  gtk_window_set_policy(GTK_WINDOW(dd->window), TRUE, TRUE, FALSE);
+  gtk_window_set_resizable(GTK_WINDOW(dd->window), TRUE);
 
   gtk_widget_realize(dd->window);
 
@@ -4217,8 +4589,7 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
   g_signal_connect(G_OBJECT(dd->drawing), "key_press_event",
 		      (GCallback) key_press_event, (gpointer) dd);
   */
-  gtk_widget_set_events(dd->drawing, GDK_EXPOSURE_MASK 
-			| GDK_BUTTON_PRESS_MASK 
+  gtk_widget_set_events(dd->drawing, GDK_BUTTON_PRESS_MASK 
 			| GDK_KEY_PRESS_MASK 
 			| GDK_BUTTON_RELEASE_MASK
 			| GDK_POINTER_MOTION_MASK
@@ -4243,15 +4614,14 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
   gtk_widget_realize(dd->drawing);
 
   /* connect to signal handlers, etc */
-  g_signal_connect(G_OBJECT(dd->drawing), "configure_event",
+  g_signal_connect(G_OBJECT(dd->drawing), "size-allocate",
 		     (GCallback) configure_event, (gpointer) dd);
 
-  g_signal_connect(G_OBJECT(dd->drawing), "configure_event",
+  g_signal_connect(G_OBJECT(dd->drawing), "size-allocate",
 		     (GCallback) configure_event_plus, (gpointer) dd);
 
-
-  g_signal_connect(G_OBJECT(dd->drawing), "expose_event",
-		     (GCallback) expose_event, (gpointer) dd);
+  g_signal_connect(G_OBJECT(dd->drawing), "draw",
+		     (GCallback) draw_event, (gpointer) dd);
 
   g_signal_connect(G_OBJECT(dd->window), "delete_event",
 		     (GCallback)  sci_destroy_window, (gpointer) dd);
@@ -4267,17 +4637,8 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
   gtk_widget_show_all(dd->window);
 
   /* create offscreen drawable */
-  dd->pixmap = gdk_pixmap_new(gtk_widget_get_window(dd->drawing),
-			      dd->CWindowWidth, dd->CWindowHeight,
-			      -1);
-
-  gdk_gc_set_foreground(dd->stdgc, &dd->gcol_bg);
-  gdk_draw_rectangle(dd->pixmap, dd->stdgc, TRUE, 0, 0,
-		     dd->CWindowWidth, dd->CWindowHeight);
-
-  /* let other widgets use the default colour settings */
-  gtk_widget_pop_visual();
-  gtk_widget_pop_colormap();
+  dd->pixmap = sci_pixmap_new(dd->CWindowWidth, dd->CWindowHeight);
+  sci_fill_surface(dd->pixmap, dd->gcol_bg.pixel);
   return 1;
 }
 
@@ -4321,136 +4682,6 @@ static void xget_scilabxgc(integer *verbose, integer *x,integer *narg, double *d
   
 }
 /* NG end */
-
-
-
-/*  gdk_draw_text_rot: is comming from R 
- *  ------------------------------------------------------------------
- *  R : A Computer Langage for Statistical Data Analysis
- *  Copyright (C) 1998-1999   Lyndon Drake
- *                            and the R Development Core Team
- *
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
- */
-
-static void gdk_draw_text_rot(GdkDrawable *drawable,
-			      GdkFont *font,
-			      GdkGC *gc,
-			      int x, int y,
-			      int maxx, int maxy,
-			      const gchar *text,
-			      gint text_length,
-			      double angle)
-{
-  GdkColor black, white;
-  GdkPixmap *pixmap;
-  GdkGC *rotgc;
-  GdkImage *image;
-
-  int lbearing, rbearing, width, ascent, descent, height;
-  int dx, dy;
-  int i, j, mini, minj, maxi, maxj;
-
-  double sintheta, costheta;
-
-  /* sanity check */
-  if((text == NULL) || (*text == '\0'))
-    return;
-
-  /* shortcut horizontal text */
-  if(angle == 0.0) {
-    gdk_draw_text(drawable, font, gc, x, y, text, text_length);
-  }
-  else {
-    /* text metrics */
-    gdk_text_extents(font, text, text_length,
-		     &lbearing, &rbearing,
-		     &width, &ascent, &descent);
-	
-    height = ascent + descent;
-	
-    /* draw text into pixmap */
-    pixmap = gdk_pixmap_new(drawable, width, height, 1);
-    rotgc = gdk_gc_new(pixmap);
-    gdk_gc_set_font(rotgc, font);
-
-    white.pixel = gdk_rgb_xpixel_from_rgb(0xffffffff);
-    black.pixel = gdk_rgb_xpixel_from_rgb(0);
-
-    gdk_gc_set_foreground(rotgc, &white);
-    gdk_draw_rectangle (pixmap, rotgc, 1, 0, 0, width, height);
-
-    gdk_gc_set_foreground(rotgc, &black);
-    gdk_draw_text(pixmap, font, rotgc, 0, ascent, text, text_length);
-    image = gdk_image_get(pixmap, 0, 0, width, height); 
-
-    /* precalc cos/sin of angle */
-    /* the floor(x * 1000.0 + 0.5) / 1000.0 is a hack to round things off */
-    costheta = floor(cos(angle) * 1000.0 + 0.5) / 1000.0;
-    sintheta = floor(sin(angle) * 1000.0 + 0.5) / 1000.0;
-
-    /* calculate bounding box for i and j iteration */
-    mini = maxi = floor((double)(0 - ascent) * sintheta) + x;
-    minj = maxj = floor((double)(0 - ascent) * costheta) + y;
-
-    i = floor((double)width * costheta + (double)(height - ascent) * sintheta) + x;
-    j = floor(- (double)width * sintheta + (double)(height - ascent) * costheta) + y;
-    if(i < mini) mini = i;
-    if(i > maxi) maxi = i;
-    if(j < minj) minj = j;
-    if(j > maxj) maxj = j;
-
-    i = floor((double)(height - ascent) * sintheta) + x;
-    j = floor((double)(height - ascent) * costheta) + y;
-    if(i < mini) mini = i;
-    if(i > maxi) maxi = i;
-    if(j < minj) minj = j;
-    if(j > maxj) maxj = j;
-
-    i = floor((double)width * costheta + (double)(0 - ascent) * sintheta) + x;
-    j = floor(- (double)width * sintheta + (double)(0 - ascent) * costheta) + y;
-    if(i < mini) mini = i;
-    if(i > maxi) maxi = i;
-    if(j < minj) minj = j;
-    if(j > maxj) maxj = j;
-
-    maxi++; maxj++;
-
-    if(mini < 0) mini = 0;
-    /* jpc : if(maxi > maxx) maxi = maxx; */
-    if(minj < 0) minj = 0;
-    /* if(maxj > maxy) maxj = maxy; */
-
-    /* copy pixels */
-    for(j = minj; j < maxj; j++) {
-      for(i = mini; i < maxi; i++) {
-	dx = floor((double)(i - x) * costheta - (double)(j - y) * sintheta);
-	dy = floor((double)(i - x) * sintheta + (double)(j - y) * costheta) + ascent;
-		
-	if((dx >= 0) && (dx < width) && (dy >= 0) && (dy < height) &&
-	   (gdk_image_get_pixel(image, dx, dy) == black.pixel)) {
-	  gdk_draw_point(drawable, gc, i, j);
-	}
-      }
-    }
-
-    /* clean up */
-    gdk_pixmap_unref(pixmap);
-    gdk_gc_unref(rotgc);
-  }
-}
 
 
 

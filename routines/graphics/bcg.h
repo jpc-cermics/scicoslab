@@ -66,6 +66,11 @@ typedef struct _menu_entry {
 
 typedef int (*EVTHANDLER) __PARAMS((int win,int x,int y,int ibut));
 
+#ifdef __G_LIB_H__
+typedef struct _SciGC SciGC;       /* graphic context of the gtk driver */
+typedef cairo_surface_t SciDrawable;
+#endif
+
 typedef struct BCG 
 { 
   int CurWindow ;   /** Id of window **/
@@ -138,18 +143,18 @@ typedef struct BCG
   GtkWidget *menubar;
 
   menu_entry * menu_entries;            /* */
-  GdkPixmap *pixmap;                    /* Backing store */
-  GdkDrawable *Cdrawable;               /* set to drawing->window or to a pixmap 
-					 * when using animation mode 
+  cairo_surface_t *pixmap;              /* Backing store */
+  cairo_surface_t *Cdrawable;           /* set to SCI_WINDOW (drawing in the backing store)
+					 * or to a surface when using animation mode 
 					 * See CurPixmapStatus */
-  GdkGC *wgc;
-  GdkGC *stdgc;
+  struct _SciGC *wgc;
+  struct _SciGC *stdgc;
   GdkColor gcol_bg; 
   GdkColor gcol_fg; 
   GdkRectangle clip;
   GdkCursor *gcursor;                   /* xclick cursor */ 
   GdkCursor *ccursor;                   /* standard cursor */
-  GdkFont *font;
+  PangoFontDescription *font;
   int resize;				/* Window resized */
 #else 
   /** Xwindow specific objects **/
