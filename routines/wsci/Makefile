@@ -25,6 +25,8 @@ include ../../Makefile.incl
 
 
 CFLAGS = $(CC_OPTIONS) $(XFLAGS) $(TK_INC_PATH) $(TCL_INC_PATH) -I../xdr
+# compilers used to build Scilab (see SciEnv.c, used when Scilab is run under wine)
+CFLAGS += -DBUILD_CC=\"$(CC)\" -DBUILD_FC=\"$(FC)\"
 FFLAGS = $(FC_OPTIONS)
 
 include ../Make.lib

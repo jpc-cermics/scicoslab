@@ -8,7 +8,7 @@ function [cc,fc]=findmingwcompiler()
 // 2. gcc.exe in the directories of the PATH (mingw-w64 or MSYS2 installed
 //    on the machine),
 // 3. under wine (Scilab for Windows run on Linux), the gcc cross compiler
-//    which is assumed to be in the Linux path.
+//    used to build Scilab (full name given by SCI_BUILD_CC and SCI_BUILD_FC).
   cc='';fc='';
   if ~MSDOS then return;end
   cc=getenv('MINGW_CC','');
@@ -26,7 +26,10 @@ function [cc,fc]=findmingwcompiler()
     end
   end
   if findcrosscompiler()=='gcc' then
-    cc='x86_64-w64-mingw32-gcc';
-    fc='x86_64-w64-mingw32-gfortran';
+    // the compilers used to build Scilab (SCI_BUILD_CC and SCI_BUILD_FC are
+    // set at startup) are not in the PATH of the linux programs launched
+    // from wine, we use their full names.
+    cc=getenv('SCI_BUILD_CC','x86_64-w64-mingw32-gcc');
+    fc=getenv('SCI_BUILD_FC','x86_64-w64-mingw32-gfortran');
   end
 endfunction

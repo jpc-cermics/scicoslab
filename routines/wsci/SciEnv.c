@@ -375,6 +375,15 @@ BOOL Set_SOME_ENVIRONMENTS_VARIABLES_FOR_SCILAB(void)
 {
   BOOL bOK=TRUE;
 
+#ifdef BUILD_CC
+  /* compilers used to build Scilab: when Scilab is run under wine
+   * they are the cross compilers (see findmingwcompiler) */
+  putenv ("SCI_BUILD_CC=" BUILD_CC);
+#endif
+#ifdef BUILD_FC
+  putenv ("SCI_BUILD_FC=" BUILD_FC);
+#endif
+
 #ifdef __MSC__
   putenv ("COMPILER=VC++");
 #else
