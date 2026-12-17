@@ -4,6 +4,7 @@
  * Interface Library:
  *---------------------------------------------------------------------*/
 
+#include <stdint.h>
 #include <string.h>
 #include <stdio.h>
 
@@ -1010,7 +1011,7 @@ int C2F(createlistvarfromptr)(integer *lnumber,integer * number,char * typex,int
       {
 	return FALSE_;
       }
-    *stk(lr) = (double) ((unsigned long int) iptr);
+    *stk(lr) = (double) ((uintptr_t) iptr);
     break;
   default :
     Scierror(999,"%s: (createlistvarfromptr) bad third argument!\r\n",fname);
@@ -1717,7 +1718,7 @@ int C2F(createvarfromptr)(integer *number,char * typex,integer * m,integer * n,v
       break;
     case 'p' :
       if ( C2F(createvar)(number, typex, m, n, &lr, type_len) == FALSE_ ) return FALSE_;
-      *stk(lr) = (double) ((unsigned long int) iptr);
+      *stk(lr) = (double) ((uintptr_t) iptr);
       break;
     case 'S' :
       /* special case: not taken into account in createvar */

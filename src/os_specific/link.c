@@ -7,6 +7,7 @@
 #define _KMEMUSER 1
 #endif
 
+#include <stdint.h>
 #include <string.h> 
 #include <stdio.h>
 
@@ -55,7 +56,7 @@ typedef struct {
 typedef struct {
   int ok;
   char tmp_file[TMPL];
-  unsigned long  shl;
+  uintptr_t  shl;
 } Hd;
 
 static Hd  hd[ENTRYMAX]; /* shared libs handler */

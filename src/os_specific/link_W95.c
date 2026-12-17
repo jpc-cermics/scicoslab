@@ -110,7 +110,7 @@ int Sci_dlopen( char *loaded_files[], int global)
     {
       if ( hd[i].ok == FAIL) 
 	{
-	  hd[i].shl =  (unsigned long)hd1;
+	  hd[i].shl =  (uintptr_t)hd1;
 	  hd[i].ok = OK;
 	  return(i);
 	}
@@ -122,7 +122,7 @@ int Sci_dlopen( char *loaded_files[], int global)
       return(FAIL);
     }
 
-  hd[Nshared].shl = (unsigned long)hd1;
+  hd[Nshared].shl = (uintptr_t)hd1;
   hd[Nshared].ok = OK;
   Nshared ++;
   return(Nshared-1);

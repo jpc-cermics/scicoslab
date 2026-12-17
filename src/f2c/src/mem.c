@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 #include "iob.h"
 
@@ -44,7 +45,7 @@ gmem(int n, int round)
 			next = (char *)(((long)next & 0x1fffffffffffffff) + 1);
 #else
 #ifdef MSDOS
-		if ((int)next & 1)
+		if ((uintptr_t)next & 1)
 			next++;
 #else
 		next = (char *)(((long)next + sizeof(char *)-1)
@@ -102,7 +103,7 @@ mem(int n, int round)
 			mem_next = (char *)(((long)mem_next & 0x1fffffffffffffff) + 1);
 #else
 #ifdef MSDOS
-		if ((int)mem_next & 1)
+		if ((uintptr_t)mem_next & 1)
 			mem_next++;
 #else
 		mem_next = (char *)(((long)mem_next + sizeof(char *)-1)
