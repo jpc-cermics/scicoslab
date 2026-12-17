@@ -82,7 +82,7 @@ AC_ARG_WITH(addedf2c,
     [  --with-addedf2c         build a local f2c (routines/f2c)])
 
 AC_ARG_WITH(ocaml,
-    [  --without-ocaml         do not compile with ocaml ])
+    [  --with-ocaml            compile with ocaml ])
 
 AC_ARG_WITH(expat,
     [  --without-expat         do not use expat library ])
@@ -1768,29 +1768,95 @@ fi
 ## ocaml
 #################
 
+builtin(include,config/ocaml.m4)
+
+AC_CHECK_FILE_ALWAYS("compilers/Makefile.incl.in",[scicos_scicosc="yes"], [scicos_scicosc="no"])
+
+CAML_OUTPUTS=
+TOOLBOX_COMPILERS=
+COMPILERS_IN_FILE=
+CAML_BYT_COMP_FLAGS="-strict-sequence -warn-error +A-e-70-69 -annot -g"
+CAML_BIN_COMP_FLAGS="-strict-sequence -w +A-e-70-69 -unsafe -noassert -inline 10000"
+
+OCAML_CHECK=no
+
+# ocaml is needed for the following toolboxes 
+if test "$scicos_scicosc" = "yes"; then
+   OCAML_CHECK=yes
+   TOOLBOX_COMPILERS=compilers
+   CAML_OUTPUTS="$CAML_OUTPUTS toolboxes/compilers/Makefile.incl"
+fi
+
+if test "$OCAML_CHECK" = "yes"; then 
+   AC_PROG_OCAML
+   AC_PROG_OCAMLYACC
+   AC_PROG_OCAMLLEX
+   AC_PROG_HTMLC
+   AC_PROG_OCAMLPRINTC
+   AC_PROG_DUNE
+   AC_PROG_OPAM
+      
+   if test "$OCAMLPRINTC" = "no"; then
+      # just do noting
+      OCAMLPRINTC=echo
+      AC_SUBST(OCAMLPRINTC)
+   fi
+   if test "$OCAMLC" = "no"; then
+ 	 AC_MSG_WARN([Ocaml compiler is not found, toolboxes/compilers and toolboxes/simport will not be compiled: install ocaml (Debian/Ubuntu)])
+         TOOLBOX_COMPILERS=
+   else 
+        :
+        AC_SUBST(CAML_BYT_COMP_FLAGS)
+        AC_SUBST(CAML_BIN_COMP_FLAGS)
+   fi			
+   # compilers will copy executables in bin/
+   COMPILERS_SRC_INSTALL_DIR=../..
+   AC_SUBST(COMPILERS_SRC_INSTALL_DIR)
+
+   # dune: native build in _build/default, or, when cross compiling with an
+   # OCaml cross compiler ($host-ocamlc, e.g. /opt/mingw-ucrt/ocaml), build
+   # with the findlib toolchain "windows": dune build -x windows, the
+   # executables are then in _build/default.windows
+   # (see /usr/local/src/mingw64-build/ocaml-cross/build-ocaml-cross.sh).
+   DUNE_FLAGS=
+   DUNE_BUILD_DIR=default
+   if test "$CROSS" = "yes" -a "$OCAMLC" != "no"; then
+      case "$OCAMLC" in
+        $host-ocamlc*)
+          AC_MSG_CHECKING([for the findlib toolchain windows (dune -x windows)])
+          if ocamlfind -toolchain windows printconf path >/dev/null 2>&1; then
+             AC_MSG_RESULT([yes])
+             DUNE_FLAGS="-x windows"
+             DUNE_BUILD_DIR=default.windows
+             OCAMLFIND="ocamlfind -toolchain windows"
+          else
+             AC_MSG_RESULT([no])
+             AC_MSG_WARN([no findlib toolchain windows: toolboxes/compilers would produce linux executables, it is not compiled])
+             TOOLBOX_COMPILERS=
+          fi
+          ;;
+        *)
+          AC_MSG_WARN([cross compiling without an OCaml cross compiler ($host-ocamlc): toolboxes/compilers and toolboxes/simport are not compiled])
+          TOOLBOX_COMPILERS=
+          ;;
+      esac
+   fi
+   AC_SUBST(DUNE_FLAGS)
+   AC_SUBST(DUNE_BUILD_DIR)
+
+   # To be done, check for num
+   # $OCAML_PKG_num will be num or no
+   AC_CHECK_OCAML_PKG(num)
+   # echo ZZZZZZZZ  $OCAML_PKG_num
+   # +../num: opam layout, +num: cross compiler layout (lib/ocaml/num)
+   AC_CHECK_OCAML_MODULE(Inum,num,[Num],[+../num +num])
+   # echo ZZZZZZZZ  $Inum
+   # chercher aussi
+   # ocamlfind query -i-format num
+fi 
+
 OCAMLTARGET=ocaml_disabled
 OCAMLTARGET_DISTCLEAN=ocaml_disabled
-
-if test "$with_ocaml" != no; then
-        AC_CHECK_PROG(with_ocamlc,ocamlc,yes,no)
-        if test "$with_ocamlc" = no; then
-        AC_MSG_WARN([ocamlc not found: I will not build ScicosLab compilers])
-        else
-        AC_CHECK_PROG(with_ocamlopt,ocamlopt,yes,no)
-        if test "$with_ocamlopt" = no; then
-        AC_MSG_WARN([ocamlopt not found: I will not build ScicosLab compilers])
-        else
-        AC_CHECK_PROG(with_ocamldep,ocamldep,yes,no)
-        if test "$with_ocamldep" = no; then
-        AC_MSG_WARN([ocamldep not found: I will not build ScicosLab compilers])
-        else
-        AC_DEFINE(WITH_OCAML,[], [objective caml ])
-        OCAMLTARGET=scilex-lib
-        OCAMLTARGET_DISTCLEAN=distclean
-        fi
-        fi
-        fi
-fi
 
 #################
 ## expat
@@ -2237,3 +2303,26 @@ fi
 fi
 echo "man browser............: " $man_browser
 echo
+
+# if toolboxes/compilers is present then we need ocaml to compile the toolbox 
+if test "$scicos_scicosc" = "yes"; then
+   if test "$OCAMLC" = "no"; then
+      echo "Ocaml compiler.........:" "no"
+   else 
+      echo "ocamlc compiler........:" "$OCAMLC"
+      echo "ocamlopt compiler......:" "$OCAMLOPT"
+      echo "ocamlc options.........:" "$CAML_BYT_COMP_FLAGS"
+      echo "ocamlopt options.......:" "$CAML_BIN_COMP_FLAGS"
+
+      if test "$DUNE_PROG" = "no"; then
+        echo "dune...................:" "no"
+      else
+        echo "dune...................:" "yes"
+      fi 
+      if test "$OPAM_PROG" = "no"; then
+        echo "opam...................:" "no"
+      else
+        echo "opam...................:" "yes"
+      fi 
+   fi			
+fi 

@@ -183,9 +183,6 @@
 /* use malloc replacement function for stack allocation */
 #undef WITH_MALLOC_REP
 
-/* objective caml */
-#undef WITH_OCAML
-
 /* with readline */
 #undef WITH_READLINE
 
