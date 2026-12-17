@@ -56,7 +56,7 @@ BOOL focushaschangedViewport = FALSE;
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_MOUSEMOVE(HWND hwnd, int x, int y, UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
@@ -329,7 +329,7 @@ void ON_EVENT_GRAPH_WM_LBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y,UI
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_LBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -372,7 +372,7 @@ void ON_EVENT_GRAPH_WM_LBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags)
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_LBUTTONDBLCLK(HWND hwnd, BOOL fDoubleClick, int x, int y,UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -430,7 +430,7 @@ void ON_EVENT_GRAPH_WM_MBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, U
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_MBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -471,7 +471,7 @@ void ON_EVENT_GRAPH_WM_MBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags)
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_MBUTTONDBLCLK(HWND hwnd, BOOL fDoubleClick, int x, int y, UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -526,7 +526,7 @@ void ON_EVENT_GRAPH_WM_RBUTTONDOWN(HWND hwnd, BOOL fDoubleClick, int x, int y, U
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_RBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -567,7 +567,7 @@ void ON_EVENT_GRAPH_WM_RBUTTONUP(HWND hwnd, int x, int y, UINT keyFlags)
 /*-----------------------------------------------------------------------------------*/
 void ON_EVENT_GRAPH_WM_RBUTTONDBLCLK(HWND hwnd, BOOL fDoubleClick, int x, int y, UINT keyFlags)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -599,7 +599,7 @@ void ON_EVENT_GRAPH_WM_RBUTTONDBLCLK(HWND hwnd, BOOL fDoubleClick, int x, int y,
 /*-----------------------------------------------------------------------------------*/
 void CALLBACK reset_left_click_counter(HWND hwnd,UINT msg,UINT_PTR id,DWORD data)
 	{
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -670,7 +670,7 @@ void CALLBACK reset_left_click_counter(HWND hwnd,UINT msg,UINT_PTR id,DWORD data
 /*-----------------------------------------------------------------------------------*/
 void CALLBACK reset_middle_click_counter(HWND hwnd,UINT msg,UINT_PTR id,DWORD data)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 
@@ -736,7 +736,7 @@ void CALLBACK reset_middle_click_counter(HWND hwnd,UINT msg,UINT_PTR id,DWORD da
 /*-----------------------------------------------------------------------------------*/
 void CALLBACK reset_right_click_counter(HWND hwnd,UINT msg,UINT_PTR id,DWORD data)
 {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	int horzsinPos=ScilabGC->horzsi.nPos;
 	int vertsinPos=ScilabGC->vertsi.nPos;
 

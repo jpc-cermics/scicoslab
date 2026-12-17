@@ -78,7 +78,7 @@ ChooseDlgProc(HWND hdlg, UINT wmsg, WPARAM wparam, LPARAM lparam)
     {
       LPDRAWITEMSTRUCT lpdis = (LPDRAWITEMSTRUCT)lparam;
       DrawIcon(lpdis->hDC, 0, 0, 
-	       (HICON)GetClassLong(GetParent(hdlg), GCLP_HICON));
+	       (HICON)GetClassLongPtr(GetParent(hdlg), GCLP_HICON));
       Ch->choice = (UINT)SendDlgItemMessage(hdlg, CHOOSE_LINENUM, LB_GETCURSEL,
 					    (WPARAM)0, (LPARAM)0);
     }
@@ -128,7 +128,7 @@ int ExposeChooseWindow( ChooseMenu *PCh)
 	      DispatchMessage(&msg);
 		}
     }
-  SetWindowLong(textwin.hWndParent, 4, (LONG)(0L));
+  SetWindowLongPtr(textwin.hWndParent, sizeof(void *), (LONG_PTR)(0L));
   return PCh->status;
 }
 

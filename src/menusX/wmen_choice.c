@@ -122,7 +122,7 @@ SciChoiceCreate(items,defval,nitems)
 	}
       for ( j = 0 ; j < numch ; j++) 
 	{
-	  char loc[8];
+	  char loc[32];
 	  SciData *dataloc = Everything[i]->data ;
 	  if ( AllocAndCopy(&(dataloc[j].name),items[j+1]) == 0) 
 	    {
@@ -181,7 +181,7 @@ int SciChoiceFree(int nitems)
  *	WM_NOTIFY - processes the notifications sent to the page
  **************************************/
 
-static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
+static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,WPARAM wParam,LPARAM lParam)
 {
   int i,j;
   switch (message)
@@ -195,7 +195,7 @@ static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	    SendDlgItemMessage(hDlg,IDE_MD1+i , CB_ADDSTRING, 0, 
 			       (LPARAM)((LPSTR) Everything[SciMChoice.CPage*NITEMMAXPAGE+i]->data[j].name));
 	  SendDlgItemMessage(hDlg,IDE_MD1+i , CB_SETCURSEL, 
-			     (LPARAM)((LPSTR) Everything[SciMChoice.CPage*NITEMMAXPAGE+i]->choice.default_toggle) ,
+			     (LPARAM)((LPSTR)(INT_PTR) Everything[SciMChoice.CPage*NITEMMAXPAGE+i]->choice.default_toggle) ,
 			     0L);
 	}
       SetDlgItemText(hDlg, IDE_MDTIT, SciMChoice.label);
@@ -205,7 +205,7 @@ static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
       {
 	  LPDRAWITEMSTRUCT lpdis = (LPDRAWITEMSTRUCT)lParam;
 	  DrawIcon(lpdis->hDC, 0, 0, 
-	  (HICON)GetClassLong(GetParent(hDlg), GCL_HICON));
+	  (HICON)GetClassLongPtr(GetParent(hDlg), GCLP_HICON));
       }
       break;
 	  **/
@@ -213,12 +213,12 @@ static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
       switch (((NMHDR FAR *) lParam)->code) 
 	{
 	case PSN_KILLACTIVE:
-	  SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
+	  SetWindowLongPtr(hDlg,	DWLP_MSGRESULT, FALSE);
 	  return 1;
 	  break;
 	case PSN_RESET:
 	  /** cancel **/
-	  SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
+	  SetWindowLongPtr(hDlg,	DWLP_MSGRESULT, FALSE);
 	  break;
 	case PSN_SETACTIVE:
 	  if ( SciMChoice.CPage == 0 ) 
@@ -245,7 +245,7 @@ static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	  for ( i =0 ; i < SciMChoice.NItPg[SciMChoice.CPage] ; i++) 
 	    {
 	      if ( GetVal(hDlg,i, SciMChoice.CPage*NITEMMAXPAGE+i) == 0) 
-		SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
+		SetWindowLongPtr(hDlg,	DWLP_MSGRESULT, FALSE);
 	    }
 	  SciMChoice.CPage--;
 	  break;
@@ -253,7 +253,7 @@ static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	  for ( i =0 ; i < SciMChoice.NItPg[SciMChoice.CPage] ; i++) 
 	    {
 	      if ( GetVal(hDlg,i, SciMChoice.CPage*NITEMMAXPAGE+i) == 0) 
-		SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
+		SetWindowLongPtr(hDlg,	DWLP_MSGRESULT, FALSE);
 	    }
 	  SciMChoice.CPage++;
 	  break;
@@ -261,7 +261,7 @@ static BOOL APIENTRY MChoicePage(HWND hDlg,UINT message,UINT wParam,LONG lParam)
 	  for ( i =0 ; i < SciMChoice.NItPg[SciMChoice.CPage] ; i++) 
 	    {
 	      if ( GetVal(hDlg,i, SciMChoice.CPage*NITEMMAXPAGE+i) == 0) 
-		SetWindowLong(hDlg,	DWLP_MSGRESULT, FALSE);
+		SetWindowLongPtr(hDlg,	DWLP_MSGRESULT, FALSE);
 	    }
 	  break;
 	default:

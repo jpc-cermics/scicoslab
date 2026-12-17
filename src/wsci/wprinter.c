@@ -86,7 +86,7 @@ EXPORT BOOL CALLBACK PrintDlgProc (HWND hDlg, UINT message, WPARAM wParam, LPARA
   LP_PRINT lpr;
   HWND parent;
   parent = GetParent (hDlg);
-  lpr = (LP_PRINT) GetWindowLong (parent, 4);
+  lpr = (LP_PRINT) GetWindowLongPtr (parent, sizeof(void *));
   switch (message)
     {
     case WM_INITDIALOG:

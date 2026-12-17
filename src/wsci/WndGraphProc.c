@@ -34,7 +34,7 @@ static BOOL ON_WND_GRAPH_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNo
 EXPORT LRESULT CALLBACK WndGraphProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
   struct BCG *ScilabGC = (struct BCG *) NULL;
-  ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 
   GetEventKeyboardAndMouse(message,wParam,lParam,ScilabGC);
 
@@ -57,12 +57,12 @@ EXPORT LRESULT CALLBACK WndGraphProc(HWND hwnd, UINT message, WPARAM wParam, LPA
 
 static BOOL ON_WND_GRAPH_WM_CLOSE(HWND hwnd)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   int curWindowNum = ScilabGC->CurWindow ;
 
   PostQuitMessage (0);
   C2F (deletewin) (&(curWindowNum));
-  SetWindowLong (hwnd, 0, (LONG) 0L);
+  SetWindowLongPtr (hwnd, 0, (LONG_PTR)0L);
 
   PushClickQueue (curWindowNum,0,0,-100, 0, -1);
   set_wait_click(0);
@@ -83,7 +83,7 @@ static BOOL ON_WND_GRAPH_WM_DESTROY(HWND hwnd)
 
 static BOOL ON_WND_GRAPH_WM_DROPFILES(HWND hwnd,HDROP hDrop)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   if (ScilabGC->lpgw->lptw) DragFunc (ScilabGC->lpgw->lptw, hDrop);
   return TRUE;
 }
@@ -92,7 +92,7 @@ static void ON_WND_GRAPH_WM_VSCROLL(HWND hwnd, HWND hwndCtl, UINT code, int pos)
 {
   SCROLLINFO vertsi;
   int deltay = 0;
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   /* initialisation de SCROLLINFs */
   sciGetScrollInfo (ScilabGC, SB_VERT, &vertsi);
   switch (code)
@@ -138,7 +138,7 @@ static void ON_WND_GRAPH_WM_HSCROLL(HWND hwnd, HWND hwndCtl, UINT code, int pos)
   SCROLLINFO horzsi;
   int deltax = 0;
 
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   /* initialisation de SCROLLINFOs */
   sciGetScrollInfo (ScilabGC, SB_HORZ, &horzsi);
   switch (code)
@@ -180,7 +180,7 @@ static void ON_WND_GRAPH_WM_HSCROLL(HWND hwnd, HWND hwndCtl, UINT code, int pos)
 
 static BOOL ON_WND_GRAPH_WM_SIZE(HWND hwnd,UINT state,int cx,int cy)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   SCROLLINFO vertsi;
   SCROLLINFO horzsi;
   /* initialisation de SCROLLINFs */
@@ -229,7 +229,7 @@ static BOOL ON_WND_GRAPH_WM_SIZE(HWND hwnd,UINT state,int cx,int cy)
 
 static BOOL ON_WND_GRAPH_WM_PAINT(HWND hwnd)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   ScilabPaint (hwnd, ScilabGC);
   return TRUE;
 }
@@ -238,7 +238,7 @@ static BOOL ON_WND_GRAPH_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 {
   struct BCG *ScilabGC = lpCreateStruct->lpCreateParams;
 
-  SetWindowLong (hwnd, 0, (LONG) ScilabGC);
+  SetWindowLongPtr (hwnd, 0, (LONG_PTR) ScilabGC);
   ScilabGC->CWindow = hwnd;
   if (ScilabGC->lpgw->lptw) DragAcceptFiles (hwnd, TRUE);
 
@@ -251,7 +251,7 @@ static void ON_WND_GRAPH_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UIN
     {
     case VK_F3:
       {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	if (ScilabGC->lpmw.LockToolBar == FALSE)
 	  {
 	    if (ScilabGC->lpmw.ShowToolBar)	HideGraphToolBar(ScilabGC);
@@ -268,7 +268,7 @@ static void ON_WND_GRAPH_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UIN
 
 static BOOL ON_WND_GRAPH_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 
   if (id < NUMMENU) 
     {

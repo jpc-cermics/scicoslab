@@ -82,13 +82,13 @@ int CopyPrint (struct BCG *ScilabGC)
 
 	GetClientRect (hwnd, &rect);
 	SetLastError (0);
-	if (SetWindowLong (hwnd, 4, (LONG) ((LP_PRINT) & pr)) == 0 && GetLastError () != 0)
+	if (SetWindowLongPtr (hwnd, sizeof(void *), (LONG_PTR) ((LP_PRINT) & pr)) == 0 && GetLastError () != 0)
 	{
 		sciprint (MSG_ERROR34);
 		Setscig_buzyState(FALSE);
 		return TRUE;
 	}
-	if (SetWindowLong(ScilabGC->hWndParent, 4, (LONG) ((LP_PRINT) & pr)) == 0	&& GetLastError () != 0)
+	if (SetWindowLongPtr(ScilabGC->hWndParent, sizeof(void *), (LONG_PTR) ((LP_PRINT) & pr)) == 0	&& GetLastError () != 0)
 	{
 		sciprint (MSG_ERROR34);
 		Setscig_buzyState(FALSE);
@@ -134,8 +134,8 @@ int CopyPrint (struct BCG *ScilabGC)
 		DestroyWindow (pr.hDlgPrint);
 	}
 	if (printer) {DeleteDC (printer); printer=NULL;}
-	SetWindowLong (hwnd, 4, (LONG) (0L));
-	SetWindowLong (ScilabGC->hWndParent, 4, (LONG) (0L));
+	SetWindowLongPtr (hwnd, sizeof(void *), (LONG_PTR)(0L));
+	SetWindowLongPtr (ScilabGC->hWndParent, sizeof(void *), (LONG_PTR)(0L));
 	PrintUnregister ((LP_PRINT) & pr);
 
 	ReleaseDC (hwnd, hDCfromhWnd);

@@ -53,7 +53,7 @@ BOOL ActivateTransparencyMode(HWND hWnd)
 	}
       if (!hUser32) return FALSE;
 
-      SetWindowLong(hWnd,	GWL_EXSTYLE,GetWindowLong(hWnd, GWL_EXSTYLE) | WS_EX_LAYERED);
+      SetWindowLongPtr(hWnd,	GWL_EXSTYLE,GetWindowLongPtr(hWnd, GWL_EXSTYLE) | WS_EX_LAYERED);
       SetLayeredWindowAttributes_ = (SLWA_FUNC)GetProcAddress(hUser32, "SetLayeredWindowAttributes");
       TransparencyON=TRUE;
       bOK=TRUE;
@@ -72,7 +72,7 @@ BOOL DisableTransparencyMode(HWND hWnd)
        (OS!=OS_WIN32_WINDOWS_98) &&
        (OS!=OS_WIN32_WINDOWS_Me) )
     {
-      SetWindowLong(hWnd,	GWL_EXSTYLE,CS_HREDRAW | CS_VREDRAW);
+      SetWindowLongPtr(hWnd,	GWL_EXSTYLE,CS_HREDRAW | CS_VREDRAW);
       CurrentAlphaLevel=255;
       TransparencyON=FALSE;
       bOK=TRUE;
@@ -118,7 +118,7 @@ void SetCurrentAlphaLevel(HWND hWnd ,int Alpha)
       if ( (Alpha>=0) && (Alpha<=255) )
 	{
 			
-	  SetLayeredWindowAttributes_(hWnd, (COLORREF)NULL,CurrentAlphaLevel, LWA_ALPHA);
+	  SetLayeredWindowAttributes_(hWnd, 0,CurrentAlphaLevel, LWA_ALPHA);
 	}
       CurrentAlphaLevel=Alpha;
     }

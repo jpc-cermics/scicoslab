@@ -49,7 +49,7 @@ void ON_EVENT_GRAPH_WM_KEYUP(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT f
 	{
 		if (IsASpecialKey(vk))
 		{
-			struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+			struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 			int x,y,iwin;
 			check_pointer_win(&x,&y,&iwin);
 			PushClickQueue (ScilabGC->CurWindow, x,y,-(int)GetScilabSpecialKeyCode(vk),0,1);
@@ -63,7 +63,7 @@ void ON_EVENT_GRAPH_WM_KEYUP(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT f
 			{
 				int RetToAscii=0;
 				int x,y,iwin;
-				struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+				struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 				int CodeKey=0;
 
 				RetToAscii=ToAscii ( (UINT) vk,MapVirtualKey(vk, 0), KeyState, &Char, 0 );
@@ -96,7 +96,7 @@ void ON_EVENT_GRAPH_WM_KEYDOWN(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT
 	{
 		if (IsASpecialKey(vk))
 		{
-			struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+			struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 			int x,y,iwin;
 			check_pointer_win(&x,&y,&iwin);
 			PushClickQueue (ScilabGC->CurWindow, x,y,(int)GetScilabSpecialKeyCode(vk),0,0);
@@ -110,7 +110,7 @@ void ON_EVENT_GRAPH_WM_KEYDOWN(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT
 			{
 				int RetToAscii=0;
 				int x,y,iwin;
-				struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+				struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 				int CodeKey=0;
 
 				RetToAscii=ToAscii ( (UINT) vk,MapVirtualKey(vk, 0), KeyState, &Char, 0 );

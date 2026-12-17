@@ -118,8 +118,8 @@ void ChangeCursorWhenScilabIsReady(void)
 	HMENU hMenu=NULL;
 		
 	hCursor=LoadCursor(  lptw->hInstance,IDC_ARROW);
-	SetClassLong(lptw->hWndParent, GCLP_HCURSOR,	(LONG) hCursor); 
-	SetClassLong(lptw->hWndText,GCLP_HCURSOR,(LONG) hCursor); 
+	SetClassLongPtr(lptw->hWndParent, GCLP_HCURSOR,	(LONG_PTR) hCursor); 
+	SetClassLongPtr(lptw->hWndText,GCLP_HCURSOR,(LONG_PTR) hCursor); 
 	InvalidateCursor(); 
 	hMenu=GetMenu(lptw->hWndParent);
 	NumsMenu=GetMenuItemCount (hMenu);
