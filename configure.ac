@@ -69,8 +69,6 @@ AC_ARG_WITH(pvm,
 AC_ARG_WITH(gtk,
     [  --with-gtk              use Gtk widgets ])
 
-AC_ARG_WITH(webkit,
-    [  --with-webkit           if Webkit exists then use it (if no then gtkhtml2 will be checked and used)])
 
 AC_ARG_WITH(fftw,
     [  --with-fftw             FFTW 3 library detection])
@@ -1120,7 +1118,6 @@ fi
 #################
 
 ZZLEDT=
-GTKPLUGBUG=
 
 if test "$with_gtk" = yes; then
   AC_CHECK_PROG(GTK_CONFIG,gtk-config,yes,no)
@@ -1246,11 +1243,6 @@ if test "$with_gtk2" = yes; then
   GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
   AC_MSG_CHECKING([if gtk is version 2.1 or later])
   GTK_VER=`$PKG_CONFIG --modversion $GTK_PKGS_CFLAGS`
-  case $GTK_VER in
-    2.2.* | 2.3.0 | 2.3.1| 2.3.2| 2.3.4 )
-      GTKPLUGBUG=gtkmenu.o
-      ;;
-  esac
   AC_MSG_RESULT([$GTK_VER])
   # we have cheched above that gtk-config is in the
   # path, then we don't want to generate a full path
@@ -1367,163 +1359,18 @@ if test "$with_gtk2" = yes; then
 fi
 
 #--------------------
-# check for WebKit
+# interactive help
 #---------------------
-
-#HELP_OBJS="helpvoid.o"
-
-#if test xx"$with_webkit" = xx; then
-   # default value is to check for webkit and use it if found.
-#   with_webkit=yes
-#fi
-
-#if test "$with_webkit" = yes; then
-#  PKG_CHECK_MODULES(webkit, webkit-1.0 , have_webkit=yes, have_webkit=no)
-#  if test "x${have_webkit}" = "xyes" ; then
-#     GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS webkit-1.0"
-#     GTK_PKGS_LIBS="$GTK_PKGS_LIBS webkit-1.0"
-#     GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
-#     GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
-#     HELP_OBJS="helpwebkit.o eggfindbar.o"
-#     AC_DEFINE(HAVE_WEBKIT,[] , [Whether WebKit is available])
-#     PKG_CHECK_MODULES(webkit_zoom, webkit-1.0 >= 1.0.1 , have_webkit_zoom=yes, have_webkit_zoom=no)
-#     if test "x${have_webkit_zoom}" = "xyes" ; then
-#             AC_DEFINE(HAVE_WEBKIT_ZOOM,[] , [Whether WebKit has zoom API])
-#     fi
-#  fi
-#else
-#  have_webkit=no
-#fi
-
-###################################################################
-###########################
-# check for WebKit version 2
-# which exists for gtk3 only
-###########################
-
+# the help pages are not displayed by a built-in browser any more
+# (webkit/gtkhtml were removed): they are opened in the system browser.
 HELP_OBJS=
 WEBKIT_GEN=
 
-if test xx"$with_gtk" == xx; then
-  # only checks if gtk is selected 
-  if test "$with_gtk3" == yes; then
-     WEBKIT=webkit2gtk-4.0   
-     PKG_CHECK_MODULES(webkit2, $WEBKIT , have_webkit2=yes, have_webkit2=no)
-     if test "x${have_webkit2}" = "xyes" ; then
-       GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS $WEBKIT"
-       GTK_PKGS_LIBS="$GTK_PKGS_LIBS $WEBKIT"
-       GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
-       GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
-       WEBKIT_GEN="webkit2.o"
-       HELP_OBJS="helpwebkit.o helpwebkit-2.o \$(WEBKIT2_OBJS) "
-       AC_DEFINE(HAVE_WEBKIT,[] , [Whether WebKit is available])
-       PKG_CHECK_MODULES(webkit_zoom, $WEBKIT >= 1.0.1 , have_webkit_zoom=yes, have_webkit_zoom=no)
-       if test "x${have_webkit_zoom}" = "xyes" ; then
-       	AC_DEFINE(HAVE_WEBKIT_ZOOM,[] , [Whether WebKit has zoom API])
-       fi
-     else	
-       WEBKIT=webkit2gtk-3.0
-       PKG_CHECK_MODULES(webkit2, $WEBKIT , have_webkit2=yes, have_webkit2=no)
-       if test "x${have_webkit2}" = "xyes" ; then
-         GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS $WEBKIT"
-         GTK_PKGS_LIBS="$GTK_PKGS_LIBS $WEBKIT"
-         GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
-         GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
-         WEBKIT_GEN="webkit2.o"
-         HELP_OBJS="helpwebkit.o helpwebkit-2.o \$(WEBKIT2_OBJS) "
-         AC_DEFINE(HAVE_WEBKIT,[] , [Whether WebKit is available])
-         PKG_CHECK_MODULES(webkit_zoom, $WEBKIT >= 1.0.1 , have_webkit_zoom=yes, have_webkit_zoom=no)
-         if test "x${have_webkit_zoom}" = "xyes" ; then
-       	  AC_DEFINE(HAVE_WEBKIT_ZOOM,[] , [Whether WebKit has zoom API])
-         fi
-       fi
-    fi
-  fi
-fi
-
-###########################
-# check for WebKit version 1
-# which exists for gtk2 or gtk3
-###########################
-
-if test xx"$have_webkit2" != xx"yes"; then 
-  HELP_OBJS=
-  WEBKIT_GEN=
-
-  if test xx"$with_gtk" == xx; then 
-    # only checks if gtk is selected 
-    if test "$with_gtk3" == no; then
-       WEBKIT=webkit-1.0
-    else
-       WEBKIT=webkitgtk-3.0
-    fi
-  
-    PKG_CHECK_MODULES(webkit, $WEBKIT , have_webkit=yes, have_webkit=no)
-    if test "x${have_webkit}" = "xyes" ; then
-       GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS $WEBKIT"
-       GTK_PKGS_LIBS="$GTK_PKGS_LIBS $WEBKIT"
-       GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
-       GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
-       WEBKIT_GEN="webkit.o"
-       if test "$with_gtk3" == no; then
-         HELP_OBJS="helpwebkit.o helpwebkit-1.o"
-       else
-         HELP_OBJS="helpwebkit.o helpwebkit-1.o"
-       fi
-       AC_DEFINE(HAVE_WEBKIT,[] , [Whether WebKit is available])
-       PKG_CHECK_MODULES(webkit_zoom, $WEBKIT >= 1.0.1 , have_webkit_zoom=yes, have_webkit_zoom=no)
-       if test "x${have_webkit_zoom}" = "xyes" ; then
-       	AC_DEFINE(HAVE_WEBKIT_ZOOM,[] , [Whether WebKit has zoom API])
-       fi
-    fi
-  fi
-fi
-##########################################################"
-
-#--------------------------
-# check for libgtkhtml-2.0
-# if WebKit not found
-#--------------------------
-
-GTKHTML=no
-
-if test "x${have_webkit}" = "xno" ; then
-   ac_save_LIBS="$LIBS"
-   LIBS="\`$PKG_CONFIG libgtkhtml-2.0 --cflags --libs\`"
-   AC_CHECK_LIB(gtkhtml-2,html_document_open_stream,[GTKHTML=yes])
-   if test "$GTKHTML" = no; then
-      AC_MSG_WARN([Will not use webkit or libgtkhtml-2.0 package.],)
-#      AC_MSG_WARN([WARNING interactive help will not be build.],)
-   else
-             GTK_PKGS_CFLAGS="$GTK_PKGS_CFLAGS libgtkhtml-2.0"
-             GTK_PKGS_LIBS="$GTK_PKGS_LIBS libgtkhtml-2.0"
-             GTKCFLAGS="\`$PKG_CONFIG $GTK_PKGS_CFLAGS --cflags\`"
-             GTKLIBS="\`$PKG_CONFIG $GTK_PKGS_LIBS --libs\`"
-             HELP_OBJS="helpbrowser.o"
-             AC_DEFINE(WITH_GTKHTML,[],[gtkhtml])
-   fi
-   LIBS=$ac_save_LIBS
-fi
-
-
 #########################
 ## man vizualization
-## webkit should be mandatory.
 #########################
 
-if test "x${have_webkit2}" = "xyes" ; then
-   MAN_VIZUALIZATION="webkit2"
-else
-  if test "x${have_webkit}" = "xyes" ; then
-   MAN_VIZUALIZATION="webkit-gtk"
-  else
-    if test "$GTKHTML" = yes; then
-     MAN_VIZUALIZATION="gtkhtml2"
-    else
-     MAN_VIZUALIZATION="scicoslab vizualization"
-    fi
-  fi
-fi
+MAN_VIZUALIZATION="system browser"
 
 #################
 ## atlas
@@ -1982,7 +1829,6 @@ AC_SUBST(IMPENV)
 AC_SUBST(ZZLEDT)
 AC_SUBST(STRIP)
 AC_SUBST(HTMLFLAGS)
-AC_SUBST(GTKPLUGBUG)
 AC_SUBST(MPLUSLIB)
 AC_SUBST(MPLUSLIBDIR)
 AC_SUBST(ENABLE_DEBUG)
@@ -2132,19 +1978,7 @@ echo "Fortran compiler.......:" $FC
 echo "Fortran options........:" $FC_OPTIONS
 echo
 echo
-if test "x${have_webkit2}" = "xyes" ; then
-   man_browser="webkit2"
-else
-if test "x${have_webkit}" = "xyes" ; then
-   man_browser="webkit"
-else
-if test "$GTKHTML" = yes; then
-   man_browser="gtkhtml2"
-else
-   man_browser="Scilab browser by default"
-fi
-fi
-fi
+man_browser="system browser"
 echo "man browser............: " $man_browser
 echo
 

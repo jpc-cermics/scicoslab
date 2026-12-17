@@ -106,12 +106,6 @@
 /* Define to 1 if you have the <values.h> header file. */
 #undef HAVE_VALUES_H
 
-/* Whether WebKit is available */
-#undef HAVE_WEBKIT
-
-/* Whether WebKit has zoom API */
-#undef HAVE_WEBKIT_ZOOM
-
 /* Define if ZLIB is available. */
 #undef HAVE_ZLIB
 
@@ -173,9 +167,6 @@
 
 /* with gtk */
 #undef WITH_GTK
-
-/* gtkhtml */
-#undef WITH_GTKHTML
 
 /* use fortran pointers */
 #undef WITH_MALLOC_FPTR
