@@ -37,6 +37,12 @@ CXX_CPP =  @CXXCPP@
 ###########
 CC = @CC@
 CCPLUS = -std=gnu17  -Wno-unused-but-set-variable -Wno-unused-result -Wno-incompatible-pointer-types -Wno-implicit-function-declaration
+# MSYS2 environment directory (used by config/crosscopy-msys2.sh and
+# config/crosscopy-tcl)
+ifneq (@MSYS2_PREFIX@,)
+export MSYS2_PREFIX = @MSYS2_PREFIX@
+endif
+
 CC_OPTIONS = @CC_OPTIONS@ @GTKCFLAGS@ @CC_OPTIONS_PLUS@ @CPPFLAGS@
 CC_OPTIONS1 = @CC_OPTIONS1@ @GTKCFLAGS@ @CPPFLAGS@
 CC_LDFLAGS = @CC_LDFLAGS@
