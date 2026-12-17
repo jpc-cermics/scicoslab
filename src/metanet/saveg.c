@@ -83,7 +83,7 @@ int *ma;
   int it;
 #endif
   char fname[2*MAXNAM];
-  char description[2*MAXNAM];
+  char description[2048];
   char dir[1024], nname[2*MAXNAM];
   int i;
   char **lar;

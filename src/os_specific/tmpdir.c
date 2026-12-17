@@ -29,7 +29,7 @@ extern  char  *getenv();
 
 extern void C2F(setprlev) __PARAMS((int*));
 
-static char tmp_dir[256],buf[256];
+static char tmp_dir[1100],buf[2400];
 
 /****************************
  * creates a tmp dir for a scilab session 
@@ -59,7 +59,7 @@ void C2F(settmpdir)(void)
 		  	  MessageBox(NULL,"Can''t convert Windows temporary directory to short name format","Error",MB_ICONERROR);
 		  	  exit(1);
 	  	  }
-		  sprintf(tmp_dir,"%sSCI_TMP_%d_",TmpDirDefault,(int) getpid());
+		  snprintf(tmp_dir,sizeof(tmp_dir),"%sSCI_TMP_%d_",TmpDirDefault,(int) getpid());
 	  }
 
 	  if ( CreateDirectory(tmp_dir,NULL)==FALSE)
@@ -80,7 +80,7 @@ void C2F(settmpdir)(void)
 		  #endif
 
 		  GetTempPath(L_PATH_MAX,TmpDirDefault);
-		  sprintf(tmp_dir,"%s",TmpDirDefault);
+		  snprintf(tmp_dir,sizeof(tmp_dir),"%s",TmpDirDefault);
 		  tmp_dir[strlen(tmp_dir)-1]='\0'; /* Remove last \ */
 
 		}
