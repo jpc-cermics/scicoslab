@@ -631,11 +631,9 @@ static void nsp_create_gtk_toplevel(gint argc, gchar *argv[])
   gtk_window_set_title (GTK_WINDOW (window), "Scilab");
   gtk_window_set_wmclass (GTK_WINDOW (window), "scilab", "Scilab");
 
-#if GTK_MAJOR_VERSION == 2 
   gtk_widget_set_size_request (window,600,400);
-#else 
-  gtk_widget_set_size_request (window,600,400);
-#endif 
+  /* gtk3 allocates the menu items before the window has a size otherwise */
+  gtk_window_set_default_size (GTK_WINDOW (window),600,400);
 
   /* create vbox */
   vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);

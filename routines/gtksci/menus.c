@@ -76,6 +76,9 @@ void create_plugged_main_menu()
 
   if ( first == 0 ) {
     Plug = gtk_plug_new(atoi(getenv("SCIWIN")));
+    /* the plug is created with a 1x1 size: without a default size gtk3 
+     * allocates the menu items in 1 pixel and warns */
+    gtk_window_set_default_size(GTK_WINDOW(Plug),600,30);
     main_menu_entries = sci_window_initial_menu();
     if ( main_menu_entries == NULL) return;
     first = 1;
