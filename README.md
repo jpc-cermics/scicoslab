@@ -52,5 +52,7 @@ and `configure` without vte-2.91.
 
 ### Remaining
 
-Nothing is known to be missing; remaining deprecation warnings only concern
-GTK 3 APIs that still work.
+Some GTK 3 APIs that are deprecated but still work are used (the build uses
+`-Wno-deprecated-declarations`), for example `GTK_STOCK_*`, `gtk_window_set_wmclass`,
+`gtk_scrolled_window_add_with_viewport` and `gdk_window_process_updates`. They
+should be replaced one day, before moving to a later GTK version.
