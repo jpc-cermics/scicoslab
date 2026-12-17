@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include "f2c.h"
 
 #ifdef KR_headers
@@ -17,5 +18,5 @@ ftnint signal_(integer *sigp, sig_proc proc)
 	int sig;
 	sig = (int)*sigp;
 
-	return (ftnint)signal(sig, (sig_type)proc);
+	return (ftnint)(intptr_t)signal(sig, (sig_type)proc);
 	}

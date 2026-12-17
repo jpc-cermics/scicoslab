@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 #include "names.h"
 #include "output.h"
@@ -413,7 +414,7 @@ enddcl(Void)
 	freetemps();
 	if (earlylabs) {
 		for(cp = earlylabs = revchain(earlylabs); cp; cp = cp->nextp)
-			p1_label((long)cp->datap);
+			p1_label((long)(intptr_t)cp->datap);
 		frchain(&earlylabs);
 		}
 	p1_line_number(lineno); /* for files that start with a MAIN program */

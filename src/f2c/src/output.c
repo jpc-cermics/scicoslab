@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 #include "names.h"
 #include "output.h"
@@ -1522,7 +1523,7 @@ out_asgoto(FILE *outfile, expptr expr)
     for(k = 0, value = namep -> varxptr.assigned_values; value;
 	    value = value->nextp, k++) {
 	nice_printf (outfile, "case %d: goto %s;\n", k,
-		user_label((long)value->datap));
+		user_label((long)(intptr_t)value->datap));
     } /* for value */
     prev_tab (outfile);
 

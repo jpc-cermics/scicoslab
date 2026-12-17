@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 #include "p1defs.h"
 #include "names.h"
@@ -767,10 +768,10 @@ exassign(register Namep vname, struct Labelblock *labelval)
 		cpprev = 0;
 		for(k = 0, cp = vname->varxptr.assigned_values;
 				cp; cpprev = cp, cp = cp->nextp, k++)
-			if ((ftnint)cp->datap == stno)
+			if ((ftnint)(intptr_t)cp->datap == stno)
 				break;
 		if (!cp) {
-			cp = mkchain((char *)stno, CHNULL);
+			cp = mkchain((char *)(intptr_t)stno, CHNULL);
 			if (cpprev)
 				cpprev->nextp = cp;
 			else

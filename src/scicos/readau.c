@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <math.h> 
 #include <string.h> 
@@ -46,7 +47,7 @@ double *inptr[],*outptr[],*t;
 
   --ipar;
   --z;
-  fd=(FILE *)(long)z[3];
+  fd=(FILE *)(uintptr_t)z[3];
   buffer = (z+4);
     
   /*
@@ -128,7 +129,7 @@ double *inptr[],*outptr[],*t;
       *flag = -1;
       return;
     }
-    z[3]=(long)fd;
+    z[3]=(double)(uintptr_t)fd;
     /* skip first records */
     if (ipar[9]>1) {
       F2C(cvstr)(&three,&(ipar[2]),type,&job,(unsigned long)sizeof(type));

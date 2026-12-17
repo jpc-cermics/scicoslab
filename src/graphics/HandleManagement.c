@@ -9,6 +9,7 @@
  *    This file contains all functions used in graphics handle management.
  --------------------------------------------------------------------------*/
 
+#include <stdint.h>
 #include <stdio.h> 
 #include <string.h>
 #include <math.h>
@@ -96,7 +97,7 @@ sciAddNewHandle (sciPointObj * pobj)
     return -1;
   newhd->pprev = PENDOFHANDLETAB;/* We have to use directly PENDOFHANDLETAB and not sciGetHandleTabPointer */
   newhd->pnext = (sciHandleTab *) NULL;
-  newhd->index = (long)pobj;/* pour l'instant je prend la valeur du pointeur comme handle !!! */
+  newhd->index = (long)(intptr_t)pobj;/* pour l'instant je prend la valeur du pointeur comme handle !!! */
   
   newhd->pointobj = pobj;
   if (PENDOFHANDLETAB != (sciHandleTab *) NULL)

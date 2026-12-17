@@ -10,6 +10,7 @@
  * *printf and *scanf                                                *
  *********************************************************************/
 /*-----------------------------------------------------------------------------------*/
+#include <stdint.h>
 #include <math.h>
 #include <stdio.h>
 #ifdef __STDC__
@@ -249,7 +250,7 @@ int int_objfprintf(char *fname,unsigned long fname_len)
  *********************************************************************/
 int int_objsprintf(char *fname,unsigned long fname_len)
 {
-  unsigned long lstr;
+  uintptr_t lstr;
   static int l1, m1, n1,n2,lcount,rval,blk=200;
   static int k;
   char ** strs;

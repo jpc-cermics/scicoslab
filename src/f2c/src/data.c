@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 
 /* ROUTINES CALLED DURING DATA AND PARAMETER STATEMENT PROCESSING */
@@ -116,7 +117,7 @@ nextdata(ftnint *elenp)
 		{
 			ip = &(p->impldoblock);
 			if(ip->implb==NULL || ip->impub==NULL || ip->varnp==NULL)
-				fatali("bad impldoblock 0%o", (int) ip);
+				fatali("bad impldoblock 0%o", (int)(intptr_t) ip);
 			if(ip->isactive)
 				ip->varvp->Const.ci += ip->impdiff;
 			else

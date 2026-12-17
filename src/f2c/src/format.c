@@ -25,6 +25,7 @@ use or performance of this software.
    of the translator) and some state information about the contents of that
    file, and generates C program text. */
 
+#include <stdint.h>
 #include "defs.h"
 #include "p1defs.h"
 #include "format.h"
@@ -389,7 +390,7 @@ do_p1_name_pointer(FILE *infile)
 	err ("do_p1_name_pointer:  Missing pointer at end of file\n");
     else if (status == 0 || namep == (Namep) NULL)
 	erri ("do_p1_name_pointer:  Illegal name pointer in p1 file: '%x'\n",
-		(int) namep);
+		(int)(intptr_t) namep);
 
     return (expptr) namep;
 } /* do_p1_name_pointer */
