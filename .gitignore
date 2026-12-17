@@ -35,3 +35,14 @@ util/Slatdocs
 /tcl/tcl8/
 /tcl/tcl8.6/
 /tcl/tk8.6/
+/bin/*.dll
+/bin/*.exe
+/bin/LibScilab.def
+/bin/LibScilab.dll.a
+/bin/.cross-populate
+/bin/config8
+/macros/*.exe
+/util/*.exe
+/etc/
+/lib/
+/share/
