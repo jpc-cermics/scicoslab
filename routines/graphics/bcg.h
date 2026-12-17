@@ -57,7 +57,11 @@ typedef struct _menu_entry {
   int action_type ; /* hard coded or macro */
   char *fname;/* name of function to be called*/
   struct _menu_entry *menu; /* point to the father for sub_menus */
+#ifdef __G_LIB_H__
   GtkWidget *widget; /* the menu item built for this entry (or NULL) */
+#else
+  void *widget;
+#endif
   struct _menu_entry *next; /* next one .... */
 } menu_entry;
 
