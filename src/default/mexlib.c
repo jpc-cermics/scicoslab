@@ -95,9 +95,9 @@ extern int arr2numcst (const mxArray  *ptr );
 #define i2sadr(l) ( ( (l)/2 ) +1 )
 
 
-vraiptrst  stkptr(long int ptr_lstk)
+vraiptrst  stkptr(intptr_t ptr_lstk)
 {
-  vraiptrst ptr =  C2F(locptr)(stk((long int)(ptr_lstk))); 
+  vraiptrst ptr =  C2F(locptr)(stk((intptr_t)(ptr_lstk))); 
   return ptr;
 }
 
@@ -120,7 +120,7 @@ static int *Header(const mxArray *ptr)
 	return (int *) ptr;
     }
 #endif
-  int *header = (int *) stkptr((long int)ptr);
+  int *header = (int *) stkptr((intptr_t)ptr);
   if (header[0] < 0) header = (int *) stk(header[1]);
   return header;
 }
@@ -415,7 +415,7 @@ int *RawHeader(const mxArray *ptr)
   /* Utility function : return an integer pointer to   *
    * a Scilab variable. The variable can be            *
    * a reference (header[0] < 0)                       */
-  int *header = (int *) stkptr((long int)ptr);
+  int *header = (int *) stkptr((intptr_t)ptr);
   return header;
 }
 
@@ -521,7 +521,7 @@ double *mxGetPr(const mxArray *ptr)
 double *mxGetPi(const mxArray *ptr)
 { 
   int debut; int m,n,it;
-  /*  double *value = (double *) stkptr((long int)ptr); */
+  /*  double *value = (double *) stkptr((intptr_t)ptr); */
   double *value;
   int *header = Header(ptr);
   value = (double *) header;
@@ -637,7 +637,7 @@ void mxSetM(mxArray *ptr, int M)
     /* make ptr a reference */
     size=2+M*header[2]*(header[3]+1);  /*  oldN=header[2] */
     mxNew = mxCreateData(size);   /* performs Nbvars++ */
-    headernew = (int *) stkptr((long int) mxNew);
+    headernew = (int *) stkptr((intptr_t)mxNew);
     headernew[0]=header[0];
     headernew[1]=M;
     headernew[2]=header[2];
@@ -705,7 +705,7 @@ void mxSetNzmax(mxArray *array_ptr, int nzmax)
   Prold=mxGetPr(array_ptr); 
   isize = 5 + (Nold+1) + nzmax + (ITold+1)*2*nzmax; 
   mxNew = mxCreateData( sadr(isize));   /* performs Nbvars++ */
-  headernew = (int *) stkptr((long int) mxNew);
+  headernew = (int *) stkptr((intptr_t)mxNew);
   headernew[0]=header[0];
   headernew[1]=Mold;  headernew[2]=Nold;  headernew[3]=ITold;
   headernew[4]=nzmax;
@@ -771,7 +771,7 @@ void mxSetN(mxArray *ptr, int N)
     /* make ptr a reference */
     size=2+header[1]*N*(header[3]+1);  /*  oldM=header[1] */
     mxNew = mxCreateData(size);
-    headernew = (int *) stkptr((long int) mxNew);
+    headernew = (int *) stkptr((intptr_t)mxNew);
     headernew[0]=header[0];
     headernew[1]=header[1];
     headernew[2]=N;
@@ -1950,7 +1950,7 @@ mxArray *mxCreateLogicalScalar(mxLOGICAL *value)
 {
   mxArray *pa; int *header;
   pa = mxCreateLogicalMatrix(1, 1);
-  header = (int *) stkptr((long int) pa);
+  header = (int *) stkptr((intptr_t)pa);
   header[3]=(int)(intptr_t)value;
   return (mxArray *) pa;
 }
@@ -2559,7 +2559,7 @@ int C2F(initmex)(integer *nlhs, mxArray **plhs, integer *nrhs, mxArray **prhs)
       RhsVar = k  + Top_stack - Rhs;
       prhs[k-1] = (mxArray *)(intptr_t)C2F(vstk).lstk[RhsVar - 1];
       C2F(intersci).ntypes[k-1]=AsIs;
-      header = (int *) stkptr((long int)prhs[k-1]);
+      header = (int *) stkptr((intptr_t)prhs[k-1]);
       /*
 	Indirect
        */
