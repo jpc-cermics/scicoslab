@@ -10,7 +10,7 @@ function savedefaultbrowser(browser)
     end
   else
     FileBrowser=SCIHOME+"/Browser.ini";
-    if ~or(DefaultBrowser==['System browser','Scilab Browser','opera','firefox']) then
+    if ~or(DefaultBrowser==['System browser','Scilab Browser']) then
       if with_gtk() then
 	DefaultBrowser="System browser";
       else

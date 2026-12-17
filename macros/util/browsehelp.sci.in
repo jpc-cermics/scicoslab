@@ -13,7 +13,7 @@ function browsehelp(path,key)
 	if or(sciargs()=="-nw") then // the no window case
 		if  with_gtk ()| ..
 			(with_tk()& or(%browsehelp==['Scilab Browser'])) | ..
-			or(%browsehelp==['System browser','firefox','opera']) then
+			or(%browsehelp==['System browser']) then
 			run_help(path,key);
 		else
 			write(%io(2),mgetl(path))
@@ -31,13 +31,7 @@ function  browsehelp_configure(job)
 		
 		if job=='set' then oldbrowsehelp=%browsehelp;%browsehelp=[],end
 		
-		browse_modes=['System browser';
-			'firefox';
-			//'nautilus';
-			//'mozilla/netscape (gnome-moz-remote)';
-			'opera'
-			//'quanta (kde)';
-			];
+		browse_modes=['System browser'];
 		
 		if with_tk() then
 			browse_modes=[browse_modes;
@@ -96,16 +90,6 @@ function run_help(path,key)
 	case 'System browser' then
 		// the html pages are opened in the browser of the desktop
 		unix_s("xdg-open file://"+path+" >/dev/null 2>&1 &");
-	case 'firefox' then
-		unix_s("firefox "+path+" &");
-	//case 'nautilus' then
-		unix_s("nautilus --no-desktop "+path+ '&');
-	//case 'mozilla/netscape (gnome-moz-remote)' then
-		unix_s("gnome-moz-remote --raise  file://"+path+ '&');
-	case 'opera' then
-		unix_s(%browsehelp + " file://" +path+ '&');
-	//case 'quanta' then
-		unix_s(%browsehelp + " --unique file://" +path+ '&');
 	case 'Default Windows Browser' then
 		winopen(path);
 	case 'Scilab Browser' then

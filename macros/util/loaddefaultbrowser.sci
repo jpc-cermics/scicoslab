@@ -21,12 +21,8 @@ function DefaultBrowser=loaddefaultbrowser()
       KnownBrowsers=['Default Windows Browser';
 		     'Scilab Browser'];
     else
-      KnownBrowsers=['Scilab Browser';
-		     //'nautilus';
-		     //'mozilla/netscape (gnome-moz-remote)';
-		     'opera';
-		     'firefox';
-		     //'quanta (kde)';
+      KnownBrowsers=['System browser';
+		     'Scilab Browser';
 		     ]
     end
     if ~or(DefaultBrowser==KnownBrowsers) then 
