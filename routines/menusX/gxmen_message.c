@@ -75,7 +75,7 @@ int ExposeMessageWindow(void)
 
   window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   gtk_widget_set_name (window, SCILAB_NAME" message");
-  gtk_widget_set_usize (window, 300,300);
+  gtk_widget_set_size_request (window, 300,300);
   gtk_window_set_policy (GTK_WINDOW(window), TRUE, TRUE, FALSE);
 
   g_signal_connect(G_OBJECT(window), "destroy",
@@ -115,7 +115,7 @@ int ExposeMessageWindow(void)
 		      &answer);
 
   gtk_box_pack_start (GTK_BOX (box2), button, TRUE, TRUE, 0);
-  GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button, TRUE);
   gtk_widget_grab_default (button);
   gtk_widget_show (button);
 

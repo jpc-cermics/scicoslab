@@ -131,7 +131,7 @@ int SciChoiceI(char *label, int *defval, int nitems)
   if ( use_scrolled ) {
     scrolled_win = gtk_scrolled_window_new (NULL, NULL);
     gtk_container_set_border_width (GTK_CONTAINER (scrolled_win), 1);
-    gtk_widget_set_usize (scrolled_win,300,300);
+    gtk_widget_set_size_request (scrolled_win,300,300);
     gtk_box_pack_start (GTK_BOX (vbox), scrolled_win, TRUE, TRUE, 0);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_win),
 				    GTK_POLICY_AUTOMATIC,
@@ -170,7 +170,7 @@ int SciChoiceI(char *label, int *defval, int nitems)
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
 		     info->name[info->choice.default_toggle]);
-      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      gtk_editable_set_editable(GTK_EDITABLE(GTK_COMBO(combo)->entry),FALSE);
       gtk_widget_show (combo);
       gtk_widget_show (info->choice.label);
       gtk_table_attach (GTK_TABLE (table),info->choice.label,0,1,i,i+1,
@@ -194,7 +194,7 @@ int SciChoiceI(char *label, int *defval, int nitems)
 		      G_CALLBACK(sci_choices_ok),
 		      &rep);
 
-  GTK_WIDGET_SET_FLAGS (button_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_ok, TRUE);
   gtk_widget_grab_default (button_ok);
   gtk_widget_show (button_ok);
 
@@ -205,7 +205,7 @@ int SciChoiceI(char *label, int *defval, int nitems)
   g_signal_connect(G_OBJECT(button_cancel), "clicked",
 		      G_CALLBACK(sci_choices_cancel),
 		      &rep);
-  GTK_WIDGET_SET_FLAGS (button_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_cancel, TRUE);
   gtk_widget_show (button_cancel);
 
   gtk_widget_show (window);

@@ -194,14 +194,14 @@ static void xset_pixmapclear(integer *v1, integer *v2, integer *v3, integer *v4)
 
 static void xset_show(integer *v1, integer *v2, integer *v3, integer *v4)
 {
-  if ( ScilabXgc->Cdrawable != ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable != gtk_widget_get_window(ScilabXgc->drawing)) 
     {
-      /* copy pixmap ScilabXgc->Cdrawable to  ScilabXgc->drawing->window
+      /* copy pixmap ScilabXgc->Cdrawable to  gtk_widget_get_window(ScilabXgc->drawing)
        * and expose 
        */
       gdk_gc_set_background(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
       /* drawing to the window and to the backing store pixmap */
-      gdk_draw_pixmap(ScilabXgc->drawing->window,ScilabXgc->stdgc, ScilabXgc->Cdrawable,0,0,
+      gdk_draw_pixmap(gtk_widget_get_window(ScilabXgc->drawing),ScilabXgc->stdgc, ScilabXgc->Cdrawable,0,0,
 		      0,0,ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
       gdk_draw_pixmap(ScilabXgc->pixmap, ScilabXgc->stdgc, ScilabXgc->Cdrawable,0,0,0,0,
 		      ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
@@ -217,7 +217,7 @@ static void xset_show(integer *v1, integer *v2, integer *v3, integer *v4)
 void CPixmapResize(int x, int y)
 {
   /** create a new pixmap **/
-  GdkDrawable *temp = (GdkDrawable *) gdk_pixmap_new(ScilabXgc->drawing->window,x,y,-1);
+  GdkDrawable *temp = (GdkDrawable *) gdk_pixmap_new(gtk_widget_get_window(ScilabXgc->drawing),x,y,-1);
   if ( temp  == NULL ) 
     {
       sciprint("No more space to create Pixmaps\r\n");
@@ -246,7 +246,7 @@ static void PixmapClear(int x, int y, int w, int h)
 
 void CPixmapResize1(void)
 {
-  if (ScilabXgc->Cdrawable != (GdkDrawable *) ScilabXgc->drawing->window)
+  if (ScilabXgc->Cdrawable != (GdkDrawable *) gtk_widget_get_window(ScilabXgc->drawing))
     CPixmapResize(ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
 }
 
@@ -265,7 +265,7 @@ void C2F(xselgraphic)(char *v1, integer *v2, integer *v3, integer *v4, integer *
   integer ierr;
   if ( ScilabXgc == (struct BCG *)0 || ScilabXgc->window ==  NULL) 
     C2F(initgraphic)("",PI0,&ierr,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
-  gdk_window_show(ScilabXgc->window->window);
+  gdk_window_show(gtk_widget_get_window(ScilabXgc->window));
   gdk_flush();
 }
 
@@ -288,7 +288,7 @@ void C2F(clearwindow)(char *v1, integer *v2, integer *v3, integer *v4, integer *
   gdk_gc_set_foreground(ScilabXgc->stdgc, &ScilabXgc->gcol_bg);
   gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->stdgc, TRUE, 0, 0,
 		     ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_rectangle(ScilabXgc->pixmap, ScilabXgc->stdgc, TRUE, 0, 0,
 		       ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight);
 }
@@ -500,7 +500,7 @@ static gint configure_event_plus(GtkWidget *widget, GdkEventConfigure *event, gp
   g_return_val_if_fail(dd->drawing != NULL, FALSE);
   g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
 
-  if( (GTK_WIDGET_REALIZED(dd->drawing))) 
+  if( (gtk_widget_get_realized(dd->drawing))) 
     {
       if ( info.sci_click_activated == 0 ) 
 	{
@@ -527,7 +527,7 @@ static gint key_press_release_event (GtkWidget *widget, GdkEventKey *event, BCG 
   if ( ((event->keyval >= 0x20) && (event->keyval <= 0xFF)) || event->keyval >= 0xFF00 )
     {
       /* since Alt-keys and Ctrl-keys are stored in menus I want to ignore them here */
-      gdk_window_get_pointer (gc->drawing->window, &x, &y, &state);
+      gdk_window_get_pointer (gtk_widget_get_window(gc->drawing), &x, &y, &state);
       info.x=x ; info.y=y;
       info.ok =1 ;  info.win=  gc->CurWindow; 
       /* This is not good we should return modifiers  as extra data */
@@ -681,7 +681,7 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
     {
       struct BCG *bcg =  GetWindowXgcNumber(i);
       if ( bcg  != NULL)
-	gdk_window_set_cursor(bcg->drawing->window,bcg->gcursor);
+	gdk_window_set_cursor(gtk_widget_get_window(bcg->drawing),bcg->gcursor);
     }
   
   /* save info in local variable  */
@@ -736,7 +736,7 @@ void C2F(xclick_any)(char *str, integer *ibutton, integer *x1,
     {
       struct BCG *bcg =  GetWindowXgcNumber(i);
       if ( bcg  != NULL) 
-	gdk_window_set_cursor(bcg->drawing->window,bcg->ccursor);
+	gdk_window_set_cursor(gtk_widget_get_window(bcg->drawing),bcg->ccursor);
     }
 }
 
@@ -805,7 +805,7 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
     }
   if ( *iflag ==0 )  ClearClickQueue(ScilabXgc->CurWindow);
 
-  gdk_window_set_cursor (ScilabXgc->drawing->window,ScilabXgc->gcursor);
+  gdk_window_set_cursor (gtk_widget_get_window(ScilabXgc->drawing),ScilabXgc->gcursor);
   
   /* save info in local variable  */
   rec_info = info;
@@ -852,7 +852,7 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
   info = rec_info ; 
 
   if ( ScilabXgc != (struct BCG *) 0 && ScilabXgc->Cdrawable != NULL ) {
-    gdk_window_set_cursor (ScilabXgc->drawing->window,ScilabXgc->ccursor);
+    gdk_window_set_cursor (gtk_widget_get_window(ScilabXgc->drawing),ScilabXgc->ccursor);
   }
 
 }
@@ -866,7 +866,7 @@ void SciClick(integer *ibutton, integer *x1, integer *yy1, integer *iflag,
 static void R_clear(int x, int y, int w, int h)
 {
   gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, TRUE,x,y,w,h);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_rectangle(ScilabXgc->pixmap, ScilabXgc->wgc, TRUE,x,y,w,h);
 }
 
@@ -911,7 +911,7 @@ void C2F(cleararea)(char *str, integer *x, integer *y, integer *w, integer *h, i
 static void xget_windowpos(integer *verbose, integer *x, integer *narg, double *dummy)
 {
   gint xx,yy;
-  gdk_window_get_position (ScilabXgc->window->window,&xx,&yy);
+  gdk_window_get_position (gtk_widget_get_window(ScilabXgc->window),&xx,&yy);
   *narg = 2; x[0]=xx;x[1]=yy;
   if (*verbose == 1) 
     sciprint("\n ScilabXgc->CWindow position :%d,%d\r\n",x[0],x[1]);
@@ -925,7 +925,7 @@ static void xset_windowpos(integer *x, integer *y, integer *v3, integer *v4)
   integer ierr;
   if (ScilabXgc == NULL || ScilabXgc->window ==  NULL) 
     C2F(initgraphic)("",PI0,&ierr,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
-  gdk_window_move (ScilabXgc->window->window, *x,*y);
+  gdk_window_move (gtk_widget_get_window(ScilabXgc->window), *x,*y);
 }
 
 /** To get the drawbox  window size : used by periGif **/
@@ -962,7 +962,7 @@ static void xset_windowdim(integer *x, integer *y, integer *v3, integer *v4)
   if ( ScilabXgc->CurResizeStatus == 0) 
     {
       /* XXXX: to be improved !!! */
-      gtk_widget_set_usize(ScilabXgc->drawing,*x,*y);
+      gtk_widget_set_size_request(ScilabXgc->drawing,*x,*y);
       gdk_flush();
     }
   else
@@ -970,12 +970,12 @@ static void xset_windowdim(integer *x, integer *y, integer *v3, integer *v4)
       gint xx=0,yy=0;
       /* we compute the offset between the two windows dimensions */
       /*
-	gdk_window_get_size (ScilabXgc->window->window,&xx,&yy);
+	gdk_window_get_size (gtk_widget_get_window(ScilabXgc->window),&xx,&yy);
 	xx -= ScilabXgc->CWindowWidth;
 	yy -= ScilabXgc->CWindowHeight;
       */
       /* we force the dimensions by changing the popup */
-      gdk_window_resize(ScilabXgc->window->window,*x+xx ,*y+yy);
+      gdk_window_resize(gtk_widget_get_window(ScilabXgc->window),*x+xx ,*y+yy);
     }
 }
 
@@ -984,7 +984,7 @@ static void xset_windowdim(integer *x, integer *y, integer *v3, integer *v4)
 static void xget_popupdim(integer *verbose, integer *x, integer *narg, double *dummy)
 { 
   gint xx,yy;
-  gdk_window_get_size (ScilabXgc->window->window,&xx,&yy);
+  gdk_window_get_size (gtk_widget_get_window(ScilabXgc->window),&xx,&yy);
   *narg = 2;  x[0]= xx ;   x[1]= yy ; 
   if (*verbose == 1) 
     sciprint("\n ScilabXgc->CWindow dim :%d,%d\r\n",(int) x[0],(int) x[1]);
@@ -994,7 +994,7 @@ static void xget_popupdim(integer *verbose, integer *x, integer *narg, double *d
 
 static void xset_popupdim(integer *x, integer *y, integer *v3, integer *v4)
 {
-  gdk_window_resize(ScilabXgc->window->window,*x,*y);
+  gdk_window_resize(gtk_widget_get_window(ScilabXgc->window),*x,*y);
 }
 
 /** To get the viewport Upper/Left point Position **/
@@ -1600,7 +1600,7 @@ static void xset_pixmapOn(integer *num, integer *v2, integer *v3, integer *v4)
     {
       GdkDrawable *temp ;
       /** create a new pixmap **/
-      temp = (GdkDrawable *) gdk_pixmap_new(ScilabXgc->drawing->window,
+      temp = (GdkDrawable *) gdk_pixmap_new(gtk_widget_get_window(ScilabXgc->drawing),
 			    ScilabXgc->CWindowWidth, ScilabXgc->CWindowHeight,
 			    -1);
       if ( temp  == NULL ) 
@@ -1622,7 +1622,7 @@ static void xset_pixmapOn(integer *num, integer *v2, integer *v3, integer *v4)
       /** I remove the extra pixmap to the window **/
       C2F(xinfo)(" ",PI0,PI0,PI0,PI0,PI0,PI0,PD0,PD0,PD0,PD0);
       gdk_pixmap_unref((GdkPixmap *) ScilabXgc->Cdrawable);
-      ScilabXgc->Cdrawable = (GdkDrawable *)ScilabXgc->drawing->window;
+      ScilabXgc->Cdrawable = (GdkDrawable *)gtk_widget_get_window(ScilabXgc->drawing);
       ScilabXgc->CurPixmapStatus = 0; 
     }
 }
@@ -1649,7 +1649,7 @@ static void xset_wresize(integer *num, integer *v2, integer *v3, integer *v4)
     {
       /* we want here that the graphic window follows the viewport resize */
       /* we set the min size of graphic window to the min accepted size */
-      gtk_widget_set_usize(ScilabXgc->drawing,200,100);
+      gtk_widget_set_size_request(ScilabXgc->drawing,200,100);
       ScilabXgc->CurResizeStatus = num1 ;
       return ; 
     }
@@ -1851,7 +1851,7 @@ static void xset_background(integer *num, integer *v2, integer *v3, integer *v4)
        * the gc ( with alufunction ) and the window background 
        */
       xset_alufunction1(&ScilabXgc->CurDrawFunction,PI0,PI0,PI0);
-      gdk_window_set_background(ScilabXgc->drawing->window, &ScilabXgc->gcol_bg);
+      gdk_window_set_background(gtk_widget_get_window(ScilabXgc->drawing), &ScilabXgc->gcol_bg);
     }
 }
  
@@ -2122,7 +2122,7 @@ void C2F(displaystring)(char *string, integer *x, integer *y, integer *v1, integ
     {
       gdk_draw_text(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc, 
 		    *x, *y - idescent , string, strlen(string));
-      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	gdk_draw_text(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc, 
 		      *x, *y - idescent , string, strlen(string));
       if ( *flag == 1) 
@@ -2139,7 +2139,7 @@ void C2F(displaystring)(char *string, integer *x, integer *y, integer *v1, integ
       gdk_draw_text_rot(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc,
 			*x,*y- idescent ,0,0,string,strlen(string),
 			-*angle * M_PI/180.0);
-      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	gdk_draw_text_rot(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc,
 			  *x,*y- idescent ,0,0,string,strlen(string),
 			  -*angle * M_PI/180.0);
@@ -2208,7 +2208,7 @@ void C2F(boundingbox)(char *string, integer *x, integer *y, integer *rect, integ
 void C2F(drawline)(integer *x1, integer *yy1, integer *x2, integer *y2)
 {
   gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, *x1, *yy1, *x2, *y2);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, *x1, *yy1, *x2, *y2);
 }
 
@@ -2228,7 +2228,7 @@ void C2F(drawsegments)(char *str, integer *vx, integer *vy, integer *n, integer 
       NDvalue = style[i];
       xset_line_style(&NDvalue,PI0,PI0,PI0);
       gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
-      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
     }
   }
@@ -2237,7 +2237,7 @@ void C2F(drawsegments)(char *str, integer *vx, integer *vy, integer *n, integer 
       xset_line_style(style,PI0,PI0,PI0);
 
     for (i=0 ; i < *n/2 ; i++) {
-      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
       gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1],vy[2*i+1]);
     }
@@ -2279,7 +2279,7 @@ void C2F(drawarrows)(char *str, integer *vx, integer *vy, integer *n, integer *a
 	C2F(fillpolylines)("v",polyx,polyy,&NDvalue,&nn,&p,PI0,PD0,PD0,PD0,PD0);
 	}
       /* xset_pattern(&NDvalue,PI0,PI0,PI0); commented out 13/09/00 ss */
-      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1]-dx*cos20,vy[2*i+1]-dy*cos20);
       gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc,vx[2*i],vy[2*i],vx[2*i+1]-dx*cos20,vy[2*i+1]-dy*cos20);
     }
@@ -2335,7 +2335,7 @@ void C2F(drawrectangle)(char *str, integer *x, integer *y, integer *width, integ
 			integer *v6, integer *v7, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
   gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, FALSE,*x,*y,*width,*height);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc, FALSE,*x,*y,*width,*height);
 }
 
@@ -2345,7 +2345,7 @@ void C2F(fillrectangle)(char *str, integer *x, integer *y, integer *width, integ
 			integer *v6, integer *v7, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
   gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, TRUE,*x,*y,*width,*height);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc, TRUE,*x,*y,*width,*height);
 }
 
@@ -2384,7 +2384,7 @@ void fill_grid_rectangles(integer *x, integer *y, double *z, integer n1, integer
 	    {
 	      gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, 
 				 TRUE,x[i],y[j+1],w,h);
-	      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+	      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 		gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc,
 				   TRUE,x[i],y[j+1],w,h);
 	    }
@@ -2421,7 +2421,7 @@ void fill_grid_rectangles1(integer *x, integer *y, double *z, integer n1, intege
 	    {
 	      gdk_draw_rectangle(ScilabXgc->Cdrawable, ScilabXgc->wgc, 
 				 TRUE,x[j],y[i],w,h);
-	      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+	      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 		gdk_draw_rectangle(ScilabXgc->pixmap,ScilabXgc->wgc,
 				   TRUE,x[j],y[i],w,h);
 	    }
@@ -2507,7 +2507,7 @@ void C2F(drawarc)(char *str, integer *x, integer *y, integer *width, integer *he
 		  integer *angle1, integer *angle2, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
   gdk_draw_arc(ScilabXgc->Cdrawable, ScilabXgc->wgc,FALSE,*x,*y,*width,*height,*angle1, *angle2);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_arc(ScilabXgc->pixmap,ScilabXgc->wgc,FALSE,*x,*y,*width,*height,*angle1, *angle2);
 }
 
@@ -2517,7 +2517,7 @@ void C2F(fillarc)(char *str, integer *x, integer *y, integer *width, integer *he
 		  integer *angle1, integer *angle2, double *dv1, double *dv2, double *dv3, double *dv4)
 { 
   gdk_draw_arc(ScilabXgc->Cdrawable, ScilabXgc->wgc,TRUE,*x,*y,*width,*height,*angle1, *angle2);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_arc(ScilabXgc->pixmap,ScilabXgc->wgc,TRUE,*x,*y,*width,*height,*angle1, *angle2);
 }
 
@@ -2632,7 +2632,7 @@ void C2F(drawpolyline)(char *str, integer *n, integer *vx, integer *vy, integer 
       if ( gtk_store_points(*n, vx, vy, *closeflag)) 
 	{
 	  gdk_draw_lines(ScilabXgc->Cdrawable,ScilabXgc->wgc, gtk_get_xpoints(), n1);
-	  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+	  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	    gdk_draw_lines(ScilabXgc->pixmap, ScilabXgc->wgc, gtk_get_xpoints(), n1);
 	}
     }
@@ -2659,7 +2659,7 @@ void C2F(fillpolyline)(char *str, integer *n, integer *vx, integer *vy,
   if ( gtk_store_points(*n, vx, vy, *closeflag)) 
     {
       gdk_draw_polygon(ScilabXgc->Cdrawable,ScilabXgc->wgc,TRUE,gtk_get_xpoints(), n1);
-      if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+      if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	gdk_draw_polygon(ScilabXgc->pixmap, ScilabXgc->wgc,TRUE,gtk_get_xpoints(), n1); 
     }
 }
@@ -2679,7 +2679,7 @@ void C2F(drawpolymark)(char *str, integer *n, integer *vx, integer *vy,
 	{
 	  gdk_draw_points(ScilabXgc->Cdrawable,
 			  ScilabXgc->wgc,gtk_get_xpoints(), *n);
-	  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+	  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	    gdk_draw_points(ScilabXgc->pixmap, 
 			    ScilabXgc->wgc,gtk_get_xpoints(), *n); 
 	}
@@ -3041,7 +3041,7 @@ void C2F(initgraphic)(char *string, integer *v2, integer *v3, integer *v4,
       LoadFonts();
     }
   /** Default value is without Pixmap **/
-  ScilabXgc->Cdrawable = (GdkDrawable *) ScilabXgc->drawing->window;
+  ScilabXgc->Cdrawable = (GdkDrawable *) gtk_widget_get_window(ScilabXgc->drawing);
   InitMissileXgc(PI0,PI0,PI0,PI0);
   SetGraphicsVersion(); /* set the graphics version using global versionflag variable */
 
@@ -3269,7 +3269,7 @@ void C2F(drawaxis)(char *str, integer *alpha, integer *nsteps, integer *v2, inte
 	 xf = xi - ( size[1]*sinal);
 	 yf = yi + ( size[1]*cosal);
 	 gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, xi,yi,xf,yf) ;
-	 if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+	 if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
 	   gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, xi,yi,xf,yf);
        }
    }
@@ -3279,7 +3279,7 @@ void C2F(drawaxis)(char *str, integer *alpha, integer *nsteps, integer *v2, inte
    xf = xi - ( size[1]*size[2]*sinal);
    yf = yi + ( size[1]*size[2]*cosal);
    gdk_draw_line(ScilabXgc->Cdrawable,ScilabXgc->wgc, xi,yi,xf,yf) ;
-   if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+   if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
      gdk_draw_line(ScilabXgc->pixmap,ScilabXgc->wgc, xi,yi,xf,yf);
    }
 }
@@ -3653,7 +3653,7 @@ static void DrawMark(integer *x, integer *y)
   str[0]=Marks[ScilabXgc->CurHardSymb];
   gdk_draw_text(ScilabXgc->Cdrawable,ScilabXgc->font,ScilabXgc->wgc, 
 		*x+C2F(CurSymbXOffset)(), *y +C2F(CurSymbYOffset)(),str,1);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_text(ScilabXgc->pixmap,ScilabXgc->font,ScilabXgc->wgc, 
 		  *x+C2F(CurSymbXOffset)(), *y +C2F(CurSymbYOffset)(),str,1);
 }
@@ -3703,7 +3703,7 @@ static int GtkReallocVector(integer n)
 static void XDroutine(int npts)
 {
   gdk_draw_lines(ScilabXgc->Cdrawable,ScilabXgc->wgc, gtk_get_xpoints(), npts);
-  if ( ScilabXgc->Cdrawable == ScilabXgc->drawing->window) 
+  if ( ScilabXgc->Cdrawable == gtk_widget_get_window(ScilabXgc->drawing)) 
     gdk_draw_lines(ScilabXgc->pixmap, ScilabXgc->wgc, gtk_get_xpoints(), npts);
 }
 
@@ -4062,16 +4062,16 @@ static gint realize_event(GtkWidget *widget, gpointer data)
   g_return_val_if_fail(dd->drawing != NULL, FALSE);
   g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
   /* create gc */
-  dd->wgc = gdk_gc_new(dd->drawing->window);
+  dd->wgc = gdk_gc_new(gtk_widget_get_window(dd->drawing));
   /* standard gc : for pixmap copies */
   /* this gc could be shared by all windows */
-  dd->stdgc = gdk_gc_new(dd->drawing->window);
+  dd->stdgc = gdk_gc_new(gtk_widget_get_window(dd->drawing));
   /* set the cursor */
   dd->gcursor = gdk_cursor_new(GDK_CROSSHAIR);
   dd->ccursor = gdk_cursor_new(GDK_TOP_LEFT_ARROW);
-  gdk_window_set_cursor(dd->drawing->window, dd->ccursor);
+  gdk_window_set_cursor(gtk_widget_get_window(dd->drawing), dd->ccursor);
   /* set window bg */
-  gdk_window_set_background(dd->drawing->window, &dd->gcol_bg);
+  gdk_window_set_background(gtk_widget_get_window(dd->drawing), &dd->gcol_bg);
   return FALSE;
 }
 
@@ -4082,7 +4082,7 @@ static gint configure_event(GtkWidget *widget, GdkEventConfigure *event, gpointe
   g_return_val_if_fail(dd->drawing != NULL, FALSE);
   g_return_val_if_fail(GTK_IS_DRAWING_AREA(dd->drawing), FALSE);
   /* check for resize */
-  if( (GTK_WIDGET_REALIZED(dd->drawing)) 
+  if( (gtk_widget_get_realized(dd->drawing)) 
       && ((dd->CWindowWidth != event->width) || (dd->CWindowHeight != event->height))) {
     dd->CWindowWidth = event->width;
     dd->CWindowHeight = event->height;
@@ -4100,7 +4100,7 @@ static gint expose_event(GtkWidget *widget, GdkEventExpose *event, gpointer data
   if(dd->resize != 0) { 
       dd->resize = 0;
       gdk_pixmap_unref(dd->pixmap);
-      dd->pixmap = gdk_pixmap_new(dd->drawing->window,
+      dd->pixmap = gdk_pixmap_new(gtk_widget_get_window(dd->drawing),
 					   dd->CWindowWidth, dd->CWindowHeight,
 					   -1);
 
@@ -4109,12 +4109,12 @@ static gint expose_event(GtkWidget *widget, GdkEventExpose *event, gpointer data
       gdk_draw_rectangle(dd->pixmap,dd->stdgc, TRUE,0,0,dd->CWindowWidth, dd->CWindowHeight);
       /* On lance l'action standard de resize + redessin  */
       scig_resize(dd->CurWindow);
-      gdk_draw_pixmap(dd->drawing->window, dd->stdgc, dd->pixmap,0,0,0,0,
+      gdk_draw_pixmap(gtk_widget_get_window(dd->drawing), dd->stdgc, dd->pixmap,0,0,0,0,
 		      dd->CWindowWidth, dd->CWindowHeight);
     }
   else 
     {
-      gdk_draw_pixmap(dd->drawing->window, dd->stdgc, dd->pixmap,
+      gdk_draw_pixmap(gtk_widget_get_window(dd->drawing), dd->stdgc, dd->pixmap,
 		      event->area.x, event->area.y, event->area.x, event->area.y,
  		      event->area.width, event->area.height);
     }
@@ -4193,7 +4193,7 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
                                     GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 
   /* fix min size of the scrolled window */
-  gtk_widget_set_usize(scrolled_window,iw,ih);
+  gtk_widget_set_size_request(scrolled_window,iw,ih);
   
   /* place and realize the scrolled window  */
 
@@ -4206,16 +4206,16 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
   dd->drawing = gtk_drawing_area_new();
 
   g_signal_connect(G_OBJECT(dd->drawing), "button-press-event",
-		     (GtkSignalFunc) locator_button_press, (gpointer) dd);
+		     (GCallback) locator_button_press, (gpointer) dd);
   g_signal_connect(G_OBJECT(dd->drawing), "button-release-event",
-		     (GtkSignalFunc) locator_button_release, (gpointer) dd);
+		     (GCallback) locator_button_release, (gpointer) dd);
   g_signal_connect(G_OBJECT(dd->drawing), "motion-notify-event",
-		     (GtkSignalFunc) locator_button_motion, (gpointer) dd);
+		     (GCallback) locator_button_motion, (gpointer) dd);
   g_signal_connect(G_OBJECT(dd->drawing), "realize",
-		     (GtkSignalFunc) realize_event, (gpointer) dd);
+		     (GCallback) realize_event, (gpointer) dd);
   /* 
   g_signal_connect(G_OBJECT(dd->drawing), "key_press_event",
-		      (GtkSignalFunc) key_press_event, (gpointer) dd);
+		      (GCallback) key_press_event, (gpointer) dd);
   */
   gtk_widget_set_events(dd->drawing, GDK_EXPOSURE_MASK 
 			| GDK_BUTTON_PRESS_MASK 
@@ -4227,7 +4227,7 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
 
   /* drawingarea properties */
   /* min size of the graphic window */
-  gtk_widget_set_usize(dd->drawing, iw, ih);
+  gtk_widget_set_size_request(dd->drawing, iw, ih);
 
   /* setup background color */
   dd->bg = R_RGB(255, 255, 255);
@@ -4244,30 +4244,30 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
 
   /* connect to signal handlers, etc */
   g_signal_connect(G_OBJECT(dd->drawing), "configure_event",
-		     (GtkSignalFunc) configure_event, (gpointer) dd);
+		     (GCallback) configure_event, (gpointer) dd);
 
   g_signal_connect(G_OBJECT(dd->drawing), "configure_event",
-		     (GtkSignalFunc) configure_event_plus, (gpointer) dd);
+		     (GCallback) configure_event_plus, (gpointer) dd);
 
 
   g_signal_connect(G_OBJECT(dd->drawing), "expose_event",
-		     (GtkSignalFunc) expose_event, (gpointer) dd);
+		     (GCallback) expose_event, (gpointer) dd);
 
   g_signal_connect(G_OBJECT(dd->window), "delete_event",
-		     (GtkSignalFunc)  sci_destroy_window, (gpointer) dd);
+		     (GCallback)  sci_destroy_window, (gpointer) dd);
 
   g_signal_connect(G_OBJECT(dd->window), "key_press_event",
-      (GtkSignalFunc) key_press_event, (gpointer) dd);
+      (GCallback) key_press_event, (gpointer) dd);
 
   g_signal_connect(G_OBJECT(dd->window), "key_release_event",
-      (GtkSignalFunc) key_release_event, (gpointer) dd);
+      (GCallback) key_release_event, (gpointer) dd);
 
   /* show everything */
   gtk_widget_realize(dd->window);
   gtk_widget_show_all(dd->window);
 
   /* create offscreen drawable */
-  dd->pixmap = gdk_pixmap_new(dd->drawing->window,
+  dd->pixmap = gdk_pixmap_new(gtk_widget_get_window(dd->drawing),
 			      dd->CWindowWidth, dd->CWindowHeight,
 			      -1);
 

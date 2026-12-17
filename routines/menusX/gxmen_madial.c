@@ -149,7 +149,7 @@ int MatrixDialogWindow(void)
   g_signal_connect(G_OBJECT(button), "clicked",
 		      G_CALLBACK(sci_matdialog_ok),
 		      &rep);
-  GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button, TRUE);
   gtk_widget_grab_default (button);
   gtk_widget_show (button);
 
@@ -159,7 +159,7 @@ int MatrixDialogWindow(void)
   button = gtk_button_new_with_label ("Cancel");
 #endif
   gtk_container_add (GTK_CONTAINER (hbbox), button);
-  GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button, TRUE);
   g_signal_connect(G_OBJECT(button), "clicked",
 		      G_CALLBACK(sci_matdialog_cancel),
 		      &rep);
@@ -180,7 +180,7 @@ int MatrixDialogWindow(void)
     {
       for (i=0; i < MAD.nc*MAD.nl  ; i++) {
 	char * text = gtk_editable_get_chars(GTK_EDITABLE(entries[i]),0,
-					     GTK_ENTRY(entries[i])->text_length);
+					     gtk_entry_get_text_length(GTK_ENTRY(entries[i])));
 	if ( text == NULL) {/* XXXX ierr=1;*/ return FALSE;}
 	FREE(MAD.data[i]);
 	MAD.data[i] =  text ;

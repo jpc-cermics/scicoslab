@@ -56,7 +56,7 @@ static void make_menu_items( GtkWidget    *option_menu,
 		      gchar        *name[],
 		      guint        nname,
 		      guint history,
-		      GtkSignalFunc callback) 
+		      GCallback callback) 
 {
   guint count = 0; 
   GtkWidget *item,*menu =  gtk_menu_new ();
@@ -132,7 +132,7 @@ static int menu_export (int *colored,int *orient)
 			  &rep);
 
       table = gtk_table_new (5, 2, TRUE);
-      gtk_widget_ref (table);
+      g_object_ref (table);
       g_object_set_data_full(G_OBJECT(window1), "table", table, NULL) ;
       gtk_widget_show (table);
       gtk_container_add (GTK_CONTAINER (window1), table);
@@ -223,7 +223,7 @@ static int menu_export (int *colored,int *orient)
     *orient=	 current_lp_status.portrait + 1;
     ScilabPrintD.numChoice = current_lp_status.format +1;
     ScilabPrintD.filename  = gtk_editable_get_chars ( GTK_EDITABLE(entry),0,
-							GTK_ENTRY(entry)->text_length);
+							gtk_entry_get_text_length(GTK_ENTRY(entry)));
     gtk_widget_hide(window1);
     return(TRUE);
     break;
@@ -285,7 +285,7 @@ static int menu_print (int *colored,int *orient)
 			  &rep);
 
       table = gtk_table_new (4, 2, TRUE);
-      gtk_widget_ref (table);
+      g_object_ref (table);
       g_object_set_data_full(G_OBJECT(window1), "table", table, NULL) ;
       gtk_widget_show (table);
 

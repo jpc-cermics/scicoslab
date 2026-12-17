@@ -190,7 +190,7 @@ int main(int argc, char *argv[])
   Plug_down = gtk_plug_new(atoi(getenv("SCIINFO")));
   Bouton = gtk_button_new_with_label("Plug");
   g_signal_connect(G_OBJECT(Bouton), "clicked",
-                     (GtkSignalFunc)ClicPlug, NULL);
+                     (GCallback)ClicPlug, NULL);
   gtk_container_add(GTK_CONTAINER(Plug_down), Bouton);
   gtk_widget_show_all(Plug_down);
 

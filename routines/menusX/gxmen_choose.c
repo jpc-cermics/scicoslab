@@ -77,7 +77,7 @@ int ExposeChooseWindow(ChooseMenu *PCh)
       /* here we need a scrolled window */ 
       scrolled_win = gtk_scrolled_window_new (NULL, NULL);
       gtk_container_set_border_width (GTK_CONTAINER (scrolled_win), 1);
-      gtk_widget_set_usize (scrolled_win,200,300);
+      gtk_widget_set_size_request (scrolled_win,200,300);
       gtk_box_pack_start (GTK_BOX (vbox), scrolled_win, TRUE, TRUE, 0);
       gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_win),
 				      GTK_POLICY_AUTOMATIC,
@@ -132,7 +132,7 @@ int ExposeChooseWindow(ChooseMenu *PCh)
   g_signal_connect(G_OBJECT(button), "clicked",
 		      G_CALLBACK(item_selected),
 		      GINT_TO_POINTER(-2));
-  GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button, TRUE);
   gtk_widget_grab_default (button);
   gtk_widget_show_all (window);
   while ( 1) 

@@ -139,7 +139,7 @@ int  DialogWindow(void)
   g_signal_connect(G_OBJECT(button_ok), "clicked",
 				 G_CALLBACK(sci_dialog_ok),
 				 &answer);
-  GTK_WIDGET_SET_FLAGS (button_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_ok, TRUE);
   gtk_widget_grab_default (button_ok);
   gtk_widget_show (button_ok);
 
@@ -154,7 +154,7 @@ int  DialogWindow(void)
   else 
     button_cancel = gtk_button_new_with_label (ScilabDialog.pButName[1]);
   gtk_container_add (GTK_CONTAINER (hbbox), button_cancel);
-  GTK_WIDGET_SET_FLAGS (button_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_cancel, TRUE);
   g_signal_connect(G_OBJECT(button_cancel), "clicked",
 				  G_CALLBACK(sci_dialog_cancel),
 				  &answer);
@@ -325,7 +325,7 @@ static int sci_dialog_(char *Title, char * init_value, char **button_name , int 
   g_signal_connect(G_OBJECT(button_ok), "clicked",
 				 G_CALLBACK(sci_dialog_ok),
 				 &answer);
-  GTK_WIDGET_SET_FLAGS (button_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_ok, TRUE);
   gtk_widget_grab_default (button_ok);
   gtk_widget_show (button_ok);
 
@@ -340,7 +340,7 @@ static int sci_dialog_(char *Title, char * init_value, char **button_name , int 
   else 
     button_cancel = gtk_button_new_with_label (button_name[1]);
   gtk_container_add (GTK_CONTAINER (hbbox), button_cancel);
-  GTK_WIDGET_SET_FLAGS (button_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_cancel, TRUE);
   g_signal_connect(G_OBJECT(button_cancel), "clicked",
 				  G_CALLBACK(sci_dialog_cancel),
 				  &answer);

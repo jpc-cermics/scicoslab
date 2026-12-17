@@ -92,7 +92,7 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
 			  actions[0]); 
-      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      gtk_editable_set_editable(GTK_EDITABLE(GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
 			  combo, FALSE, FALSE, 0);
@@ -207,7 +207,7 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
 			  actions[0]); 
-      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      gtk_editable_set_editable(GTK_EDITABLE(GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
 			  combo, FALSE, FALSE, 0);
@@ -320,7 +320,7 @@ int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
 			  actions[0]); 
-      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      gtk_editable_set_editable(GTK_EDITABLE(GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
 			  combo, FALSE, FALSE, 0);
@@ -434,7 +434,7 @@ int  sci_get_file_window(char *filemask,char **file,char *dirname,
       gtk_combo_set_popdown_strings (GTK_COMBO (combo), cbitems);
       gtk_entry_set_text (GTK_ENTRY (GTK_COMBO(combo)->entry),
 			  actions[last_choice]);
-      gtk_entry_set_editable(GTK_ENTRY (GTK_COMBO(combo)->entry),FALSE);
+      gtk_editable_set_editable(GTK_EDITABLE(GTK_COMBO(combo)->entry),FALSE);
       
       gtk_box_pack_start (GTK_BOX (GTK_FILE_SELECTION (window)->action_area), 
 			  combo, FALSE, FALSE, 0);

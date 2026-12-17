@@ -100,7 +100,7 @@ int mDialogWindow(void)
   if ( use_scrolled ) {
     scrolled_win = gtk_scrolled_window_new (NULL, NULL);
     gtk_container_set_border_width (GTK_CONTAINER (scrolled_win), 1);
-    gtk_widget_set_usize (scrolled_win,300,300);
+    gtk_widget_set_size_request (scrolled_win,300,300);
     gtk_box_pack_start (GTK_BOX (vbox), scrolled_win, TRUE, TRUE, 0);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_win),
 				    GTK_POLICY_AUTOMATIC,
@@ -149,7 +149,7 @@ int mDialogWindow(void)
 		      G_CALLBACK(sci_mdialog_ok),
 		      &rep);
 
-  GTK_WIDGET_SET_FLAGS (button_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_ok, TRUE);
   gtk_widget_grab_default (button_ok);
   gtk_widget_show (button_ok);
 
@@ -160,7 +160,7 @@ int mDialogWindow(void)
   signals[2]=g_signal_connect(G_OBJECT(button_cancel), "clicked",
 		      G_CALLBACK(sci_mdialog_cancel),
 		      &rep);
-  GTK_WIDGET_SET_FLAGS (button_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default(button_cancel, TRUE);
   gtk_widget_show (button_cancel);
 
   gtk_widget_show (window);
@@ -178,7 +178,7 @@ int mDialogWindow(void)
     {
       for (i=0; i < SciMDialog.nv  ; i++) {
 	char * text = gtk_editable_get_chars(GTK_EDITABLE(entries[i]),0,
-					     GTK_ENTRY(entries[i])->text_length);
+					     gtk_entry_get_text_length(GTK_ENTRY(entries[i])));
 	if ( text == NULL) { SciMDialog.ierr=1; return FALSE;}
 	FREE(SciMDialog.pszName[i]);
 	SciMDialog.pszName[i] = text ;

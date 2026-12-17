@@ -15,6 +15,9 @@
 #include <signal.h>
 #include <locale.h>
 #include <gtk/gtk.h>
+#if GTK_CHECK_VERSION(3,0,0)
+#include <gtk/gtkx.h>
+#endif
 
 #include "../version.h"
 #include "../machine.h"
@@ -631,7 +634,7 @@ static void nsp_create_gtk_toplevel(gint argc, gchar *argv[])
 #if GTK_MAJOR_VERSION == 2 
   gtk_widget_set_size_request (window,600,400);
 #else 
-  gtk_widget_set_usize (window,600,400);
+  gtk_widget_set_size_request (window,600,400);
 #endif 
 
   /* create vbox */
@@ -647,7 +650,7 @@ static void nsp_create_gtk_toplevel(gint argc, gchar *argv[])
 
   /* a socket in which I will redirect interaction */ 
   socket_button = gtk_socket_new();
-  /* gtk_widget_set_usize(socket_button,500,300);*/
+  /* gtk_widget_set_size_request(socket_button,500,300);*/
   gtk_box_pack_start(GTK_BOX(vbox), socket_button,TRUE,TRUE,0);
 
   /* show them all! */
@@ -655,7 +658,7 @@ static void nsp_create_gtk_toplevel(gint argc, gchar *argv[])
   gtk_widget_grab_focus(socket_button);
   /* I transmit the socket Id via shared memory  */ 
   xid = (guint32 *) (shm+1); 
-  *xid = GDK_WINDOW_XWINDOW(socket_button->window); 
+  *xid = GDK_WINDOW_XID(gtk_widget_get_window(socket_button)); 
   *shm = '*' ; /* just to tell that there's something to read */
 } 
 
