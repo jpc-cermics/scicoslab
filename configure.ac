@@ -529,6 +529,9 @@ case "$host" in
     XDRLIBNAME=libs/xdr.a
     SCIMALLOC=win_mem_alloc.o
     FLIBS_SH='-module -no-undefined  -L$(SCIDIR)/bin -lscilab'
+    # Win64 : le tas est trop loin de la common stack_ pour qu'un indice
+    # int (scimem) la repere, il faut un pointeur 64 bits (stkptr)
+    FORTRAN_POINTERS=yes
     ;;
 # FreeBSD systems
   *-*-freebsd*)
