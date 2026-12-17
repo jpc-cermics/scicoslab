@@ -102,8 +102,8 @@ int SciChoiceI(char *label, int *defval, int nitems)
   gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
   gtk_window_set_wmclass  (GTK_WINDOW (window), "choices", "Scilab");
 
-  gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(sci_choices_cancel),
+  g_signal_connect(G_OBJECT(window), "destroy",
+		      G_CALLBACK(sci_choices_cancel),
 		      &rep);
 
   gtk_container_set_border_width (GTK_CONTAINER (window), 0);
@@ -190,8 +190,8 @@ int SciChoiceI(char *label, int *defval, int nitems)
   button_ok = gtk_button_new_with_label ("OK");
   gtk_container_add (GTK_CONTAINER (hbbox), button_ok);
 
-  gtk_signal_connect (GTK_OBJECT (button_ok), "clicked",
-		      GTK_SIGNAL_FUNC (sci_choices_ok),
+  g_signal_connect(G_OBJECT(button_ok), "clicked",
+		      G_CALLBACK(sci_choices_ok),
 		      &rep);
 
   GTK_WIDGET_SET_FLAGS (button_ok, GTK_CAN_DEFAULT);
@@ -202,8 +202,8 @@ int SciChoiceI(char *label, int *defval, int nitems)
 
   button_cancel = gtk_button_new_with_label ("Cancel");
   gtk_container_add (GTK_CONTAINER (hbbox), button_cancel);
-  gtk_signal_connect (GTK_OBJECT (button_cancel), "clicked",
-		      GTK_SIGNAL_FUNC (sci_choices_cancel),
+  g_signal_connect(G_OBJECT(button_cancel), "clicked",
+		      G_CALLBACK(sci_choices_cancel),
 		      &rep);
   GTK_WIDGET_SET_FLAGS (button_cancel, GTK_CAN_DEFAULT);
   gtk_widget_show (button_cancel);

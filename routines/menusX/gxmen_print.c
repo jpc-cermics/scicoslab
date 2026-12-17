@@ -63,7 +63,7 @@ static void make_menu_items( GtkWidget    *option_menu,
   for ( count = 0 ; count < nname ; count ++) 
     {
       item = gtk_menu_item_new_with_label (name[count]);
-      gtk_signal_connect (GTK_OBJECT (item), "activate",
+      g_signal_connect(G_OBJECT(item), "activate",
 			  callback,GUINT_TO_POINTER(count));
       gtk_widget_show (item);
       gtk_menu_append (GTK_MENU (menu), item);
@@ -127,13 +127,13 @@ static int menu_export (int *colored,int *orient)
       window1 = gtk_window_new (GTK_WINDOW_TOPLEVEL);
       gtk_window_set_title (GTK_WINDOW (window1), SCILAB_NAME" print");
 
-      gtk_signal_connect (GTK_OBJECT (window1), "destroy",
-			  GTK_SIGNAL_FUNC(menu_print_destroy),
+      g_signal_connect(G_OBJECT(window1), "destroy",
+			  G_CALLBACK(menu_print_destroy),
 			  &rep);
 
       table = gtk_table_new (5, 2, TRUE);
       gtk_widget_ref (table);
-      gtk_object_set_data_full (GTK_OBJECT (window1), "table", table, NULL) ;
+      g_object_set_data_full(G_OBJECT(window1), "table", table, NULL) ;
       gtk_widget_show (table);
       gtk_container_add (GTK_CONTAINER (window1), table);
       gtk_container_set_border_width (GTK_CONTAINER (table), 5);
@@ -161,7 +161,7 @@ static int menu_export (int *colored,int *orient)
       gtk_widget_show (formatmenu);
       gtk_table_attach (GTK_TABLE (table), formatmenu, 1, 2, 0, 1,0,0,0,0);
       make_menu_items( formatmenu,ScilabPrintD.PList,ScilabPrintD.ns, current_lp_status.format,
-		       GTK_SIGNAL_FUNC(format_menu_select));
+		       G_CALLBACK(format_menu_select));
 
       /* colors */
 
@@ -169,14 +169,14 @@ static int menu_export (int *colored,int *orient)
       gtk_widget_show (colormenu);
       gtk_table_attach (GTK_TABLE (table), colormenu, 1, 2, 1, 2,0,0,0,0);
       make_menu_items( colormenu,color_items_name,ncolor_items, current_lp_status.color,
-		       GTK_SIGNAL_FUNC(color_menu_select)) ;
+		       G_CALLBACK(color_menu_select)) ;
 
       /* portrait or landscape */
       portraitmenu = gtk_option_menu_new ();
       gtk_widget_show (portraitmenu);
       gtk_table_attach (GTK_TABLE (table), portraitmenu, 1, 2, 2, 3,0,0,0,0);
       make_menu_items( portraitmenu , portrait_items_name,nportrait_items, current_lp_status.portrait,
-		       GTK_SIGNAL_FUNC(portrait_menu_select));
+		       G_CALLBACK(portrait_menu_select));
 
       /* filename entry */
 
@@ -188,8 +188,8 @@ static int menu_export (int *colored,int *orient)
       /* ok */ 
 
       okbutton = gtk_button_new_with_label ("OK");
-      gtk_signal_connect (GTK_OBJECT (okbutton), "clicked",
-			  GTK_SIGNAL_FUNC (menu_print_ok),
+      g_signal_connect(G_OBJECT(okbutton), "clicked",
+			  G_CALLBACK(menu_print_ok),
 			  &rep);
       gtk_widget_show (okbutton);
       gtk_table_attach (GTK_TABLE (table), okbutton, 0, 1, 4, 5,0,0,0,0);
@@ -197,8 +197,8 @@ static int menu_export (int *colored,int *orient)
       /* cancel */
 
       cancelbutton = gtk_button_new_with_label ("Cancel");
-      gtk_signal_connect (GTK_OBJECT (cancelbutton), "clicked",
-			  GTK_SIGNAL_FUNC (menu_print_cancel),
+      g_signal_connect(G_OBJECT(cancelbutton), "clicked",
+			  G_CALLBACK(menu_print_cancel),
 			  &rep);
       gtk_widget_show (cancelbutton);
       gtk_table_attach (GTK_TABLE (table), cancelbutton, 1, 2, 4, 5,0,0,0,0);
@@ -280,13 +280,13 @@ static int menu_print (int *colored,int *orient)
 
       window1 = gtk_window_new (GTK_WINDOW_TOPLEVEL);
       gtk_window_set_title (GTK_WINDOW (window1), SCILAB_NAME" print");
-      gtk_signal_connect (GTK_OBJECT (window1), "destroy",
-			  GTK_SIGNAL_FUNC(menu_print_destroy),
+      g_signal_connect(G_OBJECT(window1), "destroy",
+			  G_CALLBACK(menu_print_destroy),
 			  &rep);
 
       table = gtk_table_new (4, 2, TRUE);
       gtk_widget_ref (table);
-      gtk_object_set_data_full (GTK_OBJECT (window1), "table", table, NULL) ;
+      g_object_set_data_full(G_OBJECT(window1), "table", table, NULL) ;
       gtk_widget_show (table);
 
       gtk_container_add (GTK_CONTAINER (window1), table);
@@ -320,7 +320,7 @@ static int menu_print (int *colored,int *orient)
 			(GtkAttachOptions) (0), 0, 0);
 
       make_menu_items( lpmenu,ScilabPrintD.PList,ScilabPrintD.ns, current_lp_status.lp,
-		       GTK_SIGNAL_FUNC(lp_menu_select));
+		       G_CALLBACK(lp_menu_select));
 
       /* colors */
 
@@ -331,7 +331,7 @@ static int menu_print (int *colored,int *orient)
 			(GtkAttachOptions) (0), 0, 0);
 
       make_menu_items( colormenu,color_items_name,ncolor_items, current_lp_status.color,
-		       GTK_SIGNAL_FUNC(color_menu_select)) ;
+		       G_CALLBACK(color_menu_select)) ;
 
       /* portrait or landscape */
       portraitmenu = gtk_option_menu_new ();
@@ -342,13 +342,13 @@ static int menu_print (int *colored,int *orient)
 			(GtkAttachOptions) (0), 0, 0);
 
       make_menu_items( portraitmenu , portrait_items_name,nportrait_items, current_lp_status.portrait,
-		       GTK_SIGNAL_FUNC(portrait_menu_select));
+		       G_CALLBACK(portrait_menu_select));
 
       /* ok */ 
 
       okbutton = gtk_button_new_with_label ("OK");
-      gtk_signal_connect (GTK_OBJECT (okbutton), "clicked",
-			  GTK_SIGNAL_FUNC (menu_print_ok),
+      g_signal_connect(G_OBJECT(okbutton), "clicked",
+			  G_CALLBACK(menu_print_ok),
 			  &rep);
       gtk_widget_show (okbutton);
 
@@ -358,8 +358,8 @@ static int menu_print (int *colored,int *orient)
       
       /* cancel */
       cancelbutton = gtk_button_new_with_label ("Cancel");
-      gtk_signal_connect (GTK_OBJECT (cancelbutton), "clicked",
-			  GTK_SIGNAL_FUNC (menu_print_cancel),
+      g_signal_connect(G_OBJECT(cancelbutton), "clicked",
+			  G_CALLBACK(menu_print_cancel),
 			  &rep);
       gtk_widget_show (cancelbutton);
 

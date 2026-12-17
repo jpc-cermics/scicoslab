@@ -61,8 +61,8 @@ int MatrixDialogWindow(void)
   gtk_window_set_wmclass (GTK_WINDOW (window), "mat_dialog", "Scilab");
 
   /* XXXXX attention il faut aussi un gtk_main_quit */
-  gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(gtk_widget_destroyed),
+  g_signal_connect(G_OBJECT(window), "destroy",
+		      G_CALLBACK(gtk_widget_destroyed),
 		      &window);
 
   gtk_container_set_border_width (GTK_CONTAINER (window), 0);
@@ -146,8 +146,8 @@ int MatrixDialogWindow(void)
   button = gtk_button_new_with_label ("OK");
 #endif
   gtk_container_add (GTK_CONTAINER (hbbox), button);
-  gtk_signal_connect (GTK_OBJECT (button), "clicked",
-		      GTK_SIGNAL_FUNC(sci_matdialog_ok),
+  g_signal_connect(G_OBJECT(button), "clicked",
+		      G_CALLBACK(sci_matdialog_ok),
 		      &rep);
   GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
   gtk_widget_grab_default (button);
@@ -160,8 +160,8 @@ int MatrixDialogWindow(void)
 #endif
   gtk_container_add (GTK_CONTAINER (hbbox), button);
   GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
-  gtk_signal_connect (GTK_OBJECT (button), "clicked",
-		      GTK_SIGNAL_FUNC(sci_matdialog_cancel),
+  g_signal_connect(G_OBJECT(button), "clicked",
+		      G_CALLBACK(sci_matdialog_cancel),
 		      &rep);
   gtk_widget_show (button);
 

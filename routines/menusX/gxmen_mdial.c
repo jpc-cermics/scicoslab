@@ -71,8 +71,8 @@ int mDialogWindow(void)
   gtk_window_set_position (GTK_WINDOW (window), GTK_WIN_POS_MOUSE);
   gtk_window_set_wmclass  (GTK_WINDOW (window), "mdialog", "Scilab");
 
-  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(sci_mdialog_cancel),
+  signals[0]=g_signal_connect(G_OBJECT(window), "destroy",
+		      G_CALLBACK(sci_mdialog_cancel),
 		      &rep);
 
   gtk_container_set_border_width (GTK_CONTAINER (window), 0);
@@ -145,8 +145,8 @@ int mDialogWindow(void)
   button_ok = gtk_button_new_with_label ("OK");
   gtk_container_add (GTK_CONTAINER (hbbox), button_ok);
 
-  signals[1]=gtk_signal_connect (GTK_OBJECT (button_ok), "clicked",
-		      GTK_SIGNAL_FUNC (sci_mdialog_ok),
+  signals[1]=g_signal_connect(G_OBJECT(button_ok), "clicked",
+		      G_CALLBACK(sci_mdialog_ok),
 		      &rep);
 
   GTK_WIDGET_SET_FLAGS (button_ok, GTK_CAN_DEFAULT);
@@ -157,8 +157,8 @@ int mDialogWindow(void)
 
   button_cancel = gtk_button_new_with_label ("Cancel");
   gtk_container_add (GTK_CONTAINER (hbbox), button_cancel);
-  signals[2]=gtk_signal_connect (GTK_OBJECT (button_cancel), "clicked",
-		      GTK_SIGNAL_FUNC (sci_mdialog_cancel),
+  signals[2]=g_signal_connect(G_OBJECT(button_cancel), "clicked",
+		      G_CALLBACK(sci_mdialog_cancel),
 		      &rep);
   GTK_WIDGET_SET_FLAGS (button_cancel, GTK_CAN_DEFAULT);
   gtk_widget_show (button_cancel);
@@ -185,9 +185,9 @@ int mDialogWindow(void)
       }
     }
   FREE(entries);
-  gtk_signal_disconnect(GTK_OBJECT (window),signals[0]);
-  gtk_signal_disconnect(GTK_OBJECT (button_ok),signals[1]);
-  gtk_signal_disconnect(GTK_OBJECT (button_cancel),signals[2]);
+  g_signal_handler_disconnect(G_OBJECT(window),signals[0]);
+  g_signal_handler_disconnect(G_OBJECT(button_ok),signals[1]);
+  g_signal_handler_disconnect(G_OBJECT(button_cancel),signals[2]);
   gtk_widget_destroy(window);
   return (rep == pOK) ? TRUE : FALSE  ;
 }

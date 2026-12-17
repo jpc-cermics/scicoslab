@@ -78,8 +78,8 @@ int ExposeMessageWindow(void)
   gtk_widget_set_usize (window, 300,300);
   gtk_window_set_policy (GTK_WINDOW(window), TRUE, TRUE, FALSE);
 
-  gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(sci_message_cancel),
+  g_signal_connect(G_OBJECT(window), "destroy",
+		      G_CALLBACK(sci_message_cancel),
 		      &answer);
 
   gtk_window_set_title (GTK_WINDOW (window), SCILAB_NAME" message");
@@ -110,8 +110,8 @@ int ExposeMessageWindow(void)
   gtk_widget_show (box2);
 
   button = gtk_button_new_with_label (ScilabMessage.pButName[0]);
-  gtk_signal_connect (GTK_OBJECT (button), "clicked",
-		      GTK_SIGNAL_FUNC(sci_message_ok),
+  g_signal_connect(G_OBJECT(button), "clicked",
+		      G_CALLBACK(sci_message_ok),
 		      &answer);
 
   gtk_box_pack_start (GTK_BOX (box2), button, TRUE, TRUE, 0);
@@ -122,8 +122,8 @@ int ExposeMessageWindow(void)
   if ( ScilabMessage.nb == 2) 
     {
       button = gtk_button_new_with_label (ScilabMessage.pButName[1]);
-      gtk_signal_connect (GTK_OBJECT (button), "clicked",
-			  GTK_SIGNAL_FUNC(sci_message_cancel),
+      g_signal_connect(G_OBJECT(button), "clicked",
+			  G_CALLBACK(sci_message_cancel),
 			  &answer);
       gtk_box_pack_start (GTK_BOX (box2), button, TRUE, TRUE, 0);
       gtk_widget_show (button);

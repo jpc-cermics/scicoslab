@@ -44,8 +44,8 @@ int ExposeChooseWindow(ChooseMenu *PCh)
   
   /* the window */
   window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  destroy_id = gtk_signal_connect (GTK_OBJECT (window), "destroy",
-				   GTK_SIGNAL_FUNC(item_selected),
+  destroy_id = g_signal_connect(G_OBJECT(window), "destroy",
+				   G_CALLBACK(item_selected),
 				   GINT_TO_POINTER(-3));
   gtk_window_set_title (GTK_WINDOW (window), SCILAB_NAME" Choose");
   gtk_container_set_border_width (GTK_CONTAINER (window),5);
@@ -116,8 +116,8 @@ int ExposeChooseWindow(ChooseMenu *PCh)
   for (i = 0; i < PCh->nstrings ; i++)
     {
       GtkWidget *item = gtk_list_item_new_with_label(PCh->strings[i]);
-      gtk_signal_connect (GTK_OBJECT (item), "select",
-			  GTK_SIGNAL_FUNC(item_selected),
+      g_signal_connect(G_OBJECT(item), "select",
+			  G_CALLBACK(item_selected),
 			  GINT_TO_POINTER(i));
       gtk_container_add (GTK_CONTAINER (list), item);
     }
@@ -129,8 +129,8 @@ int ExposeChooseWindow(ChooseMenu *PCh)
   button = gtk_button_new_with_label (PCh->buttonname[0]);
   gtk_container_set_border_width (GTK_CONTAINER (button), 10);
   gtk_box_pack_start (GTK_BOX (cbox), button, TRUE, TRUE, 0);
-  gtk_signal_connect (GTK_OBJECT (button), "clicked",
-		      GTK_SIGNAL_FUNC(item_selected),
+  g_signal_connect(G_OBJECT(button), "clicked",
+		      G_CALLBACK(item_selected),
 		      GINT_TO_POINTER(-2));
   GTK_WIDGET_SET_FLAGS (button, GTK_CAN_DEFAULT);
   gtk_widget_grab_default (button);

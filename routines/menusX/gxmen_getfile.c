@@ -99,15 +99,15 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
       /*   gtk_widget_show (combo); */
     }
 
-  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-				 GTK_SIGNAL_FUNC(file_selection_destroy),
+  signals[0]=g_signal_connect(G_OBJECT(window), "destroy",
+				 G_CALLBACK(file_selection_destroy),
 				 &rep);
 
-  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+  signals[1]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),"clicked", G_CALLBACK(file_selection_ok),
 				 &rep);
   
-  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-				 "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+  signals[2]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),
+				 "clicked", G_CALLBACK(file_selection_cancel),
 				 &rep);
   gtk_widget_show (window);
   while (1) 
@@ -161,9 +161,9 @@ int  sci_get_file_window_exec(char *filemask,char **file,char *dirname,
    */
   if ( rep != DESTROY ) 
     {
-      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      g_signal_handler_disconnect(G_OBJECT(window),signals[0]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
       gtk_widget_destroy(window);
     }
   return (rep == OK) ? TRUE : FALSE ; 
@@ -214,15 +214,15 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
       /*   gtk_widget_show (combo); */
     }
 
-  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-				 GTK_SIGNAL_FUNC(file_selection_destroy),
+  signals[0]=g_signal_connect(G_OBJECT(window), "destroy",
+				 G_CALLBACK(file_selection_destroy),
 				 &rep);
 
-  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+  signals[1]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),"clicked", G_CALLBACK(file_selection_ok),
 				 &rep);
   
-  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-				 "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+  signals[2]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),
+				 "clicked", G_CALLBACK(file_selection_cancel),
 				 &rep);
   gtk_widget_show (window);
   while (1) 
@@ -276,9 +276,9 @@ int  sci_get_file_window_load(char *filemask,char **file,char *dirname,
    */
   if ( rep != DESTROY ) 
     {
-      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      g_signal_handler_disconnect(G_OBJECT(window),signals[0]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
       gtk_widget_destroy(window);
     }
   return (rep == OK) ? TRUE : FALSE ; 
@@ -327,15 +327,15 @@ int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
       /*   gtk_widget_show (combo); */
     }
 
-  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-				 GTK_SIGNAL_FUNC(file_selection_destroy),
+  signals[0]=g_signal_connect(G_OBJECT(window), "destroy",
+				 G_CALLBACK(file_selection_destroy),
 				 &rep);
 
-  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),"clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+  signals[1]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),"clicked", G_CALLBACK(file_selection_ok),
 				 &rep);
   
-  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-				 "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+  signals[2]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),
+				 "clicked", G_CALLBACK(file_selection_cancel),
 				 &rep);
   gtk_widget_show (window);
   while (1) 
@@ -389,9 +389,9 @@ int  sci_get_file_window_chdir(char *filemask,char **file,char *dirname,
    */
   if ( rep != DESTROY ) 
     {
-      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      g_signal_handler_disconnect(G_OBJECT(window),signals[0]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
       gtk_widget_destroy(window);
     }
   return (rep == OK) ? TRUE : FALSE ; 
@@ -441,16 +441,16 @@ int  sci_get_file_window(char *filemask,char **file,char *dirname,
       gtk_widget_show (combo);
     }
 
-  signals[0]=gtk_signal_connect (GTK_OBJECT (window), "destroy",
-		      GTK_SIGNAL_FUNC(file_selection_destroy),
+  signals[0]=g_signal_connect(G_OBJECT(window), "destroy",
+		      G_CALLBACK(file_selection_destroy),
 		      &rep);
 
-  signals[1]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),
-		      "clicked", GTK_SIGNAL_FUNC(file_selection_ok),
+  signals[1]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),
+		      "clicked", G_CALLBACK(file_selection_ok),
 		      &rep);
   
-  signals[2]=gtk_signal_connect (GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),
-		      "clicked", GTK_SIGNAL_FUNC(file_selection_cancel),
+  signals[2]=g_signal_connect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),
+		      "clicked", G_CALLBACK(file_selection_cancel),
 		      &rep);
   gtk_widget_show (window);
   while (1) 
@@ -504,9 +504,9 @@ int  sci_get_file_window(char *filemask,char **file,char *dirname,
    */
   if ( rep != DESTROY ) 
     {
-      gtk_signal_disconnect(GTK_OBJECT(window),signals[0]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->ok_button),signals[1]);
-      gtk_signal_disconnect(GTK_OBJECT (GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
+      g_signal_handler_disconnect(G_OBJECT(window),signals[0]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->ok_button),signals[1]);
+      g_signal_handler_disconnect(G_OBJECT(GTK_FILE_SELECTION (window)->cancel_button),signals[2]);
       gtk_widget_destroy(window);
     }
   return (rep == OK) ? TRUE : FALSE ; 

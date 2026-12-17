@@ -4205,16 +4205,16 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
 
   dd->drawing = gtk_drawing_area_new();
 
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "button-press-event",
+  g_signal_connect(G_OBJECT(dd->drawing), "button-press-event",
 		     (GtkSignalFunc) locator_button_press, (gpointer) dd);
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "button-release-event",
+  g_signal_connect(G_OBJECT(dd->drawing), "button-release-event",
 		     (GtkSignalFunc) locator_button_release, (gpointer) dd);
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "motion-notify-event",
+  g_signal_connect(G_OBJECT(dd->drawing), "motion-notify-event",
 		     (GtkSignalFunc) locator_button_motion, (gpointer) dd);
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "realize",
+  g_signal_connect(G_OBJECT(dd->drawing), "realize",
 		     (GtkSignalFunc) realize_event, (gpointer) dd);
   /* 
-  gtk_signal_connect (GTK_OBJECT (dd->drawing), "key_press_event",
+  g_signal_connect(G_OBJECT(dd->drawing), "key_press_event",
 		      (GtkSignalFunc) key_press_event, (gpointer) dd);
   */
   gtk_widget_set_events(dd->drawing, GDK_EXPOSURE_MASK 
@@ -4243,23 +4243,23 @@ static int GTK_Open(struct BCG *dd, char *dsp, double w, double h)
   gtk_widget_realize(dd->drawing);
 
   /* connect to signal handlers, etc */
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "configure_event",
+  g_signal_connect(G_OBJECT(dd->drawing), "configure_event",
 		     (GtkSignalFunc) configure_event, (gpointer) dd);
 
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "configure_event",
+  g_signal_connect(G_OBJECT(dd->drawing), "configure_event",
 		     (GtkSignalFunc) configure_event_plus, (gpointer) dd);
 
 
-  gtk_signal_connect(GTK_OBJECT(dd->drawing), "expose_event",
+  g_signal_connect(G_OBJECT(dd->drawing), "expose_event",
 		     (GtkSignalFunc) expose_event, (gpointer) dd);
 
-  gtk_signal_connect(GTK_OBJECT(dd->window), "delete_event",
+  g_signal_connect(G_OBJECT(dd->window), "delete_event",
 		     (GtkSignalFunc)  sci_destroy_window, (gpointer) dd);
 
-  gtk_signal_connect (GTK_OBJECT (dd->window), "key_press_event",
+  g_signal_connect(G_OBJECT(dd->window), "key_press_event",
       (GtkSignalFunc) key_press_event, (gpointer) dd);
 
-  gtk_signal_connect (GTK_OBJECT (dd->window), "key_release_event",
+  g_signal_connect(G_OBJECT(dd->window), "key_release_event",
       (GtkSignalFunc) key_release_event, (gpointer) dd);
 
   /* show everything */
