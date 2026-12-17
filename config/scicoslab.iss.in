@@ -56,10 +56,10 @@ OutputBaseFilename=scicoslab@PACKAGE_VERSION@-install
 [Files]
 Source: bin\*.*; DestDir: {app}\bin; Flags: recursesubdirs
 Source: config\*.*; DestDir: {app}\config; Flags: recursesubdirs
-Source: routines\*.h; DestDir: {app}\routines; Flags: recursesubdirs
-;;Source: "routines\scicos\*.c"; DestDir: "{app}\routines\scicos"; Flags: recursesubdirs
-;;Source: "routines\scicos\*.f"; DestDir: "{app}\routines\scicos"; Flags: recursesubdirs
-Source: routines\scicos\sundials\LICENSE; DestDir: {app}\routines\scicos\sundials
+Source: src\*.h; DestDir: {app}\src; Flags: recursesubdirs
+;;Source: "src\scicos\*.c"; DestDir: "{app}\src\scicos"; Flags: recursesubdirs
+;;Source: "src\scicos\*.f"; DestDir: "{app}\src\scicos"; Flags: recursesubdirs
+Source: src\scicos\sundials\LICENSE; DestDir: {app}\src\scicos\sundials
 Source: man\*.*; DestDir: {app}\man\; Flags: recursesubdirs
 Source: macros\*.*; DestDir: {app}\macros\; Flags: recursesubdirs
 ;;Source: "intersci\*.*"; DestDir: "{app}\intersci\"; Flags: recursesubdirs

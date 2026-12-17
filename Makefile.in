@@ -57,12 +57,12 @@ SUBDIRS = scripts macros imp intersci tcl examples contrib compilers
 
 scilex-lib::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	cd routines; echo "making all in routines..."; \
+	cd src; echo "making all in src..."; \
 		$(MAKE) $(MFLAGS) all;
 
 
 @JAVASCITARGET@::
-	@cd routines/Javasci; echo "making all in routines/Javasci..."; $(MAKE) $(MFLAGS) ;
+	@cd src/Javasci; echo "making all in src/Javasci..."; $(MAKE) $(MFLAGS) ;
 
 all::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
@@ -76,7 +76,7 @@ all:: @MANTARGET@
 
 distclean::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in routines $(SUBDIRS) @MANTARGET@;\
+	for i in src $(SUBDIRS) @MANTARGET@;\
 	do \
 		(cd $$i ; echo "making distclean in $$i..."; \
 			$(MAKE) $(MFLAGS)  distclean); \
@@ -88,12 +88,12 @@ distclean::
 	$(MAKE) $(MFLAGS) distclean;
 
 @JAVASCITARGET_DISTCLEAN@::
-	@cd routines/Javasci; echo "making distclean in routines/Javasci..."; \
+	@cd src/Javasci; echo "making distclean in src/Javasci..."; \
 	$(MAKE) $(MFLAGS) distclean;
 
 clean::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in routines $(SUBDIRS) @MANTARGET@;\
+	for i in src $(SUBDIRS) @MANTARGET@;\
 	do \
 		(cd $$i ; echo "making clean in $$i..."; \
 			$(MAKE) $(MFLAGS)  clean); \
@@ -161,26 +161,26 @@ INSTBINDISTFILES = \
 	macros \
 	man \
 	maple \
-	routines/*.h \
-	routines/Make.lib \
-	routines/default/FCreate \
-	routines/default/Flist \
-	routines/default/README \
-	routines/default/fundef \
-	routines/default/*.c \
-	routines/default/*.f \
-	routines/default/*.h \
-	routines/f2c/*.h \
-	routines/graphics/*.h \
-	routines/interf/*.h \
-	routines/intersci/sparse.h \
-	routines/menusX/*.h \
-	routines/scicos/*.h \
-	routines/scicos/sundials/*.h \
-	routines/scicos/sundials/LICENSE \
-	routines/sparse/*.h \
-	routines/os_specific/*.h \
-	routines/xsci/*.h \
+	src/*.h \
+	src/Make.lib \
+	src/default/FCreate \
+	src/default/Flist \
+	src/default/README \
+	src/default/fundef \
+	src/default/*.c \
+	src/default/*.f \
+	src/default/*.h \
+	src/f2c/*.h \
+	src/graphics/*.h \
+	src/interf/*.h \
+	src/intersci/sparse.h \
+	src/menusX/*.h \
+	src/scicos/*.h \
+	src/scicos/sundials/*.h \
+	src/scicos/sundials/LICENSE \
+	src/sparse/*.h \
+	src/os_specific/*.h \
+	src/xsci/*.h \
 	scripts \
 	tcl \
 	util
@@ -244,7 +244,7 @@ uninstall:
 	$(RM) $(PREFIX)/bin/intersci-n
 
 cvsclean::
-	@$(RM) -f -r geci xless wless xmetanet routines/comm routines/libcomm
+	@$(RM) -f -r geci xless wless xmetanet src/comm src/libcomm
 	@cd man; $(RM) -f -r arma comm control dcd elementary fileio functions graphics gui identification linear metanet nonlinear polynomials programming robust scicos signal sound strings tdcs time-date tclsci translation utilities maxplus
 
 # clean and run auto install

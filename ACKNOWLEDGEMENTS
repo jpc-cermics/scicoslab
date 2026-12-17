@@ -65,7 +65,7 @@ metanet: routines for network analysis (Metanet, INRIA and many public
 optim: optimization routines (Modulopt library, INRIA).
          quapro: E. Casas Renteria & C. Pola Mendez (Universidad de Cantabria).
          semidef: L. Vandenberghe- S. Boyd code (sp.c, see copyright notice in
-         /routines/optim).
+         /src/optim).
 
 poly: Scilab polynomial library (INRIA).
 

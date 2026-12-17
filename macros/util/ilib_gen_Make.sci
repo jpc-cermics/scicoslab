@@ -82,9 +82,9 @@ function ilib_gen_Make_unix(name,tables,files,libs,Makename,with_gateway,ldflags
     mfprintf(fd,"OTHERLIBS = ");
     for x=libs(:)' ; mfprintf(fd," %s.a",x);end
     mfprintf(fd,"\n");
-    mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
+    mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/src\"""+...
 	     " -Dmexfunction_=mex$*_  -DmexFunction=mex_$* "+ cflags +" \n"); 
-    mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
+    mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/src\"""+...
 	     " -Dmexfunction=mex$* "+ fflags +"\n"); 
   else
      mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DmexFunction=mex_$* "+cflags+ "\n");
@@ -146,9 +146,9 @@ function ilib_gen_Make_win32(name,table,files,libs,Makename,with_gateway,ldflags
   mfprintf(fd,"\n");
   mfprintf(fd,"!include $(SCIDIR1)\\Makefile.incl.mak\n");
   
-    mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
+    mfprintf(fd,"CFLAGS = $(CC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/src\"""+...
 	   " -Dmexfunction_=mex\%|fF_  -DmexFunction=mex_\%|fF "+ cflags +" \n"); 
-    mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/routines\"""+...
+    mfprintf(fd,"FFLAGS = $(FC_OPTIONS) -DFORDLL -I\""$(SCIDIR)/src\"""+...
 	   " -Dmexfunction=mex\%|fF "+ fflags +"\n"); 
 	   
   mfprintf(fd,"EXTRA_LDFLAGS = "+ ldflags+"\n");
@@ -174,7 +174,7 @@ function ilib_gen_Make_lcc(name,table,files,libs,Makename,with_gateway,ldflags,c
   end
   mfprintf(fd,"CC=lcc\n");
   mfprintf(fd,"LINKER=lcclnk\n");
-  mfprintf(fd,"CFLAGS= -s -ansic msvcrt.lib -I""$(SCIDIR)/routines"" -I""$(SCIDIR)/routines/f2c"" -Dmexfunction_=mex$*_ -DmexFunction=mex_$* -DWIN32 -DSTRICT -DFORDLL -D__STDC__ "+ cflags +" \n"); 
+  mfprintf(fd,"CFLAGS= -s -ansic msvcrt.lib -I""$(SCIDIR)/src"" -I""$(SCIDIR)/src/f2c"" -Dmexfunction_=mex$*_ -DmexFunction=mex_$* -DWIN32 -DSTRICT -DFORDLL -D__STDC__ "+ cflags +" \n"); 
   
   mfprintf(fd,"LINKER_FLAGS=-dll -nounderscores\n");
   mfprintf(fd,"EXTRA_LDFLAGS = "+ ldflags+"\n");

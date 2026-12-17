@@ -6,8 +6,8 @@ SCIDIR1=..\..\..
 DUMPEXTS="$(SCIDIR1)\bin\dumpexts"
 SCIIMPLIB=$(SCIDIR)/bin/LibScilab.lib
 
-CFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines" /EHsc
-CPPFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines" /EHsc
+CFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src" /EHsc
+CPPFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src" /EHsc
 
 !include $(SCIDIR)/Makefile.incl.mak 
 

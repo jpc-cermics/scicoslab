@@ -81,7 +81,7 @@ r = res(t,y,ydot)
     <P>
     If <VERB>res</VERB> is a character string, it refers to the name of a Fortran
     subroutine or a C function. See
-    <VERB>SCIDIR/routines/default/Ex-impl.f</VERB> for an example to do that.</P>
+    <VERB>SCIDIR/src/default/Ex-impl.f</VERB> for an example to do that.</P>
     <P><VERB>res</VERB> can also be a list: see the help of <VERB>ode</VERB>.</P>
     <P>
     The input <VERB>adda</VERB> is also an external.</P>
@@ -98,7 +98,7 @@ r = adda(t,y,p)
     <P>
     If <VERB>adda</VERB> is a character string, it refers to the name of a Fortran
     subroutine or a C function. See
-    <VERB>SCIDIR/routines/default/Ex-impl.f</VERB> for an example to do that.</P>
+    <VERB>SCIDIR/src/default/Ex-impl.f</VERB> for an example to do that.</P>
     <P><VERB>adda</VERB> can also be a list: see the help of <VERB>ode</VERB>.</P>
     <P>
     The input <VERB>jac</VERB> is also an external.</P>
@@ -115,7 +115,7 @@ j = jac(t,y,ydot)
     <P>
     If <VERB>jac</VERB> is a character string, it refers to the name of a Fortran
     subroutine or a C function. See
-    <VERB>SCIDIR/routines/default/Ex-impl.f</VERB> for an example to do that.</P>
+    <VERB>SCIDIR/src/default/Ex-impl.f</VERB> for an example to do that.</P>
     <P><VERB>jac</VERB> can also be a list: see the help of <VERB>ode</VERB>.</P>
   </DESCRIPTION>
   <EXAMPLE>

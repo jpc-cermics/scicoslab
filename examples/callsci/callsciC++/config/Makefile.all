@@ -8,9 +8,9 @@ SHELL = /bin/sh
 
 include config/Makefile.incl
 
-CFLAGS = $(CC_OPTIONS) -I$(SCIDIR)/routines -DSCI=\"$(SCIDIR)\"
+CFLAGS = $(CC_OPTIONS) -I$(SCIDIR)/src -DSCI=\"$(SCIDIR)\"
 FFLAGS = $(FC_OPTIONS) 
-CPPFLAGS= $(CC_OPTIONS) -I$(SCIDIR)/routines -DSCI=\"$(SCIDIR)\"
+CPPFLAGS= $(CC_OPTIONS) -I$(SCIDIR)/src -DSCI=\"$(SCIDIR)\"
 
 
 all:: $(PROG) 

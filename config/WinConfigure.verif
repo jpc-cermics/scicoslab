@@ -1,8 +1,8 @@
 Makefile.incl.mak
 Scilab.sln
-.\routines\machine-h.vc
-.\routines\version-h.vc
-.\routines\scicos\blocks-vc.h
+.\src\machine-h.vc
+.\src\version-h.vc
+.\src\scicos\blocks-vc.h
 .\PVM3\Make-PVM3.mak
 .\bin\TCL84.DLL
 .\bin\TK84.DLL

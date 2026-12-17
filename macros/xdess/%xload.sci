@@ -31,7 +31,7 @@ function str=LoadVectC()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
   
   n1=mget(1,'uib',ufil)
   //q=int(n1/4);r=n1-4*q

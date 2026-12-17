@@ -52,7 +52,7 @@ spec(A)
   </BIBLIO>
   <USED_FUNCTIONS>
     <SP>Le code source de rpoly.f peut être trouvé dans le repertoire
-      routines/control de la distribution source de Scilab. Le calcul des
+      src/control de la distribution source de Scilab. Le calcul des
       valeurs propores est effectué en utilisant les routines DGEEV et ZGEEV de
       LAPACK. </SP> 
   </USED_FUNCTIONS>

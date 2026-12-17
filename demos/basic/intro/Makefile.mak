@@ -14,7 +14,7 @@ F2C="$(SCIDIR1)\bin\f2c"
 !include $(SCIDIR1)\Makefile.incl.mak 
 
 FFLAGS = $(FC_OPTIONS) 
-CFLAGS = $(CC_OPTIONS) -DFORDLL  -I"$(SCIDIR)/routines/f2c"
+CFLAGS = $(CC_OPTIONS) -DFORDLL  -I"$(SCIDIR)/src/f2c"
 TARGET=foo 
 
 all :: 

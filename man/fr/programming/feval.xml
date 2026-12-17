@@ -53,7 +53,7 @@
   <P>
     <VERB>f</VERB> est un &quot;external&quot; (fonction ou routine Fortran ou C) acceptant un ou deux arguments d&apos;entrée supposés réels.
     Le résultat renvoyé par <VERB>f</VERB> peut par contre être réel ou complexe. 
-    Dans le cas d&apos;un appel Fortran ou C, la fonction <VERB> &apos;f&apos; </VERB> doit être définie dans la fonction <VERB>ffevalf</VERB> (voir dans le dossier <VERB>SCIDIR/routines/default</VERB>)
+    Dans le cas d&apos;un appel Fortran ou C, la fonction <VERB> &apos;f&apos; </VERB> doit être définie dans la fonction <VERB>ffevalf</VERB> (voir dans le dossier <VERB>SCIDIR/src/default</VERB>)
   </P>
  
   </DESCRIPTION>

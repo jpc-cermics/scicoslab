@@ -150,7 +150,7 @@ me=3;
     <AUTHORS_ITEM label=" A.L. Tits and J.L. Zhou"> , University of Maryland</AUTHORS_ITEM>
   </AUTHORS>
   <USED_FUNCTIONS>
-    <P>ql0001.f in routines/optim directory</P>
+    <P>ql0001.f in src/optim directory</P>
   </USED_FUNCTIONS>
 
 </MAN>

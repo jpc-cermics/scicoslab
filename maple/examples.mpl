@@ -9,7 +9,7 @@ read "macroC.mpl":
 read "maple2scilab.mpl":
 
 # If necessary, change the path of Scilab below
-machine_include:="../routines/machine.h":
+machine_include:="../src/machine.h":
 
 # we want optimized code
 optimized:=true:

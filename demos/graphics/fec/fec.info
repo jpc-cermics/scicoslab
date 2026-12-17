@@ -4,7 +4,7 @@ on a mesh constituted of triangles
 and assuming that f is linear on triangles 
 
 The best way to undersantd how it works is to look at the two demo
-files in demos/fec ( and source code for fec in routines/graphics/Fec )
+files in demos/fec ( and source code for fec in src/graphics/Fec )
 
 ===================================================================
 fec.ex1 is a simple demo file in which a mesh and a function 

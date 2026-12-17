@@ -97,7 +97,7 @@ r=res(t,y,ydot,x1,x2,...)
             <PARAM_ITEM>
               <PARAM_NAME>string</PARAM_NAME>
               <PARAM_DESCRIPTION>
-                <SP>: it must refer to the name of a fortran subroutine (see source code of of <VERB>Ex-dassl.f</VERB> in routines/defaut/).</SP>
+                <SP>: it must refer to the name of a fortran subroutine (see source code of of <VERB>Ex-dassl.f</VERB> in src/defaut/).</SP>
               </PARAM_DESCRIPTION>
             </PARAM_ITEM>
           </PARAM_INDENT>
@@ -138,7 +138,7 @@ r=jac(t,y,ydot,x1,x2,...)
             <PARAM_ITEM>
               <PARAM_NAME>character string</PARAM_NAME>
               <PARAM_DESCRIPTION>
-                <SP>: it must refer to the name of a fortran subroutine  (see source code of <VERB>Ex-dassl.f</VERB> in routines/defaut/).</SP>
+                <SP>: it must refer to the name of a fortran subroutine  (see source code of <VERB>Ex-dassl.f</VERB> in src/defaut/).</SP>
               </PARAM_DESCRIPTION>
             </PARAM_ITEM>
           </PARAM_INDENT>

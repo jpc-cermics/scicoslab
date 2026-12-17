@@ -10357,7 +10357,7 @@ clear;lines(0);
     a*xres+b
     [xres]=fsolve([100;100],fsol1,fsolj1);
     a*xres+b
-    // voir routines/default/Ex-fsolve.f
+    // voir src/default/Ex-fsolve.f
     [xres]=fsolve([100;100],'fsol1','fsolj1',1.e-7);
     a*xres+b
 xdel(winsid())
@@ -10438,7 +10438,7 @@ clear;lines(0);
 deff('[y]=f(x)','y=x*sin(30*x)/sqrt(1-((x/(2*%pi))^2))')
 exact=-2.5432596188;
 abs(exact-intg(0,2*%pi,f))
-// voir routines/default/Ex-intg.f 
+// voir src/default/Ex-intg.f 
 abs(exact-intg(0,2*%pi,'intgex'))
 xdel(winsid())
 

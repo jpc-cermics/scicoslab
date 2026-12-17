@@ -1,9 +1,9 @@
 @echo off
 REM Allan CORNET 2005 INRIA
 REM Makesubdirs.bat all
-if "%1" == "routines" goto routines
-if "%1" == "routines-clean" goto routines-clean 
-if "%1" == "routines-distclean" goto routines-distclean 
+if "%1" == "src" goto src
+if "%1" == "src-clean" goto src-clean 
+if "%1" == "src-distclean" goto src-distclean 
 if "%1" == "macros" goto macros
 if "%1" == "MakeMexLib" goto MakeMexLib
 if "%1" == "Javasci" goto Javasci
@@ -74,20 +74,20 @@ cd libs
 cd ..
 goto end 
 
-:routines 
-cd routines 
+:src 
+cd src 
  nmake /C /f Makefile.mak 
 cd ..
 goto end 
 
-:routines-distclean 
-cd routines 
+:src-distclean 
+cd src 
  nmake /C /f Makefile.mak distclean 
 cd ..
 goto end 
 
-:routines-clean 
-cd routines 
+:src-clean 
+cd src 
  nmake /C /f Makefile.mak clean 
 cd ..
 goto end 
@@ -171,7 +171,7 @@ cd ..
 goto end
 
 :MakeMexLib
-cd routines\default
+cd src\default
  echo making all Mexlib
  nmake /C /f makemex.mak all /a
  @copy /Y mexlib.dll ..\..\bin\libmex.dll 
@@ -185,7 +185,7 @@ cd ..\..
 goto end
 
 :Javasci
-cd routines\javasci
+cd src\javasci
  echo making all Javasci
  nmake /C /f makefile.mak all /a
 cd ..\.. 

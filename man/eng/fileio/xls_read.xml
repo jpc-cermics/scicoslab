@@ -103,7 +103,7 @@
   <USED_FUNCTIONS>
      <SP>
      This unction uses the xls.c file which can be found in a Scilab source
-      version in the directory SCIDIR/routines/sound 
+      version in the directory SCIDIR/src/sound 
      </SP>
   </USED_FUNCTIONS>
 </MAN>

@@ -43,7 +43,7 @@
     on one or two  arguments which are supposed to be real.
     The result returned by <VERB>f</VERB> can be real or complex. 
     In case of a Fortran call, the function <VERB> 'f' </VERB> must be defined 
-    in the subroutine <VERB>ffeval.f</VERB> (in directory <VERB>SCIDIR/routines/default</VERB>)</P>
+    in the subroutine <VERB>ffeval.f</VERB> (in directory <VERB>SCIDIR/src/default</VERB>)</P>
   </DESCRIPTION>
   <EXAMPLE>
 <![CDATA[

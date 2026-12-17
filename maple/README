@@ -61,7 +61,7 @@ Otherwise, the current directory is used.
 When generating C code, the generated file must include the "machine.h" header
 distributed with Scilab in the "routines" directory. Its path must be given in
 the Maple global variable "machine_include". For instance, do in Maple:
-machine_include:="/usr/bin/scilab/routines/machine.h";
+machine_include:="/usr/bin/scilab/src/machine.h";
 
 By default, the Fortran or C generated code is not optimized. If you want to
 generate optimized code do:

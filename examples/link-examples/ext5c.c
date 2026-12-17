@@ -1,5 +1,5 @@
 /* Copyright INRIA */
-#include "../../routines/stack-c.h"
+#include "../../src/stack-c.h"
 
 /******************************************
  *     Example 5 

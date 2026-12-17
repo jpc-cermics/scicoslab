@@ -3,7 +3,7 @@ SCIDIR=..
 
 include $(SCIDIR)/Makefile.incl
 
-CFLAGS = $(CC_OPTIONS) -I../routines/
+CFLAGS = $(CC_OPTIONS) -I../src/
 
 OBJ = intersci.o
 PROGRAM = $(SCIDIR)/bin/intersci$(EXEEXT)

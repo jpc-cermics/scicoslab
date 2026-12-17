@@ -91,7 +91,7 @@
   </DESCRIPTION>
   <SECTION label="Reference">
     <P>
-    Slicot library (see ab01od in SCIDIR/routines/slicot).</P>
+    Slicot library (see ab01od in SCIDIR/src/slicot).</P>
   </SECTION>
   <EXAMPLE>
 <![CDATA[

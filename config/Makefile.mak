@@ -1,6 +1,6 @@
 FFLAGS = $(FC_OPTIONS)
 CFLAGS = $(CC_OPTIONS)
-RESOURCES= routines/wsci/Rscilab.res 
+RESOURCES= src/wsci/Rscilab.res 
 
 
 bin/LibScilab.dll: $(MAINSCI) $(DEFAULTS) $(LIBRSCI)
@@ -10,8 +10,8 @@ bin/LibScilab.dll: $(MAINSCI) $(DEFAULTS) $(LIBRSCI)
 
 bin/WScilex.exe : bin/LibScilab.dll
 	@$(LINKER)  $(LINKER_FLAGS) -OUT:"$*.exe"  $(RESOURCES) \
-	routines/wsci/WScilex/WScilex_f2c.obj bin/LibScilab.lib $(XLIBS) 
+	src/wsci/WScilex/WScilex_f2c.obj bin/LibScilab.lib $(XLIBS) 
 
 bin/scilex.exe : bin/LibScilab.dll
 	@$(LINKER)  $(LINKER_FLAGS) -OUT:"$*.exe"  $(RESOURCES) \
-	routines/wsci/CScilex/CScilex_f2c.obj bin/LibScilab.lib $(XLIBS) 
+	src/wsci/CScilex/CScilex_f2c.obj bin/LibScilab.lib $(XLIBS) 

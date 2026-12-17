@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <shlwapi.h>
 #include <string.h>
-#include "../../routines/version.h"
+#include "../../src/version.h"
 #include "resource.h"
 /*-----------------------------------------------------------------------------------*/
 #pragma comment(lib, "shlwapi.lib")

@@ -1,0 +1,49 @@
+SHELL = /bin/sh
+
+include ../Makefile.incl
+
+SCIDIRS = graphics calelm @BLAS_LOCAL@  control default integ interf intersci \
+	@LAPACK_LOCAL@ slicot arpack \
+	metanet optim poly signal sparse os_specific system system2 console\
+	menusX @SCICOS@ fileio dcd randlib slicot arpack wintools\
+	gd int maxplus @GUILIB@ @XDRLIB@ @TCLSCIDIR@ @GZVT@ @F2C_DIR@\
+        @EXPATSCIDIR@
+
+ALL_SCIDIRS = graphics calelm blas control default integ interf intersci \
+	lapack slicot arpack \
+	metanet optim poly signal sparse os_specific system system2 console\
+	menusX scicos fileio dcd randlib slicot arpack wintools\
+	gd int maxplus wsci xdr f2c/libf2c f2c/src gtksci  tclsci  gzvt2 \
+        expatsci
+
+SUBDIRS = $(XAW_LOCAL_SUBDIR) $(DLD_SUBDIR) $(SCIDIRS) @F2C_SUBDIR@
+
+all ::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(SUBDIRS) ;\
+	do \
+		(cd $$i && echo "making $@ in src/$$i " && \
+		$(MAKE) $(MFLAGS) $@ ); \
+	   	IER=$$? &&\
+	   	case $$IER in\
+	    	0) ;;\
+	    	*) echo "Cannot make $@ in sub directory $$d";\
+	       	  exit $$IER;;\
+	   	esac;\
+	done
+
+clean distclean ::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(ALL_SCIDIRS) ;\
+	do \
+		(cd $$i ; echo "making silent $@ in src/$$i"; \
+		$(MAKE) -s $(MFLAGS)  $@); \
+	done
+
+ignore ::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(ALL_SCIDIRS) ;\
+	do \
+		(cd $$i ; echo "making $@ in src/$$i"; \
+		$(MAKE) -s $(MFLAGS)  $@); \
+	done

@@ -22,7 +22,7 @@ y0=[1;0;0];t0=0;t1=[0.4,4];nt=size(t1,'*');
 //    Reference solution is:
 yref=[0.9851721 0.9055180;0.0000339 0.0000224;0.0147940 0.0944596];
 //
-//  Fortran program called in "routines/default" directory (Ex-ode.f)
+//  Fortran program called in "src/default" directory (Ex-ode.f)
 //     jacobian is not given
 y1=ode(y0,t0,t1,'fex');
 if norm(yref-y1) > Eps then pause,end

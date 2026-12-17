@@ -1380,7 +1380,7 @@ utilpath=SCI+'/macros/util/';
 //define %gendoc list (for scitexgendoc)
 %gendoc=gendoc_def(lang=['fr' 'eng'],..
                    man_path=doc_path+'man/',..
-                   rout_path=[SCI+'/routines/scicos/';
+                   rout_path=[SCI+'/src/scicos/';
                               SCI+'/macros/scicos/'],..
                    mod_flag='Scicos',..
                    path_flag='SCI',..
@@ -1659,7 +1659,7 @@ list_of_scistruc = [opath2(1),"scicos_diagram.sci","sci";
 list_of_prgblk   = ["","C_struct","sci";
                     "","C_macros","sci";
                     "","C_utils","sci";
-                    SCI+'/routines/scicos/',"scicos_block4.h","rout";
+                    SCI+'/src/scicos/',"scicos_block4.h","rout";
                     "","sci_struct","sci";
                     "","data_type","sci";
                     "","block_type","sci";

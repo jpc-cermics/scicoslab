@@ -150,6 +150,6 @@
 
   <USED_FUNCTIONS>
     <P>Les programmes correspondants (dqag0.f et  dqags.f de quadpack)  se
-      trouvent dabs le repertoire   routines/integ  :</P>
+      trouvent dabs le repertoire   src/integ  :</P>
   </USED_FUNCTIONS>
 </MAN>

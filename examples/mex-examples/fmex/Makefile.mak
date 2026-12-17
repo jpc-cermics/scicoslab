@@ -3,8 +3,8 @@ SCIDIR1=..\..\..
 
 !include $(SCIDIR1)\Makefile.incl
 
-CFLAGS = $(CC_OPTIONS) $(CC_PICFLAGS) -I"$(SCIDIR)/routines"
-FFLAGS = $(FC_OPTIONS) $(FC_PICFLAGS) -I"$(SCIDIR1)\routines"
+CFLAGS = $(CC_OPTIONS) $(CC_PICFLAGS) -I"$(SCIDIR)/src"
+FFLAGS = $(FC_OPTIONS) $(FC_PICFLAGS) -I"$(SCIDIR1)\src"
 
 ################# List of source mexfiles ######################
 CMEXSOURCES = 

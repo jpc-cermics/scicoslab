@@ -30,7 +30,7 @@ c     Copyright INRIA
 c     set dimension of u here
       double precision u(1)
 c
-      include '../../routines/stack.h'
+      include '../../src/stack.h'
       call matptr('A'//char(0),m,n,la)
       call dmmul(stk(la),m,x,m,xdot,m,m,m,1)
       call matptr('B'//char(0),m,nb,lb)

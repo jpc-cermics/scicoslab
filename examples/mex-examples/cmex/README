@@ -4,7 +4,7 @@ link interfacing mechanism...
 
 Only the most useful functions have been emulated. 
 
-See SCIDIR/routines/default/mexlib.c for additional info and
+See SCIDIR/src/default/mexlib.c for additional info and
 in particular the list of emulated mx functions.
 
 -------------------------------------------------------

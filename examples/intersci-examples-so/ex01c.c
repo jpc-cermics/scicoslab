@@ -1,5 +1,5 @@
 
-#include "../../routines/machine.h"
+#include "../../src/machine.h"
 
 int F2C(ext1c)(n, a, b, c)
      int *n;
