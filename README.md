@@ -1,55 +1,56 @@
 # scicoslab
 
-## Port vers GTK3 (branche `gtk3`)
+## GTK 3 port
 
-ScicosLab est maintenant construit avec **GTK 3** (`gtk+-3.0`, `gthread-2.0`)
-au lieu de GTK 2. Le code GTK 1 a été supprimé.
+ScicosLab is now built with **GTK 3** (`gtk+-3.0`, `gthread-2.0`) instead of
+GTK 2. The GTK 1 code has been removed.
 
-### Dépendances
+### Dependencies
 
-- `gtk+-3.0` et `libtirpc` (obligatoires) ;
-- `vte-2.91` (optionnel) : sans lui, `configure` affiche un avertissement et le
-  terminal `zterm` n'est pas construit (utiliser `scilab -nw`).
+- `gtk+-3.0` and `libtirpc` (required);
+- `vte-2.91` (optional): without it, `configure` prints a warning and the
+  `zterm` terminal is not built (use `scilab -nw`).
 
-Construction : `NOCONFIGURE=1 ./autogen.sh && ./configure && make`.
+Build: `NOCONFIGURE=1 ./autogen.sh && ./configure && make`.
 
-### Ce qui a changé
+### What changed
 
-- **Pilote graphique** (`routines/graphics/periGtk.c`, `bcg.h`) : réécrit sur
-  cairo/pango. `GdkGC`, `GdkPixmap`, `GdkDrawable` et `GdkFont` sont remplacés par
-  une petite couche (`SciGC`, `SciDrawable`, `SciFont`, fonctions `sci_draw_*`).
-  La fenêtre est dessinée depuis un tampon mémoire (`ScilabXgc->pixmap`) recopié
-  dans le callback `draw` ; `Cdrawable == SCI_WINDOW` signifie « dessin direct »,
-  sinon c'est une surface d'animation (`xset("pixmap",1)`). Le mode XOR
-  (élastique, déplacements dans Scicos) est émulé pixel par pixel. Les polices
-  X11 sont converties en polices Pango, et les marques de `plot2d` sont des
-  caractères Unicode (plus de police Symbol).
-- **Menus** (`routines/gtksci/menus.c`) : `GtkItemFactory` est remplacé par
+- **Graphics driver** (`routines/graphics/periGtk.c`, `bcg.h`): rewritten on top
+  of cairo/pango. `GdkGC`, `GdkPixmap`, `GdkDrawable` and `GdkFont` are replaced
+  by a small layer (`SciGC`, `SciDrawable`, `SciFont`, `sci_draw_*` functions).
+  The window is painted from a backing store (`ScilabXgc->pixmap`) copied in the
+  `draw` callback; `Cdrawable == SCI_WINDOW` means "draw directly", otherwise it
+  is an animation surface (`xset("pixmap",1)`). XOR mode (rubber band, block
+  moves in Scicos) is emulated pixel by pixel. X11 font names are converted to
+  Pango fonts and the `plot2d` marks are Unicode characters (the Symbol font is
+  no longer used).
+- **Menus** (`routines/gtksci/menus.c`): `GtkItemFactory` is replaced by
   `GtkMenuBar` / `GtkMenuItem`.
-- **Dialogues** (`routines/menusX/`) : `GtkFileSelection`, `GtkCombo`, `GtkList`
-  et `GtkOptionMenu` sont remplacés par `GtkFileChooserDialog`,
-  `GtkComboBoxText` et `GtkTreeView`. Les signaux `gtk_signal_*` passent à
-  `g_signal_*`.
-- **Terminal `zterm`** (`routines/gzvt2/vte3.c`) : porté sur vte-2.91. Il reste
-  un processus séparé, relié à la fenêtre principale par XEMBED
+- **Dialogs** (`routines/menusX/`): `GtkFileSelection`, `GtkCombo`, `GtkList` and
+  `GtkOptionMenu` are replaced by `GtkFileChooserDialog`, `GtkComboBoxText` and
+  `GtkTreeView`. `gtk_signal_*` calls became `g_signal_*`, `gtk_vbox_new` and
+  friends became `gtk_box_new`.
+- **`zterm` terminal** (`routines/gzvt2/vte3.c`): ported to vte-2.91. It is still
+  a separate process embedded in the main window through XEMBED
   (GtkPlug/GtkSocket).
-- **Aide** : le navigateur d'aide intégré (GTK1/GtkHtml/WebKit1) est supprimé.
-  Les pages s'ouvrent dans le navigateur du système (`xdg-open`, mode
-  « System browser »), ou dans « Scilab Browser » (Tk) qui offre la recherche
-  dans les manuels. Le choix se fait par Help → Configure.
-- **Backend X11** : `gdk_set_allowed_backends("x11")` est appelé au démarrage
-  (identifiants X11 et XEMBED), y compris sous Wayland via Xwayland.
-- **Build** : libtool 2.5, scripts auxiliaires (`config.guess`, `config.sub`,
-  `install-sh`, …) mis à jour, anciens Unix (alpha, hpux, sgi, solaris, sunos,
-  aix, ultrix) retirés de `configure.ac` et de `config/`.
+- **Help**: the built-in help browser (GTK1/GtkHtml/WebKit1) is gone. Pages are
+  opened in the system browser (`xdg-open`, "System browser" mode) or in the Tk
+  "Scilab Browser", which offers a search in the manuals. The choice is made
+  with Help -> Configure.
+- **X11 backend**: `gdk_set_allowed_backends("x11")` is called at startup
+  (X11 window ids and XEMBED), including under Wayland through Xwayland.
+- **Build system**: libtool 2.5, updated auxiliary scripts (`config.guess`,
+  `config.sub`, `install-sh`, ...), old Unix variants (alpha, hpux, sgi, solaris,
+  sunos, aix, ultrix) and the GTK1 detection removed from `configure.ac` and
+  `config/`. The option `--without-gtk2` keeps its historical name.
 
-### État
+### Status
 
-Testé sous Ubuntu 26.04 (session Wayland/Xwayland) : graphiques, menus,
-dialogues, Scicos, aide. Non testé : session X11 pure, construction sans vte.
+Tested on Ubuntu 26.04 (Wayland/Xwayland session): graphics, menus, dialogs,
+Scicos, help, clean build after `make distclean`. Not tested: a pure X11 session,
+and `configure` without vte-2.91.
 
-### Reste à faire
+### Remaining
 
-- supprimer le bloc GTK1 `with_gtk` et l'option `--without-gtk2` de `configure.ac` ;
-- supprimer le code mort (`gzvt2/gtkplug.c`, `gtksci/x_test_loop.c`, `Sci_Help`) ;
-- remplacer les `gtk_vbox_new` / `gtk_hbox_new` dépréciés par `gtk_box_new`.
+Nothing is known to be missing; remaining deprecation warnings only concern
+GTK 3 APIs that still work.
