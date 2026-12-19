@@ -427,8 +427,8 @@ case "$host" in
   # Linux gnu: x86_64 distributions added by cdh 2004-09-29
   x86_64-*-linux-gnu | x86_64-linux-gnu )
     MALLOC=malloc.o
-    AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
-    #FORTRAN_POINTERS=yes 
+    # AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
+    FORTRAN_POINTERS=yes 
     if test X"$CC" = X"$ICC" ; then
        CC_OPTIONS="${CC_OPTIONS} -Dlinux -DNARROWPROTO -mp"
        CC_PICFLAGS="-fPIC"
