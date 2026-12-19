@@ -76,7 +76,7 @@ all:: @MANTARGET@
 
 distclean::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in src $(SUBDIRS) @MANTARGET@;\
+	for i in src $(SUBDIRS) @MANTARGET@ tests;\
 	do \
 		(cd $$i ; echo "making distclean in $$i..."; \
 			$(MAKE) $(MFLAGS)  distclean); \

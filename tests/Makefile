@@ -20,6 +20,7 @@ clean ::
 	@$(RM) foo* test.wav one_man.tst test_macro_exec asave results *.bin
 	@$(RM) -r .libs libintertest.o libintertest.s* libintertest.la
 	@$(RM) -r *.so *.la libintertest.lo addinter.o addinter.lo
+	@$(RM) loader.sce
 	@$(RM) -f externals.o
 
 distclean:: clean
