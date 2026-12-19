@@ -1164,6 +1164,7 @@ void GSciString(int Dflag, integer *x, integer *y, char *StrMat, integer *w, int
 
 static void Myalloc(integer **xm, integer **ym, integer n, integer *err)
 {
+  *xm = NULL; *ym = NULL; /* left unset when n == 0 */
   if ( n != 0) 
     {
       *xm= graphic_alloc(6,n,sizeof(integer));
@@ -1178,6 +1179,7 @@ static void Myalloc(integer **xm, integer **ym, integer n, integer *err)
 
 static void Myalloc1(integer **xm, integer n, integer *err)
 {
+  *xm = NULL; /* left unset when n == 0 */
   if ( n != 0) 
     {
       if (( *xm= graphic_alloc(6,n,sizeof(integer)))  == 0  )

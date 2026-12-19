@@ -1322,7 +1322,7 @@ void cossim(double *told)
   DOPRI5_mem *dopri5_mem=NULL;
   User_DP5_data *dopri5_udata=NULL;
 
-  int flag, flagr;
+  int flag = 0, flagr = 0;
   int cnt=0;
   double *rhot=NULL;
   integer *ihot=NULL,niwp,nrwp;
@@ -2068,7 +2068,7 @@ void cossimdaskr(double *told)
   integer Mode_change=0;
   realtype *tmpneq=NULL; 
 
-  int flag, flagr; 
+  int flag = 0, flagr = 0;
   N_Vector   yy=NULL, yp=NULL;
   realtype reltol, abstol; 
   int Discrete_Jump;
