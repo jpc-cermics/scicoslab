@@ -363,7 +363,7 @@ int int_objsprintf(char *fname,unsigned long fname_len)
 	    strs[n-1][k+ll]='\0';
 	}
       }
-      if (strncmp(str-2,"\\n",2) !=0) cat_to_last=1;
+      if (str - (char *) lstr < 2 || strncmp(str-2,"\\n",2) !=0) cat_to_last=1;
       if (Rhs == 1) break;
 
     }
