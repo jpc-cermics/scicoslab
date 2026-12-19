@@ -46,3 +46,4 @@ util/Slatdocs
 /etc/
 /lib/
 /share/
+*~
