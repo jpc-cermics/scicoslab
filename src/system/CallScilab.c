@@ -121,13 +121,14 @@ int StartScilab(char *SCIpath,char *ScilabStartup,int *Stacksize)
 	if (ScilabStartup==NULL)
 	{
 		ScilabStartupUsed=(char*)MALLOC((strlen(DefaultScilabStartup)+1)*sizeof(char));
-		sprintf(ScilabStartupUsed,"%s",DefaultScilabStartup);
+		if (ScilabStartupUsed!=NULL) sprintf(ScilabStartupUsed,"%s",DefaultScilabStartup);
 	}
 	else
 	{
 		ScilabStartupUsed=(char*)MALLOC((strlen(ScilabStartup)+1)*sizeof(char));
-		sprintf(ScilabStartupUsed,"%s",ScilabStartup);
+		if (ScilabStartupUsed!=NULL) sprintf(ScilabStartupUsed,"%s",ScilabStartup);
 	}
+	if (ScilabStartupUsed==NULL) return bOK; /* out of memory */
 	
 	if (Stacksize==NULL)
 	{
@@ -159,6 +160,11 @@ int StartScilab(char *SCIpath,char *ScilabStartup,int *Stacksize)
 
 	lengthStringToScilab=(int)(strlen("exec(\"SCI/scilab.star\",-1);quit;")+strlen(ScilabStartupUsed));
 	InitStringToScilab=(char*)MALLOC(lengthStringToScilab*sizeof(char));
+	if (InitStringToScilab==NULL)
+	{
+		FREE(ScilabStartupUsed);
+		return bOK; /* out of memory */
+	}
 	sprintf(InitStringToScilab,"exec(\"%s\",-1);quit;",ScilabStartupUsed);
 
 	
@@ -186,17 +192,23 @@ int TerminateScilab(char *ScilabQuit)
 		if (ScilabQuit==NULL)
 		{
 			ScilabQuitUsed=(char*)MALLOC((strlen(DefaultScilabQuit)+1)*sizeof(char));
-			sprintf(ScilabQuitUsed,"%s",DefaultScilabQuit);
+			if (ScilabQuitUsed!=NULL) sprintf(ScilabQuitUsed,"%s",DefaultScilabQuit);
 		}
 		else
 		{
 			ScilabQuitUsed=(char*)MALLOC((strlen(ScilabQuit)+1)*sizeof(char));
-			sprintf(ScilabQuitUsed,"%s",ScilabQuit);
+			if (ScilabQuitUsed!=NULL) sprintf(ScilabQuitUsed,"%s",ScilabQuit);
 		}
+		if (ScilabQuitUsed==NULL) return bOK; /* out of memory */
 
 		lengthStringToScilab=(int)(strlen("exec('SCI/scilab.quit',-1);quit;")+strlen(ScilabQuitUsed));
 
 		QuitStringToScilab=(char*)MALLOC(lengthStringToScilab*sizeof(char));
+		if (QuitStringToScilab==NULL)
+		{
+			FREE(ScilabQuitUsed);
+			return bOK; /* out of memory */
+		}
 		sprintf(QuitStringToScilab,"exec(\"%s\",-1);quit;",ScilabQuitUsed);
 
 		/* C2F(scirun)(QuitStringToScilab,strlen(QuitStringToScilab)); */
