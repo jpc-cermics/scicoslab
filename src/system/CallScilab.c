@@ -104,18 +104,18 @@ int StartScilab(char *SCIpath,char *ScilabStartup,int *Stacksize)
 		#ifdef WIN32
 			SetSciEnv();
 		#else
-		{
-			char env[2048];
-			sprintf(env,"SCI=%s",SCIpath);
-			putenv(env);
-		}
+		/* no path given: keep SCI as it is in the environment */
 		#endif
 	}
 	else
 	{
-		char env[2048];
-		sprintf(env,"SCI=%s",SCIpath);
-		putenv(env);
+		/* putenv keeps the pointer: the string must outlive this function */
+		char *env=(char*)MALLOC((strlen(SCIpath)+strlen("SCI=")+1)*sizeof(char));
+		if (env != NULL)
+		{
+			sprintf(env,"SCI=%s",SCIpath);
+			putenv(env);
+		}
 	}
 
 	if (ScilabStartup==NULL)
@@ -125,7 +125,7 @@ int StartScilab(char *SCIpath,char *ScilabStartup,int *Stacksize)
 	}
 	else
 	{
-		ScilabStartupUsed=(char*)MALLOC((strlen(DefaultScilabStartup)+1)*sizeof(char));
+		ScilabStartupUsed=(char*)MALLOC((strlen(ScilabStartup)+1)*sizeof(char));
 		sprintf(ScilabStartupUsed,"%s",ScilabStartup);
 	}
 	
