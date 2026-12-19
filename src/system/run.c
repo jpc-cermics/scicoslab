@@ -70,7 +70,7 @@ int C2F(run)(void)
 {
   /* Initialized data */
   /* Fortran common data equivalence */
-  static int    *Ids  = C2F(recu).ids-nsiz-1;
+  static int    *Ids  = RECU_IDS_BASE;
   static int    *Rstk = C2F(recu).rstk-1;
   static int    *Pstk = C2F(recu).pstk-1;
   static int    *Lstk = C2F(vstk).lstk-1;
@@ -1377,7 +1377,7 @@ int C2F(adjustrhs)(void)
   * Copyright INRIA
   * Author S. Steer
   */
-  static int    *Ids  = C2F(recu).ids-nsiz-1;
+  static int    *Ids  = RECU_IDS_BASE;
   static int    *Rstk = C2F(recu).rstk-1;
   static int    *Pstk = C2F(recu).pstk-1;
 

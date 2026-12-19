@@ -126,7 +126,7 @@ int C2F(parse)(void)
 			      673720360,673720360 };
   /* static int catch[6] = {203229708,673720337,673720360,673720360, 673720360,673720360 };*/
 
-  static int *Ids     = C2F(recu).ids-nsiz-1;
+  static int *Ids     = RECU_IDS_BASE;
   static int *Rstk    = C2F(recu).rstk-1;
   static int *Pstk    = C2F(recu).pstk-1;
   static int *Lstk    = C2F(vstk).lstk-1;
@@ -1609,7 +1609,7 @@ int C2F(syncexec)(str, ns, ierr, seq, str_len)
   static int k;
   static int ir;
 
-  static int *Ids  = C2F(recu).ids-nsiz-1;
+  static int *Ids  = RECU_IDS_BASE;
   static int *Rstk = C2F(recu).rstk-1;
   static int *Lstk = C2F(vstk).lstk-1;
   static int *Infstk  = C2F(vstk).infstk-1;
