@@ -41,7 +41,6 @@ rm -f src/calelm/Makefile
 rm -f src/control/Makefile
 rm -f src/default/Makefile
 rm -f src/default/fundef
-rm -f src/expatsci/Makefile
 rm -f src/graphics/Makefile
 rm -f src/gtksci/Makefile
 rm -f src/gzvt2/Makefile
