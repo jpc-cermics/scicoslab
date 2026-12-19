@@ -444,12 +444,12 @@ case "$host" in
        # Opteron could benefit too but these are not optimized for the Opteron
        # CC_PLAT_OPTIONS='-march=athlon64 -mfpmath=sse -msse2 -m3dnow -m64 '
        # CC_OPTIONS="${CC_OPTIONS} ${CC_PLAT_OPTIONS}"
-       CC_OPTIONS="${CC_OPTIONS} -Dlinux"
+       CC_OPTIONS="${CC_OPTIONS} -O2 -Dlinux"
        # Remove -ansi
        CC_OPTIONS=`echo $CC_OPTIONS | sed -e 's!-ansi!!g' `
        CC_PICFLAGS=-fPIC
        FC_PICFLAGS=-fPIC
-       FC_OPTIONS="${FC_OPTIONS} $CC_PLAT_OPTIONS"
+       FC_OPTIONS="${FC_OPTIONS} -O2 $CC_PLAT_OPTIONS"
        FC_LDFLAGS="${FC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        CC_LDFLAGS="${CC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        LDFLAGS="${LDFLAGS} -Wl,-relax"
