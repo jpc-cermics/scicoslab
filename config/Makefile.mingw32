@@ -21,11 +21,18 @@ MAINSCI_CONSOLE=src/wsci/cscilex.o
 #MNOCYGWIN= -mno-cygwin
 MNOCYGWIN=
 
-# bin/scilex is still used on scripts 
-
+# bin/scilex is still used on scripts (bin/scilab), it is the console version
 bin/scilex: bin/wscilex.exe bin/cscilex.exe
+	@cp -f bin/cscilex.exe $@
 
-bin/wscilex.exe: scilex-lib shared-win32 
+# The files built by "make -C src" (scilex-lib) are real prerequisites: the
+# dll and the executables are only rebuilt when one of them changed. These
+# files must be up to date when the rules are considered: scilex-lib must be
+# built before (see "all::" in Makefile.in). The empty rule says to make that
+# these files have no rule (they are built by scilex-lib).
+$(DEFAULTS) $(LIBRW) $(RES) $(MAINSCI_WIN) $(MAINSCI_CONSOLE): ;
+
+bin/wscilex.exe: $(MAINSCI_WIN) $(RES) bin/LibScilab.dll.a
 	@$(RM) $@;
 	@echo -n "linking $@..."; 
 	@$(CC) $(MNOCYGWIN) -mwindows  $(FFLAGS) -o $@ $(MAINSCI_WIN) $(RES) -Wl,--enable-auto-import \
@@ -46,7 +53,7 @@ show-link-wscilex:
 	@echo "------ end link command"
 #	@echo $(SCIDIR)
 
-bin/cscilex.exe : scilex-lib shared-win32 
+bin/cscilex.exe : $(MAINSCI_CONSOLE) $(RES) bin/LibScilab.dll.a
 	@$(RM) $@;
 	@echo -n "linking $@..."; 
 	@$(CC) $(MNOCYGWIN) -mconsole $(CFLAGS) -o $@ $(MAINSCI_CONSOLE) $(RES)  -Wl,--enable-auto-import \
@@ -66,7 +73,10 @@ show-link-cscilex:
 	@$(info WINLIBS = $(WINLIBS))
 	@echo "------ end link command"
 
-shared-win32 : 
+# the library can only be linked when all the objects are built
+shared-win32 : bin/LibScilab.dll
+
+bin/LibScilab.dll bin/LibScilab.dll.a bin/LibScilab.def &: $(DEFAULTS) $(RES) $(LIBRW)
 	@echo -n "creation of bin/LibScilab.dll ..."	
 	@$(CC) $(MNOCYGWIN) -shared -o bin/LibScilab.dll $(DEFAULTS) $(RES) -Wl,--output-def,bin/LibScilab.def \
 		-Wl,--export-all-symbols -Wl,--allow-multiple-definition \
