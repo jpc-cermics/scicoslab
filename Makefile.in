@@ -1,3 +1,8 @@
+# the top level targets must be built in order (src, the library, the
+# executables, the macros which are built with scilex, ...): with make -j the
+# sub makes (make -C src) are still parallel but not these targets.
+.NOTPARALLEL:
+
 .PHONY: default byt bin binary all
 .PHONY: contribs scilex-lib
 .PHONY: clean distclean
@@ -27,7 +32,7 @@ include Makefile.incl
 # packages).
 CROSS_POPULATE_STAMP=$(if $(strip @CROSS_POPULATE@),bin/.cross-populate)
 
-all:: bin/scilex $(CROSS_POPULATE_STAMP)
+all:: scilex-lib bin/scilex $(CROSS_POPULATE_STAMP)
 
 # populate the current directory with the runtime files of the msys2
 # packages: dlls, gtk data (bin lib etc share) and the tcl/tk script libraries
@@ -53,8 +58,6 @@ distclean::
 	$(RM) bin/scilex
 	$(RM) bin/.cross-populate
 
-SUBDIRS = scripts macros imp intersci tcl examples contrib compilers
-
 scilex-lib::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
 	cd src; echo "making all in src..."; \
@@ -64,13 +67,37 @@ scilex-lib::
 @JAVASCITARGET@::
 	@cd src/Javasci; echo "making all in src/Javasci..."; $(MAKE) $(MFLAGS) ;
 
-all::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in $(SUBDIRS) ;\
-	do \
-		(cd $$i ; echo "making all in $$i..."; \
-			$(MAKE) $(MFLAGS) all); \
-	done
+
+
+SUBDIRS = scripts macros imp intersci tcl examples contrib compilers
+
+.PHONY: $(SUBDIRS)
+
+all:: scripts macros imp intersci tcl examples contrib compilers
+
+scripts:
+	cd scripts;echo "making all in scripts..."; $(MAKE) $(MFLAGS) all
+
+macros:
+	cd macros;echo "making all in macros..."; $(MAKE) $(MFLAGS) all
+
+imp:
+	cd imp;echo "making all in imp..."; $(MAKE) $(MFLAGS) all
+
+intersci:
+	cd intersci;echo "making all in intersci..."; $(MAKE) $(MFLAGS) all
+
+tcl:
+	cd tcl;echo "making all in tcl..."; $(MAKE) $(MFLAGS) all
+
+examples:
+	cd examples;echo "making all in examples..."; $(MAKE) $(MFLAGS) all
+
+contrib:
+	cd contrib;echo "making all in contrib..."; $(MAKE) $(MFLAGS) all
+
+compilers:
+	cd compilers;echo "making all in compilers..."; $(MAKE) $(MFLAGS) all
 
 all:: @MANTARGET@
 
