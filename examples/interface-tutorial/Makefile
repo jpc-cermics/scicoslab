@@ -28,8 +28,8 @@ STARTUP = $(LIBRARY:.a=)
 
 include $(SCIDIR)/Makefile.incl
 
-CFLAGS = $(CC_OPTIONS) $(CC_PICFLAGS) -I$(SCIDIR)/routines
-FFLAGS = $(FC_OPTIONS) $(FC_PICFLAGS) -I$(SCIDIR)/routines
+CFLAGS = $(CC_OPTIONS) $(CC_PICFLAGS) -I$(SCIDIR)/src
+FFLAGS = $(FC_OPTIONS) $(FC_PICFLAGS) -I$(SCIDIR)/src
 
 FUNCTIONS = $(CFUNCTIONS) $(FFUNCTIONS)
 
@@ -41,7 +41,7 @@ all:: all_nomessage message
 
 all_nomessage :: $(LIBRARY) $(GATEWAY)_gateway.c $(GATEWAY)_gateway.o $(STARTUP).sce 
 
-include $(SCIDIR)/routines/Make.lib
+include $(SCIDIR)/src/Make.lib
 
 $(GATEWAY)_gateway.c: Makefile 
 	@echo "-- Generating the C function $(GATEWAY)_gateway.c";

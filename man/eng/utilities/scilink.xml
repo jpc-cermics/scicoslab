@@ -16,7 +16,7 @@
     user in <VERB>&lt;object-files&gt;</VERB>.</P>
     <P>
     If in the list of object files some names are known <VERB>scilex</VERB> names 
-    (from <VERB>SCIDIR/routines/default</VERB> ) then the <VERB>scilex</VERB> default 
+    (from <VERB>SCIDIR/src/default</VERB> ) then the <VERB>scilex</VERB> default 
     files are omitted and replaced with the given ones .</P>
     <P>
     This script also produces an <VERB>xscilab</VERB> script, which when called 

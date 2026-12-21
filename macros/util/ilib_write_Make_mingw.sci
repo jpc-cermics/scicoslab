@@ -39,7 +39,7 @@ function ilib_write_Make_mingw(Makename,library,objs,libs,ldflags,cflags,fflags,
   mfprintf(fd,"\n");
   // same warning options as the Scilab build (recent gcc versions make
   // these errors and default to C23 where f() means f(void))
-  mfprintf(fd,"CFLAGS = -O2 -std=gnu17 -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion -DFORDLL -I""$(SCIDIR)/routines""");
+  mfprintf(fd,"CFLAGS = -O2 -std=gnu17 -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion -DFORDLL -I""$(SCIDIR)/src""");
   mfprintf(fd," -Dmexfunction_=mex$*_ -DmexFunction=mex_$* %s\n",cflags);
   mfprintf(fd,"FFLAGS = -O2 -std=legacy -DFORDLL -Dmexfunction=mex$* %s\n",fflags);
   mfprintf(fd,"EXTRA_LDFLAGS = %s\n",ldflags);

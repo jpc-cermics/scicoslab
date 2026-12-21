@@ -28,8 +28,8 @@ SCIIMPLIB=$(SCIDIR)/bin/LibScilab.lib
 
 !include $(SCIDIR1)\Makefile.incl.mak
 
-FFLAGS = $(FC_OPTIONS) -DFORDLL -I"$(SCIDIR1)\routines"
-CFLAGS = $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines"
+FFLAGS = $(FC_OPTIONS) -DFORDLL -I"$(SCIDIR1)\src"
+CFLAGS = $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src"
 
 FUNCTIONS = $(CFUNCTIONS) $(FFUNCTIONS)
 

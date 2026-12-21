@@ -52,7 +52,7 @@ LINKER_FLAGS=/NOLOGO /machine:ix86 /RELEASE
 #LINKER_FLAGS=/NOLOGO /machine:ix86 /DEBUG
 
 # include options 
-INCLUDES=-I"$(SCIDIR)/routines/f2c" $(TCL_INCLUDES) 
+INCLUDES=-I"$(SCIDIR)/src/f2c" $(TCL_INCLUDES) 
 
 CC_COMMON=-D__MSC__ -DWIN32 -c -DSTRICT -D__MAKEFILEVC__ -nologo $(INCLUDES) $(DTK)  $(DMKL) $(USE_MT)
 

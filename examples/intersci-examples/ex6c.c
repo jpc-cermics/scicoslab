@@ -1,4 +1,4 @@
-#include "../../routines/machine.h"
+#include "../../src/machine.h"
 #include <malloc.h> 
 
 /*************************************************************

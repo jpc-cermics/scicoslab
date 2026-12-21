@@ -380,7 +380,7 @@
   </BIBLIO>
 
   <USED_FUNCTIONS>
-    <SP>Les sous programmes associés se trouvent dans le repertoire  routines/integ:
+    <SP>Les sous programmes associés se trouvent dans le repertoire  src/integ:
       lsode.f lsoda.f lsodar.f
     </SP>
   </USED_FUNCTIONS>

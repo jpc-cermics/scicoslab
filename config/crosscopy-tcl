@@ -2,7 +2,7 @@
 # cross-compilation pour Windows : copie les bibliothèques Tcl/Tk (scripts)
 # des paquets MSYS2 dans tcl/, où Scilab les attend
 # (TCL_LIBRARY=$SCI\tcl\tcl8.6, TK_LIBRARY=$SCI\tcl\tk8.6, voir
-# routines/wsci/SciEnv.c). tcl8 contient les modules Tcl, cherchés à côté
+# src/wsci/SciEnv.c). tcl8 contient les modules Tcl, cherchés à côté
 # de tcl8.6.
 #
 # à lancer depuis la racine : ./config/crosscopy-tcl

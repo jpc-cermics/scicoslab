@@ -6,13 +6,13 @@ SCIDIR1=..\..\..
 DUMPEXTS="$(SCIDIR1)\bin\dumpexts"
 SCIIMPLIB=$(SCIDIR)/bin/LibScilab.lib
 
-CFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines"
-CPPFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines"
+CFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src"
+CPPFLAGS= $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src"
 
 !include $(SCIDIR)/Makefile.incl.mak 
 
 
-OBJSC=$(SCIDIR)/routines/f2c/libf2c/main.obj myprog.obj my_ode.obj
+OBJSC=$(SCIDIR)/src/f2c/libf2c/main.obj myprog.obj my_ode.obj
 
 all:: $(OBJSC) $(SCIDIR)/bin/prog.exe 
 
@@ -25,11 +25,11 @@ distclean:: clean
 	@del $(SCIDIR1)\bin\prog.*
 
 
-RESOURCES= $(SCIDIR)/routines/wsci/Rscilab.res 
+RESOURCES= $(SCIDIR)/src/wsci/Rscilab.res 
 
-$(SCIDIR)/routines/f2c/libf2c/main.obj :
-	$(CC) /c ../../../routines/f2c/libf2c/main.c 
-	@copy main.obj ..\..\..\routines\f2c\libf2c\main.obj 
+$(SCIDIR)/src/f2c/libf2c/main.obj :
+	$(CC) /c ../../../src/f2c/libf2c/main.c 
+	@copy main.obj ..\..\..\src\f2c\libf2c\main.obj 
 
 $(SCIDIR)/bin/prog.exe : $(OBJSC)
 	@echo "Linking" 

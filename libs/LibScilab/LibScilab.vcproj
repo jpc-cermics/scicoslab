@@ -23,7 +23,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				OptimizeForProcessor="0"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;_DEBUG;WIN32;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="4"
@@ -95,7 +95,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="1"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -116,7 +116,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				ProgramDatabaseFile=".\Release/LibScilab.pdb"
@@ -170,7 +170,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="3"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -191,7 +191,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				ProgramDatabaseFile=".\$(IntDir)/LibScilab.pdb"
@@ -245,7 +245,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="1"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -266,7 +266,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				ProgramDatabaseFile=".\$(IntDir)/LibScilab.pdb"
@@ -318,7 +318,7 @@ cd LibScilab"/>
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				OptimizeForProcessor="0"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;_DEBUG;WIN32;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="4"
@@ -390,7 +390,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="1"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -411,7 +411,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				ProgramDatabaseFile=".\Release with Atlas/LibScilab.pdb"
@@ -466,7 +466,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="3"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -487,7 +487,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				ProgramDatabaseFile=".\PIV_Release with Atlas/LibScilab.pdb"
@@ -539,7 +539,7 @@ cd LibScilab"/>
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				OptimizeForProcessor="0"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;_DEBUG;WIN32;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="4"
@@ -609,7 +609,7 @@ cd LibScilab"/>
 				Name="VCCLCompilerTool"
 				Optimization="0"
 				OptimizeForProcessor="0"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;_DEBUG;WIN32;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="4"
@@ -681,7 +681,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="1"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -702,7 +702,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				ProgramDatabaseFile=".\Release with Atlas/LibScilab.pdb"
@@ -756,7 +756,7 @@ cd LibScilab"/>
 				InlineFunctionExpansion="1"
 				FavorSizeOrSpeed="1"
 				OptimizeForProcessor="1"
-				AdditionalIncludeDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalIncludeDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;LIBSCILAB_EXPORTS;__MSC__;STRICT;WITH_TK;WITH_PVM"
 				StringPooling="TRUE"
 				RuntimeLibrary="4"
@@ -779,7 +779,7 @@ cd LibScilab"/>
 				OutputFile="../../bin/LibScilab.dll"
 				LinkIncremental="1"
 				SuppressStartupBanner="TRUE"
-				AdditionalLibraryDirectories="../../routines/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
+				AdditionalLibraryDirectories="../../src/f2c,../../tcl/include/X11,../../tcl/include,../../pvm3/include,../../pvm3/src"
 				IgnoreDefaultLibraryNames="libcmt.lib,msvcrt.lib,libcd.lib,libcmtd.lib,msvcrtd.lib"
 				ModuleDefinitionFile="..\LibScilab.def"
 				GenerateDebugInformation="TRUE"
@@ -871,214 +871,214 @@ cd LibScilab"/>
 			Name="Resource Files"
 			Filter="ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe">
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\3DROT.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\3DROT.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\ARROW.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\ARROW.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Bin.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Bin.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\CHDIR.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\CHDIR.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\CIRCLE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\CIRCLE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\CONSOLE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\CONSOLE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\COPY.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\COPY.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Cos.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Cos.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Cosf.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Cosf.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Dem.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Dem.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\DOUBLEARROW.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\DOUBLEARROW.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\exit24.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\exit24.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\fonts.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\fonts.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\GED.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\GED.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Graph.ICO">
+				RelativePath="..\..\src\wsci\Icones Scilab\Graph.ICO">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\HELP.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\HELP.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\LINE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\LINE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\metanet24.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\metanet24.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\NEW.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\NEW.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\OPEN.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\OPEN.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\PASTE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\PASTE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\PICKER.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\PICKER.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\POLYLINE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\POLYLINE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\PRINT.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\PRINT.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\puffin.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\puffin.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\RECTANGLE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\RECTANGLE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Rscilab.rc">
+				RelativePath="..\..\src\wsci\Rscilab.rc">
 				<FileConfiguration
 					Name="Debug|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Release|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="PIV_Release|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Pentium_Release|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Debug with Atlas|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Release with Atlas|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="PIV_Release with Atlas|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Debug without Java|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Debug with Atlas without Java|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Release with Atlas without Java|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 				<FileConfiguration
 					Name="Release with Debug Information|Win32">
 					<Tool
 						Name="VCResourceCompilerTool"
 						PreprocessorDefinitions=""
-						AdditionalIncludeDirectories="\scilab-2.7.2\routines\wsci"/>
+						AdditionalIncludeDirectories="\scilab-2.7.2\src\wsci"/>
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Sav.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Sav.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\SAVE.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\SAVE.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Sce.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Sce.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Sci.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Sci.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Scicos.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Scicos.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\scicos24.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\scicos24.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\scilab.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\scilab.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\scilab.ico">
+				RelativePath="..\..\src\wsci\scilab.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\scilab24.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\scilab24.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\scilab_logo.bmp">
+				RelativePath="..\..\src\wsci\scilab_logo.bmp">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Text.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Text.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Tst.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Tst.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\UNZOOM.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\UNZOOM.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\Vide.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\Vide.ico">
 			</File>
 			<File
-				RelativePath="..\..\routines\wsci\Icones Scilab\ZOOM.ico">
+				RelativePath="..\..\src\wsci\Icones Scilab\ZOOM.ico">
 			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl">
 			<File
-				RelativePath="..\..\routines\wsci\resource.h">
+				RelativePath="..\..\src\wsci\resource.h">
 			</File>
 		</Filter>
 		<File

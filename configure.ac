@@ -8,7 +8,7 @@ SCIDIR=`pwd`
 
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_MACRO_DIR(config)
-AC_CONFIG_HEADERS([routines/config.h])
+AC_CONFIG_HEADERS([src/config.h])
 AM_INIT_AUTOMAKE
 
 dnl Get system type
@@ -74,7 +74,7 @@ AC_ARG_WITH(gtk2,
     [  --without-gtk2          do not use gtk+-3.0 widgets (historical name of the option) ])
 
 AC_ARG_WITH(addedf2c,
-    [  --with-addedf2c         build a local f2c (routines/f2c)])
+    [  --with-addedf2c         build a local f2c (src/f2c)])
 
 AC_ARG_WITH(ocaml,
     [  --with-ocaml            compile with ocaml ])
@@ -254,17 +254,17 @@ SCILAB_GS=sh
 # scilab script file in script directory: default is "scilab.g" for UNIX
 #   for gcwin32 use "scilab-gcwin32.g"
 SCILABSCRIPT=scilab.g
-# Fortran program in routines/os_specific: default is "fgetarg.f"
+# Fortran program in src/os_specific: default is "fgetarg.f"
 #   for HPUX use "fgetarg-hpux.f"
 FGETARG=fgetarg
 GETARG=getarg
-# Fortran program in routines/calelm: default is "scidcopy.f"
+# Fortran program in src/calelm: default is "scidcopy.f"
 #   for HPUX use "scidcopy-hpux.f"
 SCIDCOPY=scidcopy
-# Fortran program in routines/calelm: default is "unsfdcopy.f"
+# Fortran program in src/calelm: default is "unsfdcopy.f"
 #   for HPUX use "unsfdcopy-hpux.f"
 UNSFDCOPY=unsfdcopy
-# For old Hp computer (9.x), used in "routines/os_specific/Makefile.in"
+# For old Hp computer (9.x), used in "src/os_specific/Makefile.in"
 #   for choosing the good file between link_std.c and link_SYSV.c
 HPPA_OLD=
 # Scilab main file: default is "mainsci.o"
@@ -281,10 +281,10 @@ GZVT=
 #   xdr for Win32
 XDRLIB=
 XDRLIBNAME=
-# objects files in routines/menusX: default is XOBJS for UNIX
+# objects files in src/menusX: default is XOBJS for UNIX
 #   for Win32 use WOBJS
 MENUSOBJS=XOBJS
-# use other malloc (in "routines/os_specific" directory) for some 64 bits machines
+# use other malloc (in "src/os_specific" directory) for some 64 bits machines
 MALLOC=
 # USE_CDEC directives for Dec Alpha
 FC_USE_CDEC=DEC
@@ -727,7 +727,7 @@ case "$host" in
 esac
 
 # due to a gcc bug, a few C functions must not be inlined when compiled
-# with optimizer: the "floor" function in "routines/graphics/Format.c"
+# with optimizer: the "floor" function in "src/graphics/Format.c"
 
 NOINLINE=
 if test "$WITH_GCC" = yes; then
@@ -878,7 +878,7 @@ if test "$PERIFILE" = periX11.o; then
     XAWLIB='$(SCIDIR)/libs/libXaw3d.a'
     XMULIB='$(SCIDIR)/libs/libXmu.a'
     XAW_LOCAL_LIB='$(SCIDIR)/libs/libXaw3d.a $(SCIDIR)/libs/libXmu.a'
-    XAW_LOCAL_INCLUDES='-I$(SCIDIR)/routines'
+    XAW_LOCAL_INCLUDES='-I$(SCIDIR)/src'
     XAW_LOCAL_SUBDIR=X11
     XAW=Xaw3d
   else
@@ -888,7 +888,7 @@ if test "$PERIFILE" = periX11.o; then
       XAWLIB='$(SCIDIR)/libs/libXaw3d.a'
       XMULIB='$(SCIDIR)/libs/libXmu.a'
       XAW_LOCAL_LIB='$(SCIDIR)/libs/libXaw3d.a $(SCIDIR)/libs/libXmu.a'
-      XAW_LOCAL_INCLUDES='-I$(SCIDIR)/routines'
+      XAW_LOCAL_INCLUDES='-I$(SCIDIR)/src'
       XAW_LOCAL_SUBDIR=X11
       XAW=Xaw3d
     else
@@ -898,7 +898,7 @@ if test "$PERIFILE" = periX11.o; then
         XAWLIB='$(SCIDIR)/libs/libXaw3d.a'
         XMULIB='$(SCIDIR)/libs/libXmu.a'
         XAW_LOCAL_LIB='$(SCIDIR)/libs/libXaw3d.a $(SCIDIR)/libs/libXmu.a'
-        XAW_LOCAL_INCLUDES='-I$(SCIDIR)/routines'
+        XAW_LOCAL_INCLUDES='-I$(SCIDIR)/src'
         XAW_LOCAL_SUBDIR=X11
         XAW=Xaw3d
       else
@@ -1189,7 +1189,7 @@ if test "$with_gtk2" = yes; then
   # check for libgtkhtml-2.0
   # check first for vte
   # vte is optional: it is only used by the external terminal
-  # program bin/zterm (routines/gzvt2) built with vte-2.91 (gtk3).
+  # program bin/zterm (src/gzvt2) built with vte-2.91 (gtk3).
   # zterm is a separate process embedded through GtkPlug/GtkSocket (XEMBED).
   VTE=no
   VTE_PKG=
@@ -1575,7 +1575,7 @@ fi
 
 SCICOS=scicos
 
-#AC_CHECK_FILE(routines/scicos/scicos.c,[SCICOS=scicos],[SCICOS=scicos-v])
+#AC_CHECK_FILE(src/scicos/scicos.c,[SCICOS=scicos],[SCICOS=scicos-v])
 
 #################
 ## libtirpc
@@ -1845,34 +1845,34 @@ AC_CONFIG_FILES([Makefile
           macros/util/xmlfiletohtml.sci
           $MAN_FR
           $MAN_ENG
-          routines/Makefile
-          routines/version.h
-          routines/calelm/Makefile
-          routines/control/Makefile
-          routines/default/Makefile
-          routines/default/fundef
-          routines/graphics/Makefile
-          routines/gtksci/Makefile
-          routines/gzvt2/Makefile
-          routines/interf/Makefile
-          routines/Javasci/Makelib
-          routines/lapack/Makefile
-          routines/menusX/Makefile
-          routines/os_specific/Makefile
-          routines/optim/Makefile
-          routines/poly/Makefile
-          routines/sparse/Makefile
-          routines/system/Makefile
-          routines/system/banier.c
-          routines/system2/Makefile
-          routines/xsci/Makefile
+          src/Makefile
+          src/version.h
+          src/calelm/Makefile
+          src/control/Makefile
+          src/default/Makefile
+          src/default/fundef
+          src/graphics/Makefile
+          src/gtksci/Makefile
+          src/gzvt2/Makefile
+          src/interf/Makefile
+          src/Javasci/Makelib
+          src/lapack/Makefile
+          src/menusX/Makefile
+          src/os_specific/Makefile
+          src/optim/Makefile
+          src/poly/Makefile
+          src/sparse/Makefile
+          src/system/Makefile
+          src/system/banier.c
+          src/system2/Makefile
+          src/xsci/Makefile
           scripts/Makefile
           scripts/scilab.g
           scripts/scilab-gtk.g
-	  routines/system/storeglobal.f
-	  routines/interf/matsys.f
-	  routines/stack.h
-	  routines/system/inisci.f
+	  src/system/storeglobal.f
+	  src/interf/matsys.f
+	  src/stack.h
+	  src/system/inisci.f
 	  compilers/Makefile.incl
          ])
 AC_OUTPUT

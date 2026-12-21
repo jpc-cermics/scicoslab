@@ -37,7 +37,7 @@ function rec=LoadTPlot(typ)
 // Copyright INRIA
 // Author: Serge Steer
 
-  // The table here is translated from routines/graphics/RecLoad.c
+  // The table here is translated from src/graphics/RecLoad.c
   table=["axis","LoadSciAxis"
 	 "champ","LoadChamp"
 	 "colormap","LoadColormap"
@@ -73,7 +73,7 @@ function rec=LoadXcall1()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
 
   rec=xcall1_rec()
   rec.fname=LoadVectC()
@@ -128,7 +128,7 @@ function rec=LoadEch()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=scale_rec()
   rec.logflag=LoadC()
@@ -142,7 +142,7 @@ function rec=LoadNEch()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=nscale_rec()
   rec.logflag=LoadC()
@@ -157,7 +157,7 @@ function rec=LoadColormap()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=colormap_rec()
   nc=LoadLI()
@@ -168,7 +168,7 @@ function rec=LoadPlot()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=plot2d_rec();
   rec.n1=LoadLI();
@@ -203,7 +203,7 @@ function rec=LoadSciAxis()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=sciaxis_rec()
   typ=LoadC()
@@ -233,7 +233,7 @@ function rec=LoadGrid()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=xgrid_rec()
   rec.style=LoadLI()
@@ -244,7 +244,7 @@ function rec=LoadParam3D()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=param3d_rec()
   rec.n=LoadLI()
@@ -263,7 +263,7 @@ function rec=LoadParam3D1()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=param3d1_rec()
   rec.m=LoadLI()
@@ -289,7 +289,7 @@ function rec=LoadPlot3D()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=plot3d_rec()
   rec.p=LoadLI()
@@ -309,7 +309,7 @@ function rec=LoadFac3D()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=fac3d_rec()
   rec.p=LoadLI()
@@ -336,7 +336,7 @@ function rec=LoadFec()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=fec_rec();
   rec.Nnode=LoadLI();;
@@ -361,7 +361,7 @@ function rec=LoadFec_n()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=fec_rec();
   rec.Nnode=LoadLI();;
@@ -386,7 +386,7 @@ function rec=LoadContour()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=contour_rec()
   rec.n1=LoadLI()
@@ -414,7 +414,7 @@ function rec=LoadContour2D()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=contour2d_rec()
   rec.n1=LoadLI()
@@ -444,7 +444,7 @@ function rec= LoadGray()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=gray_rec()
   rec.n1=LoadLI()
@@ -465,7 +465,7 @@ function rec= LoadGray1()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=gray_rec()
   rec.n1=LoadLI()
@@ -484,7 +484,7 @@ function rec= LoadGray2()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=gray_rec_2()
   rec.n1=LoadLI()
@@ -497,7 +497,7 @@ function rec=LoadChamp()
 // Copyright INRIA
 // Author: Serge Steer
 
-// The structure definition is translated from routines/graphics/RecLoad.c
+// The structure definition is translated from src/graphics/RecLoad.c
   
   rec=champ_rec()
   rec.n1=LoadLI()
@@ -518,7 +518,7 @@ function n=LoadLI()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
 
   n=mget(1,'ib',ufil)
 endfunction
@@ -527,7 +527,7 @@ function str=LoadVectC()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
   
   n1=mget(1,'uib',ufil)
   //q=int(n1/4);r=n1-4*q
@@ -542,7 +542,7 @@ function x=LoadVectF()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
   
   n=mget(1,'uib',ufil)
   x=mget(n,'db',ufil)
@@ -552,7 +552,7 @@ function i=LoadVectLI()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
   
   n=mget(1,'uib',ufil)
   i=mget(n,'ib',ufil)
@@ -562,7 +562,7 @@ function x=LoadD()
  // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
  
   x=mget(1,'db',ufil)
 endfunction
@@ -571,7 +571,7 @@ function x=LoadC()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
  
   n1=mget(1,'uib',ufil)
   n=n1
@@ -585,7 +585,7 @@ function x=LoadVectS()
 // Copyright INRIA
 // Author: Serge Steer
 
-// Emulate the C procedure in routines/graphics/RecLoad.c
+// Emulate the C procedure in src/graphics/RecLoad.c
   
   n=mget(1,'uib',ufil)
   x=[]

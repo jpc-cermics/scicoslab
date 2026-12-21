@@ -22,8 +22,8 @@ IOBJS= /tmp/ex1fi.o /tmp/ex2fi.o /tmp/ex3fi.o /tmp/ex4fi.o /tmp/ex5fi.o \
 
 objs	: $(OBJS) $(IOBJS)
 
-CFLAGS = $(CC_OPTIONS) $(CC_PICFLAGS) -I$(SCIDIR)/routines
-FFLAGS = $(FC_OPTIONS) $(FC_PICFLAGS) -I$(SCIDIR)/routines
+CFLAGS = $(CC_OPTIONS) $(CC_PICFLAGS) -I$(SCIDIR)/src
+FFLAGS = $(FC_OPTIONS) $(FC_PICFLAGS) -I$(SCIDIR)/src
 
 /tmp/ex1fi.o: ex1fi.desc
 	$(INTERSCI) ex1fi ; ./sedprov ex1fi 

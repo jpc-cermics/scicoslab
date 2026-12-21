@@ -138,6 +138,6 @@ norm(X2-X,1)
  P. Petkov
 </AUTHOR>
   <USED_FUNCTIONS>
-    <P>See SCIDIR/routines/control/riccpack&gt;</P>
+    <P>See SCIDIR/src/control/riccpack&gt;</P>
   </USED_FUNCTIONS>
 </MAN>

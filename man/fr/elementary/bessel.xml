@@ -218,7 +218,7 @@
   </AUTHORS>
 
   <USED_FUNCTIONS>
-    <SP>The source codes can be found in routines/calelm</SP>
+    <SP>The source codes can be found in src/calelm</SP>
 
     <P>Slatec : dbesi.f, zbesi.f, dbesj.f, zbesj.f, dbesk.f, zbesk.f, dbesy.f,
     zbesy.f, zbesh.f</P>

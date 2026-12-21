@@ -32,31 +32,31 @@ LIBR = $(XAW_LOCAL_LIB) $(LIBW) $(BLAS) $(LAPACK)  $(DLDLIB)
 #LIBR_U = $(XAW_LOCAL_LIB) $(LIBRSCI_U) $(DLDLIB) 
 
 DEFAULTS = \
-        $(SCIDIR)/routines/default/FTables.o \
-        $(SCIDIR)/routines/default/Ex-colnew.o \
-        $(SCIDIR)/routines/default/Ex-corr.o \
-        $(SCIDIR)/routines/default/Ex-feval.o \
-        $(SCIDIR)/routines/default/Ex-fsolve.o \
-        $(SCIDIR)/routines/default/Ex-lsqrsolve.o \
-        $(SCIDIR)/routines/default/Ex-impl.o \
-        $(SCIDIR)/routines/default/Ex-intg.o \
-        $(SCIDIR)/routines/default/Ex-int2d.o \
-        $(SCIDIR)/routines/default/Ex-int3d.o \
-        $(SCIDIR)/routines/default/Ex-ode-more.o \
-        $(SCIDIR)/routines/default/Ex-ode.o \
-        $(SCIDIR)/routines/default/Ex-odedc.o \
-        $(SCIDIR)/routines/default/Ex-optim.o \
-        $(SCIDIR)/routines/default/Ex-schur.o \
-        $(SCIDIR)/routines/default/Ex-fort.o \
-        $(SCIDIR)/routines/default/Ex-dasrt.o \
-        $(SCIDIR)/routines/default/Ex-dassl.o \
-        $(SCIDIR)/routines/default/Ex-fbutn.o \
-        $(SCIDIR)/routines/default/matusr.o  \
-	$(SCIDIR)/routines/default/matus2.o \
-        $(SCIDIR)/routines/default/Funtab.o  \
-	$(SCIDIR)/routines/default/msgstxt.o \
-        $(SCIDIR)/routines/default/scimem.o \
-        $(SCIDIR)/routines/default/callinterf.o \
-        $(SCIDIR)/routines/default/mexlib.o
+        $(SCIDIR)/src/default/FTables.o \
+        $(SCIDIR)/src/default/Ex-colnew.o \
+        $(SCIDIR)/src/default/Ex-corr.o \
+        $(SCIDIR)/src/default/Ex-feval.o \
+        $(SCIDIR)/src/default/Ex-fsolve.o \
+        $(SCIDIR)/src/default/Ex-lsqrsolve.o \
+        $(SCIDIR)/src/default/Ex-impl.o \
+        $(SCIDIR)/src/default/Ex-intg.o \
+        $(SCIDIR)/src/default/Ex-int2d.o \
+        $(SCIDIR)/src/default/Ex-int3d.o \
+        $(SCIDIR)/src/default/Ex-ode-more.o \
+        $(SCIDIR)/src/default/Ex-ode.o \
+        $(SCIDIR)/src/default/Ex-odedc.o \
+        $(SCIDIR)/src/default/Ex-optim.o \
+        $(SCIDIR)/src/default/Ex-schur.o \
+        $(SCIDIR)/src/default/Ex-fort.o \
+        $(SCIDIR)/src/default/Ex-dasrt.o \
+        $(SCIDIR)/src/default/Ex-dassl.o \
+        $(SCIDIR)/src/default/Ex-fbutn.o \
+        $(SCIDIR)/src/default/matusr.o  \
+	$(SCIDIR)/src/default/matus2.o \
+        $(SCIDIR)/src/default/Funtab.o  \
+	$(SCIDIR)/src/default/msgstxt.o \
+        $(SCIDIR)/src/default/scimem.o \
+        $(SCIDIR)/src/default/callinterf.o \
+        $(SCIDIR)/src/default/mexlib.o
 
-MAINSCI= $(SCIDIR)/routines/default/@MAINSCI@ 
+MAINSCI= $(SCIDIR)/src/default/@MAINSCI@ 

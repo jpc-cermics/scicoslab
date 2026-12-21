@@ -629,11 +629,11 @@ function [T]=gen_make_lccwin32(blknam,files,filestan,libs,ldflags,cflags)
      "LINKER       = lcclnk"
      "OTHERLIBS    = "+libs
      "LINKER_FLAGS = -dll -nounderscores"
-     "INCLUDES     = -I""$(SCIDIR1)\routines\f2c""" 
+     "INCLUDES     = -I""$(SCIDIR1)\src\f2c""" 
      "CC_COMMON    = -DWIN32 -DSTRICT -DFORDLL -D__STDC__ $(INCLUDES)"
      "CC_OPTIONS   = $(CC_COMMON)"
-     "CFLAGS       = $(CC_OPTIONS) -I""$(SCIDIR1)\routines"" "+cflags
-     "FFLAGS       = $(FC_OPTIONS) -I""$(SCIDIR1)\routines"""
+     "CFLAGS       = $(CC_OPTIONS) -I""$(SCIDIR1)\src"" "+cflags
+     "FFLAGS       = $(FC_OPTIONS) -I""$(SCIDIR1)\src"""
      ""
      "OBJS         = "+strcat(files+'.obj',' ')]
 
@@ -791,8 +791,8 @@ function [T]=gen_make_unix(blknam,files,filestan,libs,ldflags,cflags)
 
   T=[T;
      "include $(SCIDIR)/Makefile.incl";
-     "CFLAGS    = $(CC_OPTIONS) -I$(SCIDIR)/routines/ "+cflags
-     "FFLAGS    = $(FC_OPTIONS) -I$(SCIDIR)/routines/"
+     "CFLAGS    = $(CC_OPTIONS) -I$(SCIDIR)/src/ "+cflags
+     "FFLAGS    = $(FC_OPTIONS) -I$(SCIDIR)/src/"
      "include $(SCIDIR)/config/Makeso.incl"]
 
   if filestan<>'' then
@@ -840,11 +840,11 @@ function [T]=gen_make_win32(blknam,files,filestan,libs,ldflags,cflags)
      "LINKER       = link"
      "OTHERLIBS    = "+libs
      "LINKER_FLAGS = /NOLOGO /machine:ix86"
-     "INCLUDES     = -I""$(SCIDIR1)\routines\f2c"""
+     "INCLUDES     = -I""$(SCIDIR1)\src\f2c"""
      "CC_COMMON    = -D__MSC__ -DWIN32 -c -DSTRICT -nologo $(INCLUDES)"
      "CC_OPTIONS   = $(CC_COMMON) -Od -Gd -W3"
-     "CFLAGS       = $(CC_OPTIONS) -DFORDLL -I""$(SCIDIR1)\routines"" "+cflags
-     "FFLAGS       = $(FC_OPTIONS) -DFORDLL -I""$(SCIDIR1)\routines"""
+     "CFLAGS       = $(CC_OPTIONS) -DFORDLL -I""$(SCIDIR1)\src"" "+cflags
+     "FFLAGS       = $(FC_OPTIONS) -DFORDLL -I""$(SCIDIR1)\src"""
      ""
      "OBJS         = "+strcat(files+'.obj',' ')]
 

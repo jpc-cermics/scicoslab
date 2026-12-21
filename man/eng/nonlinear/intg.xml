@@ -144,7 +144,7 @@ abs(exact-I)
     </SEE_ALSO_ITEM>
   </SEE_ALSO>
   <USED_FUNCTIONS>
-    <P>The associated routines can be found in  routines/integ directory :</P>
+    <P>The associated routines can be found in  src/integ directory :</P>
     <P>dqag0.f and dqags.f from quadpack </P>
   </USED_FUNCTIONS>
 </MAN>

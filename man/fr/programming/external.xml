@@ -50,7 +50,7 @@ optim(list(costfunc,a1,b1,c1),....
   </P>
   <P>
     Le nom de la routine est donné comme argument à la primitive de haut niveau sous forme d&apos;une
-    chaîne de caractères. La séquence d&apos;appel est aussi imposée. Des exemples sont donnés dans le répertoire <VERB>routines/default</VERB> (voir le fichier <VERB>README</VERB>).
+    chaîne de caractères. La séquence d&apos;appel est aussi imposée. Des exemples sont donnés dans le répertoire <VERB>src/default</VERB> (voir le fichier <VERB>README</VERB>).
   </P>
   <P>
     Les routines externes Fortran ou C peuvent aussi être liées dynamiquement (voir <VERB>link</VERB>).

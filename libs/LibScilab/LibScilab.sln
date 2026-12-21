@@ -47,195 +47,195 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LibScilab", "LibScilab.vcpr
 		{F230A0FD-8B40-4112-B458-1947D48348FD} = {F230A0FD-8B40-4112-B458-1947D48348FD}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "xdr", "..\..\routines\xdr\xdr.vcproj", "{3396F078-1296-47EB-B817-78CB36265DD1}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "xdr", "..\..\src\xdr\xdr.vcproj", "{3396F078-1296-47EB-B817-78CB36265DD1}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "scicos_f", "..\..\routines\scicos\scicos_f\scicos_f.vfproj", "{566E524B-D327-4416-A865-9C83503FAB7B}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "scicos_f", "..\..\src\scicos\scicos_f\scicos_f.vfproj", "{566E524B-D327-4416-A865-9C83503FAB7B}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "blas_f", "..\..\routines\blas\blas_f\blas_f.vfproj", "{78BD64CE-181D-4D3F-9254-5C4F55C1EDC9}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "blas_f", "..\..\src\blas\blas_f\blas_f.vfproj", "{78BD64CE-181D-4D3F-9254-5C4F55C1EDC9}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "control", "..\..\routines\control\control.vcproj", "{D3816B53-991E-44BA-8808-C73B2600A1BA}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "control", "..\..\src\control\control.vcproj", "{D3816B53-991E-44BA-8808-C73B2600A1BA}"
 	ProjectSection(ProjectDependencies) = postProject
 		{19342CBB-EEB1-425C-A91D-EABAD8A115AF} = {19342CBB-EEB1-425C-A91D-EABAD8A115AF}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "control_f", "..\..\routines\control\control_f\control_f.vfproj", "{19342CBB-EEB1-425C-A91D-EABAD8A115AF}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "control_f", "..\..\src\control\control_f\control_f.vfproj", "{19342CBB-EEB1-425C-A91D-EABAD8A115AF}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "dcd", "..\..\routines\dcd\dcd.vcproj", "{FE9EB721-B3C1-41D8-B585-3FB3A0083CEC}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "dcd", "..\..\src\dcd\dcd.vcproj", "{FE9EB721-B3C1-41D8-B585-3FB3A0083CEC}"
 	ProjectSection(ProjectDependencies) = postProject
 		{18F043DA-1DB5-464F-B67D-CF1C23BE7EA0} = {18F043DA-1DB5-464F-B67D-CF1C23BE7EA0}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "dcd_f", "..\..\routines\dcd\dcd_f\dcd_f.vfproj", "{18F043DA-1DB5-464F-B67D-CF1C23BE7EA0}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "dcd_f", "..\..\src\dcd\dcd_f\dcd_f.vfproj", "{18F043DA-1DB5-464F-B67D-CF1C23BE7EA0}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "default", "..\..\routines\default\default.vcproj", "{C6E2BC17-34D8-46E4-85F3-6293CB21ADCD}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "default", "..\..\src\default\default.vcproj", "{C6E2BC17-34D8-46E4-85F3-6293CB21ADCD}"
 	ProjectSection(ProjectDependencies) = postProject
 		{C352587B-F5E4-457C-80EE-A1AEAB176C8E} = {C352587B-F5E4-457C-80EE-A1AEAB176C8E}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "default_f", "..\..\routines\default\default_f\default_f.vfproj", "{C352587B-F5E4-457C-80EE-A1AEAB176C8E}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "default_f", "..\..\src\default\default_f\default_f.vfproj", "{C352587B-F5E4-457C-80EE-A1AEAB176C8E}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gd", "..\..\routines\gd\gd.vcproj", "{4C0B22D1-F74D-42DF-B90D-71CBC1B43DC4}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "gd", "..\..\src\gd\gd.vcproj", "{4C0B22D1-F74D-42DF-B90D-71CBC1B43DC4}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "..\..\routines\graphics\graphics.vcproj", "{8CCDD3C2-B025-4A12-A986-1AA28D7C0C33}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graphics", "..\..\src\graphics\graphics.vcproj", "{8CCDD3C2-B025-4A12-A986-1AA28D7C0C33}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "int", "..\..\routines\int\int.vcproj", "{C7865CAA-EC7C-41EB-8324-2B81C384CA20}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "int", "..\..\src\int\int.vcproj", "{C7865CAA-EC7C-41EB-8324-2B81C384CA20}"
 	ProjectSection(ProjectDependencies) = postProject
 		{FD0F48D8-9D0B-42A8-A743-B57198FAB41E} = {FD0F48D8-9D0B-42A8-A743-B57198FAB41E}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "int_f", "..\..\routines\int\int_f\int_f.vfproj", "{FD0F48D8-9D0B-42A8-A743-B57198FAB41E}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "int_f", "..\..\src\int\int_f\int_f.vfproj", "{FD0F48D8-9D0B-42A8-A743-B57198FAB41E}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "integ_f", "..\..\routines\integ\integ_f\integ_f.vfproj", "{F01314E9-62D5-4A6E-891B-0F9E16B838E2}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "integ_f", "..\..\src\integ\integ_f\integ_f.vfproj", "{F01314E9-62D5-4A6E-891B-0F9E16B838E2}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "interf", "..\..\routines\interf\interf.vcproj", "{3A131FDF-BDA9-4216-91AD-DFFCEF46F89A}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "interf", "..\..\src\interf\interf.vcproj", "{3A131FDF-BDA9-4216-91AD-DFFCEF46F89A}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "interf_f", "..\..\routines\interf\interf_f\interf_f.vfproj", "{3DBBFF93-F344-4484-A317-14F985434BBC}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "interf_f", "..\..\src\interf\interf_f\interf_f.vfproj", "{3DBBFF93-F344-4484-A317-14F985434BBC}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "intersci", "..\..\routines\intersci\intersci.vcproj", "{DFA0D75B-F7EF-4D02-B33F-486829405315}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "intersci", "..\..\src\intersci\intersci.vcproj", "{DFA0D75B-F7EF-4D02-B33F-486829405315}"
 	ProjectSection(ProjectDependencies) = postProject
 		{1311C068-7314-4C3D-9C00-7F5EB4AA4DBB} = {1311C068-7314-4C3D-9C00-7F5EB4AA4DBB}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "intersci_f", "..\..\routines\intersci\intersci_f\intersci_f.vfproj", "{1311C068-7314-4C3D-9C00-7F5EB4AA4DBB}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "intersci_f", "..\..\src\intersci\intersci_f\intersci_f.vfproj", "{1311C068-7314-4C3D-9C00-7F5EB4AA4DBB}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "lapack_f", "..\..\routines\lapack\lapack_f\lapack_f.vfproj", "{F230A0FD-8B40-4112-B458-1947D48348FD}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "lapack_f", "..\..\src\lapack\lapack_f\lapack_f.vfproj", "{F230A0FD-8B40-4112-B458-1947D48348FD}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libf2c", "..\..\routines\f2c\libf2c\libf2c.vcproj", "{6638C3BC-D85D-414D-8AC3-9BD514CA23E1}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libf2c", "..\..\src\f2c\libf2c\libf2c.vcproj", "{6638C3BC-D85D-414D-8AC3-9BD514CA23E1}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "menusX", "..\..\routines\menusX\menusX.vcproj", "{45CA5B12-7601-4968-AE16-16069FD1A152}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "menusX", "..\..\src\menusX\menusX.vcproj", "{45CA5B12-7601-4968-AE16-16069FD1A152}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "metanet", "..\..\routines\metanet\metanet.vcproj", "{E9741474-5C3A-4101-8B85-AC5221018C05}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "metanet", "..\..\src\metanet\metanet.vcproj", "{E9741474-5C3A-4101-8B85-AC5221018C05}"
 	ProjectSection(ProjectDependencies) = postProject
 		{1D5E735D-176E-4C6D-B980-3C2EC7051F90} = {1D5E735D-176E-4C6D-B980-3C2EC7051F90}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "metanet_f", "..\..\routines\metanet\metanet_f\metanet_f.vfproj", "{1D5E735D-176E-4C6D-B980-3C2EC7051F90}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "metanet_f", "..\..\src\metanet\metanet_f\metanet_f.vfproj", "{1D5E735D-176E-4C6D-B980-3C2EC7051F90}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "optim", "..\..\routines\optim\optim.vcproj", "{425B887B-9FC5-4CD2-B632-DBFC000E3E25}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "optim", "..\..\src\optim\optim.vcproj", "{425B887B-9FC5-4CD2-B632-DBFC000E3E25}"
 	ProjectSection(ProjectDependencies) = postProject
 		{1D219098-007C-4F76-9AE6-271ABBB7D393} = {1D219098-007C-4F76-9AE6-271ABBB7D393}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "optim_f", "..\..\routines\optim\optim_f\optim_f.vfproj", "{1D219098-007C-4F76-9AE6-271ABBB7D393}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "optim_f", "..\..\src\optim\optim_f\optim_f.vfproj", "{1D219098-007C-4F76-9AE6-271ABBB7D393}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "poly_f", "..\..\routines\poly\poly_f\poly_f.vfproj", "{3A72C3ED-98F7-49C7-B59C-2C6C47FF9390}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "poly_f", "..\..\src\poly\poly_f\poly_f.vfproj", "{3A72C3ED-98F7-49C7-B59C-2C6C47FF9390}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "pvm", "..\..\routines\pvm\pvm.vcproj", "{63352867-3983-48E3-94FE-DD8F0D6E921F}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "pvm", "..\..\src\pvm\pvm.vcproj", "{63352867-3983-48E3-94FE-DD8F0D6E921F}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "pvm_f", "..\..\routines\pvm\pvm_f\pvm_f.vfproj", "{4F703D1F-8ADC-46A9-A4A2-1C69541BC6C1}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "pvm_f", "..\..\src\pvm\pvm_f\pvm_f.vfproj", "{4F703D1F-8ADC-46A9-A4A2-1C69541BC6C1}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "randlib", "..\..\routines\randlib\randlib.vcproj", "{34F8E361-D2D9-43B0-93D2-F6CF5FAF6CEB}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "randlib", "..\..\src\randlib\randlib.vcproj", "{34F8E361-D2D9-43B0-93D2-F6CF5FAF6CEB}"
 	ProjectSection(ProjectDependencies) = postProject
 		{BB8D4E6F-F09E-49FC-8BCB-9F496F639F60} = {BB8D4E6F-F09E-49FC-8BCB-9F496F639F60}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "randlib_f", "..\..\routines\randlib\randlib_f\randlib_f.vfproj", "{BB8D4E6F-F09E-49FC-8BCB-9F496F639F60}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "randlib_f", "..\..\src\randlib\randlib_f\randlib_f.vfproj", "{BB8D4E6F-F09E-49FC-8BCB-9F496F639F60}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "signal_f", "..\..\routines\signal\signal_f\signal_f.vfproj", "{959384FC-016C-4B01-B848-1B18D26B6CC4}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "signal_f", "..\..\src\signal\signal_f\signal_f.vfproj", "{959384FC-016C-4B01-B848-1B18D26B6CC4}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "slicot_f", "..\..\routines\slicot\slicot_f\slicot_f.vfproj", "{C4C3EA58-1C27-4EFB-A5BF-0DB24EC5F87A}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "slicot_f", "..\..\src\slicot\slicot_f\slicot_f.vfproj", "{C4C3EA58-1C27-4EFB-A5BF-0DB24EC5F87A}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sound", "..\..\routines\sound\sound.vcproj", "{4FC72D4A-80EE-4B1A-8724-0201C1A35621}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sound", "..\..\src\sound\sound.vcproj", "{4FC72D4A-80EE-4B1A-8724-0201C1A35621}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sparse", "..\..\routines\sparse\sparse.vcproj", "{51240B08-5E4E-439B-B745-C870D5B513BF}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sparse", "..\..\src\sparse\sparse.vcproj", "{51240B08-5E4E-439B-B745-C870D5B513BF}"
 	ProjectSection(ProjectDependencies) = postProject
 		{13082624-97F9-47DB-A9A1-AD7D6BF3856A} = {13082624-97F9-47DB-A9A1-AD7D6BF3856A}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "sparse_f", "..\..\routines\sparse\sparse_f\sparse_f.vfproj", "{13082624-97F9-47DB-A9A1-AD7D6BF3856A}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "sparse_f", "..\..\src\sparse\sparse_f\sparse_f.vfproj", "{13082624-97F9-47DB-A9A1-AD7D6BF3856A}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sun", "..\..\routines\sun\sun.vcproj", "{7AF6C45E-142F-436C-A23D-1FC79C9599BE}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sun", "..\..\src\sun\sun.vcproj", "{7AF6C45E-142F-436C-A23D-1FC79C9599BE}"
 	ProjectSection(ProjectDependencies) = postProject
 		{972C50F5-FE25-4FCF-A43F-D5934DAEE634} = {972C50F5-FE25-4FCF-A43F-D5934DAEE634}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "sun_f", "..\..\routines\sun\sun_f\sun_f.vfproj", "{972C50F5-FE25-4FCF-A43F-D5934DAEE634}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "sun_f", "..\..\src\sun\sun_f\sun_f.vfproj", "{972C50F5-FE25-4FCF-A43F-D5934DAEE634}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "system", "..\..\routines\system\system.vcproj", "{5DB1307C-6079-4C25-AA66-92B9569274B0}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "system", "..\..\src\system\system.vcproj", "{5DB1307C-6079-4C25-AA66-92B9569274B0}"
 	ProjectSection(ProjectDependencies) = postProject
 		{1BE7DEBD-2F93-4FB7-BE2C-052B4139B7B0} = {1BE7DEBD-2F93-4FB7-BE2C-052B4139B7B0}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "system_f", "..\..\routines\system\system_f\system_f.vfproj", "{1BE7DEBD-2F93-4FB7-BE2C-052B4139B7B0}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "system_f", "..\..\src\system\system_f\system_f.vfproj", "{1BE7DEBD-2F93-4FB7-BE2C-052B4139B7B0}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "system2_f", "..\..\routines\system2\system2_f\system2_f.vfproj", "{89630A5F-60FB-424E-AD60-330607086D56}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "system2_f", "..\..\src\system2\system2_f\system2_f.vfproj", "{89630A5F-60FB-424E-AD60-330607086D56}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "tksci", "..\..\routines\tksci\tksci.vcproj", "{55250DE7-CFDE-45F4-A766-8A46E2B3CDF0}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "tksci", "..\..\src\tksci\tksci.vcproj", "{55250DE7-CFDE-45F4-A766-8A46E2B3CDF0}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "wsci", "..\..\routines\wsci\wsci.vcproj", "{2652D55A-391C-4341-A299-6B7BDCE45F0C}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "wsci", "..\..\src\wsci\wsci.vcproj", "{2652D55A-391C-4341-A299-6B7BDCE45F0C}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "scicos", "..\..\routines\scicos\scicos.vcproj", "{B7A0273E-8E71-4663-8497-0895945ED54D}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "scicos", "..\..\src\scicos\scicos.vcproj", "{B7A0273E-8E71-4663-8497-0895945ED54D}"
 	ProjectSection(ProjectDependencies) = postProject
 		{566E524B-D327-4416-A865-9C83503FAB7B} = {566E524B-D327-4416-A865-9C83503FAB7B}
 	EndProjectSection
 EndProject
-Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "calelm_f", "..\..\routines\calelm\calelm_f\calelm_f.vfproj", "{DBC45B0D-6E0A-4107-B284-5A3B0C5BB50D}"
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "calelm_f", "..\..\src\calelm\calelm_f\calelm_f.vfproj", "{DBC45B0D-6E0A-4107-B284-5A3B0C5BB50D}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "calelm", "..\..\routines\calelm\calelm.vcproj", "{5B110267-7C18-437C-B87D-DBA2B50729E9}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "calelm", "..\..\src\calelm\calelm.vcproj", "{5B110267-7C18-437C-B87D-DBA2B50729E9}"
 	ProjectSection(ProjectDependencies) = postProject
 	EndProjectSection
 EndProject

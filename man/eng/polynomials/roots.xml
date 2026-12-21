@@ -49,7 +49,7 @@ spec(A)
     <SP>The RPOLY algorithm is described in ACM TOMS 1 (1975) 178-189</SP>
   </BIBLIO>
   <USED_FUNCTIONS>
-    <SP>The rpoly.f source codes can be found in the directory routines/control
+    <SP>The rpoly.f source codes can be found in the directory src/control
       of a Scilab source distribution. The
       eigenvalue computation is perfomed using DGEEV and ZGEEV LAPACK codes. </SP>
   </USED_FUNCTIONS>

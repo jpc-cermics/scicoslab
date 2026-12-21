@@ -151,13 +151,13 @@ int F2C(ext14cd)(it1,m1,n1,nel1,mnel1,icol1,ar1,ai1,
  * and return the allocated Sparse and its dimensions 
  *
  *
- * the routine C2F(csparsef) (file routines/intersci/sparse.c) 
+ * the routine C2F(csparsef) (file src/intersci/sparse.c) 
  * is used for back converstion from Sparse to Scilab sparse and 
  * and the Sparse object is freed in csparsef 
  *
  *******************************************/
 
-#include "../../routines/intersci/sparse.h"
+#include "../../src/intersci/sparse.h"
 
 int F2C(ext14ce)(it,m,n,nel,mnel,icol,ar,ai,x,mx,nx,nelx,itx,err)
      int *n,*m,*it,*nel,*mnel,*icol;

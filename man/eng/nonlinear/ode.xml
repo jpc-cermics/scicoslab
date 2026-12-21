@@ -328,7 +328,7 @@
   </BIBLIO>
   <USED_FUNCTIONS>
     <P>
-      The associated routines can be found in  routines/integ directory :</P>
+      The associated routines can be found in  src/integ directory :</P>
     <P>
       lsode.f lsoda.f lsodar.f</P>
   </USED_FUNCTIONS>

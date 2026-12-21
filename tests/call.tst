@@ -1,16 +1,16 @@
 // Copyright INRIA
-// Testing interface of programs put in SCIDIR/routines/default/Ex-fort.f
+// Testing interface of programs put in SCIDIR/src/default/Ex-fort.f
 //
 //                  Test 1
 // ======================================================
 // Corresponding to the following Fortran code inserted in 
-// SCIDIR/routines/default/Ex-fort.f.
+// SCIDIR/src/default/Ex-fort.f.
 // 
 //
 //      subroutine foobar1(fname)
 //      character*(*) fname
 //      logical getrhsvar, createvar,  putlhsvar
-//      include '../../routines/stack.h'
+//      include '../../src/stack.h'
 //c
 //      nbvars=0
 //      minrhs=5

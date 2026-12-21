@@ -15,7 +15,7 @@ Build: `NOCONFIGURE=1 ./autogen.sh && ./configure && make`.
 
 ### What changed
 
-- **Graphics driver** (`routines/graphics/periGtk.c`, `bcg.h`): rewritten on top
+- **Graphics driver** (`src/graphics/periGtk.c`, `bcg.h`): rewritten on top
   of cairo/pango. `GdkGC`, `GdkPixmap`, `GdkDrawable` and `GdkFont` are replaced
   by a small layer (`SciGC`, `SciDrawable`, `SciFont`, `sci_draw_*` functions).
   The window is painted from a backing store (`ScilabXgc->pixmap`) copied in the
@@ -24,13 +24,13 @@ Build: `NOCONFIGURE=1 ./autogen.sh && ./configure && make`.
   moves in Scicos) is emulated pixel by pixel. X11 font names are converted to
   Pango fonts and the `plot2d` marks are Unicode characters (the Symbol font is
   no longer used).
-- **Menus** (`routines/gtksci/menus.c`): `GtkItemFactory` is replaced by
+- **Menus** (`src/gtksci/menus.c`): `GtkItemFactory` is replaced by
   `GtkMenuBar` / `GtkMenuItem`.
-- **Dialogs** (`routines/menusX/`): `GtkFileSelection`, `GtkCombo`, `GtkList` and
+- **Dialogs** (`src/menusX/`): `GtkFileSelection`, `GtkCombo`, `GtkList` and
   `GtkOptionMenu` are replaced by `GtkFileChooserDialog`, `GtkComboBoxText` and
   `GtkTreeView`. `gtk_signal_*` calls became `g_signal_*`, `gtk_vbox_new` and
   friends became `gtk_box_new`.
-- **`zterm` terminal** (`routines/gzvt2/vte3.c`): ported to vte-2.91. It is still
+- **`zterm` terminal** (`src/gzvt2/vte3.c`): ported to vte-2.91. It is still
   a separate process embedded in the main window through XEMBED
   (GtkPlug/GtkSocket).
 - **Help**: the built-in help browser (GTK1/GtkHtml/WebKit1) is gone. Pages are

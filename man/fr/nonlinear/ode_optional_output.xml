@@ -13,7 +13,7 @@
       <VERB>iw</VERB>.
       These are valid only for the <VERB>lsode</VERB> 
       <VERB>lsoda</VERB> and  <VERB>lsodar</VERB> ode solver.
-	For more details, one can look at the solvers fortran code comments in <VERB>routines/integ/lsod*.f</VERB>.
+	For more details, one can look at the solvers fortran code comments in <VERB>src/integ/lsod*.f</VERB>.
       </SP>
       <DESCRIPTION_INDENT>
 	<DESCRIPTION_ITEM   label='w(11)'> 

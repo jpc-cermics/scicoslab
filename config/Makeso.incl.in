@@ -4,7 +4,7 @@
 # a standard .a library 
 # for examples: replace the line ``include ../Make.lib'' by 
 # ``include ../../config/Makeso.incl in file 
-# routines/calelm/Makefile to produce a calelm.so shared libary 
+# src/calelm/Makefile to produce a calelm.so shared libary 
 # Copyright Enpc (Jean-Philippe Chancelier)
 #-----------------------------------------------------------------
 
@@ -22,7 +22,7 @@ LDFLAGS = @LDFLAGS@ $(EXTRA_LDFLAGS)
 LIBS = @LIBS@
 FLIBS = @FLIBS_SH@
 #******************************************************************* 
-INCLUDES=  $(XFLAGS) $(TK_INC_PATH) $(TCL_INC_PATH) -I$(SCIDIR)/routines 
+INCLUDES=  $(XFLAGS) $(TK_INC_PATH) $(TCL_INC_PATH) -I$(SCIDIR)/src 
 
 # we do not set CFLAGS and FFLAGS here 
 #CFLAGS = $(CC_OPTIONS) 

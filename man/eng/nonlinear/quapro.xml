@@ -204,7 +204,7 @@ me=3;
   </BIBLIO>
   <USED_FUNCTIONS>
     <P>
-in routines/optim directory (authors E.Casas, C. Pola Mendez):</P>
+in src/optim directory (authors E.Casas, C. Pola Mendez):</P>
     <P>
 anfm01.f  anfm03.f  anfm05.f  anrs01.f  auxo01.f  dimp03.f  dnrm0.f   optr03.f  pasr03.f  zthz.f
 anfm02.f  anfm04.f  anfm06.f  anrs02.f  desr03.f  dipvtf.f  optr01.f
@@ -212,7 +212,7 @@ opvf03.f  plcbas.f</P>
     <P> From BLAS library</P>
     <P>
 daxpy.f dcopy.f ddot.f dnrm2.f dscal.f dswap.f idamax.f</P>
-    <P> in routines/calelm directory (authors INRIA):</P>
+    <P> in src/calelm directory (authors INRIA):</P>
     <P>
 add.f ddif.f dmmul.f</P>
     <P> From LAPACK library : dlamch.f</P>

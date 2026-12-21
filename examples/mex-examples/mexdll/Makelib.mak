@@ -7,7 +7,7 @@ OBJS = libtst.obj
 # added libraries 
 OTHERLIBS = xtimesy.lib
 !include $(SCIDIR)/Makefile.incl.mak
-CFLAGS = $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines" 
-FFLAGS = $(FC_OPTIONS) -DFORDLL -I"$(SCIDIR)/routines"
+CFLAGS = $(CC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src" 
+FFLAGS = $(FC_OPTIONS) -DFORDLL -I"$(SCIDIR)/src"
 EXTRA_LDFLAGS = 
 !include $(SCIDIR1)\config\Makedll.incl 

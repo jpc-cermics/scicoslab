@@ -1336,7 +1336,7 @@ function [ccode]=extract_ccode(nam)
 
   ccode=[]
 
-  rout_path='SCI/routines/scicos'
+  rout_path='SCI/src/scicos'
 
   if fileinfo(rout_path+'/'+nam+'.c') <> [] then
     ccode=mgetl(rout_path+'/'+nam+'.c')
@@ -1479,7 +1479,7 @@ function [CCode,FCode]=gen_blocks()
 //@@ gen_blocks : generates code for dynamically
 //                linked Fortran and C blocks
 //
-// Output : CCode/FCode list, pair of name/routines contents
+// Output : CCode/FCode list, pair of name/src contents
 //
 
   //@@ initial empty lists
@@ -1757,7 +1757,7 @@ function [ok,Cblocks_files,solver_files]=gen_ccode42()
     end
 
     //@@include scicos_block/scicos_block4.h
-    txt=mgetl(SCI+'/routines/scicos/scicos_block4.h');
+    txt=mgetl(SCI+'/src/scicos/scicos_block4.h');
     txt=['/* Scicos computational function header */'
          '/*     Extracted by Code_Generation toolbox of Scicos with '+ ..
             get_scicos_version()+' */'
@@ -1773,7 +1773,7 @@ function [ok,Cblocks_files,solver_files]=gen_ccode42()
       return
     end
 
-    txt=mgetl(SCI+'/routines/scicos/scicos_block.h');
+    txt=mgetl(SCI+'/src/scicos/scicos_block.h');
     txt=['/* Scicos computational function header */'
          '/*     Extracted by Code_Generation toolbox of Scicos with '+ ..
             get_scicos_version()+' */'
@@ -1854,7 +1854,7 @@ function [ok,Cblocks_files,solver_files]=gen_ccode42()
 
     //** copy source code of machine.h/scicos_block4.h
     //   in target path
-    txt=mgetl(SCI+'/routines/machine.h');
+    txt=mgetl(SCI+'/src/machine.h');
     ierr=execstr('mputl(txt,rpat+''/machine.h'')','errcatch')
     if ierr<>0 then
       message(lasterror())
@@ -1862,7 +1862,7 @@ function [ok,Cblocks_files,solver_files]=gen_ccode42()
       return
     end
 
-    txt=mgetl(SCI+'/routines/scicos/scicos_block4.h');
+    txt=mgetl(SCI+'/src/scicos/scicos_block4.h');
     txt=['/* Scicos computational function header */'
          '/*     Extracted by Code_Generation toolbox of Scicos with '+ ..
             get_scicos_version()+' */'
@@ -1878,7 +1878,7 @@ function [ok,Cblocks_files,solver_files]=gen_ccode42()
       return
     end
 
-    txt=mgetl(SCI+'/routines/scicos/scicos_block.h');
+    txt=mgetl(SCI+'/src/scicos/scicos_block.h');
     txt=['/* Scicos computational function header */'
          '/*     Extracted by Code_Generation toolbox of Scicos with '+ ..
             get_scicos_version()+' */'
@@ -2079,7 +2079,7 @@ function [ccode]=gen_solver_code()
 //
   curdir = getcwd();
   
-  chdir('SCI/routines/scicos/sundials');
+  chdir('SCI/src/scicos/sundials');
   lisf=listfiles('*.h') 
   lisf=[lisf;'LICENSE']
 
@@ -2182,8 +2182,8 @@ function [ok]=get_solver_code(s_name)
     end
 
     //@@ License
-    if fileinfo(SCI+'/routines/scicos/sundials/LICENSE')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/LICENSE');
+    if fileinfo(SCI+'/src/scicos/sundials/LICENSE')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/LICENSE');
     else
       txt=get_solver_file_code('LICENSE');
     end
@@ -2195,8 +2195,8 @@ function [ok]=get_solver_code(s_name)
     end
 
     //@@ headers
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_types.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_types.h');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_types.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_types.h');
     else
       txt=get_solver_file_code('sundials_types.h');
     end
@@ -2207,8 +2207,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_math.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_math.h');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_math.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_math.h');
     else
       txt=get_solver_file_code('sundials_math.h');
     end
@@ -2219,8 +2219,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/nvector_serial.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/nvector_serial.h');
+    if fileinfo(SCI+'/src/scicos/sundials/nvector_serial.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/nvector_serial.h');
     else
       txt=get_solver_file_code('nvector_serial.h');
     end
@@ -2231,8 +2231,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_nvector.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_nvector.h');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_nvector.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_nvector.h');
     else
       txt=get_solver_file_code('sundials_nvector.h');
     end
@@ -2243,8 +2243,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_config.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_config.h');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_config.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_config.h');
     else
       txt=get_solver_file_code('sundials_config.h');
     end
@@ -2255,8 +2255,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_dense.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_dense.h');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_dense.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_dense.h');
     else
       txt=get_solver_file_code('sundials_dense.h');
     end
@@ -2267,8 +2267,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_smalldense.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_smalldense.h');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_smalldense.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_smalldense.h');
     else
       txt=get_solver_file_code('sundials_smalldense.h');
     end
@@ -2280,8 +2280,8 @@ function [ok]=get_solver_code(s_name)
     end
 
     //@@ C sources
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_math.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_math.c');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_math.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_math.c');
       ierr=execstr('mputl(txt,rpat+''/solver/sundials_math.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2291,8 +2291,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'sundials_math']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/nvector_serial.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/nvector_serial.c');
+    if fileinfo(SCI+'/src/scicos/sundials/nvector_serial.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/nvector_serial.c');
       ierr=execstr('mputl(txt,rpat+''/solver/nvector_serial.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2302,8 +2302,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'nvector_serial']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_nvector.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_nvector.c');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_nvector.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_nvector.c');
       ierr=execstr('mputl(txt,rpat+''/solver/sundials_nvector.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2313,8 +2313,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'sundials_nvector']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_dense.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_dense.c');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_dense.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_dense.c');
       ierr=execstr('mputl(txt,rpat+''/solver/sundials_dense.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2324,8 +2324,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'sundials_dense']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/sundials_smalldense.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/sundials_smalldense.c');
+    if fileinfo(SCI+'/src/scicos/sundials/sundials_smalldense.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/sundials_smalldense.c');
       ierr=execstr('mputl(txt,rpat+''/solver/sundials_smalldense.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2340,8 +2340,8 @@ function [ok]=get_solver_code(s_name)
   //@@@@ IDA @@@@
   if s_name=='IDA' then
     //@@ headers
-    if fileinfo(SCI+'/routines/scicos/sundials/ida.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida.h');
+    if fileinfo(SCI+'/src/scicos/sundials/ida.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida.h');
     else
       txt=get_solver_file_code('ida.h');
     end
@@ -2352,8 +2352,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/ida_dense.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida_dense.h');
+    if fileinfo(SCI+'/src/scicos/sundials/ida_dense.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida_dense.h');
     else
       txt=get_solver_file_code('ida_dense.h');
     end
@@ -2364,8 +2364,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/ida_impl.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida_impl.h');
+    if fileinfo(SCI+'/src/scicos/sundials/ida_impl.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida_impl.h');
     else
       txt=get_solver_file_code('ida_impl.h');
     end
@@ -2377,8 +2377,8 @@ function [ok]=get_solver_code(s_name)
     end
 
     //@@ C sources
-    if fileinfo(SCI+'/routines/scicos/sundials/ida.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida.c');
+    if fileinfo(SCI+'/src/scicos/sundials/ida.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida.c');
       ierr=execstr('mputl(txt,rpat+''/solver/ida.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2388,8 +2388,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'ida']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/ida_dense.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida_dense.c');
+    if fileinfo(SCI+'/src/scicos/sundials/ida_dense.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida_dense.c');
       ierr=execstr('mputl(txt,rpat+''/solver/ida_dense.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2399,8 +2399,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'ida_dense']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/ida_ic.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida_ic.c');
+    if fileinfo(SCI+'/src/scicos/sundials/ida_ic.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida_ic.c');
       ierr=execstr('mputl(txt,rpat+''/solver/ida_ic.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2410,8 +2410,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'ida_ic']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/ida_io.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/ida_io.c');
+    if fileinfo(SCI+'/src/scicos/sundials/ida_io.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/ida_io.c');
       ierr=execstr('mputl(txt,rpat+''/solver/ida_io.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2426,8 +2426,8 @@ function [ok]=get_solver_code(s_name)
   //@@@@ CVODE @@@@
   if s_name=='CVODE' then
     //@@ headers
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode.h');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode.h');
     else
       txt=get_solver_file_code('cvode.h');
     end
@@ -2438,8 +2438,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode_impl.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode_impl.h');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode_impl.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode_impl.h');
     else
       txt=get_solver_file_code('cvode_impl.h');
     end
@@ -2450,8 +2450,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode_dense.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode_dense.h');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode_dense.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode_dense.h');
     else
       txt=get_solver_file_code('cvode_dense.h');
     end
@@ -2462,8 +2462,8 @@ function [ok]=get_solver_code(s_name)
       return
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode_dense_impl.h')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode_dense_impl.h');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode_dense_impl.h')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode_dense_impl.h');
     else
       txt=get_solver_file_code('cvode_dense_impl.h');
     end
@@ -2475,8 +2475,8 @@ function [ok]=get_solver_code(s_name)
     end
 
     //@@ C sources
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode.c');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode.c');
       ierr=execstr('mputl(txt,rpat+''/solver/cvode.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2486,8 +2486,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'cvode']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode_dense.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode_dense.c');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode_dense.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode_dense.c');
       ierr=execstr('mputl(txt,rpat+''/solver/cvode_dense.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())
@@ -2497,8 +2497,8 @@ function [ok]=get_solver_code(s_name)
       solver_files=[solver_files 'cvode_dense']
     end
 
-    if fileinfo(SCI+'/routines/scicos/sundials/cvode_io.c')<>[] then
-      txt=mgetl(SCI+'/routines/scicos/sundials/cvode_io.c');
+    if fileinfo(SCI+'/src/scicos/sundials/cvode_io.c')<>[] then
+      txt=mgetl(SCI+'/src/scicos/sundials/cvode_io.c');
       ierr=execstr('mputl(txt,rpat+''/solver/cvode_io.c'')','errcatch')
       if ierr<>0 then
         message(lasterror())

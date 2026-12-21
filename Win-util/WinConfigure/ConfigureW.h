@@ -32,12 +32,12 @@ void help(void);
 #define FortranLib3		"LIBIRC.LIB"
 #define FortranLib4		"LIBM.LIB"
 
-#define ScicosVCHeader	".\\routines\\scicos\\blocks-vc.h"
-#define MachineVCHeader	".\\routines\\machine-h.vc"
-#define VersionVCHeader	".\\routines\\version-h.vc"
-#define ScicosHeader	".\\routines\\scicos\\blocks.h"
-#define MachineHeader	".\\routines\\machine.h"
-#define VersionHeader	".\\routines\\version.h"
+#define ScicosVCHeader	".\\src\\scicos\\blocks-vc.h"
+#define MachineVCHeader	".\\src\\machine-h.vc"
+#define VersionVCHeader	".\\src\\version-h.vc"
+#define ScicosHeader	".\\src\\scicos\\blocks.h"
+#define MachineHeader	".\\src\\machine.h"
+#define VersionHeader	".\\src\\version.h"
 
 #define switchDebug "-D"
 #define switchRelease "-R"

@@ -13,7 +13,7 @@ char *getenv();
 #include <ctype.h>
 #include <stdio.h>
 
-#include "../routines/machine.h"
+#include "../src/machine.h"
 #include "util.h" 
 #define Min(x,y)  (((x)<(y))?(x):(y))
 

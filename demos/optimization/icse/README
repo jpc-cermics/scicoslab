@@ -29,9 +29,9 @@
     link('mysim.o',mysim)
 
     Otherwise you have to link your program as follows:
- .modify the routines/default/foptim.f routine to add the call to mysim 
- .put your mysim.f file in the routines/default directory, 
- .append mysim.o in ICSE variable definition within routines/default/Makefile
+ .modify the src/default/foptim.f routine to add the call to mysim 
+ .put your mysim.f file in the src/default directory, 
+ .append mysim.o in ICSE variable definition within src/default/Makefile
  .re-generate a new scilab with the main Makefile
      
 

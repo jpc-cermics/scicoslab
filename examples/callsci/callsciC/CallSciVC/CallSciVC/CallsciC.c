@@ -11,12 +11,12 @@
 #include <string.h> 
 #include <conio.h> 
 
-#include "../../../../../routines/machine.h"
-#include "../../../../../routines/stack-c.h"
+#include "../../../../../src/machine.h"
+#include "../../../../../src/stack-c.h"
 #define TRUE 1
 #define FALSE 0
 /*-----------------------------------------------------------------------------------*/
-/* See routines/system/CallScilab.h */
+/* See src/system/CallScilab.h */
 extern int StartScilab(char *SCIpath,char *ScilabStartup,int *Stacksize);
 extern int TerminateScilab(char *ScilabQuit);
 extern int SendScilabJob(char *job); 

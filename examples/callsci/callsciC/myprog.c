@@ -25,7 +25,7 @@
 #define TRUE 1
 #define FALSE 0
 /*------------------------------------------------------------*/
-/* See routines/system/CallScilab.h */
+/* See src/system/CallScilab.h */
 extern int StartScilab(char *SCIpath,char *ScilabStartup,int *Stacksize);
 extern int TerminateScilab(char *ScilabQuit);
 extern int SendScilabJob(char *job);

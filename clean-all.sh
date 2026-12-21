@@ -34,35 +34,35 @@ rm -f macros/util/gettklib.sci
 rm -f macros/util/gettkversion.sci
 rm -f macros/util/ilib_unix_soname.sci
 rm -f macros/util/xmlfiletohtml.sci
-#  routines
-rm -f routines/Makefile
-rm -f routines/version.h
-rm -f routines/calelm/Makefile
-rm -f routines/control/Makefile
-rm -f routines/default/Makefile
-rm -f routines/default/fundef
-rm -f routines/expatsci/Makefile
-rm -f routines/graphics/Makefile
-rm -f routines/gtksci/Makefile
-rm -f routines/gzvt2/Makefile
-rm -f routines/interf/Makefile
-rm -f routines/Javasci/Makelib
-rm -f routines/lapack/Makefile
-rm -f routines/menusX/Makefile
-rm -f routines/os_specific/Makefile
-rm -f routines/optim/Makefile
-rm -f routines/poly/Makefile
-rm -f routines/sparse/Makefile
-rm -f routines/system/Makefile
-rm -f routines/system/banier.c
-rm -f routines/system2/Makefile
-rm -f routines/xsci/Makefile
-rm -f routines/system/storeglobal.f
-rm -f routines/interf/matsys.f
-rm -f routines/stack.h
-rm -f routines/system/inisci.f
-rm -f routines/config.h routines/scicos/blocks.h routines/stamp-h1
-rm -f routines/scicos/Cblocknames routines/scicos/Fblocknames
+#  src
+rm -f src/Makefile
+rm -f src/version.h
+rm -f src/calelm/Makefile
+rm -f src/control/Makefile
+rm -f src/default/Makefile
+rm -f src/default/fundef
+rm -f src/expatsci/Makefile
+rm -f src/graphics/Makefile
+rm -f src/gtksci/Makefile
+rm -f src/gzvt2/Makefile
+rm -f src/interf/Makefile
+rm -f src/Javasci/Makelib
+rm -f src/lapack/Makefile
+rm -f src/menusX/Makefile
+rm -f src/os_specific/Makefile
+rm -f src/optim/Makefile
+rm -f src/poly/Makefile
+rm -f src/sparse/Makefile
+rm -f src/system/Makefile
+rm -f src/system/banier.c
+rm -f src/system2/Makefile
+rm -f src/xsci/Makefile
+rm -f src/system/storeglobal.f
+rm -f src/interf/matsys.f
+rm -f src/stack.h
+rm -f src/system/inisci.f
+rm -f src/config.h src/scicos/blocks.h src/stamp-h1
+rm -f src/scicos/Cblocknames src/scicos/Fblocknames
 #scripts
 rm -f scripts/Makefile
 rm -f scripts/scilab.g
@@ -81,7 +81,7 @@ rm -f macros/Forwin macros/Gengatsce macros/Gensomex macros/Gensosce
 rm -f macros/Lib macros/Name
 rm -f macros/Tomake
 #   object files
-rm -f routines/*/*.o routines/*/*/*.o
+rm -f src/*/*.o src/*/*/*.o
 #util
 rm -f util/Blatdoc
 rm -f util/Blatdocs
