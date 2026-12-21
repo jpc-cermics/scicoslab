@@ -385,8 +385,8 @@ int sciplot2d(char *fname,unsigned long fname_len)
   SciWin(); 
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else
@@ -897,8 +897,8 @@ int scigrayplot(char *fname,unsigned long fname_len)
   SciWin();
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else
@@ -967,8 +967,8 @@ int scimatplot(char *fname,unsigned long fname_len)
   SciWin();
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else
@@ -3338,8 +3338,8 @@ int scifec(char *fname,unsigned long fname_len)
   SciWin();
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else
@@ -4169,8 +4169,8 @@ int scichamp_G(char *fname,int (*func) (),unsigned long fname_len)
   SciWin();
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else
@@ -4515,8 +4515,8 @@ int sciplot2d1_G(char *fname,int ptype,int (*func)
   SciWin();
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else
@@ -4622,8 +4622,8 @@ int scicontour2d_G(char *fname,int (*func) (),unsigned long fname_len)
   SciWin();
   C2F(scigerase)();
 
+  char strfl[4]; /* must outlive the if block: Strf may point to it */
   if (Strf == def_strf) {
-    char strfl[4];
     if (version_flag() == 0)
       strcpy(strfl,DEFSTRFN);
     else

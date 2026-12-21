@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include "wgmenu.h"
 #include <direct.h>
 
@@ -366,7 +367,7 @@ void LoadGraphMacros (struct BCG *ScilabGC)
 	    }
 	  hMenu[nMenuLevel] = CreateMenu ();
 	  AppendMenu (hMenu[nMenuLevel > 0 ? nMenuLevel - 1 : 0],
-		      MF_STRING | MF_POPUP, (UINT) hMenu[nMenuLevel],
+		      MF_STRING | MF_POPUP, (UINT_PTR) hMenu[nMenuLevel],
 		      (LPCSTR) buf);
 	}
       else if (!lstrcmpi (buf, "[EndMenu]"))
@@ -808,7 +809,7 @@ void AddMenu (integer * win_num, char *button_name, char **entries,
     hMenu = CreateMenu ();
 
 
-    AppendMenu (lpmw->hMenu, MF_STRING | MF_POPUP, (UINT) hMenu, button_name);
+    AppendMenu (lpmw->hMenu, MF_STRING | MF_POPUP, (UINT_PTR) hMenu, button_name);
     for (i = 0; i < *ne; i++)
 		{
 

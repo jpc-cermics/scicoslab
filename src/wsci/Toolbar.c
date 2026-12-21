@@ -5,6 +5,7 @@
 #define _WIN32_IE	0x0300
 #endif 
 
+#include <stdint.h>
 #include "Toolbar.h"
 #include "../os_specific/win_mem_alloc.h" /* MALLOC */
 
@@ -392,7 +393,7 @@ static void CreateButtonToolBar(struct BCG * ScilabGC,char *Name,HMENU CallbackI
 		 ButtonToolBarWeight, ToolBarHeight,
 		 ScilabGC->CWindow,(HMENU) CallbackID,
 		 ScilabGC->lpgw->hInstance, NULL);
-  IconButton=(HICON)LoadImage( GetModuleHandle(MSG_SCIMSG9), (LPCSTR)ID_ICON,IMAGE_ICON,
+  IconButton=(HICON)LoadImage( GetModuleHandle(MSG_SCIMSG9), (LPCSTR)(UINT_PTR)ID_ICON,IMAGE_ICON,
 			       ButtonToolBarWeight,ToolBarHeight,LR_DEFAULTCOLOR);
   SendMessage(ScilabGC->lpmw.hButton[ScilabGC->lpmw.nButton],
 	      BM_SETIMAGE, IMAGE_ICON, (LPARAM)IconButton);

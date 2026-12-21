@@ -45,7 +45,7 @@ static char *ASCIItime(const struct tm *timeptr)
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     };
     
-    static char result[26];
+    static char result[64];
 
     snprintf(result,sizeof(result), "%.3s %.3s%3d %.2d:%.2d:%.2d %d",
         wday_name[timeptr->tm_wday],

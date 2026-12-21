@@ -33,6 +33,9 @@ all clean distclean ::
 	   	esac;\
 	done;
 
+distclean ::
+	$(RM) $(DESTDIR)/modelicac.exe $(DESTDIR)/paksazi.exe $(DESTDIR)/translator.exe $(DESTDIR)/XML2Modelica.exe
+
 all:: $(DESTDIR)/modelicac.exe $(DESTDIR)/paksazi.exe $(DESTDIR)/translator.exe $(DESTDIR)/XML2Modelica.exe
 
 $(DESTDIR)/modelicac.exe: modelicac/_build/$(DUNE_BUILD_DIR)/modelicac.exe 

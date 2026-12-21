@@ -22,6 +22,7 @@
  * SCCS: @(#) winDumpExts.c 1.11 96/09/18 15:25:11
  */
 
+#include <stdint.h>
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -278,7 +279,7 @@ DumpObjFile(PIMAGE_FILE_HEADER pImageFileHeader, FILE *fout, int full)
     DWORD COFFSymbolCount;
 
     PCOFFSymbolTable = (PIMAGE_SYMBOL)
-	((DWORD)pImageFileHeader + pImageFileHeader->PointerToSymbolTable);
+	((DWORD_PTR)pImageFileHeader + pImageFileHeader->PointerToSymbolTable);
     COFFSymbolCount = pImageFileHeader->NumberOfSymbols;
 
     if (full) {

@@ -46,7 +46,7 @@ char **s1, **s2;
   return strcmp((char*)*s1,(char*)*s2);
 }
 
-static char description[2*MAXNAM];
+static char description[2048];
 
 void C2F(loadg)(path,lpath,name,lname,directed,n,tail,head,
   node_name,node_type,node_x,node_y,node_color,node_diam,node_border,

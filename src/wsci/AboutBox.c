@@ -3,6 +3,7 @@
 /* Allan CORNET */
 /*-----------------------------------------------------------------------------------*/
 
+#include <stdint.h>
 #include "AboutBox.h"
 #include "SciEnv.h"
 
@@ -145,7 +146,7 @@ static BOOL ON_ABOUT_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify
 	  }
 
 
-	error =(int)ShellExecute(NULL, "open", Chemin, NULL, NULL, SW_SHOWNORMAL);
+	error =(INT_PTR)ShellExecute(NULL, "open", Chemin, NULL, NULL, SW_SHOWNORMAL);
 	if (error<= 32) 
 	  {
 	    switch (Language)

@@ -132,7 +132,7 @@ BOOL ON_WND_TEXT_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 	HDC hdc;
 	LPTW lptw = lpCreateStruct->lpCreateParams;
 
-	SetWindowLong (hwnd, 0, (LONG) lptw);
+	SetWindowLongPtr (hwnd, 0, (LONG_PTR) lptw);
 	lptw->hWndText = hwnd;
 	TextMakeFont (lptw);
 	hdc = (HDC)TryToGetDC (hwnd);

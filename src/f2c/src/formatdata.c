@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 #include "output.h"
 #include "names.h"
@@ -330,13 +331,13 @@ wr_one_init(FILE *outfile, char *varname, chainp *Values, int keepit)
     if (type == TYCHAR) {
 	for(last = 0; values; values = values->nextp) {
 		cp = (chainp)values->datap;
-		loc = (ftnint)cp->datap;
+		loc = (ftnint)(intptr_t)cp->datap;
 		if (loc > last) {
 			write_char_init(outfile, Values, namep);
 			goto done;
 			}
-		last = (int)cp->nextp->datap == TYBLANK
-			? loc + (int)cp->nextp->nextp->datap
+		last = (int)(intptr_t)cp->nextp->datap == TYBLANK
+			? loc + (int)(intptr_t)cp->nextp->nextp->datap
 			: loc + 1;
 		}
 	if (halign && info.name->tag == TNAME) {
@@ -360,11 +361,11 @@ wr_one_init(FILE *outfile, char *varname, chainp *Values, int keepit)
 	size = typesize[type];
 	loc = 0;
 	for(; values; values = values->nextp) {
-		if ((int)((chainp)values->datap)->nextp->datap == TYCHAR) {
+		if ((int)(intptr_t)((chainp)values->datap)->nextp->datap == TYCHAR) {
 			write_char_init(outfile, Values, namep);
 			goto done;
 			}
-		last = ((long) ((chainp) values->datap)->datap) / size;
+		last = ((long)(intptr_t) ((chainp) values->datap)->datap) / size;
 		if (last - loc > 4) {
 			write_char_init(outfile, Values, namep);
 			goto done;
@@ -466,7 +467,7 @@ data_value(FILE *infile, ftnint offset, int type)
 	if (ONEOF(type, MSKREAL|MSKCOMPLEX))
 		newval = cpstring(pointer);
 	else
-		newval = (char *)atol(pointer);
+		newval = (char *)(intptr_t)atol(pointer);
 	if (vals) {
 	    prev_val->nextp = mkchain(newval, CHNULL);
 	    prev_val = prev_val -> nextp;
@@ -476,7 +477,7 @@ data_value(FILE *infile, ftnint offset, int type)
 	pointer = end_ptr;
     } /* while *pointer */
 
-    return mkchain((char *)offset, mkchain((char *)LONG_CAST type, vals));
+    return mkchain((char *)(intptr_t)offset, mkchain((char *)(intptr_t)type, vals));
 } /* data_value */
 
  static void
@@ -567,7 +568,7 @@ wr_array_init(FILE *outfile, int type, chainp values)
     while (values) {
 	struct Constblock Const;
 
-	index = ((long) ((chainp) values->datap)->datap) / size;
+	index = ((long)(intptr_t) ((chainp) values->datap)->datap) / size;
 	while (index > main_index) {
 
 /* Fill with zeros.  The structure shorthand works because the compiler
@@ -603,9 +604,9 @@ wr_array_init(FILE *outfile, int type, chainp values)
 			nice_printf(outfile, "\" \"");
 			k = 0;
 			}
-		this_char = (int) ((chainp) values->datap)->
+		this_char = (int)(intptr_t) ((chainp) values->datap)->
 				nextp->nextp->datap;
-		if ((int)((chainp)values->datap)->nextp->datap == TYBLANK) {
+		if ((int)(intptr_t)((chainp)values->datap)->nextp->datap == TYBLANK) {
 			main_index += this_char;
 			k += this_char;
 			while(--this_char >= 0)
@@ -679,24 +680,24 @@ make_one_const(int type, union Constant *storage, chainp values)
 	for(k = 1, prev = CHNULL, v = values; v; prev = v, v = v->nextp)
 	    ;
 	if (prev != CHNULL)
-	    k = ((int) (((chainp) prev->datap)->datap)) + 2;
+	    k = ((int)(intptr_t) (((chainp) prev->datap)->datap)) + 2;
 		/* + 2 above for null char at end */
 	str = Alloc (k);
 	for (str_ptr = str; values; str_ptr++) {
-	    int index = (int) (((chainp) values->datap)->datap);
+	    int index = (int)(intptr_t) (((chainp) values->datap)->datap);
 
 	    if (index < main_index)
 		overlapping();
 	    while (index > main_index++)
 		*str_ptr++ = ' ';
 
-		k = (int) (((chainp) values->datap)->nextp->nextp->datap);
-		if ((int)((chainp)values->datap)->nextp->datap == TYBLANK) {
-			b = k;
-			break;
-			}
-		*str_ptr = k;
-		values = values -> nextp;
+	    k = (int)(intptr_t) (((chainp) values->datap)->nextp->nextp->datap);
+	    if ((int)(intptr_t)((chainp)values->datap)->nextp->datap == TYBLANK) {
+		b = k;
+		break;
+	    }
+	    *str_ptr = k;
+	    values = values -> nextp;
 	} /* for str_ptr */
 	*str_ptr = '\0';
 	Const = storage;
@@ -831,12 +832,12 @@ do_string(FILE *outfile, register chainp v, ftnint *nloc)
 
 	nice_printf(outfile, "{");
 	cp = (chainp)v->datap;
-	loc = (ftnint)cp->datap;
+	loc = (ftnint)(intptr_t)cp->datap;
 	comma = "";
 	for(v0 = v;;) {
-		switch((int)cp->nextp->datap) {
+		switch((int)(intptr_t)cp->nextp->datap) {
 			case TYBLANK:
-				k = (ftnint)cp->nextp->nextp->datap;
+				k = (ftnint)(intptr_t)cp->nextp->nextp->datap;
 				loc += k;
 				while(--k >= 0) {
 					nice_printf(outfile, "%s' '", comma);
@@ -844,7 +845,7 @@ do_string(FILE *outfile, register chainp v, ftnint *nloc)
 					}
 				break;
 			case TYCHAR:
-				uk = (ftnint)cp->nextp->nextp->datap;
+				uk = (ftnint)(intptr_t)cp->nextp->nextp->datap;
 				sprintf(buf, chr_fmt[uk], uk);
 				nice_printf(outfile, "%s'%s'", comma, buf);
 				comma = ", ";
@@ -856,7 +857,7 @@ do_string(FILE *outfile, register chainp v, ftnint *nloc)
 		v0 = v;
 		if (!(v = v->nextp) || !(cp = (chainp)v->datap))
 			break;
-		dloc = (ftnint)cp->datap;
+		dloc = (ftnint)(intptr_t)cp->datap;
 		if (loc != dloc)
 			break;
 		}
@@ -881,17 +882,17 @@ Ado_string(FILE *outfile, register chainp v, ftnint *nloc)
 
 	nice_printf(outfile, "\"");
 	cp = (chainp)v->datap;
-	loc = (ftnint)cp->datap;
+	loc = (ftnint)(intptr_t)cp->datap;
 	for(v0 = v;;) {
-		switch((int)cp->nextp->datap) {
+		switch((int)(intptr_t)cp->nextp->datap) {
 			case TYBLANK:
-				k = (ftnint)cp->nextp->nextp->datap;
+				k = (ftnint)(intptr_t)cp->nextp->nextp->datap;
 				loc += k;
 				while(--k >= 0)
 					nice_printf(outfile, " ");
 				break;
 			case TYCHAR:
-				k = (ftnint)cp->nextp->nextp->datap;
+				k = (ftnint)(intptr_t)cp->nextp->nextp->datap;
 				nice_printf(outfile, str_fmt[k], k);
 				loc++;
 				break;
@@ -901,7 +902,7 @@ Ado_string(FILE *outfile, register chainp v, ftnint *nloc)
 		v0 = v;
 		if (!(v = v->nextp) || !(cp = (chainp)v->datap))
 			break;
-		dloc = (ftnint)cp->datap;
+		dloc = (ftnint)(intptr_t)cp->datap;
 		if (loc != dloc)
 			break;
 		}
@@ -995,8 +996,8 @@ wr_equiv_init(FILE *outfile, int memno, chainp *Values, int iscomm)
 				k = typesize[dtype];
 				if (j = L % k)
 					L += k - j;
-				v = mkchain((char *)L,
-					mkchain((char *)LONG_CAST dtype,
+				v = mkchain((char *)(intptr_t)L,
+					mkchain((char *)(intptr_t)dtype,
 						mkchain(z, CHNULL)));
 				vlast = vlast->nextp =
 					mkchain((char *)v, CHNULL);
@@ -1004,9 +1005,9 @@ wr_equiv_init(FILE *outfile, int memno, chainp *Values, int iscomm)
 				break;
 				}
 			cp = (chainp)v->datap;
-			if (basetype[(int)cp->nextp->datap] == btype)
+			if (basetype[(int)(intptr_t)cp->nextp->datap] == btype)
 				break;
-			dloc = (ftnint)cp->datap;
+			dloc = (ftnint)(intptr_t)cp->datap;
 			L1 = dloc - loc;
 			if (L1 > 0
 			 && !(L1 % szshort)
@@ -1014,20 +1015,20 @@ wr_equiv_init(FILE *outfile, int memno, chainp *Values, int iscomm)
 			 && btype <= type_choice[L1/szshort % 4]
 			 && btype <= type_choice[loc/szshort % 4])
 				break;
-			dtype = (int)cp->nextp->datap;
+			dtype = (int)(intptr_t)cp->nextp->datap;
 			loc = dloc + dtype == TYBLANK
-					? (ftnint)cp->nextp->nextp->datap
+					? (ftnint)(intptr_t)cp->nextp->nextp->datap
 					: typesize[dtype];
 			}
 		}
-	sentinel = mkchain((char *)L, mkchain((char *)TYERROR,CHNULL));
+	sentinel = mkchain((char *)(intptr_t)L, mkchain((char *)(intptr_t)TYERROR,CHNULL));
 	vlast->nextp = mkchain((char *)sentinel, CHNULL);
 
 	/* use doublereal fillers only if there are doublereal values */
 
 	k = TYLONG;
 	for(v = values; v; v = v->nextp)
-		if (ONEOF((int)((chainp)v->datap)->nextp->datap,
+		if (ONEOF((int)(intptr_t)((chainp)v->datap)->nextp->datap,
 				M(TYDREAL)|M(TYDCOMPLEX))) {
 			k = TYDREAL;
 			break;
@@ -1040,18 +1041,18 @@ wr_equiv_init(FILE *outfile, int memno, chainp *Values, int iscomm)
 	curtype = -1;
 	for(v = values; v; v = v->nextp) {
 		cp = (chainp)v->datap;
-		dloc = (ftnint)cp->datap;
+		dloc = (ftnint)(intptr_t)cp->datap;
 		L = dloc - loc;
 		if (L < 0) {
 			overlapping();
-			if ((int)cp->nextp->datap != TYERROR) {
+			if ((int)(intptr_t)cp->nextp->datap != TYERROR) {
 				v1 = cp;
 				frchain(&v1);
 				v->datap = 0;
 				}
 			continue;
 			}
-		dtype = (int)cp->nextp->datap;
+		dtype = (int)(intptr_t)cp->nextp->datap;
 		if (dtype == TYBLANK) {
 			dtype = TYCHAR;
 			wasblank = 1;
@@ -1085,7 +1086,7 @@ wr_equiv_init(FILE *outfile, int memno, chainp *Values, int iscomm)
 			loc = dloc;
 			}
 		if (wasblank) {
-			loc += (ftnint)cp->nextp->nextp->datap;
+			loc += (ftnint)(intptr_t)cp->nextp->nextp->datap;
 			dL = 1;
 			}
 		else {
@@ -1101,10 +1102,10 @@ wr_equiv_init(FILE *outfile, int memno, chainp *Values, int iscomm)
 		cp = (chainp)v->datap;
 		if (!cp)
 			continue;
-		dtype = (int)cp->nextp->datap;
+		dtype = (int)(intptr_t)cp->nextp->datap;
 		if (dtype == TYERROR)
 			break;
-		dloc = (ftnint)cp->datap;
+		dloc = (ftnint)(intptr_t)cp->datap;
 		if (dloc > loc) {
 			nice_printf(outfile, "%s{0}", comma);
 			comma = ", ";

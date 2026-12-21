@@ -116,7 +116,7 @@ BOOL ON_WND_CONSOLE_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 {
 	LPTW lptw = lpCreateStruct->lpCreateParams;
 
-	SetWindowLong (hwnd, 0, (LONG) lptw);
+	SetWindowLongPtr (hwnd, 0, (LONG_PTR) lptw);
 	lptw->hWndParent = hwnd;
 	/* get character size */
 

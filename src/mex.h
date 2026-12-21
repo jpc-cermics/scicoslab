@@ -9,12 +9,13 @@ extern "C" {
 	#include <stddef.h> /*for LCC */
 #endif
 
+#include <stdint.h>
 #include "stack-c.h"
 
 typedef int mWSize;
 typedef int mwIndex;
 typedef int Matrix;
-typedef unsigned long int vraiptrst;
+typedef uintptr_t vraiptrst; /* must hold a pointer (long is 32 bits on Win64) */
 typedef int mxArray;
 
 typedef int (*GatefuncH) (int nlhs,mxArray *plhs[],int nrhs,

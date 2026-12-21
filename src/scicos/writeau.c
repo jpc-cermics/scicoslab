@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
@@ -37,7 +38,7 @@ double *inptr[],*outptr[],*t;
 
   --ipar;
   --z;
-  fd=(FILE *)(long)z[2];
+  fd=(FILE *)(uintptr_t)z[2];
   buffer = (z+3);
   ierr=0;
   /*
@@ -90,7 +91,7 @@ double *inptr[],*outptr[],*t;
       *flag = -3;
       return;
     }
-    z[2]=(double)(long)fd;
+    z[2]=(double)(uintptr_t)fd;
     z[1] = 1.0;
   }
   else if (*flag==5) {

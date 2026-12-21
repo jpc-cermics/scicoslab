@@ -427,8 +427,8 @@ case "$host" in
   # Linux gnu: x86_64 distributions added by cdh 2004-09-29
   x86_64-*-linux-gnu | x86_64-linux-gnu )
     MALLOC=malloc.o
-    AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
-    #FORTRAN_POINTERS=yes 
+    # AC_DEFINE(WITH_MALLOC_REP,[], [use malloc replacement function for stack allocation ])
+    FORTRAN_POINTERS=yes 
     if test X"$CC" = X"$ICC" ; then
        CC_OPTIONS="${CC_OPTIONS} -Dlinux -DNARROWPROTO -mp"
        CC_PICFLAGS="-fPIC"
@@ -444,12 +444,12 @@ case "$host" in
        # Opteron could benefit too but these are not optimized for the Opteron
        # CC_PLAT_OPTIONS='-march=athlon64 -mfpmath=sse -msse2 -m3dnow -m64 '
        # CC_OPTIONS="${CC_OPTIONS} ${CC_PLAT_OPTIONS}"
-       CC_OPTIONS="${CC_OPTIONS} -Dlinux"
+       CC_OPTIONS="${CC_OPTIONS} -O2 -Dlinux"
        # Remove -ansi
        CC_OPTIONS=`echo $CC_OPTIONS | sed -e 's!-ansi!!g' `
        CC_PICFLAGS=-fPIC
        FC_PICFLAGS=-fPIC
-       FC_OPTIONS="${FC_OPTIONS} $CC_PLAT_OPTIONS"
+       FC_OPTIONS="${FC_OPTIONS} -O2 $CC_PLAT_OPTIONS"
        FC_LDFLAGS="${FC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        CC_LDFLAGS="${CC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        LDFLAGS="${LDFLAGS} -Wl,-relax"

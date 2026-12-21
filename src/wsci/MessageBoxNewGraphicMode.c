@@ -2,6 +2,7 @@
 /* INRIA 2005 */
 /* Allan CORNET */
 /*-----------------------------------------------------------------------------------*/
+#include <stdint.h>
 #include "MessageBoxNewGraphicMode.h"
 #include "SciEnv.h"
 /*-----------------------------------------------------------------------------------*/
@@ -148,7 +149,7 @@ BOOL ON_MESSAGEBOXNEWGRAPHICMODE_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UIN
 	GetScilabDirectory(ScilabDirectory,FALSE);
 			
 	wsprintf(Chemin,"%s\\release_notes.txt",ScilabDirectory);
-	error =(int)ShellExecute(NULL, "open", Chemin, NULL, NULL, SW_SHOWNORMAL);
+	error =(INT_PTR)ShellExecute(NULL, "open", Chemin, NULL, NULL, SW_SHOWNORMAL);
 	if (error<= 32)
 	  {
 	    switch (MessageBoxLanguageCode)

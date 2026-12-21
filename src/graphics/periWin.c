@@ -4206,7 +4206,7 @@ void C2F(xinfo)(message, v2, v3, v4, v5, v6, v7, dv1, dv2, dv3, dv4)
 {
   if ( ScilabXgc != (struct BCG *) 0 && ScilabXgc->Statusbar != (HWND) 0)
     {
-      (BOOL)SendMessage(ScilabXgc->Statusbar, SB_SETTEXT, (WPARAM) 0, 
+      SendMessage(ScilabXgc->Statusbar, SB_SETTEXT, (WPARAM) 0, 
 			(LPARAM) (LPSTR) message );
     }
 }
@@ -4221,10 +4221,10 @@ void wininfo(char *fmt,...)
   char buf[MAXPRINTF];
   va_list args;
   va_start(args,fmt);
-  count = vsprintf(buf,fmt,args);
+  count = vsnprintf(buf,sizeof(buf),fmt,args);
   if ( ScilabXgc != (struct BCG *) 0 && ScilabXgc->Statusbar != (HWND) 0)
     {
-      (BOOL)SendMessage(ScilabXgc->Statusbar, SB_SETTEXT, (WPARAM) 0, 
+      SendMessage(ScilabXgc->Statusbar, SB_SETTEXT, (WPARAM) 0, 
 			(LPARAM) (LPSTR) buf);
     }
 }

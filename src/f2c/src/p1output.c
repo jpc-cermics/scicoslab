@@ -21,6 +21,7 @@ other tortious action, arising out of or in connection with the
 use or performance of this software.
 ****************************************************************/
 
+#include <stdint.h>
 #include "defs.h"
 #include "p1defs.h"
 #include "output.h"
@@ -92,7 +93,7 @@ p1_name(namep)
 p1_name(Namep namep)
 #endif
 {
-	p1putd (P1_NAME_POINTER, (long) namep);
+	p1putd (P1_NAME_POINTER, (long)(intptr_t) namep);
 	namep->visused = 1;
 } /* p1_name */
 
@@ -201,7 +202,7 @@ p1_const(register Constp cp)
 	    break;
 	case TYCHAR:
 	    if (vleng && !ISICON (vleng))
-		erri("p1_const:  bad vleng '%d'\n", (int) vleng);
+		erri("p1_const:  bad vleng '%d'\n", (int)(intptr_t) vleng);
 	    else
 		fprintf(pass1_file, "%d: %d %lx\n", P1_CONST, type,
 			cpexpr((expptr)cp));
@@ -348,7 +349,7 @@ p1_label(long lab)
 #endif
 {
 	if (parstate < INDATA)
-		earlylabs = mkchain((char *)lab, earlylabs);
+		earlylabs = mkchain((char *)(intptr_t)lab, earlylabs);
 	else
 		p1putd (P1_LABEL, lab);
 	}

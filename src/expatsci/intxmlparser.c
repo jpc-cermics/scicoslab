@@ -43,6 +43,7 @@
  *
  */
 
+#include <stdint.h>
 #include "intxmlparser.h"
 
 
@@ -1186,7 +1187,7 @@ int intxmlparserfree_c(char *fname,unsigned long fname_len)
 
   /* */
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   /* */
   if(!FreeParserPtr(ptr_parser))
@@ -1231,7 +1232,7 @@ int intxmlsetuserdata_c(char *fname,unsigned long fname_len)
   /*****************************************/
   /* Get/check rhs(1) : XML_Parser ptr */
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   i=GetIndPtrStruct(ptr_parser);
 
@@ -1495,7 +1496,7 @@ int intxmlsetelementhandler_c(char *fname,unsigned long fname_len)
 
   /*****************************************/
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   i=GetIndPtrStruct(ptr_parser);
 
@@ -1722,7 +1723,7 @@ int intxmlsetcharacterdatahandler_c(char *fname,unsigned long fname_len)
 
   /*****************************************/
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   i=GetIndPtrStruct(ptr_parser);
 
@@ -1859,7 +1860,7 @@ int intxmlparse_c(char *fname,unsigned long fname_len)
 
   /*****************************************/
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   i=GetIndPtrStruct(ptr_parser);
 
@@ -1956,7 +1957,7 @@ int intxmlconv2latin_c(char *fname,unsigned long fname_len)
 
   /* */
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   /* */
   i=GetIndPtrStruct(ptr_parser);

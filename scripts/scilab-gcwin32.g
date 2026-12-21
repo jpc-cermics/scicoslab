@@ -21,6 +21,20 @@ export HOME
 SCI="SCILAB_DIRECTORY"
 export SCI
 
+# Executable to launch. When the script is run by a Linux shell, scilab was
+# cross compiled for Windows: the executable is bin/cscilex.exe and it runs
+# under wine, where the fixme/msvcrt messages are only noise.
+case `uname -s` in
+  Linux*)
+    SCILEX="$SCI/bin/cscilex.exe"
+    WINEDEBUG="${WINEDEBUG:+$WINEDEBUG,}fixme-all,err-msvcrt"
+    export WINEDEBUG
+    ;;
+  *)
+    SCILEX="$SCI/bin/scilex"
+    ;;
+esac
+
 if test "$WSCI" = ""; then
 	WSCI="SCILAB_DIRECTORY"
 fi
@@ -35,7 +49,7 @@ do_scilex()
 	export PATH
 	XAPPLRESDIR=$SCI/X11_defaults
 	export XAPPLRESDIR
-	$SCI/bin/scilex $* 
+	$SCILEX $* 
 }
 
 do_scilex_now()
@@ -44,7 +58,7 @@ do_scilex_now()
 	export PATH
 	XAPPLRESDIR=$SCI/X11_defaults
 	export XAPPLRESDIR
-	$SCI/bin/scilex $* 
+	$SCILEX $* 
 }
 
 do_help()
@@ -67,7 +81,7 @@ do_compile()
 	name=`basename $1 .sci`
 	echo generating $name.bin
 	echo "predef();getf('$name.sci');save('$name.bin');quit"\
-		| $SCI/bin/scilex -ns -nwni | sed 1,8d 1>report 2>&1
+		| $SCILEX -ns -nwni | sed 1,8d 1>report 2>&1
 	if (grep error report 1> /dev/null  2>&1);
 	then cat report;echo " " 
 		echo see `pwd`/report for more informations
@@ -83,7 +97,7 @@ do_lib()
 	umask 002
 	rm -f report
 	echo "$1=lib('$2/');save('$2/lib',$1);quit"\
-		| $SCI/bin/scilex -ns -nwni |sed 1,/--\>/d 1>report 2>&1
+		| $SCILEX -ns -nwni |sed 1,/--\>/d 1>report 2>&1
 	if (grep error report 1> /dev/null  2>&1);
 	then cat report;echo " " 
 		echo see `pwd`/report for more informations
@@ -103,7 +117,7 @@ do_compile_test ()
 	name=`basename $1 .sci`
 	echo generating $name.bin
 	echo "predef();getf('$name.sci','c');save('$name.bin');quit"\
-		| $SCI/bin/scilex -ns -nwni | cat  1>report 2>&1
+		| $SCILEX -ns -nwni | cat  1>report 2>&1
 	if (grep error report 1> /dev/null  2>&1);
 	then cat report;echo " " 
 		echo see `pwd`/report for more informations
@@ -303,7 +317,7 @@ if test "$rest" = "yes"; then
 	fi
 	
 	if test -n "$debug"; then 
-		gdb -e $SCI/bin/scilex
+		gdb -e $SCILEX
 	else	
 		$sci_exe $sci_args 
 	fi 

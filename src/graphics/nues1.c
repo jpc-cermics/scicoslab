@@ -619,11 +619,14 @@ L100:
  *     record suit le reordonnancement 
  *------------------------------------------------------*/
 
+/* 1-based access without decrementing the pointers (pointing before the
+ * start of an array is undefined behaviour) */
+#define REC(k)  record[(k)-1]
+#define CRIT(k) criter[(k)-1]
+
 static int heapi2(integer *criter, integer *record, integer *n)
 {
   static integer crit, i, j, l, r, rec;
-  --record;
-  --criter;
   if (*n <= 1) return 0;
 
   l = *n / 2 + 1;
@@ -631,14 +634,14 @@ static int heapi2(integer *criter, integer *record, integer *n)
  L2:
   if (l <= 1)  goto L20;
   --l;
-  rec = record[l];
-  crit = criter[l];
+  rec = REC(l);
+  crit = CRIT(l);
   goto L3;
 L20:
-  rec = record[r];
-  crit = criter[r];
-  record[r] = record[1];
-  criter[r] = criter[1];
+  rec = REC(r);
+  crit = CRIT(r);
+  REC(r) = REC(1);
+  CRIT(r) = CRIT(1);
   --r;
   if (r == 1)  goto L999;
  L3:
@@ -654,23 +657,25 @@ L20:
     goto L8;
   }
  L5:
-  if (criter[j] < criter[j + 1]) {
+  if (CRIT(j) < CRIT(j + 1)) {
     ++j;
   }
  L6:
-  if (crit >= criter[j]) {
+  if (crit >= CRIT(j)) {
     goto L8;
   }
-  record[i] = record[j];
-  criter[i] = criter[j];
+  REC(i) = REC(j);
+  CRIT(i) = CRIT(j);
   goto L4;
  L8:
-  record[i] = rec;
-  criter[i] = crit;
+  REC(i) = rec;
+  CRIT(i) = crit;
   goto L2;
 L999:
-  record[1] = rec;
-  criter[1] = crit;
+  REC(1) = rec;
+  CRIT(1) = crit;
   return 0;
-} 
+}
+#undef REC
+#undef CRIT 
 

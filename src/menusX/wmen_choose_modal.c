@@ -18,7 +18,7 @@ ChooseDlgProc(HWND hdlg, UINT wmsg, WPARAM wparam, LPARAM lparam)
  
   int i;
   ChooseMenu *Ch;  
-  Ch = (ChooseMenu * )GetWindowLong(GetParent(hdlg), 4);
+  Ch = (ChooseMenu * )GetWindowLongPtr(GetParent(hdlg), sizeof(void *));
   switch (wmsg) {
   case WM_INITDIALOG:
     for (i=0; i < Ch->nstrings  ; i++) {
@@ -46,7 +46,7 @@ ChooseDlgProc(HWND hdlg, UINT wmsg, WPARAM wparam, LPARAM lparam)
     {
       LPDRAWITEMSTRUCT lpdis = (LPDRAWITEMSTRUCT)lparam;
       DrawIcon(lpdis->hDC, 0, 0, 
-	       (HICON)GetClassLong(GetParent(hdlg), GCL_HICON));
+	       (HICON)GetClassLongPtr(GetParent(hdlg), GCLP_HICON));
       Ch->choice = (UINT)SendDlgItemMessage(hdlg, CHOOSE_LINENUM, LB_GETCURSEL,
 					    (WPARAM)0, (LPARAM)0);
     }
@@ -63,7 +63,7 @@ int ExposeChooseWindow( ChooseMenu *PCh)
 {
   DLGPROC   MyChooseDlgProc ;
   int status = FALSE;
-  SetWindowLong(textwin.hWndParent, 4, (LONG) PCh);
+  SetWindowLongPtr(textwin.hWndParent, sizeof(void *), (LONG_PTR) PCh);
   MyChooseDlgProc = (DLGPROC) MyGetProcAddress("ChooseDlgProc",
 						    ChooseDlgProc);
   if (DialogBox(hdllInstance, "SciChooseDlgBox", 
@@ -71,7 +71,7 @@ int ExposeChooseWindow( ChooseMenu *PCh)
     {
       status = TRUE;
     }
-  SetWindowLong(textwin.hWndParent, 4, (LONG)(0L));
+  SetWindowLongPtr(textwin.hWndParent, sizeof(void *), (LONG_PTR)(0L));
   return status;
 }
 

@@ -54,14 +54,14 @@ EXPORT LRESULT CALLBACK WndParentGraphProc (HWND hwnd, UINT message, WPARAM wPar
 
 static BOOL ON_WND_PARENTGRAPH_WM_CLOSE(HWND hwnd)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   SendMessage (ScilabGC->CWindow, WM_CLOSE, 0, 0);
   return TRUE;
 }
 
 static BOOL ON_WND_PARENTGRAPH_WM_DESTROY(HWND hwnd)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   SendMessage (ScilabGC->CWindow, WM_DESTROY, 0, 0);
   DragAcceptFiles (hwnd, FALSE);
   return TRUE;
@@ -70,7 +70,7 @@ static BOOL ON_WND_PARENTGRAPH_WM_DESTROY(HWND hwnd)
 static BOOL ON_WND_PARENTGRAPH_WM_CREATE(HWND hwnd,LPCREATESTRUCT lpCreateStruct)
 {
   struct BCG *ScilabGC = lpCreateStruct->lpCreateParams;
-  SetWindowLong (hwnd, 0, (LONG) ScilabGC);
+  SetWindowLongPtr (hwnd, 0, (LONG_PTR) ScilabGC);
   ScilabGC->hWndParent = hwnd;
   if (ScilabGC->lpgw->lptw) DragAcceptFiles (hwnd, TRUE);
   return TRUE;
@@ -86,14 +86,14 @@ static BOOL ON_WND_PARENTGRAPH_WM_PAINT(HWND hwnd)
 
 static BOOL ON_WND_PARENTGRAPH_WM_DROPFILES(HWND hwnd,HDROP hDrop)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   DragFunc (ScilabGC->lpgw->lptw, hDrop);
   return TRUE;
 }
 
 static BOOL ON_WND_PARENTGRAPH_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   WPARAM wParam=id;
   LPARAM lParam=(LPARAM)hwndCtl;
   if (IsWindow (ScilabGC->CWindow)) SetFocus (ScilabGC->CWindow);
@@ -104,7 +104,7 @@ static BOOL ON_WND_PARENTGRAPH_WM_COMMAND(HWND hwnd, int id, HWND hwndCtl, UINT 
 static BOOL ON_WND_PARENTGRAPH_WM_SIZE(HWND hwnd,UINT state,int cx,int cy)
 {
   RECT rect, rect1, rrect, rrect1;
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   GetWindowRect (ScilabGC->Statusbar, &rect);
   SetWindowPos (ScilabGC->Statusbar, (HWND) NULL, 0,
 		cy - (rect.bottom - rect.top),
@@ -147,14 +147,14 @@ static BOOL ON_WND_PARENTGRAPH_WM_SIZE(HWND hwnd,UINT state,int cx,int cy)
 
 static void ON_WND_PARENTGRAPH_WM_EXITSIZEMOVE(HWND hwnd)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   ScilabGC->in_sizemove=0;
   InvalidateRect (ScilabGC->CWindow, (LPRECT) NULL, FALSE);
 }
 
 static void ON_WND_PARENTGRAPH_WM_ENTERSIZEMOVE(HWND hwnd)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   /* set  ScilabGC->in_sizemove to zero if you want graphics
    * redraw during resizing or to one to prevent redraw while sizing.
    */
@@ -173,13 +173,13 @@ static BOOL ON_WND_PARENTGRAPH_WM_GETMINMAXINFO(HWND hwnd, LPMINMAXINFO lpMinMax
 
 static void ON_WND_PARENTGRAPH_WM_CHAR(HWND hwnd, TCHAR ch, int cRepeat)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   SendMessage (ScilabGC->CWindow, WM_CHAR, ch, MAKELPARAM((cRepeat),0));
 }
 
 static void ON_WND_PARENTGRAPH_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepeat, UINT flags)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   if ( fDown)
     SendMessage (ScilabGC->CWindow, WM_KEYDOWN,(WPARAM)(UINT)(vk),
 		 MAKELPARAM((cRepeat), (flags)));
@@ -190,7 +190,7 @@ static void ON_WND_PARENTGRAPH_WM_KEY(HWND hwnd, UINT vk, BOOL fDown, int cRepea
 
 static BOOL ON_WND_PARENTGRAPH_WM_SETFOCUS(HWND hwnd, HWND hwndOldFocus)
 {
-  struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+  struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
   extern BOOL focushaschangedBorder;
   extern BOOL focushaschangedViewport;
   focushaschangedBorder = TRUE;
@@ -208,7 +208,7 @@ static BOOL ON_WND_PARENTGRAPH_WM_SYSCOMMAND(HWND hwnd, WPARAM wParam, LPARAM lP
     case M_WRITEINI:
     case M_ABOUT:
       {
-	struct BCG *ScilabGC = (struct BCG *) GetWindowLong (hwnd, 0);
+	struct BCG *ScilabGC = (struct BCG *) GetWindowLongPtr (hwnd, 0);
 	SendMessage (ScilabGC->CWindow, WM_COMMAND,wParam, lParam);
       }
       break;

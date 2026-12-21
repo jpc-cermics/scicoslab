@@ -123,7 +123,7 @@ int C2F(inttoprint) (char *fname)
 		    }
 		  else 
 		    {
-		      sprintf(lines,"%s%s\n",lines,Str[i]);
+		      { strcat(lines,Str[i]); strcat(lines,"\n"); }
 		    }
 		}
 	      FreeRhsSVar(Str);
@@ -141,7 +141,7 @@ int C2F(inttoprint) (char *fname)
 		      {
 			sprintf(lines,"%s\n",Str[i]);
 		      }
-		    else sprintf(lines,"%s%s\n",lines,Str[i]);
+		    else { strcat(lines,Str[i]); strcat(lines,"\n"); }
 		  }
 		FreeRhsSVar(Str);
 	      }

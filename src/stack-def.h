@@ -1,6 +1,7 @@
 #ifndef STACK_DEF 
 #define STACK_DEF 
 
+#include <stdint.h>
 #include "machine.h"
 
 #if _LCC_ & FORDLL 
@@ -98,6 +99,12 @@ typedef struct
 } RECU_struct;
 
 IMPORT RECU_struct C2F(recu);
+
+/* 1-based (Fortran style) view of recu.ids : Ids[i] == ids(i-nsiz) .
+ * The base points before the start of recu_: go through uintptr_t so that
+ * the compiler (and -fsanitize=object-size) does not see an out of bounds
+ * access on the object. */
+#define RECU_IDS_BASE ((int *)((uintptr_t)C2F(recu).ids - (nsiz + 1) * sizeof(int)))
 
 /**
  * @TODO : add comment 

@@ -10600,7 +10600,7 @@ int AdaptGraduationsOnYBottomLeft(int iof, int x, int y, int size, integer *Tics
   int nb_grads_max = 0;
   int vx[2], vy[2];
   int xm, ym;
-  double grads_tmp[20];
+  double grads_tmp[20] = {0};
   char c_format[5];
   integer barlengthx = 0,barlengthy = 0;
   integer rect[4],posi[2]; 
@@ -10842,7 +10842,7 @@ int AdaptGraduationsOnXBottomLeft(int iof, int x, int y, int size, integer *Tics
   int nb_grads_max = 0;
   int vx[2], vy[2];
   int xm, ym;
-  double grads_tmp[20];
+  double grads_tmp[20] = {0};
   char c_format[5];
   integer barlengthx = 0,barlengthy = 0;
   integer rect[4],posi[2]; 
@@ -11083,7 +11083,7 @@ int AdaptGraduationsOnYBottomRight(int iof, int x, int y, int size, integer *Tic
   int nb_grads_max = 0;
   int vx[2], vy[2];
   int xm, ym;
-  double grads_tmp[20];
+  double grads_tmp[20] = {0};
   char c_format[5];
   integer barlengthx = 0,barlengthy = 0;
   integer rect[4],posi[2]; 
@@ -11313,7 +11313,7 @@ int AdaptGraduationsOnXBottomRight(int iof, int x, int y, int size, integer *Tic
   int nb_grads_max = 0;
   int vx[2], vy[2];
   int xm, ym;
-  double grads_tmp[20];
+  double grads_tmp[20] = {0};
   char c_format[5];
   integer barlengthx = 0,barlengthy = 0;
   integer rect[4],posi[2]; 
@@ -11546,7 +11546,7 @@ int AdaptGraduationsOnZ(int x, int y, int size, integer *Ticsdir, int *fontid, s
   int nb_grads_max = 0;
   int vx[2], vy[2];
   int xm, ym;
-  double grads_tmp[20];
+  double grads_tmp[20] = {0};
   char c_format[5];
   integer barlengthx = 0,barlengthy = 0;
   integer rect[4],posi[2]; 

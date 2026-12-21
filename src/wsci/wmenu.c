@@ -659,19 +659,19 @@ void Callback_DEMOS(void)
 /*-----------------------------------------------------------------------------------*/
 void Callback_WEB(void)
 {
-  int error =(int)ShellExecute(NULL, "open", URL, NULL, NULL, SW_SHOWNORMAL);
+  int error =(INT_PTR)ShellExecute(NULL, "open", URL, NULL, NULL, SW_SHOWNORMAL);
   if (error<= 32) MessageBox(NULL,MSG_WARNING24,MSG_WARNING22,MB_ICONWARNING);
 }
 /*-----------------------------------------------------------------------------------*/
 void Callback_CONTRIBUTIONS(void)
 {
-  int error =(int)ShellExecute(NULL, "open", URLCONTRIBUTIONS, NULL, NULL, SW_SHOWNORMAL);
+  int error =(INT_PTR)ShellExecute(NULL, "open", URLCONTRIBUTIONS, NULL, NULL, SW_SHOWNORMAL);
   if (error<= 32) MessageBox(NULL,MSG_WARNING24,MSG_WARNING22,MB_ICONWARNING);
 }
 /*-----------------------------------------------------------------------------------*/
 void Callback_BUGZILLA(void)
 {
-  int error =(int)ShellExecute(NULL, "open", URLBUGZILLA, NULL, NULL, SW_SHOWNORMAL);
+  int error =(INT_PTR)ShellExecute(NULL, "open", URLBUGZILLA, NULL, NULL, SW_SHOWNORMAL);
   if (error<= 32) MessageBox(NULL,MSG_WARNING24,MSG_WARNING22,MB_ICONWARNING);
 }
 /*-----------------------------------------------------------------------------------*/
@@ -681,13 +681,13 @@ void Callback_EMAIL(void)
   int error;
 
   wsprintf(Message,"mailto:%s?Subject=%s&CC=%s&body=%s",MAILTO, SUBJECT,CCMAILTO,"Message to Doctor Scilab");
-  error =(int)ShellExecute(NULL, "open",Message,NULL,NULL,SW_SHOWNORMAL);
+  error =(INT_PTR)ShellExecute(NULL, "open",Message,NULL,NULL,SW_SHOWNORMAL);
   if (error<= 32) MessageBox(NULL,MSG_WARNING25,MSG_WARNING22,MB_ICONWARNING);
 }
 /*-----------------------------------------------------------------------------------*/
 void Callback_NEWSGROUP(void)
 {
-  int error =(int)ShellExecute(NULL, "open", URLNEWSGROUP, NULL, NULL, SW_SHOWNORMAL);
+  int error =(INT_PTR)ShellExecute(NULL, "open", URLNEWSGROUP, NULL, NULL, SW_SHOWNORMAL);
   if (error<= 32) MessageBox(NULL,MSG_WARNING24,MSG_WARNING22,MB_ICONWARNING);
 }
 /*-----------------------------------------------------------------------------------*/
@@ -1296,7 +1296,7 @@ void LoadMacros (LPTW lptw)
 	    }
 	  hMenu[nMenuLevel] = CreateMenu ();
 	  AppendMenu (hMenu[nMenuLevel > 0 ? nMenuLevel - 1 : 0],
-		      MF_STRING | MF_POPUP, (UINT) hMenu[nMenuLevel],
+		      MF_STRING | MF_POPUP, (UINT_PTR) hMenu[nMenuLevel],
 		      (LPCSTR) buf);
 	}
       else if (!lstrcmpi (buf, "[EndMenu]"))
@@ -1580,15 +1580,15 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 	    lpmw->hButton[index] = CreateWindow("button",NameButton,WS_CHILD|WS_VISIBLE|BS_ICON ,
 						GetXPosButton(lptw,index, 24,ButtonSizeY), 0,
 						24, ButtonSizeY,
-						lptw->hWndParent, (HMENU) index,
+						lptw->hWndParent, (HMENU)(INT_PTR) index,
 						lptw->hInstance, lptw);
 
 	    /* Associe une infobulle */
 	    CreateMyTooltip (lpmw->hButton[index], NameButton);
 
 
-	    lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWLP_WNDPROC);
-	    SetWindowLong(lpmw->hButton[index], GWLP_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
+	    lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLongPtr (lpmw->hButton[index], GWLP_WNDPROC);
+	    SetWindowLongPtr(lpmw->hButton[index], GWLP_WNDPROC, (LONG_PTR) lpmw->lpfnMenuButtonProc);
 
 	    /*Associe icone */
 	    SendMessage(lpmw->hButton[index],BM_SETIMAGE, IMAGE_ICON, (LPARAM)IconButton);
@@ -1608,12 +1608,12 @@ void CreateButton(LPTW lptw, char *ButtonText[BUTTONMAX], int index,
 	lpmw->hButton[index] = CreateWindow ("button",ButtonText[index],WS_CHILD|WS_VISIBLE,
 					     GetXPosButton(lptw,index,ButtonSizeX,ButtonSizeY), 0,
 					     ButtonSizeX, ButtonSizeY,
-					     lptw->hWndParent, (HMENU) index,
+					     lptw->hWndParent, (HMENU)(INT_PTR) index,
 					     lptw->hInstance, lptw);
 	/* Associe une infobulle */
 	CreateMyTooltip (lpmw->hButton[index], ButtonText[index]);
-	lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLong (lpmw->hButton[index], GWLP_WNDPROC);
-	SetWindowLong (lpmw->hButton[index], GWLP_WNDPROC, (LONG) lpmw->lpfnMenuButtonProc);
+	lpmw->lpfnButtonProc[index] = (WNDPROC) GetWindowLongPtr (lpmw->hButton[index], GWLP_WNDPROC);
+	SetWindowLongPtr (lpmw->hButton[index], GWLP_WNDPROC, (LONG_PTR) lpmw->lpfnMenuButtonProc);
 
       }
 }
@@ -1647,9 +1647,9 @@ EXPORT LRESULT CALLBACK MenuButtonProc (HWND hwnd, UINT message, WPARAM wParam, 
 {
   LPTW lptw;
   LPMW lpmw;
-  LONG n = GetWindowLong (hwnd, GWLP_ID);
+  LONG n = GetWindowLongPtr (hwnd, GWLP_ID);
 
-  lptw = (LPTW) GetWindowLong (GetParent (hwnd), 0);
+  lptw = (LPTW) GetWindowLongPtr (GetParent (hwnd), 0);
   lpmw = lptw->lpmw;
 
 
@@ -1722,7 +1722,7 @@ EXPORT BOOL CALLBACK InputBoxDlgProc (HWND hDlg, UINT message, WPARAM wParam, LP
 {
   LPTW lptw;
   LPMW lpmw;
-  lptw = (LPTW) GetWindowLong (GetParent (hDlg), 0);
+  lptw = (LPTW) GetWindowLongPtr (GetParent (hDlg), 0);
   lpmw = lptw->lpmw;
 
   switch (message)

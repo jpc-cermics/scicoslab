@@ -10,6 +10,7 @@
  *    (Figure and/or Subwin) to the default graphics properties.
  --------------------------------------------------------------------------*/
 
+#include <stdint.h>
 #include <stdio.h> 
 #include <string.h>
 #include <math.h>
@@ -72,7 +73,7 @@ int C2F(graphicsmodels) ()
     }
   newhd1->pnext = (sciHandleTab *) NULL;
   newhd1->pprev = (sciHandleTab *) NULL;
-  newhd1->index = (long)pfiguremdl;
+  newhd1->index = (long)(intptr_t)pfiguremdl;
   (sciGetRelationship (pfiguremdl))->phandle = newhd1;
     
   if (!(sciAddThisToItsParent(pfiguremdl, (sciPointObj *)NULL))) 
@@ -190,7 +191,7 @@ int C2F(graphicsmodels) ()
     }
   newhd2->pnext = (sciHandleTab *) NULL;
   newhd2->pprev = (sciHandleTab *) NULL;
-  newhd2->index = (long)paxesmdl;
+  newhd2->index = (long)(intptr_t)paxesmdl;
   (sciGetRelationship (paxesmdl))->phandle = newhd2;
   
   if (!(sciAddThisToItsParent (paxesmdl, pfiguremdl)))

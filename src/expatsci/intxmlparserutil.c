@@ -10,6 +10,7 @@
  *          initial revision : 15/09/06
  */
 
+#include <stdint.h>
 #include "intxmlparser.h"
 
 /* Stop Parser
@@ -33,7 +34,7 @@ int intxmlstopparser_c(char *fname,unsigned long fname_len)
 
   /*****************************************/
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   i=GetIndPtrStruct(ptr_parser);
 
@@ -75,7 +76,7 @@ int intxmlresumeparser_c(char *fname,unsigned long fname_len)
 
   /*****************************************/
   GetRhsVar(1,"p",&m1,&n1,&l1);
-  ptr_parser = (XML_Parser) ((unsigned long int) *stk(l1));
+  ptr_parser = (XML_Parser) ((uintptr_t) *stk(l1));
 
   i=GetIndPtrStruct(ptr_parser);
 

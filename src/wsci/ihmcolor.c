@@ -43,10 +43,10 @@ BOOL SetIhmTextBackgroundColor(int R,int G,int B,BOOL Refresh)
 		CurrentIHMTextBackgroundColor=RGB(R,G,B);
 		NewHbrBackground=CreateSolidBrush (CurrentIHMTextBackgroundColor);
 
-		if (SetClassLong(lptw->hWndParent,GCLP_HBRBACKGROUND,(LONG)NewHbrBackground)==0) bOK=FALSE;
+		if (SetClassLongPtr(lptw->hWndParent,GCLP_HBRBACKGROUND,(LONG_PTR)NewHbrBackground)==0) bOK=FALSE;
 		else bOK=TRUE;
 
-		if ((bOK) && (SetClassLong(lptw->hWndText,GCLP_HBRBACKGROUND,(LONG)NewHbrBackground)==0)) bOK=FALSE;
+		if ((bOK) && (SetClassLongPtr(lptw->hWndText,GCLP_HBRBACKGROUND,(LONG_PTR)NewHbrBackground)==0)) bOK=FALSE;
 		else bOK=TRUE;
 
 		if ( (bOK) && (DeleteObject((HBRUSH)(lptw->hbrBackground)))) bOK=TRUE;
@@ -83,10 +83,10 @@ BOOL SetIhmSystemDefaultTextBackgroundColor(void)
 
 	NewHbrBackground=CreateSolidBrush (CurrentIHMTextBackgroundColor);
 
-	if (SetClassLong(lptw->hWndParent,GCLP_HBRBACKGROUND,(LONG)NewHbrBackground)==0) bOK=FALSE;
+	if (SetClassLongPtr(lptw->hWndParent,GCLP_HBRBACKGROUND,(LONG_PTR)NewHbrBackground)==0) bOK=FALSE;
 	else bOK=TRUE;
 
-	if ((bOK) && (SetClassLong(lptw->hWndText,GCLP_HBRBACKGROUND,(LONG)NewHbrBackground)==0)) bOK=FALSE;
+	if ((bOK) && (SetClassLongPtr(lptw->hWndText,GCLP_HBRBACKGROUND,(LONG_PTR)NewHbrBackground)==0)) bOK=FALSE;
 	else bOK=TRUE;
 
 	if ( (bOK) && (DeleteObject((HBRUSH)(lptw->hbrBackground)))) bOK=TRUE;

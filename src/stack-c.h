@@ -2,6 +2,7 @@
  *
  * Copyright INRIA/ENPC 
  */
+#include <stdint.h>
 #include <string.h>
 
 #ifndef STACK_SCI 
@@ -335,7 +336,7 @@ typedef struct rhs_opts__ {
   char *name   ; 
   char *type;
   int m,n;
-  unsigned long int l;
+  uintptr_t l; /* may hold a pointer */
 } rhs_opts;
 
 int get_optionals (char *name,rhs_opts opts[]);
