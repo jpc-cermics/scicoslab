@@ -30,10 +30,9 @@ c     .  double to intn
             endif
             mn=istk(il+1)*istk(il+2)
             lr=il+4
-            l=sadr(lr)
             istk(il)=8
             istk(il+3)=it
-            call tpconv(0,it,mn,stk(l),1,istk(lr),1)
+            call tpconv(0,it,mn,istk(lr),1,istk(lr),1)
             lstk(top+1)=sadr(lr+memused(it,mn))
          endif
       elseif(istk(il).eq.8) then
@@ -45,7 +44,7 @@ c     intn to intm or double
             istk(il)=1
             istk(il+3)=0
             lr=sadr(l)
-            call tpconv(is1,0,mn,istk(l),-1,stk(lr),-1)
+            call tpconv(is1,0,mn,istk(l),-1,istk(l),-1)
             lstk(top+1)=lr+mn
          else
             istk(il)=8

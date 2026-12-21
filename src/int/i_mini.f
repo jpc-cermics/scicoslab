@@ -10,6 +10,9 @@ c     -------------------------------
       external memused,uppertype,mtlbsel
       integer memused,uppertype,mtlbsel
       double precision s
+c     alias entier de s pour tpconv (argument void* en C)
+      integer isbuf(2)
+      equivalence (s,isbuf(1))
 c
       iadr(l)=l+l-1
       sadr(l)=(l/2)+1
@@ -190,7 +193,7 @@ c     attention lv doit pointer sur une frontiere de double precision
       else
          lr1=ili+4
          if(mi*ni.eq.1) then
-            call tpconv(iti,it,1,istk(lr1),1,s,1)
+            call tpconv(iti,it,1,istk(lr1),1,isbuf,1)
             call genset(it,m*n,s,istk(lv),1)
          else
             call tpconv(iti,it,m*n,istk(lr1),1,istk(lv),1)

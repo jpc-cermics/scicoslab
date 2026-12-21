@@ -108,10 +108,6 @@ if test xx"$enable_optimize" = xx; then
    enable_optimize=yes
 fi
 
-# optimize gives wrong results on recent gcc
-
-enable_optimize=no
- 
 #################################
 # default value is to use gtk (3)
 #################################
@@ -444,12 +440,12 @@ case "$host" in
        # Opteron could benefit too but these are not optimized for the Opteron
        # CC_PLAT_OPTIONS='-march=athlon64 -mfpmath=sse -msse2 -m3dnow -m64 '
        # CC_OPTIONS="${CC_OPTIONS} ${CC_PLAT_OPTIONS}"
-       CC_OPTIONS="${CC_OPTIONS} -O2 -Dlinux"
+       CC_OPTIONS="${CC_OPTIONS} -Dlinux"
        # Remove -ansi
        CC_OPTIONS=`echo $CC_OPTIONS | sed -e 's!-ansi!!g' `
        CC_PICFLAGS=-fPIC
        FC_PICFLAGS=-fPIC
-       FC_OPTIONS="${FC_OPTIONS} -O2 $CC_PLAT_OPTIONS"
+       FC_OPTIONS="${FC_OPTIONS} $CC_PLAT_OPTIONS"
        FC_LDFLAGS="${FC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        CC_LDFLAGS="${CC_LDFLAGS} -ldl -rdynamic -Wl,-relax"
        LDFLAGS="${LDFLAGS} -Wl,-relax"
@@ -690,11 +686,13 @@ if test X"$enable_debug" = Xno; then
    ENABLE_DEBUG="${ENABLE_DEBUG}, debug off"
 fi
 
-# use -fno-strict-aliasing for recent gcc/gfortran 
+# the stack is accessed as double, int and char: always use -fno-strict-aliasing
+
+FC_OPTIONS="${FC_OPTIONS} -O2 -fno-strict-aliasing"
+CC_OPTIONS="${CC_OPTIONS} -O2 -fno-strict-aliasing"
 
 if test X"$enable_optimize" = Xyes; then
-  FC_OPTIONS="${FC_OPTIONS} -fno-range-check -fno-strict-aliasing" 
-  CC_OPTIONS="${CC_OPTIONS} -fno-strict-aliasing" 
+  FC_OPTIONS="${FC_OPTIONS} -fno-range-check"
 fi
 
 #------------------------------------------
