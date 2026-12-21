@@ -1075,7 +1075,7 @@ void Convex_Box(double *xbox, double *ybox, integer *InsideU, integer *InsideD, 
 {
   double xmaxi;
   integer ixbox[8],iybox[8];
-  integer xind[8];
+  integer xind[8] = {0};
   integer ind2,ind3,ind;
   integer p,n,dvect[1],dash[6];
   integer verbose=0,narg,pat;

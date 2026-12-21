@@ -518,7 +518,7 @@ int intsmgetstr(char *fname,unsigned long fname_len)
       if ( n5 < n ) 
 	{
 	  CreateVar(Rhs+2,"c",&un,&n5,&l5);
-	  strcpy(cstk(l5),cstk(l3));
+	  memcpy(cstk(l5),cstk(l3),n5);
 	  LhsVar(1)= Rhs+2;
 	}
     }

@@ -45,7 +45,7 @@ static mem *F;
 void *malloc_rep(register size_t size)
 {
 	register mem *p, *q, *r, *s;
-	unsigned register k, m;
+	unsigned register k, m = 0;
 	char *top, *top1;
 
 	size = (size+7) & ~7;
