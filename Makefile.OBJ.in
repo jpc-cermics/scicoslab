@@ -15,7 +15,6 @@ LIBRW = $(SCIDIR)/libs/system.a $(SCIDIR)/libs/console.a \
         $(SCIDIR)/libs/integ.a $(SCIDIR)/libs/control.a \
 	$(SCIDIR)/libs/signal.a \
         $(SCIDIR)/libs/poly.a $(SCIDIR)/libs/calelm.a \
-	$(SCIDIR)/libs/graphics.a \
         $(SCIDIR)/libs/sparse.a $(SCIDIR)/libs/metanet.a \
 	$(SCIDIR)/libs/os_specific.a $(SCIDIR)/libs/gd.a  \
         $(SCIDIR)/libs/intersci.a  $(SCIDIR)/libs/@GUILIB@.a \
