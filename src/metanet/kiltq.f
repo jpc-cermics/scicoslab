@@ -83,7 +83,7 @@
       eps1=min(eps1,(b(u)-phir(u)))
       go to 409
  406  k=1
- 407  ref=waqc(u)*((k-1/2)*delta+b(u)-phibar(u))+zero
+ 407  ref=waqc(u)*((k-0.5d0)*delta+b(u)-phibar(u))+zero
       if(teta.le.ref)go to 408
       k=k+1
       go to 407
@@ -97,7 +97,7 @@
       eps2=min(eps2,(phir(u)-c(u)))
       goto 415
  412  k=1
- 413  ref=waqc(u)*((k-1/2)*delta+b(u)-phibar(u))+zero
+ 413  ref=waqc(u)*((k-0.5d0)*delta+b(u)-phibar(u))+zero
       if(teta.lt.ref)go to 414
       k=k+1
       goto 413
