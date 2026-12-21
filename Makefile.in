@@ -1,3 +1,8 @@
+# the top level targets must be built in order (src, the library, the
+# executables, the macros which are built with scilex, ...): with make -j the
+# sub makes (make -C src) are still parallel but not these targets.
+.NOTPARALLEL:
+
 .PHONY: default byt bin binary all
 .PHONY: contribs scilex-lib
 .PHONY: clean distclean
@@ -27,7 +32,7 @@ include Makefile.incl
 # packages).
 CROSS_POPULATE_STAMP=$(if $(strip @CROSS_POPULATE@),bin/.cross-populate)
 
-all:: bin/scilex $(CROSS_POPULATE_STAMP)
+all:: scilex-lib bin/scilex $(CROSS_POPULATE_STAMP)
 
 # populate the current directory with the runtime files of the msys2
 # packages: dlls, gtk data (bin lib etc share) and the tcl/tk script libraries

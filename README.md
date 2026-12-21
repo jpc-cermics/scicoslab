@@ -1,5 +1,11 @@
 # scicoslab
 
+## Download
+
+A Windows installer of ScicosLab 4.4.2 (October 2015) is available from the
+[v4.4.2 release](https://github.com/jpc-cermics/scicoslab/releases/tag/v4.4.2):
+[scicoslab4.4.2-install.exe](https://github.com/jpc-cermics/scicoslab/releases/download/v4.4.2/scicoslab4.4.2-install.exe).
+
 ## GTK 3 port
 
 ScicosLab is now built with **GTK 3** (`gtk+-3.0`, `gthread-2.0`) instead of
