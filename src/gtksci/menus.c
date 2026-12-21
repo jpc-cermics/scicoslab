@@ -910,7 +910,7 @@ int C2F(deletewin)(int *winid)
  * Replot in Postscript style and send to printer 
  *-----------------------------------------------------------------*/
 
-static  char bufname[256];
+static  char bufname[512];
 static  char printer[128];
 static  char file[256];
 

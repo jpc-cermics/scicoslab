@@ -335,7 +335,7 @@ static int CreateEOLList(void)
       return 0;
     }
   (eol[0])[3]='\0';
-  strncpy(eol[0],"EOL",3);
+  memcpy(eol[0],"EOL",3);
 
   /* Add eol to stack */
   str2sci(eol,one,one);
@@ -1295,37 +1295,37 @@ static int CreateFuncallTList(char *fromwhat,int *data,int *index)
     {
       if(data[*index]==12)
 	{
-	  strncpy(funname[0],"pause",5);
+	  memcpy(funname[0],"pause",5);
 	  funnamelgth = 5;
 	}
       else if(data[*index]==13)
 	{
-	  strncpy(funname[0],"break",5);
+	  memcpy(funname[0],"break",5);
 	  funnamelgth = 5;
 	}
       else if(data[*index]==14)
 	{
-	  strncpy(funname[0],"abort",5);
+	  memcpy(funname[0],"abort",5);
 	  funnamelgth = 5;
 	}
       else if(data[*index]==17)
 	{
-	  strncpy(funname[0],"quit",4);
+	  memcpy(funname[0],"quit",4);
 	  funnamelgth = 4;
 	}
       else if(data[*index]==20)
 	{
-	  strncpy(funname[0],"exit",4);
+	  memcpy(funname[0],"exit",4);
 	  funnamelgth = 4;
 	}
       else if(data[*index]==28)
 	{
-	  strncpy(funname[0],"continue",8);
+	  memcpy(funname[0],"continue",8);
 	  funnamelgth = 8;
 	}
       else if(data[*index]==99)
 	{
-	  strncpy(funname[0],"return",6);
+	  memcpy(funname[0],"return",6);
 	  funnamelgth = 6;
 	}
     }

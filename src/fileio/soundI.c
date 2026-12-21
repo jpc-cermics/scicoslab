@@ -148,7 +148,8 @@ int C2F(playsound)(char *fname,char *command,unsigned long fname_len)
    */
   char system_cmd[FILENAME_MAX+10];
   int rep ;
-  snprintf(system_cmd,sizeof(system_cmd),"%s  %s > /dev/null 2>&1",(command == NULL) ? "play": command, filename);
+  rep = snprintf(system_cmd,sizeof(system_cmd),"%s  %s > /dev/null 2>&1",(command == NULL) ? "play": command, filename);
+  if ( rep < 0 || rep >= (int) sizeof(system_cmd) ) return -1;
   rep = system(system_cmd);
   return rep;
 #endif 
