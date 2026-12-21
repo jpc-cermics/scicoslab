@@ -1,24 +1,20 @@
 SHELL = /bin/sh
 
+.NOTPARALLEL:
+
 include ../Path.incl
 include ../Makefile.incl
 
+MAKEFLAGS += -s --no-print-directory
 CFLAGS = $(CC_OPTIONS) 
 
 all:: Progs 
-	../bin/scilab -nwni -ns -f buildmacros.sce
 
-
-release : Progs
-	../bin/scilab -nwni -ns -f buildmacros.sce
+release:: Progs
 
 distclean::
 	@$(RM) Lib Name Gengatsce Gensosce Gensomex Tomake Forwin
 	@$(RM) Lib.o Name.o Gengatsce.o Gensosce.o Gesomex.o Tomake.o Forwin.o
-	@find . -name '*.bin' -exec rm -f {} \;
-	@find . -name '*.moc' -exec rm -f {} \;
-	@find . -name 'names' -exec rm -f {} \;
-	@find . -name 'lib' -exec rm -f {} \;
 
 Progs : Lib Name Gengatsce Gensosce Gensomex Tomake Forwin
 
@@ -58,6 +54,45 @@ Forwin:  Forwin.c
 	@$(CC) $(CFLAGS) -o $@ $?  $(CC_LDFLAGS) 
 
 
+MACROS = util  \
+	     percent \
+	     algebre \
+	     arma \
+	     auto \
+	     calpol \
+	     elem \
+	     int \
+	     metanet \
+	     mtlb \
+	     optim \
+	     robust \
+	     sci2for \
+	     signal \
+	     sound \
+	     statistics \
+	     tdcs \
+	     texmacs \
+	     tksci \
+	     xdess \
+	     sparse \
+	     scicos \
+	     scicos_blocks \
+	     m2sci \
+	     gui \
+	     maxplus \
+	     scitexgendoc \
+	     scicosapi \
 
-
-
+all clean distclean release::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(MACROS) ;\
+	do \
+		(cd $$i && echo "making $@ in $$i " && \
+		$(MAKE) $(MFLAGS) $@ ); \
+	   	IER=$$? &&\
+	   	case $$IER in\
+	    	0) ;;\
+	    	*) echo "Cannot make $@ in sub directory $$d";\
+	       	  exit $$IER;;\
+	   	esac;\
+	done

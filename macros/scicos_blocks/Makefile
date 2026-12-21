@@ -3,14 +3,32 @@ SHELL = /bin/sh
 include ../../Path.incl
 include ../../Makefile.incl
 
-all:: 
-	@echo -n Building macros
-	@../../bin/scilab -nwni -nb -ns -e "load('SCI/macros/util/lib');exec('buildmacros.sce');quit;"
-	@echo "... done"
+MACROS = Branching \
+	Iterators \
+	MatrixOp \
+	ModHydraulics \
+	PDE \
+	Threshold \
+	Events \
+	Linear \
+	Misc \
+	ModLinear \
+	Sinks \
+	IntegerOp \
+	ModElectrical \
+	NonLinear \
+	Sources \
 
-release :: all
-
-distclean::
-	@$(RM) *.bin lib names 
-
-
+all clean distclean release::
+	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
+	for i in $(MACROS) ;\
+	do \
+		(cd $$i && echo "making $@ in $$i " && \
+		$(MAKE) $(MFLAGS) $@ ); \
+	   	IER=$$? &&\
+	   	case $$IER in\
+	    	0) ;;\
+	    	*) echo "Cannot make $@ in sub directory $$d";\
+	       	  exit $$IER;;\
+	   	esac;\
+	done
