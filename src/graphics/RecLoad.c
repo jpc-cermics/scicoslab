@@ -755,7 +755,8 @@ int C2F(xloadplots)(char *fname1, integer lvx)
 {
   integer verb=0,cur,na;
   char name[4],*type;
-  strncpy(RFname,fname1,128);
+  strncpy(RFname,fname1,sizeof(RFname)-1);
+  RFname[sizeof(RFname)-1]='\0';
 #ifdef __STDC__
   RF = fopen(RFname,"rb") ;
 #else

@@ -234,6 +234,9 @@ int OLEUNWRAP_decode_attachment( struct OLEUNWRAP_object *oleuw, char *stream, s
 	char *data_start_point = stream;
 	int result = OLEUW_OK;
 
+	oh.fname_1 = NULL;
+	oh.fname_2 = NULL;
+
 	/* Get the data size*/
 	oh.attach_size_1 = (size_t)get_4byte_value( sp );
 	sp += 4;
@@ -287,8 +290,8 @@ int OLEUNWRAP_decode_attachment( struct OLEUNWRAP_object *oleuw, char *stream, s
 	/** 20050119:2053:PLD - Added to sanitize 8-bit filenames **/
 	/** Sanitize the output filename **/
 	OLEUNWRAP_sanitize_filename(oh.attach_name);
-	OLEUNWRAP_sanitize_filename(oh.fname_1);
-	OLEUNWRAP_sanitize_filename(oh.fname_2);
+	if (oh.fname_1 != NULL) OLEUNWRAP_sanitize_filename(oh.fname_1);
+	if (oh.fname_2 != NULL) OLEUNWRAP_sanitize_filename(oh.fname_2);
 
 	result = OLEUNWRAP_save_stream( oleuw, oh.attach_name, decode_path, data_start_point, oh.attach_size );
 	if (result == OLEUW_OK)

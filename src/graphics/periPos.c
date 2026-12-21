@@ -1997,7 +1997,8 @@ void C2F(initgraphicPos)(char *string, integer *v2, integer *v3, integer *v4, in
 
   *v3 = 0;
   if (EntryCounter >= 1) C2F(xendgraphicPos)();
-  strncpy(string1,string,256);
+  strncpy(string1,string,sizeof(string1)-1);
+  string1[sizeof(string1)-1]='\0';
 
   /* Not so useful   
      sprintf(string2,"%d",(int)EntryCounter);
@@ -2509,7 +2510,8 @@ void C2F(initgraphicfromscreenPos)(char *string, integer *v2, integer *v3, integ
 
   *v3 = 0;
   if (EntryCounter >= 1) C2F(xendgraphicPos)();
-  strncpy(string1,string,256);
+  strncpy(string1,string,sizeof(string1)-1);
+  string1[sizeof(string1)-1]='\0';
 
   /* Not so useful   
      sprintf(string2,"%d",(int)EntryCounter);

@@ -500,7 +500,8 @@ int C2F(xsaveplots)(integer *winnumber, char *fname1, integer lxv)
 #ifdef lint 
   *unused;
 #endif
-  strncpy(fname,fname1,128);
+  strncpy(fname,fname1,sizeof(fname)-1);
+  fname[sizeof(fname)-1]='\0';
 #ifdef __STDC__
   F = fopen(fname,"wb") ;
 #else

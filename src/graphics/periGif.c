@@ -1953,7 +1953,8 @@ void C2F(initgraphicGif)(char *string, integer *v2, integer *v3, integer *v4, in
   {
       C2F(xendgraphicGif)();
   }
-  strncpy(string1,string,256);
+  strncpy(string1,string,sizeof(string1)-1);
+  string1[sizeof(string1)-1]='\0';
 
   file=fopen(string1,"wb");
   if (file == 0) 
@@ -2508,7 +2509,8 @@ void C2F(initgraphicfromscreenGif)(char *string, integer *v2, integer *v3, integ
   {
       C2F(xendgraphicGif)();
   }
-  strncpy(string1,string,256);
+  strncpy(string1,string,sizeof(string1)-1);
+  string1[sizeof(string1)-1]='\0';
 
   file=fopen(string1,"wb");
   if (file == 0) 

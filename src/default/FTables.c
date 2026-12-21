@@ -772,7 +772,8 @@ voidf SetFunction(char *name, int *rep, FTAB *table)
 {
   void (*loc)();
   char *s;
-  strncpy(buf,name,MAXNAME);
+  strncpy(buf,name,sizeof(buf)-1);
+  buf[sizeof(buf)-1]='\0';
   s=buf ; while ( *s != ' ' && *s != '\0') { s++;};
   *s= '\0';
   if ( SearchComp(table,buf,&loc) == OK) 

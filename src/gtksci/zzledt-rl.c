@@ -131,7 +131,8 @@ void C2F(zzledt)(char *buffer,int * buf_size,int * len_line,
      *eof = -1;
      use_prompt=1;
      buffer[0]=0;
-     strncpy(saved_buf,rl_line_buffer,512);
+     strncpy(saved_buf,rl_line_buffer,sizeof(saved_buf)-1);
+     saved_buf[sizeof(saved_buf)-1]='\0';
      saved_buf_flag=1;
      sciprint("\r");  /* this is a hack and fixes the redraw of short lines upon
                        tk events (bug #593, #1363)*/

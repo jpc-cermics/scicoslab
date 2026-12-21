@@ -128,7 +128,8 @@ int C2F(xsetg)(char * str,char * str1,integer lx0,integer lx1)
 {
   if ( strcmp(str,"fpf") == 0) 
     {
-      strncpy(FPF,str1,32);
+      strncpy(FPF,str1,sizeof(FPF)-1);
+      FPF[sizeof(FPF)-1]='\0';
     }
   else if ( strcmp(str,"auto clear")==0) 
     {
