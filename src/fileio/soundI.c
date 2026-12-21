@@ -117,7 +117,7 @@ int intsloadwave(char *fname,unsigned long fname_len)
 
   n4=1;m4=strlen(Wi.wav_format);
   CreateVar(4,"c",&m4,&n4,&l4);
-  strncpy(cstk(l4),Wi.wav_format,strlen(Wi.wav_format));
+  memcpy(cstk(l4),Wi.wav_format,strlen(Wi.wav_format));
   C2F(loadwave)(filename,stk(l2),&n2,1,&Wi,&err);
   if (err >  0) {
     /*sciprint("%s: Internal Error \r\n",fname);*/

@@ -910,7 +910,7 @@ ConstructTitle (sciPointObj * pparentsubwin, char text[], int type)
 	  return (sciPointObj *) NULL;
 	}
       /* on copie le texte du titre dans le champs specifique de l'objet */
-      strncpy (ppTitle->text.ptextstring, text, strlen(text));
+      memcpy (ppTitle->text.ptextstring, text, strlen(text));
       ppTitle->text.textlen = strlen(text);
       ppTitle->ptype = type;
 
