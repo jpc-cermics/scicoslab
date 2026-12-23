@@ -1,5 +1,13 @@
 SHELL = /bin/sh
+# à placer avant tout "include"
+# MKDIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+# chemin absolu complet : /home/jpc/projet/macros
+# DIR := $(CURDIR)
+# seulement le nom : macros
+NAME := $(notdir $(CURDIR))
+UP=.
 
+# percent and util must be done firsts 
 .NOTPARALLEL:
 
 include ../Path.incl
@@ -84,11 +92,12 @@ MACROS = util  \
 	     scicosapi \
 
 all clean distclean release::
+	@echo "building macros in macros/*"
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
 	for i in $(MACROS) ;\
 	do \
-		(cd $$i && echo "making $@ in $$i " && \
-		$(MAKE) $(MFLAGS) $@ ); \
+		(cd $$i && \
+		$(MAKE) UP=$(NAME) $(MFLAGS) $@ ); \
 	   	IER=$$? &&\
 	   	case $$IER in\
 	    	0) ;;\

@@ -45,7 +45,7 @@ case 'set' then
       end
       //[okk,SelectedSignals,outputbus]=BusSelectorProperties(Signals,opar,model.ipar)
     else
-      if ~exists('okk')then okk=%t;end
+      if ~exists('okk') then okk=%t;end
 
       SelectedSignals=evstr(exprs(2)(1))
       outputbus=exprs(1)

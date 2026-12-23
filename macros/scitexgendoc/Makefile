@@ -9,7 +9,7 @@ all clean distclean release::
 	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
 	for i in $(MACROS) ;\
 	do \
-		(cd $$i && echo "making $@ in $$i " && \
+		(cd $$i && \
 		$(MAKE) $(MFLAGS) $@ ); \
 	   	IER=$$? &&\
 	   	case $$IER in\
