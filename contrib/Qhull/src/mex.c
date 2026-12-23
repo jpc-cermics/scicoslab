@@ -184,7 +184,7 @@ Matrix *stuff4D( double *v, double *n, double *o){
 	if( facet->simplicial )
 	    qh_makeridges(facet); /* creates explicit ridges for simplicial facets*/
 	FOREACHridge_(facet->ridges){
-	    int vi, vip, vi0=-1;
+	    int vi=0, vip=0, vi0=-1;
 	    neighbor = otherfacet_(ridge, facet);
 	    conn_id = id_number(facet->id, neighbor->id);
 	    if (neighbor->visitid == qh visit_id) /* Ridge already seen */
@@ -197,7 +197,8 @@ Matrix *stuff4D( double *v, double *n, double *o){
 		    num_edges += note_edge(connect,vi,vip,conn_id);
 		vip = vi;
 	    }
-	    num_edges += note_edge(connect,vi,vi0,conn_id);
+	    if( vi0 != -1 ) /* close the loop */
+		num_edges += note_edge(connect,vi,vi0,conn_id);
 	} /* FOREACHridge() */
     } /* FORALLfacets */
 

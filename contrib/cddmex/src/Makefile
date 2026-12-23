@@ -7,7 +7,7 @@ include $(SCIDIR)/Makefile.incl
 
 all	:: builder.sce
 	@echo "running builder (be patient)"
-	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit"
+	@$(SCIDIR)/bin/scilab -nw -nb -e "exec('builder.sce');quit"
 	@echo "At prompt, enter:";
 	@echo "-->exec loader.sce";
 	@echo "----------------------------------------------------";

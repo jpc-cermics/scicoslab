@@ -1,3 +1,4 @@
+#/* -*- Mode: Makefile -*- */
 # Generated automatically from Makemex.in  by configure.
 # see examples/mex-examples/mex-with-so/Makefile 
 # for an example of Makemex use 
@@ -5,6 +6,9 @@
 
 SHELL = @SHELL@
 top_builddir = $(SCIDIR)
+
+.SUFFIXES:
+.SUFFIXES: .c .lo .o .F 
 
 DLLTOOL = @DLLTOOL@
 LIBM = @LIBM@
@@ -39,20 +43,30 @@ OBJECTS = $(LIBRARY)_gateway.lo $(OTHEROBJECTS:.o=.lo)
 FCTMEXLO = $(FCTMEX:.c=.lo) $(FORTRANFCTMEX:.F=.lo)
 #******************************************************************* 
 
-all:: all_nomes message
+all:: gateways_objects other_objects lib_lo lib_la $(LIBRARY).sce
 
-all_nomes : CLEAROLD GATEWAYS $(OTHEROBJECTS) $(LIBRARY)_gateway.lo $(LIBRARY).la $(LIBRARY).sce 
+gateways_objects: compile_gateways_objects GATEWAYS
 
-.SUFFIXES:
-.SUFFIXES: .c .lo .o .F 
+compile_gateways_objects:
+	@echo compiling gateways
 
-$(LIBRARY).la : $(OBJECTS) 
+other_objects: compile_objects $(OTHEROBJECTS:.o=.lo)
+
+compile_objects:
+	@echo compiling extra source files
+
+lib_lo : $(LIBRARY)_gateway.lo
+
+lib_la : $(LIBRARY).la
+
+$(LIBRARY).la : $(OBJECTS)
+	@echo "compile the shared library"
 	@MEXOBJECTS=`echo $(FCTMEXLO) | sed -e "s+[a-zA-Z0-9_%$#]*/++g"`; \
 	$(LINK) -rpath `pwd` -module -avoid-version -export-dynamic $$MEXOBJECTS $(OBJECTS) 
 	@$(LIBTOOL) --mode=install $(QUIET)  cp $(LIBRARY).la `pwd`/$(LIBRARY).la 
 
-$(LIBRARY)_gateway.c:  Makefile 
-	@echo "-- Generating the C function $(LIBRARY)_gateway.c";
+$(LIBRARY)_gateway.c:  Makefile
+	@echo "generate the gateway $(LIBRARY)_gateway.c"
 	@echo $(FCTMEX) > tmp_sce; echo $(FORTRANFCTMEX) >> tmp_sce;
 	@echo $(LIBRARY) > tmp2_sce; 
 	@$(SCIDIR)/macros/Gensomex Xtmp_sce Xtmp2_sce;
@@ -65,8 +79,8 @@ $(LIBRARY)_gateway.c:  Makefile
 	@echo "}" >> $(LIBRARY)_gateway.c;
 	@echo " /* */ " >> $(LIBRARY)_gateway.c;
 
-$(LIBRARY).sce: Makefile 
-	@echo "-- Generating the Scilab script $(LIBRARY).sce";
+$(LIBRARY).sce: Makefile
+	@echo "generate the script $(LIBRARY).sce";
 	@echo $(FCTMEX) > tmp_sce; echo $(FORTRANFCTMEX) >> tmp_sce;
 	@echo $(LIBRARY) > tmp2_sce; 
 	@$(SCIDIR)/macros/Gensosce Xtmp_sce Xtmp2_sce;
@@ -82,8 +96,6 @@ $(LIBRARY).sce: Makefile
 	echo "setenv LD_LIBRARY_PATH `pwd`"; \
 	echo "------------------------------------------"; \
 	fi
-
-message:
 	@echo "------------------------------------------";
 	@echo "To load the function(s): ";
 	@if test "X$(FCTMEX)" != "X"; then for i in $(FCTMEX) ;\
@@ -102,6 +114,49 @@ message:
 	@echo "-->exec $(LIBRARY).sce";
 	@echo "------------------------------------------";
 
+
+$(LIBRARY)_gateway.lo: $(LIBRARY)_gateway.c
+	@$(LTCOMPILE) -c $(LIBRARY)_gateway.c
+
+GATEWAYS:
+	@if test "X$(FCTMEX)" != "X"; then for f in $(FCTMEX); \
+	do \
+	obj=`basename $$f .c`; \
+	mex=`dirname $$f`; \
+	$(MAKE) $$obj.lo MEX=mex_$$mex ; \
+	done; fi
+	@if test "X$(FORTRANFCTMEX)" != "X"; then for f in $(FORTRANFCTMEX); \
+	do \
+	obj=`basename $$f .F`; \
+	mex=`dirname $$f`; \
+	$(MAKE) $$obj.lo MEX=mex$$mex ; \
+	done; fi
+
+.c.o:
+	@echo "compiling $< "
+	@$(COMPILE) -DmexFunction=$(MEX) -c $<
+
+.c.lo :
+	@echo "compiling $< "
+	@$(LTCOMPILE) -DmexFunction=$(MEX) -c $<
+
+.F.o:
+	@echo "compiling $< "
+	@$(FCOMPILE) -Dmexfunction=$(MEX) -c $<
+
+.F.lo :
+	@echo "compiling $< "
+	@$(FLTCOMPILE) -Dmexfunction=$(MEX) -c $<
+
+.f.o:
+	@echo "compiling $< "
+	@$(FCOMPILE) -Dmexfunction=$(MEX) -c $<
+
+.f.lo :
+	@echo "compiling $< "
+	@$(FLTCOMPILE) -Dmexfunction=$(MEX) -c $<
+
+
 clean	::
 	@$(RM) *.o *.lo
 	@$(RM) $(LIBRARY).sce
@@ -114,48 +169,6 @@ distclean:: clean
 	@$(RM) -f -r .libs  $(LIBRARY).*
 	@$(RM) $(LIBRARY).sce
 	@$(RM) $(LIBRARY)_gateway.c
-
-$(LIBRARY)_gateway.lo: $(LIBRARY)_gateway.c
-	@$(LTCOMPILE) -c $(LIBRARY)_gateway.c
-
-GATEWAYS:
-	@if test "X$(FCTMEX)" != "X"; then for f in $(FCTMEX); \
-	do \
-	obj=`basename $$f .c`; \
-	mex=`dirname $$f`; \
-	make $$obj.o MEX=mex_$$mex ; \
-	make $$obj.lo MEX=mex_$$mex ; \
-	done; fi
-	@if test "X$(FORTRANFCTMEX)" != "X"; then for f in $(FORTRANFCTMEX); \
-	do \
-	obj=`basename $$f .F`; \
-	mex=`dirname $$f`; \
-	make $$obj.o MEX=mex$$mex ; \
-	make $$obj.lo MEX=mex$$mex ; \
-	done; fi
-
-.c.o:
-	@$(COMPILE) -DmexFunction=$(MEX) -c $<
-
-.c.lo :
-	@$(LTCOMPILE) -DmexFunction=$(MEX) -c $<
-
-.F.o:
-	@$(FCOMPILE) -Dmexfunction=$(MEX) -c $<
-
-.F.lo :
-	@$(FLTCOMPILE) -Dmexfunction=$(MEX) -c $<
-
-.f.o:
-	@$(FCOMPILE) -Dmexfunction=$(MEX) -c $<
-
-.f.lo :
-	@$(FLTCOMPILE) -Dmexfunction=$(MEX) -c $<
-
-CLEAROLD:
-	$(RM) $(LIBRARY).sce
-	$(RM) $(LIBRARY)_gateway.c
-
 
 
 

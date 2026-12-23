@@ -6,7 +6,7 @@ include $(SCIDIR)/Makefile.incl
 
 all	:: 
 	@echo running builder 
-	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit" 
+	@$(SCIDIR)/bin/scilab -nb -nw -e "exec('builder.sce');quit" 
 
 clean	::
 	@cd src; make $(MFLAGS) clean
