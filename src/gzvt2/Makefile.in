@@ -15,9 +15,7 @@ clean ::
 	@$(RM) zterm
 
 ../../bin/zterm :  @TERM_NAME@.c 
-	@echo compiling @TERM_NAME@.c with target ../bin/zterm using command:
-	@echo $(CC) -o ../bin/zterm 
-	@echo $(LDFLAGS)
+	@echo compiling @TERM_NAME@.c with target ../bin/zterm
 	@$(CC) -o ../../bin/zterm @TERM_NAME@.c  $(LDFLAGS)
 
 distclean::
