@@ -5,6 +5,7 @@
 # some variables are defined here and other are defined in Makefile.incl 
 
 SHELL = @SHELL@
+EXEEXT = @EXEEXT@
 top_builddir = $(SCIDIR)
 
 .SUFFIXES:
@@ -69,7 +70,7 @@ $(LIBRARY)_gateway.c:  Makefile
 	@echo "generate the gateway $(LIBRARY)_gateway.c"
 	@echo $(FCTMEX) > tmp_sce; echo $(FORTRANFCTMEX) >> tmp_sce;
 	@echo $(LIBRARY) > tmp2_sce; 
-	@$(SCIDIR)/macros/Gensomex Xtmp_sce Xtmp2_sce;
+	@$(SCIDIR)/macros/Gensomex$(EXEEXT) Xtmp_sce Xtmp2_sce;
 	@$(RM)  tmp_sce; 
 	@$(RM)  tmp2_sce; 	
 	@echo "int C2F($(LIBRARY)_gateway)()" >> $(LIBRARY)_gateway.c;
@@ -83,7 +84,7 @@ $(LIBRARY).sce: Makefile
 	@echo "generate the script $(LIBRARY).sce";
 	@echo $(FCTMEX) > tmp_sce; echo $(FORTRANFCTMEX) >> tmp_sce;
 	@echo $(LIBRARY) > tmp2_sce; 
-	@$(SCIDIR)/macros/Gensosce Xtmp_sce Xtmp2_sce;
+	@$(SCIDIR)/macros/Gensosce$(EXEEXT) Xtmp_sce Xtmp2_sce;
 	@$(RM)  tmp_sce; 
 	@$(RM)  tmp2_sce; 
 	@echo "LIBPATH=\"$(LIBPATH)\";" >> $(LIBRARY).sce;
