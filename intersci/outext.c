@@ -1,4 +1,6 @@
 #include <stdlib.h>
+/* names are limited to MAXNAM characters: snprintf truncation is intended */
+#pragma GCC diagnostic ignored "-Wformat-truncation"
 
 #include "intersci-n.h"
 #include "outext.h"
@@ -405,7 +407,7 @@ void OutExtSTRINGMAT(FILE *f,VARPTR var,int insidelist,int nel)
   Fprintf(f,indent,"call error(1000)\n");
   Fprintf(f,indent,"return\n");
   Fprintf(f,indent,"endif\n");
-  sprintf(str,"istk(ilw+4+%s*%s)-1",str1,str2);
+  snprintf(str,sizeof(str),"istk(ilw+4+%s*%s)-1",str1,str2);
   Fprintf(f,indent,"lw=sadr(ilw+5+%s*%s+%s)\n",str1,str2,str);
 }
 
