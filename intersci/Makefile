@@ -16,21 +16,37 @@ PROGRAM1 = $(SCIDIR)/bin/intersci-n$(EXEEXT)
 all:: $(PROGRAM) $(PROGRAM1)
 
 $(PROGRAM): $(OBJ)
-	$(RM) $(PROGRAM)
-	$(CC) -o $(PROGRAM) $(OBJ) $(CC_LDFLAGS)
+	@echo "linking $(PROGRAM)"	
+	@$(CC) -o $(PROGRAM) $(OBJ) $(CC_LDFLAGS)
 
 $(PROGRAM1): $(OBJ1)
-	$(RM) $(PROGRAM1)
-	$(CC) -o $(PROGRAM1) $(OBJ1) $(CC_LDFLAGS)
+	@echo "linking $(PROGRAM)"	
+	@$(CC) -o $(PROGRAM1) $(OBJ1) $(CC_LDFLAGS)
 
 clean::
 	$(RM) $(OBJ) $(OBJ1)
+
 distclean:: clean 
 	$(RM) $(PROGRAM1) $(PROGRAM)  *.fundef ex*.f
 
 $(OBJ): intersci.h
 $(OBJ1) : intersci-n.h 
 
+.c.o:
+	@echo "compiling $<"
+	@$(CC) $(CFLAGS)  -c $<
+
+.cc.o:
+	@echo "compiling $<"
+	@$(CXX) $(CXXFLAGS) -c $<
+
+.cpp.o:
+	@echo "compiling $<"
+	@$(CXX) $(CXXFLAGS) -c $<
+
+.f.o:
+	@echo "compiling $<"
+	@$(FC) $(FFLAGS) -c $<
 
 
 
