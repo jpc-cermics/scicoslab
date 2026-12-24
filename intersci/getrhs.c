@@ -1,4 +1,6 @@
 #include <stdlib.h>
+/* names are limited to MAXNAM characters: snprintf truncation is intended */
+#pragma GCC diagnostic ignored "-Wformat-truncation"
 #include "intersci-n.h"
 #include "getrhs.h"
 
@@ -268,7 +270,7 @@ void GetSTRINGMAT(f,var,flag) FILE *f;   VARPTR var ;int flag;
       AddDeclare1(DEC_INT,"n%s",str1);
       Fprintf(f,indent,"GetListRhsVar(%s,%d,\"S\",&m%s,&n%s,&Str%s);\n",str2,var->list_el,
 	      str1,str1,str1);
-      sprintf(str,"&Str%s",str1);
+      snprintf(str,sizeof(str),"&Str%s",str1);
       ChangeForName1(var,str);
     }
   /* square matrix */
@@ -385,17 +387,17 @@ void GetPOLYNOM(f,var,flag) FILE *f;   VARPTR var ;int flag;
     case INT:
       Fprintf(f,indent,"call entier(n%s,stk(lr%s),istk(iadr(lr%s)))\n",
 	      str1,str1,str1);
-      sprintf(str,"istk(iadr(lr%s))",str1);
+      snprintf(str,sizeof(str),"istk(iadr(lr%s))",str1);
       ChangeForName1(var,str);
       break;
     case REAL:
       Fprintf(f,indent,"call simple(n%s,stk(lr%s),stk(lr%s))\n",
 	      str1,str1,str1);
-      sprintf(str,"stk(lr%s)",str1);
+      snprintf(str,sizeof(str),"stk(lr%s)",str1);
       ChangeForName1(var,str);
       break;
     case DOUBLE:
-      sprintf(str,"stk(lr%s)",str1);
+      snprintf(str,sizeof(str),"stk(lr%s)",str1);
       ChangeForName1(var,str);
       break;
     default: 

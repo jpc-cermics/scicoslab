@@ -1,4 +1,6 @@
 #include <stdlib.h>
+/* names are limited to MAXNAM characters: snprintf truncation is intended */
+#pragma GCC diagnostic ignored "-Wformat-truncation"
 #include "intersci-n.h"
 #include "crerhs.h"
 
@@ -87,11 +89,11 @@ void CreMATRIX(f,var)
   if ( str3[0] == '&' || str3[0] == '(') 
     sprintf(str2,"%s",str3);
   else 
-    sprintf(str2,"&%s",str3);
+    snprintf(str2,sizeof(str2),"&%s",str3);
   if ( str4[0] == '&' || str4[0] == '(') 
     sprintf(str1,"%s",str4);
   else 
-    sprintf(str1,"&%s",str4);
+    snprintf(str1,sizeof(str1),"&%s",str4);
   CreCommon(f,var);
 }
 
@@ -272,10 +274,10 @@ void CreVECTOR(f,var)
   /** peut-etre un pb si str1 contient des stk istk .. XXXXXX **/
   if ( strncmp(lstr1,"stk",3) ==0 || strncmp(lstr1,"istk",4)==0 
        || strncmp(lstr1,"rstk",4)==0 || strncmp(lstr1,"cstk",4)==0 )
-    sprintf(str2,"(mn%d=*%s,&mn%d)",var->stack_position,
+    snprintf(str2,sizeof(str2),"(mn%d=*%s,&mn%d)",var->stack_position,
 	    lstr1,var->stack_position);
   else
-    sprintf(str2,"(mn%d=%s,&mn%d)",var->stack_position,
+    snprintf(str2,sizeof(str2),"(mn%d=%s,&mn%d)",var->stack_position,
 	    lstr1,var->stack_position);
   strcpy(str1,"(un=1,&un)");
   CreCommon(f,var);
@@ -294,10 +296,10 @@ void CreCOLUMN(f,var)
   /** peut-etre un pb si str1 contient des stk istk .. XXXXXX **/
   if ( strncmp(lstr1,"stk",3) ==0 || strncmp(lstr1,"istk",4)==0 
        || strncmp(lstr1,"rstk",4)==0 || strncmp(lstr1,"cstk",4)==0 )
-    sprintf(str2,"(mn%d=*%s,&mn%d)",var->stack_position,
+    snprintf(str2,sizeof(str2),"(mn%d=*%s,&mn%d)",var->stack_position,
 	    lstr1,var->stack_position);
   else
-    sprintf(str2,"(mn%d=%s,&mn%d)",var->stack_position,
+    snprintf(str2,sizeof(str2),"(mn%d=%s,&mn%d)",var->stack_position,
 	    lstr1,var->stack_position);
   strcpy(str1,str2);
   strcpy(str2,"(un=1,&un)");

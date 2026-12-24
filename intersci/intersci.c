@@ -1,4 +1,6 @@
 
+/* names are limited to MAXNAM characters: snprintf truncation is intended */
+#pragma GCC diagnostic ignored "-Wformat-truncation"
 #ifdef WIN32 
 #include <windows.h>
 #include <stdio.h>
@@ -139,8 +141,8 @@ void WriteAddInter(file)
  fprintf(fout,"//Scilab functions \n");
  fprintf(fout,"%s_funs=[...\n",file);
  for (i = 0; i < nFun -1; i++) 
-      fprintf(fout,"  '%s';\n",funNames[i]);
-      fprintf(fout,"  '%s']\n",funNames[nFun-1]);
+    fprintf(fout,"  '%s';\n",funNames[i]);
+ fprintf(fout,"  '%s']\n",funNames[nFun-1]);
  fprintf(fout,"// interface file to link: ifile='%s.o' \n",file);
  fprintf(fout,"// user's files to link: ufiles=['file1.o','file2.o',....] \n");
  fprintf(fout,"// files = [ifile,ufiles] \n");
@@ -1426,9 +1428,9 @@ void WriteArgCheck(f,i)
 	  AddDeclare(DEC_LOGICAL,"cremat");
 	  Fprintf(f,indent,"top = top+1\n");
 	  Fprintf(f,indent,"rhs = rhs+1\n");
-	  sprintf(str,"dat%d %s",i1,data);
+	  snprintf(str,sizeof(str),"dat%d %s",i1,data);
 	  AddDeclare(DEC_DATA,str);
-	  sprintf(str,"dat%d(%s)",i1,size);
+	  snprintf(str,sizeof(str),"dat%d(%s)",i1,size);
 	  AddDeclare(DEC_DOUBLE,str);
 	  Fprintf(f,indent,"m%d = 1\n",i1);
 	  Fprintf(f,indent,"n%d = %s\n",i1,size);
@@ -1668,7 +1670,7 @@ void WriteFortranCall(f)
   int i, j, ind;
   IVAR ivar, iivar;
   char call[MAXCALL];
-  char str1[8],str2[8];
+  char str1[32],str2[32];
   sprintf(call,"call %s(",forsub->name);
   /* loop on FORTRAN arguments */
   for (i = 0; i < forsub->narg; i++) 
@@ -2056,7 +2058,7 @@ void WriteCallRest(f,ivar,farg,call)
 	  sprintf(str4,"%s",Forname2Int(variables[var->el[3]-1]->for_name[0]));
 	  AddDeclare(DEC_LOGICAL,"cresparse");
 	  Fprintf(f,indent,"if(.not.cresparse(fname,top+%d,%s,%s,%s,%s,mnel%d,icol%d,lw%d,lwc%d)) return\n",icre++,str4,str1,str2,str3,farg,farg,farg,farg);
-	  sprintf(str,"%s,%s,%s,%s,istk(mnel%d),istk(icol%d),stk(lw%d),stk(lwc%d),",
+	  snprintf(str,sizeof(str),"%s,%s,%s,%s,istk(mnel%d),istk(icol%d),stk(lw%d),stk(lwc%d),",
 		  str4,str1,str2,str3,farg,farg,farg,farg);
 	  strcat(call,str);
 	}
@@ -2809,7 +2811,7 @@ void WriteExternalVariableOutput(f,var,farg,insidelist,nel)
     Fprintf(f,indent,"call error(1000)\n");
     Fprintf(f,indent,"return\n");
     Fprintf(f,indent,"endif\n");
-    sprintf(str,"istk(ilw+4+%s*%s)-1",str1,str2);
+    snprintf(str,sizeof(str),"istk(ilw+4+%s*%s)-1",str1,str2);
     Fprintf(f,indent,"lw=sadr(ilw+5+%s*%s+%s)\n",str1,str2,str);
     break;
   }
@@ -2849,13 +2851,13 @@ void WriteListAnalysis(f,i)
 		AddDeclare(DEC_LOGICAL,"checkval");
 		Fprintf(f,indent,"if(.not.checkval(fname,m%s,n%s)) return\n",str1,str1);
 	      }
-	      sprintf(str,"m%s",str1);
+	      snprintf(str,sizeof(str),"m%s",str1);
 	      AddForName1(var->el[0],str);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[1],str);
-	      sprintf(str,"nel%s",str1);
+	      snprintf(str,sizeof(str),"nel%s",str1);
 	      AddForName1(var->el[2],str);
-	      sprintf(str,"it%s",str1);
+	      snprintf(str,sizeof(str),"it%s",str1);
 	      AddForName1(var->el[3],str);
 	      break;
 	    case IMATRIX:
@@ -2867,11 +2869,11 @@ void WriteListAnalysis(f,i)
 		AddDeclare(DEC_LOGICAL,"checkval");
 		Fprintf(f,indent,"if(.not.checkval(fname,m%s,n%s)) return\n",str1,str1);
 	      }
-	      sprintf(str,"m%s",str1);
+	      snprintf(str,sizeof(str),"m%s",str1);
 	      AddForName1(var->el[0],str);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[1],str);
-	      sprintf(str,"it%s",str1);
+	      snprintf(str,sizeof(str),"it%s",str1);
 	      AddForName1(var->el[2],str);
 	      break;
 	    case MATRIX:
@@ -2883,9 +2885,9 @@ void WriteListAnalysis(f,i)
 		AddDeclare(DEC_LOGICAL,"checkval");
 		Fprintf(f,indent,"if(.not.checkval(fname,m%s,n%s)) return\n",str1,str1);
 	      }
-	      sprintf(str,"m%s",str1);
+	      snprintf(str,sizeof(str),"m%s",str1);
 	      AddForName1(var->el[0],str);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[1],str);
 	      break;
 	    case BMATRIX:
@@ -2897,9 +2899,9 @@ void WriteListAnalysis(f,i)
 		AddDeclare(DEC_LOGICAL,"checkval");
 		Fprintf(f,indent,"if(.not.checkval(fname,m%s,n%s)) return\n",str1,str1);
 	      }
-	      sprintf(str,"m%s",str1);
+	      snprintf(str,sizeof(str),"m%s",str1);
 	      AddForName1(var->el[0],str);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[1],str);
 	      break;
 	    case STRINGMAT:
@@ -2912,30 +2914,30 @@ void WriteListAnalysis(f,i)
 		AddDeclare(DEC_LOGICAL,"checkval");
 		Fprintf(f,indent,"if(.not.checkval(fname,m%s,n%s)) return\n",str1,str1);
 	      }
-	      sprintf(str,"m%s",str1);
+	      snprintf(str,sizeof(str),"m%s",str1);
 	      AddForName1(var->el[0],str);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[1],str);
 	      break;
 	    case ROW:
 	      AddDeclare(DEC_LOGICAL,"getlistvectrow");
 	      Fprintf(f,indent,"if(.not.getlistvectrow(fname,topk,top-rhs+%d,%d,it%s,m%s,n%s,lr%s,lc%s)) return\n",
 		      i1,iel,str1,str1,str1,str1,str1);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[0],str);
 	      break;
 	    case COLUMN :
 	      AddDeclare(DEC_LOGICAL,"getlistvectcol");
 	      Fprintf(f,indent,"if(.not.getlistvectcol(fname,topk,top-rhs+%d,%d,it%s,m%s,n%s,lr%s,lc%s)) return\n",
 		      i1,iel,str1,str1,str1,str1,str1);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      AddForName1(var->el[0],str);
 	      break;
 	    case VECTOR:
 	      AddDeclare(DEC_LOGICAL,"getlistvect");
 	      Fprintf(f,indent,"if(.not.getlistvect(fname,top,top-rhs+%d,%d,it%s,m%s,n%s,lr%s,lc%s)) return\n",
 		      i1,iel,str1,str1,str1,str1,str1);
-	      sprintf(str,"n%s*m%s",str1,str1);
+	      snprintf(str,sizeof(str),"n%s*m%s",str1,str1);
 	      AddForName1(var->el[0],str);
 	      break;
 	    case POLYNOM:
@@ -2956,7 +2958,7 @@ void WriteListAnalysis(f,i)
 		      i1,iel,str1,str1,str1,str1);
 	      AddDeclare(DEC_LOGICAL,"checkval");
 	      Fprintf(f,indent,"if(.not.checkval(fname,m%s*n%s,1)) return\n",str1,str1);
-	      sprintf(str,"n%s",str1);
+	      snprintf(str,sizeof(str),"n%s",str1);
 	      strcpy(str1,variables[var->el[0]-1]->name);
 	      AddForName1(var->el[0],str);
 	      break;
