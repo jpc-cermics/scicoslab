@@ -5,6 +5,7 @@ include ../../Path.incl
 include $(SCIDIR)/Makefile.incl
 
 all	::
+	@cd macros && $(MAKE) -s --no-print-directory all
 	@echo running builder 
 	@$(SCIDIR)/bin/scilab -nb -nw -e "exec('builder.sce');quit" 
 

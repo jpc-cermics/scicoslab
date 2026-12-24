@@ -1,12 +1,10 @@
 mode(-1);
 
-// [1] macros directories 
+// macros and metanet directories are compiled by their Makefile
 
 libname='CSlib'
 DIR=SCI+'/contrib/cs5';
 
-genlib('cs5lib','SCI/contrib/cs5/macros');
-genlib('metanetlib','SCI/contrib/cs5/metanet');
 
 // [2] src directory 
 

@@ -8,3 +8,6 @@ src/Makelib
 src/libglpkmex.c
 src/loader.sce
 
+macros/*.bin
+macros/names
+macros/lib

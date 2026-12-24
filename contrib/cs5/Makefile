@@ -5,6 +5,8 @@ SCIDIR=../../
 include $(SCIDIR)/Makefile.incl
 
 all	:: builder.sce 
+	@cd macros && $(MAKE) -s --no-print-directory all
+	@cd metanet && $(MAKE) -s --no-print-directory all
 	@echo "running builder (be patient)"
 	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit"> /dev/null
 	@echo "At prompt, enter:";
