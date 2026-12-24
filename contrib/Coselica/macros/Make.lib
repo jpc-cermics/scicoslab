@@ -1,0 +1,25 @@
+# common rules for the Coselica macros directories.
+# TOP (relative path to the scicoslab root) must be set before inclusion.
+
+SHELL = /bin/sh
+
+include $(TOP)/Path.incl
+include $(TOP)/Makefile.incl
+
+SCI_FILES = $(wildcard *.sci)
+
+all:: lib
+
+# stdin is closed so that an error cannot leave scilab waiting at its prompt,
+# and lib is removed first so that its presence proves the success.
+lib: $(SCI_FILES) buildmacros.sce $(TOP)/contrib/Coselica/macros/genmacros.sce
+	@$(RM) lib
+	@$(TOP)/bin/scilab -nwni -nb -ns -e "exec('SCI/contrib/Coselica/macros/genmacros.sce',-1);quit;" </dev/null
+	@test -f lib || { echo "Cannot build macros in $(CURDIR)"; exit 1; }
+
+release :: all
+
+clean::
+
+distclean::
+	@$(RM) *.bin lib names
