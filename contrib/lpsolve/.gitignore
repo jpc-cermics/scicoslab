@@ -1,12 +1,12 @@
+src/Path.incl
 *.o
 *.lo
 *.la
 *.a
 *.so
 .libs
-src/Makelib
-src/mexscilab.c
+src/libsclpsolve.sce
+src/libsclpsolve_gateway.c
 macros/*.bin
 macros/names
 macros/lib
-loader.sce

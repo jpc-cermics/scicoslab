@@ -1,0 +1,8 @@
+# Enter here the path-names
+# SCIDIR = Main Scilab directory
+# LPSOLVE_LIBDIR = directory of the lpsolve library (liblpsolve55.so)
+SCIDIR=../../..
+SCIDIR1=..\..\..
+LPSOLVE_LIBDIR=@LPSOLVE_LIBDIR@
+LIBPATH=./
+LIBPATH1=./

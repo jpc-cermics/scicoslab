@@ -220,6 +220,7 @@ rm -f contrib/cs5/macros/*.bin
 rm -f contrib/cs5/src/loader.sce
 rm -f contrib/cs5/src/Makelib
 rm -f contrib/cs5/Path.incl
+rm -f contrib/lpsolve/src/Path.incl
 
 rm -f contrib/cs5/metanet/lib
 rm -f contrib/cs5/metanet/names
@@ -240,13 +241,11 @@ rm -f contrib/glpk/src/libglpkmex.c
 rm -f contrib/glpk/src/loader.sce
 rm -f contrib/glpk/src/Makelib
 
-rm -rf contrib/lpsolve/bin
-rm -f contrib/lpsolve/loader.sce
 rm -f contrib/lpsolve/macros/lib
 rm -f contrib/lpsolve/macros/names
 rm -f contrib/lpsolve/macros/*.bin
-rm -f contrib/lpsolve/src/Makelib
-rm -f contrib/lpsolve/src/mexscilab.c
+rm -f contrib/lpsolve/src/libsclpsolve_gateway.c
+rm -f contrib/lpsolve/src/libsclpsolve.sce
 
 rm -f contrib/Qhull/src/libqhull_gateway.c
 rm -f contrib/Qhull/src/libqhull.sce

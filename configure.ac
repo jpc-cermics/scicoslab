@@ -1371,6 +1371,27 @@ fi
 
 
 #################
+## Check for lp_solve (contrib/lpsolve toolbox)
+#################
+
+AC_ARG_WITH(lpsolve,
+  [AS_HELP_STRING([--with-lpsolve=DIR], [directory of liblpsolve55 (default /usr/lib/lp_solve)])],
+  with_lpsolve=$withval, with_lpsolve=yes)
+
+LPSOLVE_LIBDIR=
+if test "$with_lpsolve" != no; then
+  lpsolve_dir=$with_lpsolve
+  test "$lpsolve_dir" = yes && lpsolve_dir=/usr/lib/lp_solve
+  save_LDFLAGS="$LDFLAGS"
+  LDFLAGS="-L$lpsolve_dir $LDFLAGS"
+  AC_CHECK_LIB(lpsolve55, make_lp, [LPSOLVE_LIBDIR=$lpsolve_dir],
+    [AC_MSG_WARN([liblpsolve55 not found, contrib/lpsolve will not be compiled: install liblpsolve55-dev (Debian/Ubuntu)])],
+    [-lm -ldl])
+  LDFLAGS="$save_LDFLAGS"
+fi
+AC_SUBST(LPSOLVE_LIBDIR)
+
+#################
 ## ocaml
 #################
 
@@ -1871,6 +1892,7 @@ AC_CONFIG_FILES([Makefile
 	  src/interf/matsys.f
 	  src/stack.h
 	  src/system/inisci.f
+	  contrib/lpsolve/src/Path.incl
 	  compilers/Makefile.incl
          ])
 AC_OUTPUT
@@ -1885,6 +1907,7 @@ echo "Managed by pkg-config..:" $GTK_PKGS_CFLAGS
 echo "Lapack and Blas........:" $LAPACK_LIBS $BLAS_LIBS
 echo "tcltk..................:" $TCLTK_LIBS
 echo "Terminal...............:" $TERMCAPLIB
+echo "lp_solve...............:" ${LPSOLVE_LIBDIR:-no}
 echo "C compiler.............:" $CC
 echo "C options..............:" $CC_OPTIONS
 echo "Fortran compiler.......:" $FC

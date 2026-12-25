@@ -1,31 +1,26 @@
 #/* -*- Mode: Makefile -*- */
+SHELL = /bin/sh
 
-include ../../Path.incl
-
-include $(SCIDIR)/Makefile.incl
+# LPSOLVE_LIBDIR, set by configure (empty if liblpsolve55 was not found)
+-include src/Path.incl
 
 all	::
-	@cd macros && $(MAKE) -s --no-print-directory all
-	@echo running builder 
-	@$(SCIDIR)/bin/scilab -nb -nw -e "exec('builder.sce');quit" 
+	@if test -n "$(LPSOLVE_LIBDIR)" ; then \
+	  (cd macros && $(MAKE) -s --no-print-directory all) && \
+	  (cd src && $(MAKE) $(MFLAGS) all) ; \
+	else \
+	  echo "lpsolve not built: liblpsolve55 not found by configure" ; \
+	fi
 
 clean	::
-	@cd src; make $(MFLAGS) clean
-	@cd ..
-	@rm -rf bin
-	@rm -f loader.sce
-	@rm -f macros/*.bin macros/names
-	@rm -rf macros/lib
+	@cd src && $(MAKE) $(MFLAGS) clean
 
-distclean:: clean
+distclean:: 
+	@cd src && $(MAKE) $(MFLAGS) distclean
+	@cd macros && $(MAKE) -s --no-print-directory distclean
 
 message:
 	@echo "------------------------------------------";
 	@echo "At Scilab prompt, enter:";
 	@echo "-->exec loader.sce";
 	@echo "------------------------------------------";
-
-ignore:
-	svn propset svn:ignore -F .cvsignore .
-
-

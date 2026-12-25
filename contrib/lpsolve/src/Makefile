@@ -1,20 +1,18 @@
-SHELL = /bin/sh
-SILENT=$(findstring -s,$(MFLAGS))
+include ./Path.incl
 
-all	:
+#Define in FCTMEX pairs mexfunction1/mexsource1 mexfunction2/mexsource2 etc
+FCTMEX = sclpsolve/mex.c
 
-clean	::
-	@if test "x$(SILENT)" != "x-s"; then echo "cleaning";fi
-	@$(RM) -f -r *.o *.lo *.la *.so *.sl *.a *.dia *~
-	@$(RM) -f -r .libs
-	@$(RM) -f loader.sce Makelib mexscilab.c
+#Define in OTHEROBJECTS the needed non-mex .o (or .obj) files. 
+# the hash functions of hash.c are provided by liblpsolve55
+OTHEROBJECTS = lpsolve.o scilab.o
 
-distclean:: clean 
+#Define in LIBRARY the name of th library: prefix lib is compulsory!
+LIBRARY = libsclpsolve
 
-ignore:
-	svn propset svn:ignore -F .cvsignore .
+include $(SCIDIR)/Makefile.incl
 
+include $(SCIDIR)/Makemex
 
-
-
-
+CPPFLAGS += -DSCILAB
+LDFLAGS += -L$(LPSOLVE_LIBDIR) -R$(LPSOLVE_LIBDIR) -llpsolve55

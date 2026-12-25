@@ -397,16 +397,6 @@ static void *callocmem(structlpsolve *lpsolve, size_t nitems, size_t size)
         return(ptr);
 }
 
-static void *reallocmem(structlpsolve *lpsolve, void *ptr, size_t size)
-{
-        if (ptr != NULL)
-                freeallocmem(lpsolve, ptr);
-        ptr = realloc(ptr, size);
-        addallocmem(lpsolve, ptr);
-
-        return(ptr);
-}
-
 static void freemem(structlpsolve *lpsolve, void *ptr)
 {
         if (ptr != NULL) {
@@ -574,7 +564,6 @@ void ExitFcn(void)
 #if defined DEBUG || defined DEMO
 /* xxlpsolve('demo') */
 /* This demo is not a necessary part of the program */
-#endif
 
 static void impl_demo(structlpsolve *lpsolve)
 {
@@ -606,6 +595,7 @@ static void impl_demo(structlpsolve *lpsolve)
 
         delete_handle(h);
 }
+#endif
 
 
 /* since always a matrix vector is provided to both add_column and add_columnex, always call the more
