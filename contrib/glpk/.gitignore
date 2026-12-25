@@ -1,12 +1,12 @@
+src/Path.incl
 *.o
 *.lo
 *.la
 *.a
 *.so
 .libs
-src/Makelib
-src/libglpkmex.c
-src/loader.sce
+src/libglpkmex.sce
+src/libglpkmex_gateway.c
 
 macros/*.bin
 macros/names

@@ -1,26 +1,24 @@
-SHELL = /bin/sh
-SILENT=$(findstring -s,$(MFLAGS))
+include ./Path.incl
 
-include ../../../Path.incl 
+#Define in FCTMEX pairs mexfunction1/mexsource1 mexfunction2/mexsource2 etc
+# the source is glpkmex.cpp (see below) but Makemex only knows .c and .F
+FCTMEX = glpkmex/glpkmex.c
+
+#Define in OTHEROBJECTS the needed non-mex .o (or .obj) files. 
+OTHEROBJECTS =
+
+#Define in LIBRARY the name of th library: prefix lib is compulsory!
+LIBRARY = libglpkmex
 
 include $(SCIDIR)/Makefile.incl
 
-all	:: builder.sce 
-	@echo "running builder (be patient)"
-	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit"
-	@echo "At prompt, enter:";
-	@echo "-->exec loader.sce";
-	@echo "----------------------------------------------------";
+include $(SCIDIR)/Makemex
 
-clean	::
-	@if test "x$(SILENT)" != "x-s"; then echo "cleaning";fi
-	@$(RM) -f -r *.o *.lo *.la *.so *.sl *.a *.dia *~
-	@$(RM) -f -r .libs
-	@$(RM) -f loader.sce Makelib libglpkmex.c
+LDFLAGS += $(GLPK_LIBS)
 
-distclean:: clean 
+glpkmex.lo: glpkmex.cpp lpx.cpp lpx.h glpkfun.h glpksets.h
+	@echo "compiling $< "
+	@$(LIBTOOL) --tag=CXX --mode=compile $(QUIET) $(CXX) $(INCLUDES) $(CXX_OPTIONS) $(GLPK_CFLAGS) -DmexFunction=$(MEX) -c $<
 
-
-
-
-
+# Makemex does not relink when a mex file changes
+$(LIBRARY).la : glpkmex.lo

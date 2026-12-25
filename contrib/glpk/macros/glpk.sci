@@ -501,11 +501,7 @@ if (nargin > 8)
         error('PARAM must be a structure');
     end
 else
-   if str2double(version('-release'))<36
-      param =struct;
-   else
-      param = struct([]);
-   end
+   param = struct();
 end
 [xopt, fmin, status, extra] = glpkmex(c, a, b, lb, ub, ctype, vartype, sense, param);
 endfunction

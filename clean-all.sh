@@ -237,9 +237,9 @@ rm -f contrib/Coselica/macros/*/*/.bin
 rm -f contrib/cddmex/src/libcddmex_gateway.c
 rm -f contrib/cddmex/src/libcddmex.sce
 
-rm -f contrib/glpk/src/libglpkmex.c
-rm -f contrib/glpk/src/loader.sce
-rm -f contrib/glpk/src/Makelib
+rm -f contrib/glpk/src/libglpkmex_gateway.c
+rm -f contrib/glpk/src/libglpkmex.sce
+rm -f contrib/glpk/src/Path.incl
 
 rm -f contrib/lpsolve/macros/lib
 rm -f contrib/lpsolve/macros/names

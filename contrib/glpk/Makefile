@@ -2,14 +2,20 @@
 SHELL = /bin/sh
 SILENT=$(findstring -s,$(MFLAGS))
 
+# GLPK_LIBS, set by configure (empty if GLPK was not found)
+# (included first: the next file gives the absolute SCIDIR)
+-include src/Path.incl
 include ../../Path.incl
 
 include $(SCIDIR)/Makefile.incl
 
 all	:: 
-	@cd macros && $(MAKE) -s --no-print-directory all
-	@echo running builder 
-	@$(SCIDIR)/bin/scilab -nb -nw -e "exec('builder.sce');quit" 
+	@if test -n "$(GLPK_LIBS)" ; then \
+	  (cd macros && $(MAKE) -s --no-print-directory all) && \
+	  (cd src && $(MAKE) $(MFLAGS) all) ; \
+	else \
+	  echo "glpk not built: GLPK not found by configure" ; \
+	fi
 
 clean	::
 	@cd src; make $(MFLAGS) clean

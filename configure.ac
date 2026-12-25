@@ -1392,6 +1392,37 @@ fi
 AC_SUBST(LPSOLVE_LIBDIR)
 
 #################
+## Check for GLPK (contrib/glpk toolbox)
+#################
+
+AC_ARG_WITH(glpk,
+  [AS_HELP_STRING([--with-glpk=DIR], [installation prefix of GLPK (default: system)])],
+  with_glpk=$withval, with_glpk=yes)
+
+GLPK_CFLAGS=
+GLPK_LIBS=
+if test "$with_glpk" != no; then
+  save_CPPFLAGS="$CPPFLAGS"
+  save_LDFLAGS="$LDFLAGS"
+  glpk_ldflags=
+  if test "$with_glpk" != yes; then
+    GLPK_CFLAGS="-I$with_glpk/include"
+    glpk_ldflags="-L$with_glpk/lib -R$with_glpk/lib"
+    CPPFLAGS="$GLPK_CFLAGS $CPPFLAGS"
+    LDFLAGS="-L$with_glpk/lib $LDFLAGS"
+  fi
+  AC_CHECK_HEADER(glpk.h,
+    [AC_CHECK_LIB(glpk, glp_create_prob, [GLPK_LIBS="$glpk_ldflags -lglpk"], [], [-lm])])
+  CPPFLAGS="$save_CPPFLAGS"
+  LDFLAGS="$save_LDFLAGS"
+  if test -z "$GLPK_LIBS"; then
+    AC_MSG_WARN([GLPK not found, contrib/glpk will not be compiled: install libglpk-dev (Debian/Ubuntu)])
+  fi
+fi
+AC_SUBST(GLPK_CFLAGS)
+AC_SUBST(GLPK_LIBS)
+
+#################
 ## ocaml
 #################
 
@@ -1893,6 +1924,7 @@ AC_CONFIG_FILES([Makefile
 	  src/stack.h
 	  src/system/inisci.f
 	  contrib/lpsolve/src/Path.incl
+	  contrib/glpk/src/Path.incl
 	  compilers/Makefile.incl
          ])
 AC_OUTPUT
@@ -1908,6 +1940,7 @@ echo "Lapack and Blas........:" $LAPACK_LIBS $BLAS_LIBS
 echo "tcltk..................:" $TCLTK_LIBS
 echo "Terminal...............:" $TERMCAPLIB
 echo "lp_solve...............:" ${LPSOLVE_LIBDIR:-no}
+echo "glpk...................:" ${GLPK_LIBS:-no}
 echo "C compiler.............:" $CC
 echo "C options..............:" $CC_OPTIONS
 echo "Fortran compiler.......:" $FC
