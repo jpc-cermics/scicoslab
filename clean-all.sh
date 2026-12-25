@@ -217,9 +217,6 @@ rm -f man/fr/utilities/*.htm
 rm -f contrib/cs5/macros/lib
 rm -f contrib/cs5/macros/names
 rm -f contrib/cs5/macros/*.bin
-rm -f contrib/cs5/src/loader.sce
-rm -f contrib/cs5/src/Makelib
-rm -f contrib/cs5/Path.incl
 rm -f contrib/lpsolve/src/Path.incl
 
 rm -f contrib/cs5/metanet/lib

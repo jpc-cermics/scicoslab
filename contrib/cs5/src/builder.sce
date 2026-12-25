@@ -1,15 +1,6 @@
-// This is the builder.sce 
-// must be run from this directory 
-
-ilib_name  = 'libCS' ;		// interface library name 
-
-// objects files 
-
-files=['interCS.obj';'costo.obj';'derivada.obj';
-       'fbpv.obj';'flujo.obj';'flujototal.obj';
-       'simp2.obj';'qksp.obj'];
-
-libs  = [] ;				// other libs needed for linking
+// generates the gateway libCS.c and the export file libCS.def
+// used by the Makefile, must be run from this directory
+// compilation is done by the Makefile
 
 // table of (scilab_name,interface-name) 
 // for fortran coded interface use 'C2F(name)'
@@ -17,6 +8,10 @@ libs  = [] ;				// other libs needed for linking
 funciones=['Costo';'DH';'FBPV';'Flujo';'FlujoT';'simplify';'qksp'];
 table =[funciones, 'i'+funciones];
 
-// do not modify below 
-// ----------------------------------------------
-ilib_build(ilib_name,table,files,libs)
+ilib_gen_gateway('libCS',table)
+
+// export file for Windows
+def=['LIBRARY    libCS.dll';
+     'EXPORTS';
+     ascii(9)+[table(:,2);table(:,1);'libCS_']];
+if mgetl('libCS.def') <> def then mputl(def,'libCS.def'), end

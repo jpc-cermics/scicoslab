@@ -1,29 +1,21 @@
-SHELL=/bin/sh
+#/* -*- Mode: Makefile -*- */
+SHELL = /bin/sh
 
-SCIDIR=../../
-
-include $(SCIDIR)/Makefile.incl
-
-all	:: builder.sce 
+all	::
 	@cd macros && $(MAKE) -s --no-print-directory all
 	@cd metanet && $(MAKE) -s --no-print-directory all
-	@echo "running builder (be patient)"
-	@$(SCIDIR)/bin/scilab -nw -e "exec('builder.sce');quit"> /dev/null
-	@echo "At prompt, enter:";
-	@echo "-->exec loader.sce";
-	@echo "----------------------------------------------------";
-	@$(RM) -r -f src/.libs
+	@cd src && $(MAKE) $(MFLAGS) all
 
 clean	::
-	cd src; make $(MFLAGS) clean 
-	cd macros ; make $(MFLAGS) clean 
-	cd metanet ; make $(MFLAGS) clean 
+	@cd src && $(MAKE) $(MFLAGS) clean
 
-distclean:: clean 
-	cd src; make  $(MFLAGS) distclean 
-	cd macros ; make  $(MFLAGS) distclean 
-	cd metanet ; make  $(MFLAGS) distclean 
+distclean::
+	@cd src && $(MAKE) $(MFLAGS) distclean
+	@cd macros && $(MAKE) -s --no-print-directory distclean
+	@cd metanet && $(MAKE) -s --no-print-directory distclean
 
-
-
-
+message:
+	@echo "------------------------------------------";
+	@echo "At Scilab prompt, enter:";
+	@echo "-->exec loader.sce";
+	@echo "------------------------------------------";

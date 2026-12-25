@@ -19,7 +19,8 @@ load('SCI/contrib/cs5/metanet/lib');
 
 // loader for src 
 
-exec(CS_DIR+'/src/loader.sce');
+addinter(CS_DIR+'/src/libCS.so','libCS', ..
+         ['Costo';'DH';'FBPV';'Flujo';'FlujoT';'simplify';'qksp']);
 write(%io(2),mess)
 
 // loading help pages 
