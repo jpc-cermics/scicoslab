@@ -18,7 +18,7 @@ LDFLAGS += $(GLPK_LIBS)
 
 glpkmex.lo: glpkmex.cpp lpx.cpp lpx.h glpkfun.h glpksets.h
 	@echo "compiling $< "
-	@$(LIBTOOL) --tag=CXX --mode=compile $(QUIET) $(CXX) $(INCLUDES) $(CXX_OPTIONS) $(GLPK_CFLAGS) -DmexFunction=$(MEX) -c $<
+	@$(LIBTOOL) --tag=CXX --mode=compile $(QUIET) $(CXX) $(INCLUDES) $(CPPFLAGS) $(CXX_OPTIONS) $(GLPK_CFLAGS) -DmexFunction=$(MEX) -c $<
 
 # Makemex does not relink when a mex file changes
 $(LIBRARY).la : glpkmex.lo
