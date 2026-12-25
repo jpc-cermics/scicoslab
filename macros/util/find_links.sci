@@ -79,10 +79,14 @@ endfunction
 function p=relative_path(path,relative)
   // path here are html path thus the 
   // correct sep is always '/' 
-  path=getshortpathname(path);
-  path=strsubst(path,'\','/');
-  relative=getshortpathname(relative);
-  relative=strsubst(relative,'\','/');
+  path=long_dir_path(path);
+  relative=long_dir_path(relative);
+  // with wine one of the paths can have a drive letter and not the other
+  if part(path,2)==':' & part(relative,2)<>':' then
+    path=part(path,3:length(path));
+  elseif part(relative,2)==':' & part(path,2)<>':' then
+    relative=part(relative,3:length(relative));
+  end
   cpath=str2code(path)
   crelative=str2code(relative)
   n=min(size(cpath,"*"),size(crelative,"*"))
@@ -97,6 +101,17 @@ function p=relative_path(path,relative)
     p=p+"../"
   end
   p=p+part(path,[ncommon+1:length(path)])
+endfunction
+
+function p=long_dir_path(path)
+  // long names: links must not contain short (8.3) names. Only the
+  // directory is converted since the file may not exist yet.
+  p=strsubst(path,'\','/');
+  k=strindex(p,'/');
+  if k<>[] then
+    d=getlongpathname(part(p,1:k($)-1));
+    p=strsubst(d,'\','/')+part(p,k($):length(p));
+  end
 endfunction
 
 function vnames=getwords(names)

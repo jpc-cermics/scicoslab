@@ -37,7 +37,16 @@ function xmlfiletohtml(path,xsl)
 		out=strsubst(path,'.xml','.htm')
 		
 		// form the html generator command line instruction
-		if  MSDOS then 
+		xsltproc_exe=SCI+'/bin/xsltproc.exe';
+		if MSDOS & fileinfo(xsltproc_exe)<>[] then
+			// windows version with the msys2 xsltproc copied in bin
+			xsl=pathconvert(SCI+'/man/'+LANGUAGE)+xsl;
+			generate_cmd='""'+pathconvert(WSCI+'/bin/xsltproc.exe',%f,%f)+'""'
+			// only the command is quoted: cmd.exe removes the quotes when
+			// there are more than two
+			instr=generate_cmd+' -o '+out+' '+xsl+' '+in
+			RM='del /s '
+		elseif MSDOS then
 			// sabcmd does not like c:/.. path replace it by file://c:/..
 			xsl='file://'+pathconvert(SCI+'/man/'+LANGUAGE)+xsl;
 			generate_cmd='""'+WSCI+'\Win-util\sablotron\sabcmd'+'""'
