@@ -1877,6 +1877,35 @@ AC_SUBST(CROSS_POPULATE)
 AC_SUBST(TARGET_MACHINE)
 AC_SUBST(CROSS_COPIER)
 
+# values for config/summary.txt
+SUMMARY_CONFIGURE_ARGS=$ac_configure_args
+SUMMARY_LPSOLVE=${LPSOLVE_LIBDIR:-no}
+SUMMARY_GLPK=${GLPK_LIBS:-no}
+SUMMARY_OCAMLC=no
+SUMMARY_OCAMLOPT=no
+SUMMARY_OCAMLC_OPTIONS=
+SUMMARY_OCAMLOPT_OPTIONS=
+SUMMARY_DUNE=no
+SUMMARY_OPAM=no
+# ocaml is only used to compile the toolbox in compilers
+if test "$scicos_scicosc" = "yes" && test "$OCAMLC" != "no"; then
+   SUMMARY_OCAMLC=$OCAMLC
+   SUMMARY_OCAMLOPT=$OCAMLOPT
+   SUMMARY_OCAMLC_OPTIONS=$CAML_BYT_COMP_FLAGS
+   SUMMARY_OCAMLOPT_OPTIONS=$CAML_BIN_COMP_FLAGS
+   test "$DUNE_PROG" != "no" && SUMMARY_DUNE=yes
+   test "$OPAM_PROG" != "no" && SUMMARY_OPAM=yes
+fi
+AC_SUBST(SUMMARY_CONFIGURE_ARGS)
+AC_SUBST(SUMMARY_LPSOLVE)
+AC_SUBST(SUMMARY_GLPK)
+AC_SUBST(SUMMARY_OCAMLC)
+AC_SUBST(SUMMARY_OCAMLOPT)
+AC_SUBST(SUMMARY_OCAMLC_OPTIONS)
+AC_SUBST(SUMMARY_OCAMLOPT_OPTIONS)
+AC_SUBST(SUMMARY_DUNE)
+AC_SUBST(SUMMARY_OPAM)
+
 AC_CONFIG_FILES([Makefile
           Makemex
           Makefile.OBJ
@@ -1928,50 +1957,10 @@ AC_CONFIG_FILES([Makefile
 	  contrib/lpsolve/src/Path.incl
 	  contrib/glpk/src/Path.incl
 	  compilers/Makefile.incl
+	  config/summary.txt
          ])
 AC_OUTPUT
 
 echo
+cat config/summary.txt
 echo
-echo "*******************"
-echo "*     Summary     *"
-echo "*******************"
-echo
-echo "Managed by pkg-config..:" $GTK_PKGS_CFLAGS
-echo "Lapack and Blas........:" $LAPACK_LIBS $BLAS_LIBS
-echo "tcltk..................:" $TCLTK_LIBS
-echo "Terminal...............:" $TERMCAPLIB
-echo "lp_solve...............:" ${LPSOLVE_LIBDIR:-no}
-echo "glpk...................:" ${GLPK_LIBS:-no}
-echo "C compiler.............:" $CC
-echo "C options..............:" $CC_OPTIONS
-echo "Fortran compiler.......:" $FC
-echo "Fortran options........:" $FC_OPTIONS
-echo
-echo
-man_browser="system browser"
-echo "man browser............: " $man_browser
-echo
-
-# if toolboxes/compilers is present then we need ocaml to compile the toolbox 
-if test "$scicos_scicosc" = "yes"; then
-   if test "$OCAMLC" = "no"; then
-      echo "Ocaml compiler.........:" "no"
-   else 
-      echo "ocamlc compiler........:" "$OCAMLC"
-      echo "ocamlopt compiler......:" "$OCAMLOPT"
-      echo "ocamlc options.........:" "$CAML_BYT_COMP_FLAGS"
-      echo "ocamlopt options.......:" "$CAML_BIN_COMP_FLAGS"
-
-      if test "$DUNE_PROG" = "no"; then
-        echo "dune...................:" "no"
-      else
-        echo "dune...................:" "yes"
-      fi 
-      if test "$OPAM_PROG" = "no"; then
-        echo "opam...................:" "no"
-      else
-        echo "opam...................:" "yes"
-      fi 
-   fi			
-fi 

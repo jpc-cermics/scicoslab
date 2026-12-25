@@ -142,7 +142,7 @@ tests:
 	@echo "  to test the  distribution"
 
 distclean::
-	$(RM) config.cache config.log config.status .binary foo.f foo.o \
+	$(RM) config.cache config.log config.status config/summary.txt .binary foo.f foo.o \
 	conftest conftest.c so_locations
 
 

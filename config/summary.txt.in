@@ -1,0 +1,26 @@
+*******************
+*     Summary     *
+*******************
+
+Configure options......: @SUMMARY_CONFIGURE_ARGS@
+Host...................: @host@
+
+Managed by pkg-config..: @GTK_PKGS_CFLAGS@
+Lapack and Blas........: @LAPACK_LIBS@ @BLAS_LIBS@
+tcltk..................: @TCLTK_LIBS@
+Terminal...............: @TERMCAPLIB@
+lp_solve...............: @SUMMARY_LPSOLVE@
+glpk...................: @SUMMARY_GLPK@
+C compiler.............: @CC@
+C options..............: @CC_OPTIONS@
+Fortran compiler.......: @FC@
+Fortran options........: @FC_OPTIONS@
+
+man browser............: system browser
+
+ocamlc compiler........: @SUMMARY_OCAMLC@
+ocamlopt compiler......: @SUMMARY_OCAMLOPT@
+ocamlc options.........: @SUMMARY_OCAMLC_OPTIONS@
+ocamlopt options.......: @SUMMARY_OCAMLOPT_OPTIONS@
+dune...................: @SUMMARY_DUNE@
+opam...................: @SUMMARY_OPAM@

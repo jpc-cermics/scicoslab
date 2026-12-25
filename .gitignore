@@ -70,3 +70,4 @@ util/Slatdocs
 /lib/
 /share/
 *~
+/config/summary.txt
