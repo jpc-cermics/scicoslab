@@ -12,13 +12,13 @@ include $(SCIDIR)/Makefile.incl
 all	:: 
 	@if test -n "$(GLPK_LIBS)" ; then \
 	  (cd macros && $(MAKE) -s --no-print-directory all) && \
-	  (cd src && $(MAKE) $(MFLAGS) all) ; \
+	  (cd src && $(MAKE) all) ; \
 	else \
 	  echo "glpk not built: GLPK not found by configure" ; \
 	fi
 
 clean	::
-	@cd src; make $(MFLAGS) clean
+	@cd src; $(MAKE) clean
 
 distclean:: clean
 	@cd macros && $(MAKE) -s --no-print-directory distclean

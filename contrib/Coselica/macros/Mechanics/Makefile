@@ -3,11 +3,10 @@ SHELL = /bin/sh
 SUBDIRS = Translational Rotational Planar
 
 all clean distclean release::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in $(SUBDIRS) ;\
+	@for i in $(SUBDIRS) ;\
 	do \
 		(cd $$i && \
-		$(MAKE) $(MFLAGS) $@ ); \
+		$(MAKE) $@ ); \
 		IER=$$? &&\
 		case $$IER in\
 			0) ;;\

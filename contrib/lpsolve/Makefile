@@ -7,16 +7,16 @@ SHELL = /bin/sh
 all	::
 	@if test -n "$(LPSOLVE_LIBDIR)" ; then \
 	  (cd macros && $(MAKE) -s --no-print-directory all) && \
-	  (cd src && $(MAKE) $(MFLAGS) all) ; \
+	  (cd src && $(MAKE) all) ; \
 	else \
 	  echo "lpsolve not built: liblpsolve55 not found by configure" ; \
 	fi
 
 clean	::
-	@cd src && $(MAKE) $(MFLAGS) clean
+	@cd src && $(MAKE) clean
 
 distclean:: 
-	@cd src && $(MAKE) $(MFLAGS) distclean
+	@cd src && $(MAKE) distclean
 	@cd macros && $(MAKE) -s --no-print-directory distclean
 
 message:

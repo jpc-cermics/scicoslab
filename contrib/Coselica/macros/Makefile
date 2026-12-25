@@ -5,11 +5,10 @@ MAKEFLAGS += -s --no-print-directory
 SUBDIRS = utils Electrical Mechanics Thermal Blocks Obsolete
 
 all clean distclean release::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in $(SUBDIRS) ;\
+	@for i in $(SUBDIRS) ;\
 	do \
 		(cd $$i && \
-		$(MAKE) $(MFLAGS) $@ ); \
+		$(MAKE) $@ ); \
 		IER=$$? &&\
 		case $$IER in\
 			0) ;;\

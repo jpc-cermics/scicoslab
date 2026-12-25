@@ -47,7 +47,7 @@ bin/.cross-populate: bin/scilex bin/LibScilab.dll config/@CROSS_COPIER@
 	@$(MAKE) --no-print-directory cross-populate
 
 contribs:
-	cd contrib; $(MAKE) $(MFLAGS) all;
+	cd contrib && $(MAKE) all
 
 # Add the object files that are used to compile Scilex @JAVAC_PATH@ @JAVA_INCL@
 include Makefile.OBJ
@@ -59,13 +59,11 @@ distclean::
 	$(RM) bin/.cross-populate
 
 scilex-lib::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	cd src; echo "making all in src..."; \
-		$(MAKE) $(MFLAGS) all;
+	@cd src && echo "making all in src..." && $(MAKE) all
 
 
 @JAVASCITARGET@::
-	@cd src/Javasci; echo "making all in src/Javasci..."; $(MAKE) $(MFLAGS) ;
+	@cd src/Javasci; echo "making all in src/Javasci..."; $(MAKE)
 
 
 
@@ -76,72 +74,68 @@ SUBDIRS = scripts macros imp intersci tcl examples contrib compilers
 all:: scripts macros imp intersci tcl examples contrib compilers
 
 scripts:
-	cd scripts;echo "making all in scripts..."; $(MAKE) $(MFLAGS) all
+	cd scripts && echo "making all in scripts..." && $(MAKE) all
 
 macros:
-	cd macros;echo "making all in macros..."; $(MAKE) $(MFLAGS) all
+	cd macros && echo "making all in macros..." && $(MAKE) all
 
 imp:
-	cd imp;echo "making all in imp..."; $(MAKE) $(MFLAGS) all
+	cd imp && echo "making all in imp..." && $(MAKE) all
 
 intersci:
-	cd intersci;echo "making all in intersci..."; $(MAKE) $(MFLAGS) all
+	cd intersci && echo "making all in intersci..." && $(MAKE) all
 
 tcl:
-	cd tcl;echo "making all in tcl..."; $(MAKE) $(MFLAGS) all
+	cd tcl && echo "making all in tcl..." && $(MAKE) all
 
 examples:
-	cd examples;echo "making all in examples..."; $(MAKE) $(MFLAGS) all
+	cd examples && echo "making all in examples..." && $(MAKE) all
 
 contrib:
-	cd contrib;echo "making all in contrib..."; $(MAKE) $(MFLAGS) all
+	cd contrib && echo "making all in contrib..." && $(MAKE) all
 
 compilers:
-	cd compilers;echo "making all in compilers..."; $(MAKE) $(MFLAGS) all
+	cd compilers && echo "making all in compilers..." && $(MAKE) all
 
 all:: @MANTARGET@
 
 distclean::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in src $(SUBDIRS) @MANTARGET@ tests;\
+	@status=0; for i in src $(SUBDIRS) @MANTARGET@ tests;\
 	do \
 		(cd $$i ; echo "making distclean in $$i..."; \
-			$(MAKE) $(MFLAGS)  distclean); \
-	done
+			$(MAKE) distclean) || status=1; \
+	done; exit $$status
 
 
 distclean::
 	@cd maple; echo "making distclean in maple..."; \
-	$(MAKE) $(MFLAGS) distclean;
+	$(MAKE) distclean;
 
 @JAVASCITARGET_DISTCLEAN@::
 	@cd src/Javasci; echo "making distclean in src/Javasci..."; \
-	$(MAKE) $(MFLAGS) distclean;
+	$(MAKE) distclean;
 
 clean::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in src $(SUBDIRS) @MANTARGET@;\
+	@status=0; for i in src $(SUBDIRS) @MANTARGET@;\
 	do \
 		(cd $$i ; echo "making clean in $$i..."; \
-			$(MAKE) $(MFLAGS)  clean); \
-	done
+			$(MAKE) clean) || status=1; \
+	done; exit $$status
 
 man::
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in man;\
+	@status=0; for i in man;\
 	do \
 		(cd $$i ; echo "making man in $$i..."; \
-			$(MAKE) $(MFLAGS) man); \
-	done
+			$(MAKE) man) || status=1; \
+	done; exit $$status
 
 
 manclean:
-	@case '${MFLAGS}' in *[ik]*) set +e;; esac; \
-	for i in man;\
+	@status=0; for i in man;\
 	do \
 		(cd $$i ; echo "making manclean in $$i..."; \
-			$(MAKE) $(MFLAGS) manclean); \
-	done
+			$(MAKE) manclean) || status=1; \
+	done; exit $$status
 
 tests:
 	@echo "Type \"make tests\" in $(SCIDIR)/tests directory "

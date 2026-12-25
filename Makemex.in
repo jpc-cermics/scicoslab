@@ -5,6 +5,10 @@
 # some variables are defined here and other are defined in Makefile.incl 
 
 SHELL = @SHELL@
+
+# the mex files are compiled by a sub make (which sets MEX) and must be there
+# before the link; the gateway rules also share temporary files.
+.NOTPARALLEL:
 EXEEXT = @EXEEXT@
 top_builddir = $(SCIDIR)
 

@@ -1,8 +1,8 @@
 all::
-	cd src;	make all;
+	cd src;	$(MAKE) all;
 
 distclean::
-	cd src;	make distclean;
+	cd src;	$(MAKE) distclean;
 
 clean::
-	cd src;	make clean;
+	cd src;	$(MAKE) clean;
