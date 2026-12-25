@@ -57,7 +57,7 @@ int iCosto(fname)
 }
 
 //DH //////////////////////////////////////////////////////////////////
-extern int DH _PARAMS((int *tl,int *hd,double *dd, int nr, int na,double *t, double *dt, int *rutas,  int*mapa, int *selva, int *rutaOD,double *dir, double der, double der2));
+extern int DH _PARAMS((int *tl,int *hd,double *dd, int nr, int na,double *t, double *dt, int *rutas,  int*mapa, int *selva, int *rutaOD,double *dir, double *der, double *der2));
 
 int iDH(fname)
   char* fname;
@@ -93,7 +93,12 @@ int iDH(fname)
   CreateVar(14, "d", &uno, &uno, &p2); /* derivada segunda */
 
 
-  DH(istk(l1),istk(l2),stk(l3),*istk(l4),*istk(l5),stk(l6),stk(l7),istk(l8),istk(l9),istk(l10),istk(l11),stk(l12),*stk(p1),*stk(p2));
+  if (DH(istk(l1),istk(l2),stk(l3),*istk(l4),*istk(l5),stk(l6),stk(l7),istk(l8),istk(l9),istk(l10),istk(l11),stk(l12),stk(p1),stk(p2)))
+    {
+      sciprint("DH: memory allocation failed\n");
+      Error(999);
+      return(0);
+    }
 
   LhsVar(1)=13;
   LhsVar(2)=14;
