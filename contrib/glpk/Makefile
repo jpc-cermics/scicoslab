@@ -22,6 +22,7 @@ clean	::
 
 distclean:: clean
 	@cd macros && $(MAKE) -s --no-print-directory distclean
+	@cd src && $(MAKE) -s --no-print-directory distclean
 
 message:
 	@echo "------------------------------------------";
