@@ -315,6 +315,8 @@ function gener_index(dirs,txt)
 		end
 		
 		w = strsubst(w,manpath,'');
+		// href in html files always use '/'
+		w = strsubst(w,'\','/');
 		
 		line(l)="<dd><A HREF="""+w+""">"+txt(k)+"</A></dd>"		
 	end
@@ -372,8 +374,14 @@ function gener_contents(dirs1)
 	//------------------------------------------------------------------------------------------
 	// help in the std man directory
 	//------------------------------------------------------------------------------------------
-	std= grep(dirs,SCI)
+	// compare long path names: SCI can be a short (8.3) name on Windows
+	// (cross compiled version run with wine)
 	n=size(dirs,'*')
+	ldirs=dirs;
+	for k=1:n
+		ldirs(k)=getlongpathname(pathconvert(dirs(k),%f,%t));
+	end
+	std= grep(ldirs,pathconvert(getlongpathname(SCI),%f,%t))
 
 	//------------------------------------------------------------------------------------------	
 	// help in the non std man directory
