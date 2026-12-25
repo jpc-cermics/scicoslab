@@ -1384,9 +1384,11 @@ if test "$with_lpsolve" != no; then
   test "$lpsolve_dir" = yes && lpsolve_dir=/usr/lib/lp_solve
   save_LDFLAGS="$LDFLAGS"
   LDFLAGS="-L$lpsolve_dir $LDFLAGS"
+  # libdl does not exist on every system (mingw)
+  AC_CHECK_LIB(dl, dlopen, [lpsolve_libdl=-ldl], [lpsolve_libdl=])
   AC_CHECK_LIB(lpsolve55, make_lp, [LPSOLVE_LIBDIR=$lpsolve_dir],
     [AC_MSG_WARN([liblpsolve55 not found, contrib/lpsolve will not be compiled: install liblpsolve55-dev (Debian/Ubuntu)])],
-    [-lm -ldl])
+    [-lm $lpsolve_libdl])
   LDFLAGS="$save_LDFLAGS"
 fi
 AC_SUBST(LPSOLVE_LIBDIR)

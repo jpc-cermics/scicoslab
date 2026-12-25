@@ -308,18 +308,18 @@ static int constantfromstr(structlpsolve *lpsolve, char *buf, unsigned int const
                 hp = findhash(ptr0, constanthash);
                 if (hp == NULL) {
                         strcpy(buf, ptr0);
-                        strncat(buf,": Unknown.", bufsz);
+                        strncat(buf,": Unknown.", bufsz - strlen(buf) - 1);
                         ErrMsgTxt(&lpsolve->lpsolvecaller, buf);
                 }
                 if ((constants[hp->index].consttype & consttype) == 0) {
                         strcpy(buf, ptr0);
-                        strncat(buf,": Not allowed here.", bufsz);
+                        strncat(buf,": Not allowed here.", bufsz - strlen(buf) - 1);
                         ErrMsgTxt(&lpsolve->lpsolvecaller, buf);
                 }
 
                 if ((constants[hp->index].mask) && ((value & constants[hp->index].mask) != 0)) {
                         strcpy(buf, ptr0);
-                        strncat(buf," cannot be combined with ", bufsz);
+                        strncat(buf," cannot be combined with ", bufsz - strlen(buf) - 1);
                         createconstant(lpsolve, value & constants[hp->index].mask, consttype, buf + strlen(buf));
                         ErrMsgTxt(&lpsolve->lpsolvecaller, buf);
                 }
@@ -4646,7 +4646,7 @@ static void mainloop(structlpsolve *lpsolve)
                 hp = findhash(lpsolve->cmd, cmdhash);
                 if (hp == NULL) {
                         strcpy(buf, lpsolve->cmd);
-                        strncat(buf,": Unimplemented.", bufsz);
+                        strncat(buf,": Unimplemented.", bufsz - strlen(buf) - 1);
                         ErrMsgTxt(&lpsolve->lpsolvecaller, buf);
                 }
                 i = hp->index;
@@ -4664,7 +4664,7 @@ static void mainloop(structlpsolve *lpsolve)
                                         char name[20 + bufsz];
 
                                         strcpy(name, buf);
-                                        sprintf(buf, "Invalid model name: %s", name);
+                                        sprintf(buf, "Invalid model name: %.*s", (int) (bufsz - 21), name);
                                         ErrMsgTxt(&lpsolve->lpsolvecaller, buf);
                                 }
                                 lpsolve->h = hp->index;
@@ -4675,7 +4675,7 @@ static void mainloop(structlpsolve *lpsolve)
 
                 	if ((!handle_valid(lpsolve->h)) || ((lpsolve->lp = lp[lpsolve->h]) == NULL)) {
                         	strcpy(buf, lpsolve->cmd);
-                        	strncat(buf, ": Invalid lp handle.", bufsz);
+                        	strncat(buf, ": Invalid lp handle.", bufsz - strlen(buf) - 1);
                 		ErrMsgTxt(&lpsolve->lpsolvecaller, buf);
                 	}
                 }

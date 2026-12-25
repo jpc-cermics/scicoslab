@@ -17,7 +17,7 @@ U=${MINGW_UCRT_PREFIX:-/opt/mingw-ucrt}/bin/x86_64-w64-mingw32
 TCLTK_CONFIG=${MSYS2_PREFIX}/lib
 export CPPFLAGS="-I${MSYS2_PREFIX}/include/tcl8.6 -I${MSYS2_PREFIX}/include/tk8.6 ${CPPFLAGS}"
 ./configure --host=x86_64-w64-mingw32 \
-	    --with-tcl=$TCLTK_CONFIG --with-tk=$TCLTK_CONFIG \
+	    --with-tcl=$TCLTK_CONFIG --with-tk=$TCLTK_CONFIG --with-lpsolve=/opt/msys2-ucrt/ucrt64/lib \
 	    CC=$U-gcc CXX=$U-g++ F77=$U-gfortran FC=$U-gfortran \
 	    AR=$U-ar RANLIB=$U-ranlib RC=$U-windres \
 	    DLLTOOL=$U-dlltool OBJDUMP=$U-objdump STRIP=$U-strip NM="$U-nm -B" "$@"

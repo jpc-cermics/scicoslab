@@ -12,6 +12,11 @@ LIBRARY = libsclpsolve
 
 include $(SCIDIR)/Makefile.incl
 
+# the Windows dll does not export the hash functions
+ifeq ($(EXEEXT),.exe)
+OTHEROBJECTS += hash.o
+endif
+
 include $(SCIDIR)/Makemex
 
 CPPFLAGS += -DSCILAB
