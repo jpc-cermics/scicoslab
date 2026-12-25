@@ -9,15 +9,31 @@ DIRS = arma control dcd elementary fileio functions graphics gui \
 	statistics mtlb sparse tksci expatsci
 
 QUIET= > /dev/null 
-LANGUAGE=eng 
+LANGUAGE=eng
 
 #XSLFILE=html-jpc-rev.xsl
 XSLFILE=html-rev.xsl
 
+# The manual is built in three stages: all the whatis.htm (read to solve
+# the LINK references), then the chapters in parallel (one scilab per
+# chapter), then index and contents. Use MAN_JOBS=1 for a sequential build.
+# When make is already run with -j its job slots are used.
+
+SCILAB=$(SCIDIR)/bin/scilab -l $(LANGUAGE) -nwni
+CHAPTERS=$(patsubst %/,%,$(sort $(dir $(wildcard */*.xml))))
+MAN_JOBS=$(shell nproc 2>/dev/null | awk '{print int(($$1+1)/2)}')
+JOBS_FLAG=$(if $(findstring jobserver,$(MFLAGS)),,-j$(or $(MAN_JOBS),1))
+
 man: 	
 	@echo "Creating html help files" 
-	$(SCIDIR)/bin/scilab -l $(LANGUAGE) \
-		-nwni  -e "xmltohtml([],[],'$(XSLFILE)');quit" -args -nouserstartup
+	$(MAKE) whatis.step
+	$(MAKE) $(JOBS_FLAG) --output-sync=target chapters
+	$(SCILAB) -e "xmltohtml([],[],'$(XSLFILE)','index');xmltohtml([],[],'$(XSLFILE)','contents');xmltohtml([],[],'$(XSLFILE)','hw');quit" -args -nouserstartup
+
+chapters: $(addsuffix .chapter,$(CHAPTERS))
+
+%.chapter:
+	$(SCILAB) -e "xmltohtml('SCI/man/$(LANGUAGE)/$*',[],'$(XSLFILE)','html');quit" -args -nouserstartup
 
 # running step by step 
 # valid steps are whatis.step html.step index.step contents.step

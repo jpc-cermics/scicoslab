@@ -82,6 +82,9 @@ function xmltohtml(dirs,titles,xsl,step)
 		whole_online_help = %T;
 	end
 	
+	// expand SCI in directory names, needed when a step is run alone
+	dirs=pathconvert(stripblanks(dirs),%f,%t)
+	
 	//------------------------------------------------------------------------------------------
 	// first build all the whatis
 	//------------------------------------------------------------------------------------------
