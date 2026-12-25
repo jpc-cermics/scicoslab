@@ -19,10 +19,8 @@ The CDDMEX source code is available at:
 
 To run CDD enter 
    -->exec loader.sce
-at Scilab prompt.
 
-You need first to compile the package by entering exec('builder.sce')
-at Scilab prompt.
+You need first to compile the package by entering make
 
 The help file is cddmex.help (plain ascii = original cddmex.m file for matlab).
 Examples can be run by copy-paste of .sci files.

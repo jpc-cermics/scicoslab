@@ -232,11 +232,9 @@ rm -f contrib/Coselica/macros/*/*/lib
 rm -f contrib/Coselica/macros/*/*/names
 rm -f contrib/Coselica/macros/*/*/.bin
 
-rm -f contrib/cddmex/src/libcdd/loader.sce
-rm -f contrib/cddmex/src/libcdd/Makelib
-rm -f contrib/cddmex/src/libcddmex.c
-rm -f contrib/cddmex/src/loader.sce
-rm -f contrib/cddmex/src/Makelib
+
+rm -f contrib/cddmex/src/libcddmex_gateway.c
+rm -f contrib/cddmex/src/libcddmex.sce
 
 rm -f contrib/glpk/src/libglpkmex.c
 rm -f contrib/glpk/src/loader.sce

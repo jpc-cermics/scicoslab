@@ -288,13 +288,13 @@ static dd_MatrixPtr FT_get_V_MatrixPtr(const mxArray * in)
   dd_MatrixPtr V;
   int mr, m, n, i, j;
   double * v;
-  double * r;
+  double * r = NULL;
 	
   if ((tmpv = mxGetField(in, 0, "V")) && 
       (mxGetNumberOfDimensions(tmpv) <= 2)) {
 	    	
     if ((tmpr = mxGetField(in, 0, "R")) && 
-	(mxGetNumberOfDimensions(tmpv) <= 2)) {
+	(mxGetNumberOfDimensions(tmpr) <= 2)) {
       mr = mxGetM(tmpr);
       r = mxGetPr(tmpr);
     } else mr = 0;
@@ -746,6 +746,7 @@ find_interior(int nlhs, mxArray * plhs[], int nrhs, const mxArray * prhs[])
     dd_FreeMatrix(A);
   }else{
     mexErrMsgTxt("Error in the setting of LP matrix.");
+    return;
   }
 
 	
@@ -793,6 +794,7 @@ find_interior_DS(int nlhs, mxArray * plhs[], int nrhs, const mxArray * prhs[])
     dd_FreeMatrix(A);
   }else{
     mexErrMsgTxt("Error in the setting of LP matrix.");
+    return;
   }
 
 	
@@ -884,31 +886,4 @@ mexFunction(int nlhs, mxArray * plhs[], int nrhs, const mxArray * prhs[])
   } else {
     mexErrMsgTxt("Input 1 must be a row vector string");
   }	
-}
-
-static void
-adjacency(int nlhs, mxArray * plhs[], int nrhs, const mxArray * prhs[])
-{
-  dd_PolyhedraPtr P;
-  dd_ErrorType err;
-  dd_MatrixPtr V;
-  dd_SetFamilyPtr A;
-	
-		
-  if (mxIsStruct(prhs[0])) {
-    V = FT_get_V_MatrixPtr(prhs[0]);		
-    dd_set_global_constants();  /* First, this must be called. */
-
-    P = dd_DDMatrix2Poly(V, &err); /* compute the second representation */
-    if (err == dd_NoError) {
-      A = dd_CopyInputAdjacency(P);
-      plhs[0] = FT_set_SetFamilyPtr(A);
-      dd_FreeSetFamily(A);
-    } else {
-      dd_WriteErrorMessages(stdout,err);
-      mexErrMsgTxt("CDD returned an error, see above(!) for details");
-    }
-    dd_FreeMatrix(V);
-    dd_FreePolyhedra(P);
-  }
 }
