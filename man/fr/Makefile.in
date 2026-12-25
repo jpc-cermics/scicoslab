@@ -24,11 +24,16 @@ CHAPTERS=$(patsubst %/,%,$(sort $(dir $(wildcard */*.xml))))
 MAN_JOBS=$(shell nproc 2>/dev/null | awk '{print int(($$1+1)/2)}')
 JOBS_FLAG=$(if $(findstring jobserver,$(MFLAGS)),,-j$(or $(MAN_JOBS),1))
 
+# under Wine scilab writes CRLF, git wants LF for these two files
+STRIP_CR=for f in index.htm contents.htm; do \
+	test ! -f $$f || sed -i 's/\r$$//' $$f; done
+
 man: 	
 	@echo "Creating html help files" 
 	$(MAKE) whatis.step
 	$(MAKE) $(JOBS_FLAG) --output-sync=target chapters
 	$(SCILAB) -e "xmltohtml([],[],'$(XSLFILE)','index');xmltohtml([],[],'$(XSLFILE)','contents');xmltohtml([],[],'$(XSLFILE)','hw');quit" -args -nouserstartup
+	@$(STRIP_CR)
 
 chapters: $(addsuffix .chapter,$(CHAPTERS))
 
@@ -43,6 +48,7 @@ chapters: $(addsuffix .chapter,$(CHAPTERS))
 	@echo "Creating $*" 
 	$(SCIDIR)/bin/scilab -l $(LANGUAGE) \
 		-nwni  -e "xmltohtml([],[],'$(XSLFILE)','$*');quit" -args -nouserstartup
+	@$(STRIP_CR)
 
 
 
