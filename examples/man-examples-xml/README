@@ -6,9 +6,9 @@ Directories "helpdir1" and "helpdir2" contain
 Scilab xml files for each new section.
 
 By running the builder.sce script a set of html files are generated. 
-You need to have sabcmd command 
+You need to have xsltproc command 
 installed on your machine and present in your path. 
-(see http://www.gingerall.com/charlie/ga/xml/p_sab.xml)
+(see https://gitlab.gnome.org/GNOME/libxslt)
 
 Running the scilab script loader.sce will add the two directories 
 helpdir1 and helpdir2 in your help Scilab help browser 

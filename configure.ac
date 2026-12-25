@@ -1579,7 +1579,7 @@ MAN_ENG=
 
 if test "$with_man" != no; then
 
-  # Sablotron or xsltproc
+  # xsltproc
   # ===================
 
   AC_CHECK_PROG(WITH_XSLTPROC,xsltproc,yes,no)
@@ -1587,14 +1587,8 @@ if test "$with_man" != no; then
     MANTARGET=man
     MANGENERATOR=xsltproc
   else
-    AC_CHECK_PROG(WITH_SABCMD,sabcmd,yes,no)
-    if test "$WITH_SABCMD" = yes; then
-      MANTARGET=man
-      MANGENERATOR=sabcmd
-    else
-      AC_MSG_WARN([Sablotron "sabcmd" or xmlto not found: I will not build man pages])
-      MANTARGET=
-    fi
+    AC_MSG_WARN([xsltproc not found: I will not build man pages])
+    MANTARGET=
   fi
 
   # Now check if man sources

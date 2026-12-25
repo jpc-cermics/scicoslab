@@ -11,9 +11,9 @@ Note that this first step can be removed if help files are
 directly writen in xml syntax (see man-examples-xml) 
 
 Then a set of html files are generated. 
-You need to have sabcmd command 
+You need to have xsltproc command 
 installed on your machine and present in your path. 
-(see http://www.gingerall.com/charlie/ga/xml/p_sab.xml)
+(see https://gitlab.gnome.org/GNOME/libxslt)
 
 Running the scilab script loader.sce will add the two directories 
 helpdir1 and helpdir2 in your help Scilab help browser 
