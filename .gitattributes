@@ -1,0 +1,3 @@
+# rewritten with CRLF by "make man" when cross-compiling (Wine)
+/man/*/index.htm    text eol=lf
+/man/*/contents.htm text eol=lf
