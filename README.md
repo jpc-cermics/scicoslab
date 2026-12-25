@@ -6,6 +6,57 @@ A Windows installer of ScicosLab 4.4.2 (October 2015) is available from the
 [v4.4.2 release](https://github.com/jpc-cermics/scicoslab/releases/tag/v4.4.2):
 [scicoslab4.4.2-install.exe](https://github.com/jpc-cermics/scicoslab/releases/download/v4.4.2/scicoslab4.4.2-install.exe).
 
+## Windows 64 bit (cross-compiled from Linux)
+
+### Build
+
+Needed on the Linux machine:
+
+- a mingw-w64 gcc/gfortran using the **UCRT** runtime (`/opt/mingw-ucrt`);
+- the MSYS2 `ucrt64` packages (`/opt/msys2-ucrt/ucrt64`): gtk3, tcl, tk, zlib,
+  expat, and for the toolboxes lpsolve and glpk;
+- `llvm-dlltool` (import library for Visual C++).
+
+`config/configure-ucrt` expects these locations and the script
+`/usr/local/src/mingw64-build/scripts/withmsys2-ucrt`, which is not part of
+this repository.
+
+    autoconf
+    ./config/configure-ucrt
+    make
+    make contribs
+
+The configure summary is kept in `config/summary.txt`. The MSYS2 dlls needed at
+run time are copied in `bin/` by `make` (`make cross-populate`), those needed by
+the toolboxes by `make contribs` (`config/crosscopy-contrib`).
+
+Toolboxes are loaded in ScicosLab with `exec(SCI+'/contrib/loader.sce')`.
+
+### Compiling user code on Windows
+
+`link`, `ilib_for_link`, Scicos blocks... need a compiler on the Windows
+machine:
+
+- **mingw-w64** (for example MSYS2): used when `gcc.exe` is in the `PATH`;
+- **Visual C++** 2017 or more recent ("Desktop development with C++"): used when
+  no gcc is found. It can be forced, from a `cmd` prompt:
+
+        set SCI_COMPILER=VC++
+        bin\wscilex.exe
+
+Visual C++ support (64 bit) is **experimental**: it has not yet been tried with a
+real Visual installation. Visual has no Fortran compiler, `bin\f2c.exe` is used
+(Fortran 77 only).
+
+A first test:
+
+    disp(COMPILER)   // VC++
+    chdir(TMPDIR)
+    mputl('void foo(double *a, double *b) { *b = 2*(*a); }','foo.c')
+    ilib_for_link('foo','foo.o',[],'c')
+    exec('loader.sce')
+    call('foo',3,1,'d','out',[1,1],2,'d')   // 6
+
 ## GTK 3 port
 
 ScicosLab is now built with **GTK 3** (`gtk+-3.0`, `gthread-2.0`) instead of
