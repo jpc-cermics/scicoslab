@@ -1,0 +1,43 @@
+#!/bin/bash
+# Copy in bin/ the dlls of the MSYS2 packages needed by the dlls built in
+# contrib/ (liblpsolve55.dll, libglpk, ...), following their imports.
+# Run by "make contribs" and "make cross-populate"; the msys2 prefix is
+# $MSYS2_PREFIX (exported by Makefile.incl), as for crosscopy-msys2.sh.
+
+set -e
+M=$MSYS2_PREFIX
+if [ -z "$M" -a -n "$PKG_CONFIG_SYSROOT_DIR" ]; then
+    for env in ucrt64 mingw64; do
+        if [ -d "$PKG_CONFIG_SYSROOT_DIR/$env/bin" ]; then
+            M=$PKG_CONFIG_SYSROOT_DIR/$env; break
+        fi
+    done
+fi
+if [ -z "$M" -o ! -d "$M/bin" ]; then
+    echo "crosscopy-contrib: MSYS2_PREFIX is not set or has no bin directory"; exit 1
+fi
+OBJDUMP=${OBJDUMP:-${MINGW_UCRT_PREFIX:-/opt/mingw-ucrt}/bin/x86_64-w64-mingw32-objdump}
+[ -x "$OBJDUMP" ] || OBJDUMP=$(command -v x86_64-w64-mingw32-objdump || echo objdump)
+
+declare -A seen
+copied=0
+mapfile -t queue < <(find contrib -name '*.dll' -not -path '*/.libs/*')
+while [ ${#queue[@]} -gt 0 ]; do
+    f=${queue[0]}; queue=("${queue[@]:1}")
+    for dll in $($OBJDUMP -p "$f" 2>/dev/null | sed -n 's/^\s*DLL Name: //p'); do
+        key=${dll,,}
+        [ -n "${seen[$key]}" ] && continue
+        seen[$key]=1
+        src=$(find "$M/bin" -maxdepth 1 -iname "$dll" | head -1)
+        [ -z "$src" ] && continue
+        b=$(basename "$src")
+        if [ ! -f "bin/$b" ]; then
+            cp "$src" bin/
+            chmod +x "bin/$b"
+            echo "  bin/$b"
+            copied=$((copied+1))
+        fi
+        queue+=("$src")
+    done
+done
+echo "crosscopy-contrib: $copied dlls copied in bin"

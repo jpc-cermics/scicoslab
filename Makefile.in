@@ -41,6 +41,7 @@ all:: scilex-lib bin/scilex $(CROSS_POPULATE_STAMP)
 cross-populate:
 	@./config/@CROSS_COPIER@
 	@./config/crosscopy-tcl
+	@./config/crosscopy-contrib
 	@touch bin/.cross-populate
 
 bin/.cross-populate: bin/scilex bin/LibScilab.dll config/@CROSS_COPIER@
@@ -48,6 +49,7 @@ bin/.cross-populate: bin/scilex bin/LibScilab.dll config/@CROSS_COPIER@
 
 contribs:
 	cd contrib && $(MAKE) all
+	$(if $(strip @CROSS_POPULATE@),@./config/crosscopy-contrib)
 
 # Add the object files that are used to compile Scilex @JAVAC_PATH@ @JAVA_INCL@
 include Makefile.OBJ
