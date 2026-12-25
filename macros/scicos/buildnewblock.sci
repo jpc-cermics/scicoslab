@@ -839,10 +839,10 @@ function [T]=gen_make_win32(blknam,files,filestan,libs,ldflags,cflags)
      "CC           = cl"
      "LINKER       = link"
      "OTHERLIBS    = "+libs
-     "LINKER_FLAGS = /NOLOGO /machine:ix86"
+     "LINKER_FLAGS = /NOLOGO /machine:x64"
      "INCLUDES     = -I""$(SCIDIR1)\src\f2c"""
      "CC_COMMON    = -D__MSC__ -DWIN32 -c -DSTRICT -nologo $(INCLUDES)"
-     "CC_OPTIONS   = $(CC_COMMON) -Od -Gd -W3"
+     "CC_OPTIONS   = $(CC_COMMON) -Od -Gd -W3 -MD"
      "CFLAGS       = $(CC_OPTIONS) -DFORDLL -I""$(SCIDIR1)\src"" "+cflags
      "FFLAGS       = $(FC_OPTIONS) -DFORDLL -I""$(SCIDIR1)\src"""
      ""

@@ -13,6 +13,9 @@ MAKE=nmake /f Makefile.mak
 # the good pathnames for TKLIBS and TCL_INCLUDES.
 # compiler flags: -MT or -MD  only needed if tcl/tk is used
 
+# C runtime: the dynamic one (UCRT), as used by Scilab itself
+USE_MT=-MD
+
 !IF "$(DTK)" == ""
 DTK=
 !ELSE
@@ -20,8 +23,6 @@ DTK=-DWITH_TK
 !ENDIF
 
 !IF "$(DTK)" == "-DWITH_TK"
-# -MT can be added here 
-USE_MT=-MT 
 # SCIDIR1 is set to . in Makefile.mak for compilation 
 # and to scilab full path when used after compilation 
 # for dynamic linking
@@ -46,10 +47,10 @@ CC=cl
 LINKER=link
 
 # standard option for the linker 
-LINKER_FLAGS=/NOLOGO /machine:ix86 /RELEASE
+LINKER_FLAGS=/NOLOGO /machine:x64 /RELEASE
 
 # debug for the linker 
-#LINKER_FLAGS=/NOLOGO /machine:ix86 /DEBUG
+#LINKER_FLAGS=/NOLOGO /machine:x64 /DEBUG
 
 # include options 
 INCLUDES=-I"$(SCIDIR)/src/f2c" $(TCL_INCLUDES) 
@@ -57,7 +58,7 @@ INCLUDES=-I"$(SCIDIR)/src/f2c" $(TCL_INCLUDES)
 CC_COMMON=-D__MSC__ -DWIN32 -c -DSTRICT -D__MAKEFILEVC__ -nologo $(INCLUDES) $(DTK)  $(DMKL) $(USE_MT)
 
 # standard option for C compiler
-CC_OPTIONS = $(CC_COMMON) -Z7 -W3 -O2 -G5 -Gd
+CC_OPTIONS = $(CC_COMMON) -Z7 -W3 -O2 -Gd
 
 
 # debug option for C compiler

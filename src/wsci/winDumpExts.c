@@ -29,11 +29,8 @@
 #include <process.h>
 #include <ctype.h>
 
-#ifdef _ALPHA_
-#define e_magic_number IMAGE_FILE_MACHINE_ALPHA
-#else
-#define e_magic_number IMAGE_FILE_MACHINE_I386
-#endif
+/* machine of the COFF object file being dumped */
+static int coff_machine;
 
 /*
  *----------------------------------------------------------------------
@@ -243,7 +240,8 @@ DumpExternals(PIMAGE_SYMBOL pSymbolTable, FILE *fout, unsigned cSymbols)
 		    *f = 0;
 		}
 #if (defined(_MSC_VER) && defined(_X86_)) || defined(__MINGW32__)
-		if (symbol[0] == '_') {
+		/* names are only decorated with a '_' on i386 */
+		if (symbol[0] == '_' && coff_machine == IMAGE_FILE_MACHINE_I386) {
 		    s = &symbol[1];
 		}
 #endif
@@ -397,14 +395,16 @@ DumpFile(LPSTR filename, FILE *fout, int full)
 	return;
 #endif
     }
-    /* Does it look like a i386 COFF OBJ file??? */
-    else if ((dosHeader->e_magic == e_magic_number)
+    /* Does it look like a i386 or x64 COFF OBJ file??? */
+    else if ((dosHeader->e_magic == IMAGE_FILE_MACHINE_I386
+	      || dosHeader->e_magic == IMAGE_FILE_MACHINE_AMD64)
 	    && (dosHeader->e_sp == 0)) {
 	/*
 	 * The two tests above aren't what they look like.  They're
-	 * really checking for IMAGE_FILE_HEADER.Machine == i386 (0x14C)
+	 * really checking for IMAGE_FILE_HEADER.Machine (i386 or x64)
 	 * and IMAGE_FILE_HEADER.SizeOfOptionalHeader == 0;
 	 */
+	coff_machine = dosHeader->e_magic;
 	DumpObjFile((PIMAGE_FILE_HEADER) lpFileBase, fout, full);
     } else if (*((BYTE *)lpFileBase) == 0x80) {
 	/*
