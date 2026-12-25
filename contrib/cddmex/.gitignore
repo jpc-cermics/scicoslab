@@ -6,3 +6,9 @@
 .libs
 src/libcddmex.sce
 src/libcddmex_gateway.c
+
+# Windows build
+*.dll
+src/Makelib
+src/Makelib.mak
+src/loader.sce

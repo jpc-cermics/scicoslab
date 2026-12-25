@@ -16,3 +16,9 @@ macros/genlib
 
 
 
+
+# Windows build
+*.dll
+src/Makelib
+src/Makelib.mak
+src/loader.sce

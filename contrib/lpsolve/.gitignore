@@ -10,3 +10,9 @@ src/libsclpsolve_gateway.c
 macros/*.bin
 macros/names
 macros/lib
+
+# Windows build
+*.dll
+src/Makelib
+src/Makelib.mak
+src/loader.sce
