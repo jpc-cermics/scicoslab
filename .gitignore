@@ -62,6 +62,7 @@ util/Slatdocs
 /bin/*.exe
 /bin/LibScilab.def
 /bin/LibScilab.dll.a
+/bin/LibScilab.lib
 /bin/.cross-populate
 /bin/config8
 /macros/*.exe

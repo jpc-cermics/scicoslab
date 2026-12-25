@@ -84,6 +84,23 @@ bin/LibScilab.dll bin/LibScilab.dll.a bin/LibScilab.def &: $(DEFAULTS) $(RES) $(
 		-lgfortran $(EXTERNLIBS) $(FC_LDFLAGS) $(WINLIBS) -lwinmm -lshlwapi
 	@echo "done"	
 
+# import library for the dynamic links done with Visual C++ on the user
+# machine. The .def file written by ld has no LIBRARY line, thus the -D.
+LLVM_DLLTOOL?=$(firstword $(shell which llvm-dlltool llvm-dlltool-21 2>/dev/null))
+
+all:: bin/LibScilab.lib
+
+bin/LibScilab.lib: bin/LibScilab.def
+ifeq ($(LLVM_DLLTOOL),)
+	@echo "$@ not built: llvm-dlltool not found (no Visual C++ support)"
+else
+	@echo "creation of $@"
+	@$(LLVM_DLLTOOL) -m i386:x86-64 -d $< -D LibScilab.dll -l $@
+endif
+
+distclean::
+	$(RM) bin/LibScilab.lib
+
 show-shared-win32:
 	@$(info "In config/Makefile.mingw32, target bin/shared-win32")
 	@$(info "----- command for LibScilab.dll : CC MNOCYGWIN -shared -o bin/LibScilab.dll DEFAULTS RES -Wl, --output-def,bin/LibScilab.def -Wl,--export-all-symbols -Wl,--allow-multiple-definition -Wl,--enable-auto-import LIBS -Xlinker --out-implib -Xlinker bin/LibScilab.dll.a -lgfortran EXTERNLIBS FC_LDFLAGS WINLIBS -lwinmm -lshlwapi  with ")
