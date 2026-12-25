@@ -964,6 +964,10 @@ endfunction
 function txt=ge_make_text_info()
   global %net
   na=%net.gp.link_number
+  if size(%net.links.flow,'*')<>na then
+    txt='No data available: run the traffic assignment first'
+    return
+  end
   
   txt=[' ']
   txt=[txt;'Number of nodes : '+string(%net.gp.node_number)];

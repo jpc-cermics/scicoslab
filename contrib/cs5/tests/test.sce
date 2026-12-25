@@ -1,3 +1,4 @@
+stacksize(2d7); // needed for Chicago
 %net=TrafficExample("Braess");
 TrafficAssig();
 ShowNet();
