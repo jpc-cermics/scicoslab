@@ -1601,24 +1601,14 @@ if test "$with_man" != no; then
   # are checked out or not
   # ===================
 
-  case "$host" in
-   *-*-mingw32*)
-        AC_MSG_WARN([cannot check for man])
-           ;;
-   *)
-        AC_CHECK_FILE(man/fr/Makefile.in,[MAN_FR=man/fr/Makefile],[MAN_FR=])
-           if test "$MAN_FR" = ''; then
-           MANTARGET=
-           AC_MSG_WARN([man/fr/Makefile.in not found : I will not build man pages])
-              else
-           AC_CHECK_FILE(man/eng/Makefile.in,[MAN_ENG=man/eng/Makefile],[MAN_ENG=])
-           if test "$MAN_ENG" = ''; then
-        MANTARGET=
-        AC_MSG_WARN([man/eng/Makefile.in not found : I will not build man pages])
-           fi
-            fi
-         ;;
-   esac
+  # test -f and not AC_CHECK_FILE which fails when cross-compiling
+  if test -f "$srcdir/man/fr/Makefile.in" -a -f "$srcdir/man/eng/Makefile.in"; then
+    MAN_FR=man/fr/Makefile
+    MAN_ENG=man/eng/Makefile
+  else
+    MANTARGET=
+    AC_MSG_WARN([man/fr/Makefile.in or man/eng/Makefile.in not found : I will not build man pages])
+  fi
 fi
 
 #########################
