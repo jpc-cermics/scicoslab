@@ -9,6 +9,7 @@ OTHEROBJECTS = cddcore.o cddio.o cddlib.o cddlp.o cddmp.o cddproj.o setoper.o
 #Define in LIBRARY the name of th library: prefix lib is compulsory!
 LIBRARY = libcddmex
 
+
 include $(SCIDIR)/Makefile.incl
 
 include $(SCIDIR)/Makemex
