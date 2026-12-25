@@ -53,9 +53,9 @@ void qh_produce_output(void) {
     fprintf(qh ferr, "\
     size in bytes: hashentry %ld merge %ld ridge %ld vertex %ld facet %ld\n\
          normal %d ridge vertices %d facet vertices or neighbors %ld\n",
-	    sizeof(hashentryT), sizeof(mergeT), sizeof(ridgeT),
-	    sizeof(vertexT), sizeof(facetT),
-	    qh normal_size, d_1, d_1 + SETelemsize);
+	    (long) sizeof(hashentryT), (long) sizeof(mergeT), (long) sizeof(ridgeT),
+	    (long) sizeof(vertexT), (long) sizeof(facetT),
+	    qh normal_size, d_1, (long) (d_1 + SETelemsize));
   }
   if (qh_setsize (qhmem.tempstack) != tempsize) {
     fprintf (qh ferr, "qhull internal error (qh_produce_output): temporary sets not empty (%d)\n",

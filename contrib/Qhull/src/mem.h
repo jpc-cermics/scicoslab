@@ -37,11 +37,9 @@
 #define qhmem_ERRmem 4    /* matches qh_ERRmem in qhull.h */
 #define qhmem_ERRqhull 5  /* matches qh_ERRqhull in qhull.h */
 
-/* On 64-bit machines, a pointer may be larger than an 'int'.  The following
-  assumes that a 'long' holds a pointer.  This is true for DEC's Alpha.
-*/
+#include <stdint.h>
 
-typedef unsigned long ptr_intT;  /* for casting a void* to an integer-type */
+typedef uintptr_t ptr_intT;  /* for casting a void* to an integer-type */
 
 /*---------------------------------------
 -qhmemT - global memory structure for mem.c

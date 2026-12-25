@@ -134,7 +134,11 @@
      4       for lrand48() with 31 bits (Solaris)
      5       for qh_rand() with 31 bits (included with Qhull)
 */
+#ifdef _WIN32
+#define qh_RANDOMtype 5   /* no lrand48 on Windows */
+#else
 #define qh_RANDOMtype 4   /* *** change to the desired number *** */
+#endif
 
 #if (qh_RANDOMtype == 1)
 #define qh_RANDOMmax ((realT)0x7fffffffUL)  /* 31 bits, random()/MAX */
