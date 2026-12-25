@@ -35,8 +35,10 @@ AppPublisher=Inria Enpc
 AppPublisherURL=http://www.scicoslab.org/
 AppSupportURL=http://www.scicoslab.org/
 AppUpdatesURL=http://www.scicoslab.org/
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
 CreateAppDir=yes
-DefaultDirName={sd}\Program Files\scicoslab-@PACKAGE_VERSION@
+DefaultDirName={autopf}\scicoslab-@PACKAGE_VERSION@
 DefaultGroupName=ScicosLab @PACKAGE_VERSION@
 UninstallDisplayIcon={app}\MyProg.exe
 LicenseFile=license.txt
@@ -54,7 +56,11 @@ OutputDir=..
 OutputBaseFilename=scicoslab@PACKAGE_VERSION@-install
 
 [Files]
-Source: bin\*.*; DestDir: {app}\bin; Flags: recursesubdirs
+Source: bin\*.*; DestDir: {app}\bin; Excludes: ".cross-populate"; Flags: recursesubdirs
+;; gtk runtime files, copied from the msys2 packages by "make cross-populate"
+Source: lib\*.*; DestDir: {app}\lib\; Flags: recursesubdirs
+Source: share\*.*; DestDir: {app}\share\; Flags: recursesubdirs
+Source: etc\*.*; DestDir: {app}\etc\; Flags: recursesubdirs
 Source: config\*.*; DestDir: {app}\config; Flags: recursesubdirs
 Source: src\*.h; DestDir: {app}\src; Flags: recursesubdirs
 ;;Source: "src\scicos\*.c"; DestDir: "{app}\src\scicos"; Flags: recursesubdirs
@@ -74,14 +80,11 @@ Source: lcc\*.*; DestDir: {app}\lcc\; Flags: recursesubdirs
 Source: scilab.star; DestDir: {app}\; Flags: recursesubdirs
 Source: scilab.quit; DestDir: {app}\; Flags: recursesubdirs
 Source: Path.incl; DestDir: {app}\; Flags: recursesubdirs
-Source: pvmconf.*; DestDir: {app}\; Flags: recursesubdirs
 Source: contrib\*.*; DestDir: {app}\contrib\; Flags: recursesubdirs
 Source: Win-util\*.*; DestDir: {app}\Win-util\; Flags: recursesubdirs
 Source: ACKNOWLEDGEMENTS; DestDir: {app}\
-Source: CHANGES; DestDir: {app}\
-Source: README_Unix; DestDir: {app}\
+Source: README.md; DestDir: {app}\
 Source: RELEASE_NOTES; DestDir: {app}\
-Source: WinConfigure.verif; DestDir: {app}\
 Source: Makefile.*; DestDir: {app}\
 Source: libtool; DestDir: {app}\
 Source: licence.txt; DestDir: {app}\
