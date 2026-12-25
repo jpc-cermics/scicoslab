@@ -21,6 +21,12 @@ NM = @NM@
 LDFLAGS = @LDFLAGS@ $(EXTRA_LDFLAGS) 
 LIBS = @LIBS@
 FLIBS = @FLIBS_SH@
+# Windows: a dll must have no undefined symbol, thus we link with the Scilab
+# import library (which must be given after the objects).
+ifeq ($(EXEEXT),.exe)
+FLIBS = -module -no-undefined
+SCILIBS = -Wl,$(SCIDIR)/bin/LibScilab.dll.a
+endif
 #******************************************************************* 
 INCLUDES=  $(XFLAGS) $(TK_INC_PATH) $(TCL_INC_PATH) -I$(SCIDIR)/src 
 
@@ -51,7 +57,7 @@ all:: $(LIBRARY_NAME).la
 
 $(LIBRARY_NAME).la : $(OBJECTS) 
 	@echo linking 
-	@$(LINK) -rpath `pwd` -avoid-version -export-dynamic $(OBJECTS) 
+	@$(LINK) -rpath `pwd` -avoid-version -export-dynamic $(OBJECTS) $(SCILIBS)
 	@$(LIBTOOL) --mode=install $(QUIET) cp -f $(LIBRARY_NAME).la `pwd`/$(LIBRARY_NAME).la > /dev/null
 
 clean	::

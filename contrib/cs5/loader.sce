@@ -19,7 +19,7 @@ load('SCI/contrib/cs5/metanet/lib');
 
 // loader for src 
 
-addinter(CS_DIR+'/src/libCS.so','libCS', ..
+addinter(CS_DIR+'/src/libCS.'+ilib_unix_soname(),'libCS', ..
          ['Costo';'DH';'FBPV';'Flujo';'FlujoT';'simplify';'qksp']);
 write(%io(2),mess)
 
