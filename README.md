@@ -1,5 +1,11 @@
 # scicoslab
 
+## The git was moved to the organisation nsp-project 
+
+You must update your git clone with 
+
+     git remote set-url origin git@github.com:nsp-project/scicoslab.git
+
 ## Download
 
 A Windows installer of ScicosLab 4.4.2 (October 2015) is available from the
